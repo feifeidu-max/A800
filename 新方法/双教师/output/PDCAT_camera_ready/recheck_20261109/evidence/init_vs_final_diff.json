@@ -1,0 +1,445 @@
+[
+ {
+  "op": "replace",
+  "init": [
+   "Dual-Teacher Consensus Distillation with Reliability-Aware Re-Weighting for Generalized Few-Shot 3D Semantic Segmentation Qifei Du1 ★, Yaofo Chen1, and Cen Chen1 ★★ South China University of Technology, Guangzhou, China Abstract."
+  ],
+  "final": [
+   "Efficient Dual-Teacher Consensus Distillation with Reliability-Aware Re-Weighting for Generalized Few-Shot 3D Semantic Segmentation Qifei Du ★, Yaofo Chen, and Cen Chen ★★ South China University of Technology, Guangzhou, China Abstract."
+  ]
+ },
+ {
+  "op": "replace",
+  "init": [
+   "The framework uses existing teacher predictions without additional annotations or changes to the student architecture.",
+   "On ScanNet200, our method achieves 45.98 HM IoU under five-fold 5-shot evaluation, versus 44.56 for the reproduced baseline, and outperforms the strongest baseline in 5-shot and 1-shot ScanNet++ evaluation."
+  ],
+  "final": [
+   "The student architecture and inference cost are unchanged.",
+   "On ScanNet200, our method achieves 45.98 HM IoU under five-fold 5-shot evaluation, versus 44.56 for the reproduced baseline, with small positive mean differences on ScanNet++ that vary across support splits."
+  ]
+ },
+ {
+  "op": "replace",
+  "init": [
+   "Third, similarities in geometry and appearance, compounded by class imbalance, hinder fine-grained discrimination."
+  ],
+  "final": [
+   "Third, similarities in geometry and appearance, compounded by class imbalance, hinder fine-grained discrimination among novel classes."
+  ]
+ },
+ {
+  "op": "replace",
+  "init": [
+   "These approaches emphasize geometric or prototype-based transfer rather than external vision-language supervision."
+  ],
+  "final": [
+   "These approaches emphasize geometric or prototype-based transfer rather than external vision-language supervision from pretrained multimodal models."
+  ]
+ },
+ {
+  "op": "replace",
+  "init": [
+   "Human-guided image generation has also been explored to expand small-scale training image datasets [6]."
+  ],
+  "final": [
+   "Human-guided image generation has also been explored to expand small-scale training image datasets in low-data settings [6]."
+  ]
+ },
+ {
+  "op": "replace",
+  "init": [
+   "These advances support multimodal transfer [2], but single-teacher pipelines provide limited control over class-dependent pseudo-label reliability and its influence on subsequent student learning."
+  ],
+  "final": [
+   "These advances support multimodal transfer [2], but single-teacher pipelines provide limited control over class-dependent pseudo-label reliability and its influence on the subsequent learning of the student model itself."
+  ]
+ },
+ {
+  "op": "replace",
+  "init": [
+   "Student-side supervision is weighted by reliability and class scarcity to emphasize trustworthy signals, then restricted to novel-class regions to preserve base supervision.",
+   "On ScanNet200 [23], our method achieves 45.98 HM IoU under five-fold 5-shot evaluation, versus 44.56 for the reproduced baseline, and outperforms the strongest baseline in both ScanNet++ [32] settings.",
+   "Our contributions address both class-dependent teacher reliability and student optimization: – We reveal a quality–quantity imbalance: unreliable pseudo-labels, rather than scarcity, dominate novel-class supervision.",
+   "Our dual-teacher consensus is 1.7× and 2.2× purer than the semantic and instance teachers, with no new labels.",
+   "Dual-Teacher Consensus Distillation for 3D Segmentation 3 – We pair a VLM teacher with an instance teacher, using complementary errors, cross-teacher agreement, and class-wise calibration to yield more reliable novelclass labels than confidence filtering by one teacher, with no extra annotations. – We re-weight supervision according to reliability and class scarcity, restricting teacher supervision to novel-class regions, preventing reliable signals from being overwhelmed while reducing interference with base-class representations."
+  ],
+  "final": [
+   "Student-side supervision is weighted by reliability and class scarcity to emphasize trustworthy signals, then restricted to novelclass regions to preserve base supervision.",
+   "On ScanNet200 [23], our method achieves 45.98 HM IoU under five-fold 5-shot evaluation, versus 44.56 for the reproduced baseline, with positive mean differences in both ScanNet++ [32] settings.",
+   "The student architecture and inference procedure remain unchanged, so the efficiency reported here concerns the student stage: the teacher stage runs once, offline, and contributes neither parameters nor inference operations.",
+   "Offline calibration and class selection draw on the annotated training scenes described in Sec.",
+   "The contributions are as follows: – We reveal a quality–quantity imbalance: unreliable pseudo-labels, rather than scarcity, dominate novel-class supervision.",
+   "In our diagnostic audit of annotated Efficient Dual-Teacher Consensus Distillation for 3D Segmentation 3 training points, cross-teacher agreement has 1.7× and 2.2× the precision of the semantic and instance teachers, respectively. – We pair a VLM teacher with an instance teacher, using complementary errors, cross-teacher agreement, and class-wise calibration to construct calibrated novelclass supervision from cached teacher predictions. – We re-weight supervision according to reliability and class scarcity, restricting teacher supervision to novel-class regions, preventing reliable signals from being overwhelmed while reducing interference with base-class representations."
+  ]
+ },
+ {
+  "op": "replace",
+  "init": [
+   "Given 𝐾 support examples per novel class, 𝑓𝜃must segment C𝑏∪C𝑛without forgetting base knowledge."
+  ],
+  "final": [
+   "Given 𝐾 support examples per novel class, 𝑓𝜃must segment C𝑏∪C𝑛without forgetting the knowledge already acquired on the base classes before adaptation."
+  ]
+ },
+ {
+  "op": "replace",
+  "init": [
+   "Inputs are the pretrained student, support patches, and teacher predictions."
+  ],
+  "final": [
+   "Student-side inputs are the pretrained student, support patches, and teacher predictions."
+  ]
+ },
+ {
+  "op": "replace",
+  "init": [
+   "The PTv3 [29] student in HOP3D [34] minimizes cross-entropy over the supervised set B = {𝑝| ˜𝑦(𝑝) ≠−1} of points with valid merged training labels, 𝜃∗= arg min 𝜃 |B|−1 ∑︁ 𝑝∈B CE(︁𝑓𝜃(𝑝), ˜𝑦(𝑝))︁, (1) Performance is averaged over five support-set splits using the harmonic mean of base and novel IoU, denoted by 𝐵and 𝑁, HM = 2𝐵𝑁 𝐵+ 𝑁, (2) thus balancing novel adaptation against retained base accuracy."
+  ],
+  "final": [
+   "The PTv3 [29] student in HOP3D [34] minimizes cross-entropy over the supervised set B = {𝑝| ˜𝑦(𝑝) ≠−1} of points with valid merged training labels across all supervision sources, 𝜃∗= arg min 𝜃 |B|−1 ∑︁ 𝑝∈B CE(︁𝑓𝜃(𝑝), ˜𝑦(𝑝))︁, (1) Performance is averaged over five support-set splits using the harmonic mean of the base and novel IoU values, denoted by 𝐵and 𝑁, respectively, HM = 2𝐵𝑁 𝐵+ 𝑁, (2) thus balancing novel adaptation against retained base accuracy."
+  ]
+ },
+ {
+  "op": "replace",
+  "init": [
+   "We therefore re-weight supervision while protecting native base annotations."
+  ],
+  "final": [
+   "We therefore re-weight supervision while preserving the native annotations of the base classes during the entire adaptation stage."
+  ]
+ },
+ {
+  "op": "replace",
+  "init": [
+   "The same framework applies to the 1-shot setting and to ScanNet++.",
+   "Offline Teacher-Side Stage Online Student-Side Stage Unlabeled 3D Scene (Point Cloud) Input Semantic Teacher Tsem Open-vocabulary semantic cues Pseudo labels → confidence Instance Teacher Tins Geometric / instance cues 3D instances → structural cues Cross-Teacher Agreement Filter by consensus Consensus Anchors Few but precise supervision Merged Supervision Field Base annotations Online pseudo-labels Consensus anchors High-Noise Class Set Support noise suppression Novel-Only Injection anchors land only on unlabeled points with a novel-class value base path untouched (Eq.",
+   "9) Unified Point × Class Re-Weighting one weight per point noise overrides weights (Eq.",
+   "7) Anchor-confidence weighting Class scarcity weight High-noise suppression 0.4 for VLM-filled labels in then: mean-one normalization keeps the loss scale (Eq.",
+   "6) Student: PTv3 backbone architecture unchanged Learn from re-weighted supervision Predicted 3D Segmentation wall couch floor bed Output Fig.",
+   "The dual-teacher collaborative distillation framework consists of an offline teacher-side stage that builds consensus anchors and the high-noise class set and an online student-side stage that re-weights the supervision field while keeping the base path untouched."
+  ],
+  "final": [
+   "The same framework applies to the 1-shot setting as well as to ScanNet++.",
+   "Offline Teacher-Side Stage Online Student-Side Stage Unlabeled 3D Scene (Point Cloud) Input Semantic Teacher Tsem Open-vocabulary semantic cues Pseudo labels → confidence Instance Teacher Tins Geometric / instance cues 3D instances → structural cues Cross-Teacher Agreement Filter by consensus Consensus Anchors Few but precise supervision Merged Supervision Field Base annotations Online pseudo-labels Consensus anchors High-Noise Class Set Support noise suppression Novel-Only Injection anchors land only on unlabeled points with a novel-class value Unified Point × Class Re-Weighting one weight per point noise overrides weights (Eq.",
+   "7) Anchor-confidence weighting Class scarcity weight High-noise suppression 0.4 for VLM-filled labels in then: mean-one normalization Student: PTv3 backbone architecture unchanged Learn from re-weighted supervision Predicted 3D Segmentation wall couch floor bed Output base labels preserved (Eq.",
+   "9) normalizes weights (Eq.",
+   "The dual-teacher collaborative distillation framework consists of an offline teacher-side stage that builds consensus anchors and the high-noise class set and an online student-side stage that re-weights the supervision field while preserving native base-class labels."
+  ]
+ },
+ {
+  "op": "replace",
+  "init": [
+   "Class-adaptive supervision refinement (CSR) applies class-wise gating and audit-driven suppression of noisy classes.",
+   "Dual-Teacher Consensus Distillation for 3D Segmentation 5 Table 1."
+  ],
+  "final": [
+   "Class-adaptive supervision refinement (CSR) applies class-wise gating together with audit-driven suppression of noisy classes across novel categories.",
+   "Efficient Dual-Teacher Consensus Distillation for 3D Segmentation 5 Table 1."
+  ]
+ },
+ {
+  "op": "replace",
+  "init": [
+   "Results for PIFS [5], attMPTI [33], COSeg [3], GW [30], and GFS-VL [1] are published values, whereas HOP3D [34] is reproduced under the same protocol.",
+   "Boldface denotes the best result among the compared methods.",
+   "(a) Normal (5-Shot) Method ScanNet200 ScanNet++ B N A HM B N A HM Fully Supervised 68.70 39.32 45.51 50.02 65.45 37.24 48.53 47.47 PIFS [5] 28.78 3.82 9.07 6.71 39.98 5.74 19.44 10.03 attMPTI [33] 37.13 4.99 11.76 8.79 55.89 4.19 24.87 7.78 COSeg [3] 57.67 5.21 16.25 9.54 59.34 6.96 27.91 12.45 GW [30] 59.28 8.30 19.03 14.55 51.35 11.03 27.16 18.15 GFS-VL [1] 67.57 31.67 39.23 43.12 60.05 21.66 37.02 31.82 HOP3D [34] 67.04 33.37 40.46 44.56 61.70 23.74 38.92 34.28 Ours 68.84 34.51 41.74 45.98 61.83 23.84 39.04 34.41 (b) Extremely Hard (1-Shot) Method ScanNet200 ScanNet++ B N A HM B N A HM Fully Supervised 68.70 39.32 45.51 50.02 65.45 37.24 48.53 47.47 PIFS [5] 17.84 2.87 6.02 4.88 36.66 4.95 17.63 8.71 attMPTI [33] 54.84 3.28 14.14 6.17 53.16 3.55 23.40 6.66 COSeg [3] 47.03 4.03 13.09 7.42 58.49 6.24 27.14 11.26 GW [30] 55.23 6.47 16.74 11.56 46.71 6.63 22.66 11.59 GFS-VL [1] 68.48 29.18 37.45 40.92 61.39 19.42 36.21 29.47 HOP3D [34] 69.52 31.25 39.30 43.12 61.87 20.70 37.17 31.01 Ours 69.97 31.25 39.40 43.20 62.38 21.08 37.60 31.50 Reliable Consensus Anchor Construction."
+  ],
+  "final": [
+   "Results for PIFS [5], attMPTI [33], COSeg [3], GW [30], and GFS-VL [1] are published values, whereas HOP3D [34] is reproduced using the same evaluation splits and support sets.",
+   "Calibration uses the annotated training scenes described in Sec.",
+   "Boldface denotes the highest mean.",
+   "(a) Normal (5-Shot) Method ScanNet200 ScanNet++ B N A HM B N A HM Fully Supervised 68.70 39.32 45.51 50.02 65.45 37.24 48.53 47.47 PIFS [5] 28.78 3.82 9.07 6.71 39.98 5.74 19.44 10.03 attMPTI [33] 37.13 4.99 11.76 8.79 55.89 4.19 24.87 7.78 COSeg [3] 57.67 5.21 16.25 9.54 59.34 6.96 27.91 12.45 GW [30] 59.28 8.30 19.03 14.55 51.35 11.03 27.16 18.15 GFS-VL [1] 67.57 31.67 39.23 43.12 60.05 21.66 37.02 31.82 HOP3D [34] 67.04 33.37 40.46 44.56 61.70 23.74 38.92 34.28 Ours 68.84 34.51 41.74 45.98 61.83 23.84 39.04 34.41 (b) Extremely Hard (1-Shot) Method ScanNet200 ScanNet++ B N A HM B N A HM Fully Supervised 68.70 39.32 45.51 50.02 65.45 37.24 48.53 47.47 PIFS [5] 17.84 2.87 6.02 4.88 36.66 4.95 17.63 8.71 attMPTI [33] 54.84 3.28 14.14 6.17 53.16 3.55 23.40 6.66 COSeg [3] 47.03 4.03 13.09 7.42 58.49 6.24 27.14 11.26 GW [30] 55.23 6.47 16.74 11.56 46.71 6.63 22.66 11.59 GFS-VL [1] 68.48 29.18 37.45 40.92 61.39 19.42 36.21 29.47 HOP3D [34] 69.52 31.25 39.30 43.12 61.87 20.70 37.17 31.01 Ours 69.97 31.25 39.40 43.20 62.38 21.08 37.60 31.50 (c) Paired HM Differences (Ours −HOP3D, pt) Setting Split 1 2 3 4 5 Mean ± SD ScanNet200 5-shot +2.42 +0.30 +0.82 +3.02 +0.53 +1.42 ± 1.22 ScanNet200 1-shot −0.64 +0.43 −0.31 +1.03 −0.09 +0.08 ± 0.66 ScanNet++ 5-shot +1.59 +0.69 −0.42 −1.27 +0.05 +0.13 ± 1.09 ScanNet++ 1-shot +1.55 +0.26 +2.05 −0.49 −0.91 +0.49 ± 1.28 Reliable Consensus Anchor Construction."
+  ]
+ },
+ {
+  "op": "replace",
+  "init": [
+   "We select 𝜃𝑐= min{𝑡∈G | ˆ︁𝑃𝑐(𝑡) ≥0.55, 𝑛𝑐(𝑡) ≥20}."
+  ],
+  "final": [
+   "We select the class-wise threshold as follows, scanning the grid in increasing order: 𝜃𝑐= min{𝑡∈G | ˆ︁𝑃𝑐(𝑡) ≥0.55, 𝑛𝑐(𝑡) ≥20}."
+  ]
+ },
+ {
+  "op": "replace",
+  "init": [
+   "Point 𝑝is a consensus anchor, 𝑔(𝑝) = 1, only if 𝑔(𝑝) = 1 ⇐⇒𝑇sem(𝑝)=𝑇ins(𝑝) ∧𝑠(1) (𝑝) ≥𝜃p ∧ 𝑠(1) (𝑝) −𝑠(2) (𝑝) ≥𝜃m ∧confins(𝑝) ≥𝜃𝑇ins( 𝑝), (4) where s(𝑝) is the semantic probability vector and 𝑠(1) ≥𝑠(2) its largest entries.",
+   "Thresholds 𝜃p and 𝜃m constrain the top-1 probability and margin, using their 10th percentiles on correctly predicted support points."
+  ],
+  "final": [
+   "Point 𝑝is a consensus anchor, 𝑔(𝑝) = 1, only if all of the following conditions hold simultaneously: 𝑔(𝑝) = 1 ⇐⇒𝑇sem(𝑝)=𝑇ins(𝑝) ∧𝑠(1) (𝑝) ≥𝜃p ∧ 𝑠(1) (𝑝) −𝑠(2) (𝑝) ≥𝜃m ∧confins(𝑝) ≥𝜃𝑇ins( 𝑝), (4) 6 Q.",
+   "Du et al. where s(𝑝) is the semantic probability vector and 𝑠(1) ≥𝑠(2) are its two largest entries.",
+   "Thresholds 𝜃p and 𝜃m constrain the top-1 probability and margin, respectively, using their 10th percentiles on correctly predicted calibration points."
+  ]
+ },
+ {
+  "op": "replace",
+  "init": [
+   "Agreement filters teacher-specific errors, while class-wise gates address confidence variation overlooked by a single global threshold across differently calibrated novel object classes."
+  ],
+  "final": [
+   "Class-wise thresholds are fitted by leave-one-scene-out isotonic regression on the scenes identified by each support list, using their scene-level annotations to mark correct predictions and calibration negatives.",
+   "Once calibration is fixed, anchor generation uses only teacher predictions and the fitted thresholds."
+  ]
+ },
+ {
+  "op": "replace",
+  "init": [
+   "Novel classes with both low precision and high prediction mass form H = { 𝑐∈C𝑛| precins(𝑐) < 0.5 ∧massins(𝑐) ≥2 × 105 }, (5) where C𝑛is the novel-class set, precins(𝑐) is instance-teacher precision for class 𝑐, and massins(𝑐) is its predicted point count.",
+   "Fixed thresholds avoid suppressing merely rare classes.",
+   "The instance-teacher audit exposes high-coverage sibling confusions, and corresponding semantic-teacher pseudo-labels receive suppression factor 𝜔< 1 during student training.",
+   "The teacher side thereby identifies anchors to emphasize and high-noise supervision to attenuate.",
+   "3.3 Student-Side: Reliability-Aware Re-Weighting Reliable anchors contribute little to the loss when abundant online pseudo-labels dilute their influence under uniform averaging.",
+   "Reliability-aware re-weighting (RAR) strengthens reliable signals through confidence and scarcity weights, while novel-only injection preserves native base annotations during student adaptation."
+  ],
+  "final": [
+   "Novel classes with both low precision and high prediction mass form the high-noise class set defined below: H = { 𝑐∈C𝑛| precins(𝑐) < 0.5 ∧massins(𝑐) ≥2 × 105 }, (5) where C𝑛is the novel-class set, precins(𝑐) is instance-teacher precision for class 𝑐, and massins(𝑐) is its predicted point count.",
+   "In our ScanNet200 runs, precision is measured over a 1,200-scene audit of the annotated training set, and Eq.",
+   "(5) selects the 22 classes used for suppression.",
+   "Prediction counts require no labels.",
+   "The audit is thus part of the training configuration rather than a post-hoc diagnostic, and Eq.",
+   "(5) applies unchanged to support-scene annotations when a narrower annotation budget is preferred.",
+   "Semantic-teacher pseudo-labels in H receive suppression factor 𝜔< 1 during student training.",
+   "3.3 Student-Side: Reliability-Aware Re-Weighting Sparse anchors can have limited influence when supervision is averaged uniformly over abundant online pseudo-labels.",
+   "Reliability-aware re-weighting (RAR) strengthens reliable signals through confidence and scarcity weights, while novel-only injection preserves native base annotations during the student adaptation stage."
+  ]
+ },
+ {
+  "op": "replace",
+  "init": [
+   "(1) with L(𝜃) = 1 𝑊 ∑︁ 𝑝∈B 𝑤𝑝CE(︁𝑓𝜃(𝑝), ˜𝑦(𝑝))︁, 𝑊= ∑︁ 𝑝∈B𝑤𝑝, (6) where L is the loss, 𝑤𝑝weights point 𝑝, and 𝑊is the normalizer."
+  ],
+  "final": [
+   "(1) with the following weighted objective: L(𝜃) = 1 𝑊 ∑︁ 𝑝∈B 𝑤𝑝CE(︁𝑓𝜃(𝑝), ˜𝑦(𝑝))︁, 𝑊= ∑︁ 𝑝∈B𝑤𝑝, (6) where L is the loss, 𝑤𝑝weights point 𝑝, and 𝑊is the normalizer."
+  ]
+ },
+ {
+  "op": "replace",
+  "init": [
+   "With 𝜔= 0.4, the raw weight is 𝑢𝑝= {︄ 𝜔, 𝑚𝑝= 1, 𝑤conf 𝑝 𝑤sc( ˜𝑦(𝑝)), 𝑚𝑝= 0."
+  ],
+  "final": [
+   "With 𝜔= 0.4, the raw weight assigned to each point is then defined as follows: 𝑢𝑝= {︄ 𝜔, 𝑚𝑝= 1, 𝑤conf 𝑝 𝑤sc( ˜𝑦(𝑝)), 𝑚𝑝= 0."
+  ]
+ },
+ {
+  "op": "replace",
+  "init": [
+   "Scarcity weight 𝑤sc = clip(𝜁exposure−1/2 𝑐, 0.5, 3) uses the per-epoch class-𝑐supervised point count, estimated from anchors, a uniform patch prior, and teacher predictions."
+  ],
+  "final": [
+   "Scarcity weight 𝑤sc = Efficient Dual-Teacher Consensus Distillation for 3D Segmentation 7 clip(𝜁exposure−1/2 𝑐, 0.5, 3) uses the per-epoch class-𝑐supervised point count, estimated from anchors, a uniform patch prior, and teacher predictions."
+  ]
+ },
+ {
+  "op": "replace",
+  "init": [
+   "The normalized loss stays within 0.1% of the baseline scale under the batch-wise mean normalization of weights.",
+   "Anchor packing discards base-class predictions, loading rejects invalid class IDs, and merging enforces use(𝑝) = (︁orig(𝑝) < 0)︁∧(︁𝑎(𝑝) ≥12)︁, (9) where orig(𝑝) = 𝑦(𝑝) is the native annotation and 𝑎(𝑝) the anchor label, both using −1 for missing labels.",
+   "Here 𝑎(𝑝) ≥12 encodes 𝑎(𝑝) ∈C𝑛for ScanNet200’s novel IDs Dual-Teacher Consensus Distillation for 3D Segmentation 7 12–56, independently of shot count.",
+   "Thus use(𝑝) = 1 injects anchors only at unlabeled novel-class points, leaving the base path byte-identical to the baseline."
+  ],
+  "final": [
+   "Mean normalization gives |B|−1 ∑︁ 𝑝∈B 𝑤𝑝= 1; it does not imply that the weighted cross-entropy equals the unweighted loss.",
+   "Anchor packing discards base-class predictions, loading rejects invalid class IDs, and merging enforces use(𝑝) = (︁orig(𝑝) < 0)︁∧(︁𝑎(𝑝) ≥12)︁, (9) where orig(𝑝) = 𝑦(𝑝) is the native annotation and 𝑎(𝑝) is the anchor label, with −1 denoting a missing label.",
+   "The condition 𝑎(𝑝) ≥12 represents novel IDs 12–56 in ScanNet200, independently of shot count.",
+   "Anchors are injected only where the native label is missing, so existing base annotations are preserved.",
+   "Base points retain raw weight 𝑢𝑝= 1, but their normalized weight is 𝑤𝑝= 1/ ¯𝑢.",
+   "Their gradients can therefore change through both shared student parameters and the batch-dependent normalization in Eq.",
+   "The guarantee concerns label preservation, not gradient isolation."
+  ]
+ },
+ {
+  "op": "replace",
+  "init": [
+   "Isolation protects native base annotations without an auxiliary loss or tunable regularization penalty."
+  ],
+  "final": [
+   "Isolation protects native base annotations without requiring an auxiliary loss term or any additional tunable regularization penalty during training."
+  ]
+ },
+ {
+  "op": "replace",
+  "init": [
+   "Both methods share support-set splits and identical evaluation protocols."
+  ],
+  "final": [
+   "Both methods share support-set splits and evaluation protocols.",
+   "Offline Cost and Reproducibility.",
+   "Semantic-teacher predictions from RegionPLC [31] and instance-teacher predictions from Open3DIS [17] are cached before student adaptation.",
+   "Calibration is implemented in NumPy on CPU.",
+   "One anchor bank occupies 873.7 MB, so the five banks of a full study occupy 4.37 GB; teacher checkpoints and cached teacher predictions are stored separately.",
+   "Teacher inference, projection, calibration, and anchor generation were not separately timed.",
+   "Phase 2 retains the 80-epoch 8 Q.",
+   "Du et al. schedule on one A800 GPU.",
+   "Because no parameter or operation is added, the student inference latency and memory match the baseline by construction.",
+   "Full reproduction requires the teacher checkpoint identifiers, projection and rescoring settings, support lists, calibration outputs, and anchor-generation configurations, together with the annotation range used for calibration."
+  ]
+ },
+ {
+  "op": "replace",
+  "init": [
+   "Published and reproduced results are distinguished, and the fully supervised model serves as a reference rather than a ranked competitor."
+  ],
+  "final": [
+   "Published and reproduced results are distinguished, and the fully supervised model serves as a reference rather than a ranked competitor in the comparison reported in this section of the paper."
+  ]
+ },
+ {
+  "op": "replace",
+  "init": [
+   "Our method has positive mean differences relative to the reproduced baseline across all four settings, using shared support-set splits and matched evaluation protocols.",
+   "Qualitative comparison with HOP3D [34] on ScanNet200.",
+   "Columns show the query, ground truth, HOP3D, and our method.",
+   "Component ablation on ScanNet200 5-shot evaluation.",
+   "A check mark denotes an enabled component and Δ the HM IoU increase over the preceding row on five shared support-set splits.",
+   "3.3) HM IoU 𝚫 44.56 — ✓ 45.29 +0.73 ✓ ✓ 45.61 +0.32 ✓ ✓ ✓ 45.98 +0.37 Qualitative Results."
+  ],
+  "final": [
+   "All four mean differences are positive on shared evaluation splits.",
+   "Table 1(c) lists the five paired HM differences and their sample SD (divisor 5 −1).",
+   "ScanNet200 5-shot improves on all five splits (+1.42 ± 1.22pt).",
+   "ScanNet200 1-shot improves on two of five splits (+0.08 ± 0.66pt), while ScanNet++ improves on three of five splits in each setting (+0.13±1.09pt for 5-shot; +0.49±1.28pt for 1-shot).",
+   "The small mean differences are below the corresponding between-split SDs and do not establish a reliable gain.",
+   "All splits use the same validation set, so these statistics describe sensitivity to support-set selection and do not constitute independent replications or establish statistical significance."
+  ]
+ },
+ {
+  "op": "replace",
+  "init": [
+   "These local measurements describe the illustrated example rather than a dataset-wide average over validation scenes."
+  ],
+  "final": [
+   "These local measurements describe the illustrated example rather than a dataset-wide average computed over all validation scenes of the benchmark."
+  ]
+ },
+ {
+  "op": "replace",
+  "init": [
+   "Reliability-aware re-weighting (RAR) adds 0.37pt, yielding 45.98 HM IoU and a cumulative gain of 1.42pt over the reproduced baseline.",
+   "Dual-Teacher Consensus Distillation for 3D Segmentation 9 Fig."
+  ],
+  "final": [
+   "Efficient Dual-Teacher Consensus Distillation for 3D Segmentation 9 Fig.",
+   "Qualitative comparison with HOP3D [34] on ScanNet200.",
+   "Columns show the query, ground truth, HOP3D, and our method."
+  ]
+ },
+ {
+  "op": "replace",
+  "init": [
+   "Loss allocation before and after supervision re-weighting.",
+   "Metric Original Re-Weighted Change Effective anchor share 1.93% 4.24% 2.20× Long-tail anchor mass 1.00 51.8 51.8× High-noise loss mass 100% 66.8% −33.2% Clean supervision loss ratio 1.000 1.019 +1.9% Supervision Re-Weighting Effects.",
+   "Table 3 evaluates re-weighting on frozen student 𝑓𝜃0 through the loss share of a point set, 𝜙(𝑆) = ∑︁ 𝑝∈𝑆𝑤𝑝CE(︁𝑓𝜃0(𝑝), ˜𝑦(𝑝))︁ ∑︁ 𝑝∈B 𝑤𝑝CE(︁𝑓𝜃0(𝑝), ˜𝑦(𝑝))︁, (10) where 𝑆⊆B is a supervised subset and 𝜙(𝑆) its weighted-loss share, a proxy for optimization influence rather than a gradient norm.",
+   "Table 3 shows that re-weighting raises anchor share from 1.93% to 4.24%, amplifies long-tail loss mass by 51.8×, and reduces high-noise loss mass by 33.2%, with a clean-supervision ratio of 1.019."
+  ],
+  "final": [
+   "Reliability-aware re-weighting (RAR) adds 0.37pt, yielding 45.98 HM IoU and a cumulative gain of 1.42pt over the reproduced baseline across the five folds.",
+   "Anchor Population and Re-Weighting Interpretation.",
+   "Table 3 reports the absolute point counts underlying the sparse-anchor analysis.",
+   "Across five splits, the 17 anchorpoor classes contain 90,091 anchors on average, or 0.052% of the 174,350,109 cached training points; their counts range from 3,996 to 325,342.",
+   "The denominator includes non10 Q.",
+   "Component ablation on ScanNet200 5-shot evaluation.",
+   "A check mark denotes an enabled component and Δ the HM IoU increase over the preceding row on five shared support-set splits.",
+   "3.3) HM IoU 𝚫 44.56 — ✓ 45.29 +0.73 ✓ ✓ 45.61 +0.32 ✓ ✓ ✓ 45.98 +0.37 Table 3.",
+   "Anchor-bank point counts for ScanNet200 5-shot.",
+   "Each bank contains 174,350,109 cached training points, including points without an anchor.",
+   "Coverage is the anchor count divided by this population.",
+   "High-noise counts refer to anchors in the 22 deployed suppression classes; anchor-poor counts refer to the 17 novel classes with stored scarcity weight at least 1.5.",
+   "These are point counts, not loss shares.",
+   "Split All anchors High-noise Coverage Anchor-poor 1 4,117,620 2,231,172 2.36% 325,342 2 3,853,998 2,057,604 2.21% 3,996 3 4,184,994 2,020,815 2.40% 23,986 4 4,246,295 2,241,744 2.44% 18,181 5 3,938,116 1,878,274 2.26% 78,952 Mean 4,068,205 2,085,922 2.33% 90,091 anchor and potentially unsupervised points, so these percentages do not represent the training loss or the supervised set B.",
+   "Quantifying a change in loss allocation additionally requires per-point cross-entropy values from a fixed student under identical sampling.",
+   "The original per-point records could not be recovered; consequently, no quantitative lossamplification factor is asserted here.",
+   "The sequential ablation in Table 2 measures the performance change associated with re-weighting, but does not identify its point-wise loss contribution."
+  ]
+ },
+ {
+  "op": "replace",
+  "init": [
+   "The leave-one-support-out pipeline yields 3.85M anchors per support split, covering 2.2% of training points at 76.7% precision.",
+   "These training anchors differ from the full-set agreement audit."
+  ],
+  "final": [
+   "The leave-one-scene-out calibrated pipeline yields 3.85M–4.25M anchors per support split (4.07M on average), covering 2.2–2.4% of cached training points at 76.7% precision.",
+   "The 88.9% agreement precision and 76.7% deployed-anchor precision refer to different point populations; neither the two precision values nor their associated coverage values should be treated as interchangeable.",
+   "These two precision values are full-annotation diagnostics."
+  ]
+ },
+ {
+  "op": "replace",
+  "init": [
+   "The office chair class alone produces 4.44M predictions, including 3.91M errors, revealing a quality–quantity imbalance rather than insufficient coverage.",
+   "These confusions motivate class-level suppression of semantic pseudo-label noise, while the joint precision–mass criterion protects merely rare classes.",
+   "Under uniform weighting, consensus anchors contribute only about 2% of the loss, while other pseudo-labels outnumber them by 6–17×."
+  ],
+  "final": [
+   "The office chair class alone produces 4.44M predictions, including 3.91M errors, revealing a quality–quantity imbalance Efficient Dual-Teacher Consensus Distillation for 3D Segmentation 11 rather than insufficient coverage.",
+   "These confusions motivate class-level suppression of semantic pseudo-label noise, while the joint precision–mass criterion protects merely rare classes from being suppressed by the precision criterion.",
+   "Consensus anchors cover approximately 2.2–2.4% of cached training points, which describes their frequency rather than their loss contribution."
+  ]
+ },
+ {
+  "op": "replace",
+  "init": [
+   "Within this tested range, the limited response and small loss share suggest that increasing anchor quantity alone is insufficient, supporting re-weighting to strengthen reliable signals rather than pseudolabel quantity alone."
+  ],
+  "final": [
+   "Within this tested range, the small response suggests limited sensitivity to anchor quantity.",
+   "It does not quantify the redistribution of point-wise loss under re-weighting."
+  ]
+ },
+ {
+  "op": "delete",
+  "init": [
+   "Hyperparameters were fixed before evaluation, without post hoc tuning, for all class-level comparisons across the five support-set splits."
+  ],
+  "final": []
+ },
+ {
+  "op": "replace",
+  "init": [
+   "It achieves 45.98 HM IoU on ScanNet200 5-shot and outperforms the strongest baseline in both ScanNet++ settings while preserving base performance.",
+   "Future work will study online calibration and broader multi-teacher arbitration."
+  ],
+  "final": [
+   "It achieves 45.98 HM IoU on ScanNet200 5-shot, with small positive mean differences on ScanNet++.",
+   "Extending offline calibration and class selection to class-exclusive support labels is a natural next step."
+  ]
+ },
+ {
+  "op": "delete",
+  "init": [
+   "Dual-Teacher Consensus Distillation for 3D Segmentation 11 4."
+  ],
+  "final": []
+ },
+ {
+  "op": "delete",
+  "init": [
+   "31(6), 3809–3821 (2025). https://doi.org/ 10.1109/TVCG.2025.3567053 7."
+  ],
+  "final": []
+ },
+ {
+  "op": "delete",
+  "init": [
+   "26(11), 5540–5550 (2022). https://doi.org/10.1109/JBHI.2022.3182722 20."
+  ],
+  "final": []
+ },
+ {
+  "op": "insert",
+  "init": [],
+  "final": [
+   "Efficient Dual-Teacher Consensus Distillation for 3D Segmentation 13 27."
+  ]
+ },
+ {
+  "op": "delete",
+  "init": [
+   "35(6), 5684–5696 (2025). https://doi.org/10.1109/TCSVT.2025.3527235 29."
+  ],
+  "final": []
+ }
+]

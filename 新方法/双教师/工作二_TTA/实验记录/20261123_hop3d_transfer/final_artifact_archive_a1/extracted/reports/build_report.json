@@ -1,0 +1,85 @@
+{
+  "baseline_sources_sha256": "41ba19a22ca874ddd2fec648794eea3166e25b2f3efb6d0ab8e6b50c6a011783",
+  "blocked_keys": [],
+  "code_diffs": {
+    "config_adapter": "sc200_k5_r1 controlled copy only: data.test.type TEST_vis->TEST, AST-verified single literal",
+    "scannetpp_raw/common.py": "ROOT and REPO constants only",
+    "scannetpp_raw/feature_io.py": "SOURCE_SHA256 expanded from 4 to 9 sealed recovery-repo sources",
+    "scannetpp_raw/source_io.py": "_config_checks replaced with exact HOP3D REGISTrain/trainer/anchor assertions",
+    "unchanged": [
+      "joint_inference/build_memory.py",
+      "joint_inference/feature_io.py",
+      "scannetpp_raw/run.py",
+      "scannetpp_raw/evaluate.py",
+      "scannetpp_raw/operators.py",
+      "scannetpp_raw/support.py",
+      "scannetpp_raw/runtime.py"
+    ]
+  },
+  "code_files": [
+    "joint_inference/build_memory.py",
+    "joint_inference/feature_io.py",
+    "scannetpp_raw/common.py",
+    "scannetpp_raw/evaluate.py",
+    "scannetpp_raw/feature_io.py",
+    "scannetpp_raw/operators.py",
+    "scannetpp_raw/run.py",
+    "scannetpp_raw/runtime.py",
+    "scannetpp_raw/source_io.py",
+    "scannetpp_raw/support.py"
+  ],
+  "config_files": 20,
+  "config_overrides": [
+    {
+      "after": "ScanNet200Dataset_TEST",
+      "after_sha256": "c1fefcf91126376d13ec9a3908cb42523d546666ed7b80b1246ff5022b6d5de0",
+      "ast_node": "data.test.type",
+      "ast_unique": true,
+      "before": "ScanNet200Dataset_TEST_vis",
+      "before_sha256": "3299ae3ab4f78beff24908d67d244fb823560a0bb8c57279de3007c392ea9606",
+      "changed_span": [
+        11086,
+        11110
+      ],
+      "declared_alias_geometry_only": true,
+      "field": "data.test.type",
+      "key": "sc200_k5_r1",
+      "literal_occurrences": 1,
+      "note": "geometry-only parent pops type; TEST_vis is a visualization alias",
+      "original_relative": "source_hop3d_configs_original/sc200_k5_r1.py",
+      "relative": "source_hop3d_configs/sc200_k5_r1.py",
+      "target": "/chencen005/users/duqifei/work2_recovery_20261118_v1/repo/source_hop3d_20261123_v3/sc200_k5_r1.py"
+    }
+  ],
+  "data_root_policy": "original HOP3D configs byte-identical in source_configs_original; controlled copies differ only for sc200_k5_r1",
+  "entries": 20,
+  "equivalence_evidence_sha256": "c82ac69d40dea82649a171731b6ab109e7361e34ba97251245971a3a5dc87e1d",
+  "ledger_sha256": "9e2b93fc6cd96e5aa341e75e63f26626697bb442b8df06134623d679774b05d8",
+  "manifest_sha256": "4744c991ca5cd2e9827e99e823c17d14558ec068d94cf912110586060844686f",
+  "out": "C:\\Ai\\a800\\新方法\\双教师\\工作二_TTA\\恢复\\20261123_hop3d_transfer_bundle_v3\\out\\work2_hop3d_readout_20261123_v3",
+  "protocol_base_sha256": "74ef69c14529313c08c024f8ab326a90ed104d3464c69ae06336ec4bd024918a",
+  "protocol_sha256": "6a6040b13dc2563a4f7dac0dd2716bdae2a7a54ca6059badec46dfb2371a7942",
+  "protocol_supplement_sha256": "7d8635ed302d234dafe0e468369c58c79803ff1d14d28612fe49a73a44257da5",
+  "remote_root": "/chencen005/users/duqifei/work2_hop3d_readout_20261123_v3",
+  "source_inventory_sha256": "8a70cd0d95c40fe4c6f4575bd4b4f89f8754b6ef7bd20eb8aa4307a4a8589ae9",
+  "source_root": "/chencen005/users/duqifei/work2_recovery_20261118_v1/repo",
+  "status": "built_not_deployed",
+  "teacher_control": "no_extra_dualteacher_anchor",
+  "tool_files": [
+    "bootstrap_pointcept.py",
+    "check_bundle.py",
+    "hop3d_readout_evaluate.py",
+    "hop3d_readout_run.py",
+    "strict_load_check.py"
+  ],
+  "usage": {
+    "evaluate": "python tools/hop3d_readout_evaluate.py --key <key> --out-dir <root>/runs/<key>_evaluate_a1 --prediction-dir-a <query06_dir> --prediction-seal-a <seal06> --prediction-dir-b <query07_dir> --prediction-seal-b <seal07>",
+    "query": "python tools/hop3d_readout_run.py --key <key> --stage query --gpu 7 --seed <20261106|20261107> --out-dir <root>/runs/<key>_query_s<seed>_a1 --input-dir <select_dir> --input-seal-sha256 <select_seal>",
+    "select": "python tools/hop3d_readout_run.py --key <key> --stage select --seed 20261106 --out-dir <root>/runs/<key>_select_s20261106_a1 --input-dir <support_dir> --input-seal-sha256 <support_seal>",
+    "self_check": "python tools/check_bundle.py --root <built_tree>",
+    "smoke": "python tools/hop3d_readout_run.py --key <key> --stage smoke --gpu 7 --seed 20261106 --out-dir <root>/runs/<key>_smoke_s20261106_a1",
+    "strict_load": "python tools/strict_load_check.py --manifest <root>/plans_v1/manifest.json --out <root>/reports/strict_load_v1.json",
+    "support": "python tools/hop3d_readout_run.py --key <key> --stage support --gpu 7 --seed 20261106 --out-dir <root>/runs/<key>_support_s20261106_a1"
+  },
+  "visualization_alias_evidence_sha256": "05351c759ad293623d648d88ae7caa8f33bc3ae0327b42b323c6bd616992b0c3"
+}

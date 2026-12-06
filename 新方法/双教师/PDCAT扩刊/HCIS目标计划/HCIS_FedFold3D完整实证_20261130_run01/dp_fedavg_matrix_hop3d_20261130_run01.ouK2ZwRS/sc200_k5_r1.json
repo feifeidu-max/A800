@@ -1,0 +1,1056 @@
+{
+  "schema": "HCIS_E4_DP_FedAvg_scope_v2",
+  "status": "completed",
+  "version": "fedavg_one_local_ce_e4_weights_public_nag_l2_v2",
+  "scope": {
+    "family": "hop3d",
+    "key": "sc200_k5_r1",
+    "dataset": "ScanNet200",
+    "classes": 57,
+    "registration": 1,
+    "support_seal_sha256": "45b8f60a43eb8aa39a4041992782bd3929142056a836c75ca6142364c5c9be45",
+    "encoder_sha256": "e2dd5678e06e7b922bf594292e3fd2d63b052cfbb6d6dbc8c6844741bfbd16ab",
+    "native_class_order": "base_first_native_local_indices",
+    "noise_scope_id": 201
+  },
+  "E4_binding": {
+    "spectral_summary_sha256": "3a8bf2b98d4abf92ae1ccf16be5b3126b6201525daa769d11865583b3ba958b2",
+    "earlier_naive_second_order_summary_sha256": "3769579b559eaf1aff8328fe5f61bb28de80fe2ade5e63311fee4e1266fe16bb"
+  },
+  "holdout_split": {
+    "training_points": 5690,
+    "held_out_points": 1452,
+    "held_out_classes": 37,
+    "held_out_rooms": 52,
+    "train_test_room_overlap": 0,
+    "held_out_position_sha256": "cd70f56abe7cec1f206775f5e6cb67345f9b6533a2b8535b4beed53f275973ec",
+    "seed": 20001130,
+    "rule": "target ceil(20% rows), remove seeded whole rooms while keeping >=2 training rooms per class",
+    "used_for_selection": false,
+    "query_labels_used": false
+  },
+  "training_positions_sha256": "9a9edb80141c01198d9999663efc5ab06043957f213dbb9d0eb8d0f5adc11bfd",
+  "sensitivity": {
+    "version": "fixed_slot_e4_weighted_single_step_gaussian_v2",
+    "fixed_sites": 142,
+    "rows": 5690,
+    "min_max_room_slots": [
+      16,
+      384
+    ],
+    "room_counts_sha256": "c5322eb6b3a902e68d285d537a634d2409434ea8ac8e2d90e5e28ad82769e4da",
+    "max_public_site_weight": 0.05263157894736803,
+    "max_public_slot_weight": 0.0005482456140350877,
+    "clip_only_l2_bound": 0.07396998037918268,
+    "l2_used": 0.0007705206289490546
+  },
+  "sensitivity_revalidation_at_zero_and_clean": [
+    {
+      "max_cap_ratio": 0.6981150620977816,
+      "max_abs_update_difference": 3.903127820947816e-18,
+      "replacement_observed_over_bound": 0.7008766440504625
+    },
+    {
+      "max_cap_ratio": 0.6900820060660899,
+      "max_abs_update_difference": 3.469446951953614e-18,
+      "replacement_observed_over_bound": 0.678758258929156
+    }
+  ],
+  "development": {
+    "rounds": 96,
+    "fit_rows": 4536,
+    "development_rows": 1154,
+    "development_rooms": 36,
+    "fit_min_rooms_per_class": 2,
+    "development_position_sha256": "abb7a493c2f94369e042e64f3c597d30fd43242078f58e19aa5aa7fbe9c5d3a9",
+    "fit_checkpoints": [
+      {
+        "rounds": 24,
+        "fit": {
+          "weighted_train_ce": 3.2912609505120343,
+          "regularized_objective": 3.5163274177327333,
+          "gradient_frobenius": 0.08357280723749025,
+          "objective_gap_upper_bound": 0.06984414109554703,
+          "passes_predeclared_tol": false
+        }
+      },
+      {
+        "rounds": 40,
+        "fit": {
+          "weighted_train_ce": 3.062276755963745,
+          "regularized_objective": 3.4625877568213124,
+          "gradient_frobenius": 0.023493827992364224,
+          "objective_gap_upper_bound": 0.005519599537347967,
+          "passes_predeclared_tol": false
+        }
+      },
+      {
+        "rounds": 56,
+        "fit": {
+          "weighted_train_ce": 2.9971916257987847,
+          "regularized_objective": 3.45804938688352,
+          "gradient_frobenius": 0.006264231226457338,
+          "objective_gap_upper_bound": 0.00039240592858523195,
+          "passes_predeclared_tol": false
+        }
+      },
+      {
+        "rounds": 72,
+        "fit": {
+          "weighted_train_ce": 2.9831527662724553,
+          "regularized_objective": 3.457718276070857,
+          "gradient_frobenius": 0.0017336584678239626,
+          "objective_gap_upper_bound": 3.0055716830577294e-05,
+          "passes_predeclared_tol": true
+        }
+      },
+      {
+        "rounds": 96,
+        "fit": {
+          "weighted_train_ce": 2.9806175028173447,
+          "regularized_objective": 3.4576917462513888,
+          "gradient_frobenius": 0.00023249853031304726,
+          "objective_gap_upper_bound": 5.405556659772695e-07,
+          "passes_predeclared_tol": true
+        }
+      }
+    ],
+    "development_score_at_selection_not_used_by_rule": {
+      "top1": 0.6386481802426344,
+      "macro_top1_observed_classes": 0.6416484473846906,
+      "nll_nats_per_row": 1.8413906806440978,
+      "macro_nll_nats_observed_classes": 1.7846896340913099
+    }
+  },
+  "formal_rounds": 96,
+  "clean_certificate": {
+    "at_zero": {
+      "weighted_train_ce": 4.043051267834553,
+      "regularized_objective": 4.043051267834553,
+      "gradient_frobenius": 0.26625357356160073,
+      "objective_gap_upper_bound": 0.7089096543432273,
+      "passes_predeclared_tol": false
+    },
+    "at_final": {
+      "weighted_train_ce": 3.0201069752192335,
+      "regularized_objective": 3.4790220866476558,
+      "gradient_frobenius": 0.00022879564454502898,
+      "objective_gap_upper_bound": 5.234744696277525e-07,
+      "passes_predeclared_tol": true
+    },
+    "relative_gradient": 0.0008593148309128499
+  },
+  "comparison": [
+    {
+      "epsilon": 0.5,
+      "accountant": {
+        "sigma": 0.07323151647666562,
+        "delta": 1e-05,
+        "rho_total": 0.005313904230770508,
+        "rho_per_round": 5.5353169070526124e-05,
+        "epsilon_from_sigma_at_delta": 0.49999999999949457
+      },
+      "naive": {
+        "draw_count": 16,
+        "metrics": {
+          "top1": {
+            "mean": 0.03551136363636364,
+            "std": 0.019011206620094766,
+            "mc_se": 0.004752801655023692,
+            "min": 0.006198347107438017,
+            "max": 0.06267217630853994
+          },
+          "macro_top1_observed_classes": {
+            "mean": 0.03848786615748199,
+            "std": 0.021266663061406503,
+            "mc_se": 0.005316665765351626,
+            "min": 0.006475225225225225,
+            "max": 0.08497832509929285
+          },
+          "nll_nats_per_row": {
+            "mean": 1219.2260072827996,
+            "std": 139.5078617859388,
+            "mc_se": 34.8769654464847,
+            "min": 939.4142962984473,
+            "max": 1371.37215397028
+          },
+          "macro_nll_nats_observed_classes": {
+            "mean": 1206.9423133903833,
+            "std": 115.62033150462797,
+            "mc_se": 28.905082876156992,
+            "min": 980.4726892504515,
+            "max": 1391.6411989030191
+          }
+        }
+      },
+      "second_order": {
+        "draw_count": 16,
+        "metrics": {
+          "top1": {
+            "mean": 0.04915633608815427,
+            "std": 0.02313185127569604,
+            "mc_se": 0.00578296281892401,
+            "min": 0.0,
+            "max": 0.0943526170798898
+          },
+          "macro_top1_observed_classes": {
+            "mean": 0.04941953609206934,
+            "std": 0.023489759164020536,
+            "mc_se": 0.005872439791005134,
+            "min": 0.0,
+            "max": 0.09680930930930931
+          },
+          "nll_nats_per_row": {
+            "mean": 3.8720919904347464,
+            "std": 0.05669071977668865,
+            "mc_se": 0.014172679944172163,
+            "min": 3.7721958926279044,
+            "max": 3.981457566902733
+          },
+          "macro_nll_nats_observed_classes": {
+            "mean": 3.886461345841923,
+            "std": 0.04585149929084165,
+            "mc_se": 0.011462874822710413,
+            "min": 3.8145325832406156,
+            "max": 3.9903513415046308
+          }
+        }
+      },
+      "spectral_damping": {
+        "draw_count": 16,
+        "metrics": {
+          "top1": {
+            "mean": 0.06043388429752067,
+            "std": 0.02729857046062884,
+            "mc_se": 0.00682464261515721,
+            "min": 0.002066115702479339,
+            "max": 0.10537190082644628
+          },
+          "macro_top1_observed_classes": {
+            "mean": 0.05831917081041513,
+            "std": 0.025706444771831736,
+            "mc_se": 0.006426611192957934,
+            "min": 0.0018018018018018018,
+            "max": 0.1051391433806688
+          },
+          "nll_nats_per_row": {
+            "mean": 3.9058947398703583,
+            "std": 0.028895132207935617,
+            "mc_se": 0.007223783051983904,
+            "min": 3.8599630532175517,
+            "max": 3.9675121752276046
+          },
+          "macro_nll_nats_observed_classes": {
+            "mean": 3.9168046684087705,
+            "std": 0.02582472811778741,
+            "mc_se": 0.0064561820294468525,
+            "min": 3.885498141288822,
+            "max": 3.971504760768494
+          }
+        }
+      },
+      "dp_fedavg_v2": {
+        "metrics": {
+          "top1": {
+            "mean": 0.02294249311294766,
+            "std": 0.017289507913376273,
+            "mc_se": 0.004322376978344068,
+            "min": 0.0013774104683195593,
+            "max": 0.05165289256198347
+          },
+          "macro_top1_observed_classes": {
+            "mean": 0.022925313601887758,
+            "std": 0.019635559174730918,
+            "mc_se": 0.004908889793682729,
+            "min": 0.0009009009009009009,
+            "max": 0.05358656467527435
+          },
+          "nll_nats_per_row": {
+            "mean": 86.01769317023232,
+            "std": 9.884404740722454,
+            "mc_se": 2.4711011851806135,
+            "min": 70.3075471840871,
+            "max": 103.77798968531803
+          },
+          "macro_nll_nats_observed_classes": {
+            "mean": 85.52366966256825,
+            "std": 8.500581233923963,
+            "mc_se": 2.125145308480991,
+            "min": 74.8019974744725,
+            "max": 97.91550421212966
+          }
+        },
+        "draw_count": 16,
+        "relative_W_error_vs_own_clean": {
+          "mean": 47.45395721361132,
+          "std": 0.232643027547278,
+          "mc_se": 0.0581607568868195,
+          "min": 47.116956884645276,
+          "max": 48.08430448191337
+        },
+        "relative_W_rmse": 47.45449183518751,
+        "relative_W_error_of_draw_mean": 11.7683674255313,
+        "relative_W_MC_SE_of_draw_mean": 11.869946148357405
+      }
+    },
+    {
+      "epsilon": 1,
+      "accountant": {
+        "sigma": 0.03699688585536525,
+        "delta": 1e-05,
+        "rho_total": 0.020819938339535462,
+        "rho_per_round": 0.00021687435770349439,
+        "epsilon_from_sigma_at_delta": 0.999999999998979
+      },
+      "naive": {
+        "draw_count": 16,
+        "metrics": {
+          "top1": {
+            "mean": 0.06495351239669422,
+            "std": 0.02704279102320534,
+            "mc_se": 0.006760697755801335,
+            "min": 0.030991735537190084,
+            "max": 0.13016528925619836
+          },
+          "macro_top1_observed_classes": {
+            "mean": 0.0678245954207796,
+            "std": 0.027281882884898787,
+            "mc_se": 0.006820470721224697,
+            "min": 0.025588440553229282,
+            "max": 0.12757188579557
+          },
+          "nll_nats_per_row": {
+            "mean": 503.599783618232,
+            "std": 39.20496291458016,
+            "mc_se": 9.80124072864504,
+            "min": 426.2848422642176,
+            "max": 563.2897823299087
+          },
+          "macro_nll_nats_observed_classes": {
+            "mean": 501.2801977096831,
+            "std": 32.28328687283686,
+            "mc_se": 8.070821718209215,
+            "min": 443.74060508312374,
+            "max": 562.9636417848012
+          }
+        }
+      },
+      "second_order": {
+        "draw_count": 16,
+        "metrics": {
+          "top1": {
+            "mean": 0.11875860881542699,
+            "std": 0.03364564732575248,
+            "mc_se": 0.00841141183143812,
+            "min": 0.06473829201101929,
+            "max": 0.18663911845730027
+          },
+          "macro_top1_observed_classes": {
+            "mean": 0.11349557705092866,
+            "std": 0.029871184223174568,
+            "mc_se": 0.007467796055793642,
+            "min": 0.06494069034959539,
+            "max": 0.17873261312674427
+          },
+          "nll_nats_per_row": {
+            "mean": 3.705709564917897,
+            "std": 0.05772378077236404,
+            "mc_se": 0.01443094519309101,
+            "min": 3.563087946546036,
+            "max": 3.809573574871606
+          },
+          "macro_nll_nats_observed_classes": {
+            "mean": 3.717926696877273,
+            "std": 0.05607058917165593,
+            "mc_se": 0.014017647292913982,
+            "min": 3.61693624343517,
+            "max": 3.8269246420622025
+          }
+        }
+      },
+      "spectral_damping": {
+        "draw_count": 16,
+        "metrics": {
+          "top1": {
+            "mean": 0.14122761707988982,
+            "std": 0.032814443598314064,
+            "mc_se": 0.008203610899578516,
+            "min": 0.08264462809917356,
+            "max": 0.22589531680440772
+          },
+          "macro_top1_observed_classes": {
+            "mean": 0.13466992535876832,
+            "std": 0.02990117699840797,
+            "mc_se": 0.007475294249601992,
+            "min": 0.0906070036950428,
+            "max": 0.19830081560406027
+          },
+          "nll_nats_per_row": {
+            "mean": 3.8133930220455197,
+            "std": 0.0325485098023139,
+            "mc_se": 0.008137127450578475,
+            "min": 3.733481405512057,
+            "max": 3.870906421743243
+          },
+          "macro_nll_nats_observed_classes": {
+            "mean": 3.8223116288765144,
+            "std": 0.03141834180410016,
+            "mc_se": 0.00785458545102504,
+            "min": 3.766677793942155,
+            "max": 3.8763450187639306
+          }
+        }
+      },
+      "dp_fedavg_v2": {
+        "metrics": {
+          "top1": {
+            "mean": 0.05337465564738292,
+            "std": 0.024872336299556822,
+            "mc_se": 0.0062180840748892055,
+            "min": 0.006887052341597796,
+            "max": 0.09022038567493113
+          },
+          "macro_top1_observed_classes": {
+            "mean": 0.048392454094152396,
+            "std": 0.01974104464824093,
+            "mc_se": 0.004935261162060232,
+            "min": 0.01254826254826255,
+            "max": 0.08763804126707353
+          },
+          "nll_nats_per_row": {
+            "mean": 34.221311862515456,
+            "std": 2.755418986049633,
+            "mc_se": 0.6888547465124083,
+            "min": 29.824750747910354,
+            "max": 38.80105657306098
+          },
+          "macro_nll_nats_observed_classes": {
+            "mean": 34.2339292287501,
+            "std": 1.9650486410140307,
+            "mc_se": 0.49126216025350766,
+            "min": 30.985058447983437,
+            "max": 37.984023368580864
+          }
+        },
+        "draw_count": 16,
+        "relative_W_error_vs_own_clean": {
+          "mean": 24.002500225352208,
+          "std": 0.16847897634794015,
+          "mc_se": 0.04211974408698504,
+          "min": 23.658888015110033,
+          "max": 24.28653387095038
+        },
+        "relative_W_rmse": 24.00305455896524,
+        "relative_W_error_of_draw_mean": 6.000781403759563,
+        "relative_W_MC_SE_of_draw_mean": 6.000762455471556
+      }
+    },
+    {
+      "epsilon": 2,
+      "accountant": {
+        "sigma": 0.018868473508660694,
+        "delta": 1e-05,
+        "rho_total": 0.08004537534668203,
+        "rho_per_round": 0.0008338059931946045,
+        "epsilon_from_sigma_at_delta": 1.9999999999979199
+      },
+      "naive": {
+        "draw_count": 16,
+        "metrics": {
+          "top1": {
+            "mean": 0.11535812672176307,
+            "std": 0.03226395976264622,
+            "mc_se": 0.008065989940661555,
+            "min": 0.06680440771349862,
+            "max": 0.17079889807162535
+          },
+          "macro_top1_observed_classes": {
+            "mean": 0.11314001581788068,
+            "std": 0.03164616450652912,
+            "mc_se": 0.00791154112663228,
+            "min": 0.060891294397643056,
+            "max": 0.1812671686663622
+          },
+          "nll_nats_per_row": {
+            "mean": 208.60502937865175,
+            "std": 16.370569871623047,
+            "mc_se": 4.092642467905762,
+            "min": 176.52829755987528,
+            "max": 230.4326295217023
+          },
+          "macro_nll_nats_observed_classes": {
+            "mean": 206.70080517345787,
+            "std": 15.064461138252671,
+            "mc_se": 3.766115284563168,
+            "min": 176.6952589407233,
+            "max": 232.5919705723537
+          }
+        }
+      },
+      "second_order": {
+        "draw_count": 16,
+        "metrics": {
+          "top1": {
+            "mean": 0.2200413223140496,
+            "std": 0.04306032751102043,
+            "mc_se": 0.010765081877755107,
+            "min": 0.1487603305785124,
+            "max": 0.29132231404958675
+          },
+          "macro_top1_observed_classes": {
+            "mean": 0.21571009550731662,
+            "std": 0.042190307588640674,
+            "mc_se": 0.010547576897160169,
+            "min": 0.15938809998997394,
+            "max": 0.2883039886332727
+          },
+          "nll_nats_per_row": {
+            "mean": 3.4924671112124948,
+            "std": 0.06159108268287442,
+            "mc_se": 0.015397770670718606,
+            "min": 3.4032865027388715,
+            "max": 3.5814547588747656
+          },
+          "macro_nll_nats_observed_classes": {
+            "mean": 3.5096283939381983,
+            "std": 0.06618425370618126,
+            "mc_se": 0.016546063426545316,
+            "min": 3.416375755995766,
+            "max": 3.617438027827779
+          }
+        }
+      },
+      "spectral_damping": {
+        "draw_count": 16,
+        "metrics": {
+          "top1": {
+            "mean": 0.25236742424242425,
+            "std": 0.04456156596427739,
+            "mc_se": 0.011140391491069348,
+            "min": 0.1962809917355372,
+            "max": 0.349862258953168
+          },
+          "macro_top1_observed_classes": {
+            "mean": 0.24795090217929705,
+            "std": 0.04132216683883265,
+            "mc_se": 0.010330541709708162,
+            "min": 0.19749852534302878,
+            "max": 0.3232238275060197
+          },
+          "nll_nats_per_row": {
+            "mean": 3.663237436950555,
+            "std": 0.036062223862853175,
+            "mc_se": 0.009015555965713294,
+            "min": 3.606322925202536,
+            "max": 3.7116746108620293
+          },
+          "macro_nll_nats_observed_classes": {
+            "mean": 3.680974488447819,
+            "std": 0.037818222149453566,
+            "mc_se": 0.009454555537363392,
+            "min": 3.6202657127075106,
+            "max": 3.742701439687742
+          }
+        }
+      },
+      "dp_fedavg_v2": {
+        "metrics": {
+          "top1": {
+            "mean": 0.08014807162534435,
+            "std": 0.028311146798035328,
+            "mc_se": 0.007077786699508832,
+            "min": 0.03994490358126722,
+            "max": 0.15013774104683195
+          },
+          "macro_top1_observed_classes": {
+            "mean": 0.07269458531729467,
+            "std": 0.0240785482976421,
+            "mc_se": 0.006019637074410525,
+            "min": 0.043033891144306384,
+            "max": 0.14428940232287515
+          },
+          "nll_nats_per_row": {
+            "mean": 15.129366870007907,
+            "std": 1.2077078681729851,
+            "mc_se": 0.3019269670432463,
+            "min": 12.567147025057793,
+            "max": 16.838794651571682
+          },
+          "macro_nll_nats_observed_classes": {
+            "mean": 15.388680170147646,
+            "std": 0.915362444916792,
+            "mc_se": 0.228840611229198,
+            "min": 13.629334234487137,
+            "max": 16.450880668615277
+          }
+        },
+        "draw_count": 16,
+        "relative_W_error_vs_own_clean": {
+          "mean": 12.221233155174728,
+          "std": 0.0868205176473387,
+          "mc_se": 0.021705129411834674,
+          "min": 12.092965333901988,
+          "max": 12.369841394091823
+        },
+        "relative_W_rmse": 12.221522267000283,
+        "relative_W_error_of_draw_mean": 3.0506057096390142,
+        "relative_W_MC_SE_of_draw_mean": 3.0556986252694234
+      }
+    },
+    {
+      "epsilon": 5,
+      "accountant": {
+        "sigma": 0.007961234156620763,
+        "delta": 1e-05,
+        "rho_total": 0.4496234804279987,
+        "rho_per_round": 0.004683577921124987,
+        "epsilon_from_sigma_at_delta": 4.999999999994548
+      },
+      "naive": {
+        "draw_count": 16,
+        "metrics": {
+          "top1": {
+            "mean": 0.2118629476584022,
+            "std": 0.03941005003618396,
+            "mc_se": 0.00985251250904599,
+            "min": 0.12947658402203857,
+            "max": 0.28994490358126723
+          },
+          "macro_top1_observed_classes": {
+            "mean": 0.21189073768826783,
+            "std": 0.039454965031880486,
+            "mc_se": 0.009863741257970121,
+            "min": 0.12341180694859644,
+            "max": 0.2815826979942001
+          },
+          "nll_nats_per_row": {
+            "mean": 60.14795400298469,
+            "std": 4.256592927477466,
+            "mc_se": 1.0641482318693665,
+            "min": 52.405665630284446,
+            "max": 67.00790933436562
+          },
+          "macro_nll_nats_observed_classes": {
+            "mean": 59.918407925247614,
+            "std": 4.824822910935821,
+            "mc_se": 1.2062057277339553,
+            "min": 52.67590922059232,
+            "max": 70.55422017205414
+          }
+        }
+      },
+      "second_order": {
+        "draw_count": 16,
+        "metrics": {
+          "top1": {
+            "mean": 0.4193784435261708,
+            "std": 0.032541565242678684,
+            "mc_se": 0.008135391310669671,
+            "min": 0.35399449035812675,
+            "max": 0.4607438016528926
+          },
+          "macro_top1_observed_classes": {
+            "mean": 0.4281920465512261,
+            "std": 0.02858260614923759,
+            "mc_se": 0.007145651537309398,
+            "min": 0.3765474115408797,
+            "max": 0.48319642351146436
+          },
+          "nll_nats_per_row": {
+            "mean": 3.1493548352512004,
+            "std": 0.031279962080818575,
+            "mc_se": 0.007819990520204644,
+            "min": 3.100947096901353,
+            "max": 3.1962790725136845
+          },
+          "macro_nll_nats_observed_classes": {
+            "mean": 3.168824479620718,
+            "std": 0.03687111995740643,
+            "mc_se": 0.009217779989351608,
+            "min": 3.0931138775085514,
+            "max": 3.236822086591918
+          }
+        }
+      },
+      "spectral_damping": {
+        "draw_count": 16,
+        "metrics": {
+          "top1": {
+            "mean": 0.46440254820936644,
+            "std": 0.035587444934985286,
+            "mc_se": 0.008896861233746322,
+            "min": 0.39944903581267216,
+            "max": 0.5296143250688705
+          },
+          "macro_top1_observed_classes": {
+            "mean": 0.4742503110683093,
+            "std": 0.02992947643227562,
+            "mc_se": 0.007482369108068905,
+            "min": 0.4413419732520401,
+            "max": 0.5365854568042234
+          },
+          "nll_nats_per_row": {
+            "mean": 3.4128741630088237,
+            "std": 0.022434744646094778,
+            "mc_se": 0.0056086861615236945,
+            "min": 3.376114073423068,
+            "max": 3.4434029266511716
+          },
+          "macro_nll_nats_observed_classes": {
+            "mean": 3.4340755760541235,
+            "std": 0.022237632459929556,
+            "mc_se": 0.005559408114982389,
+            "min": 3.3976689327116514,
+            "max": 3.471119815704268
+          }
+        }
+      },
+      "dp_fedavg_v2": {
+        "metrics": {
+          "top1": {
+            "mean": 0.22417355371900827,
+            "std": 0.04899013565779267,
+            "mc_se": 0.012247533914448168,
+            "min": 0.1315426997245179,
+            "max": 0.3133608815426997
+          },
+          "macro_top1_observed_classes": {
+            "mean": 0.21493693287964982,
+            "std": 0.04461334867747595,
+            "mc_se": 0.011153337169368987,
+            "min": 0.14759463872411932,
+            "max": 0.2935482699721269
+          },
+          "nll_nats_per_row": {
+            "mean": 5.095367563339588,
+            "std": 0.4507639180475583,
+            "mc_se": 0.11269097951188957,
+            "min": 4.22462858337008,
+            "max": 5.973011761135088
+          },
+          "macro_nll_nats_observed_classes": {
+            "mean": 5.137999974324996,
+            "std": 0.429103607897087,
+            "mc_se": 0.10727590197427175,
+            "min": 4.335666011603125,
+            "max": 5.891364138805111
+          }
+        },
+        "draw_count": 16,
+        "relative_W_error_vs_own_clean": {
+          "mean": 5.152976188115497,
+          "std": 0.029789469151525517,
+          "mc_se": 0.007447367287881379,
+          "min": 5.0933861764664945,
+          "max": 5.216982646079927
+        },
+        "relative_W_rmse": 5.153056912598398,
+        "relative_W_error_of_draw_mean": 1.2866813941792887,
+        "relative_W_MC_SE_of_draw_mean": 1.2883696812729637
+      }
+    },
+    {
+      "epsilon": 10,
+      "accountant": {
+        "sigma": 0.00428735336846522,
+        "delta": 1e-05,
+        "rho_total": 1.5503552285754196,
+        "rho_per_round": 0.016149533630993956,
+        "epsilon_from_sigma_at_delta": 9.999999999988452
+      },
+      "naive": {
+        "draw_count": 16,
+        "metrics": {
+          "top1": {
+            "mean": 0.34039256198347106,
+            "std": 0.03388495075781149,
+            "mc_se": 0.008471237689452873,
+            "min": 0.30303030303030304,
+            "max": 0.3987603305785124
+          },
+          "macro_top1_observed_classes": {
+            "mean": 0.3490830108793174,
+            "std": 0.03248879555543264,
+            "mc_se": 0.00812219888885816,
+            "min": 0.31148574496026005,
+            "max": 0.4143251844066374
+          },
+          "nll_nats_per_row": {
+            "mean": 24.43648720894683,
+            "std": 2.373095123010275,
+            "mc_se": 0.5932737807525688,
+            "min": 18.960121314561693,
+            "max": 28.167955854679743
+          },
+          "macro_nll_nats_observed_classes": {
+            "mean": 24.14461692568421,
+            "std": 2.4250489504250528,
+            "mc_se": 0.6062622376062632,
+            "min": 19.181096651065705,
+            "max": 28.31323813847828
+          }
+        }
+      },
+      "second_order": {
+        "draw_count": 16,
+        "metrics": {
+          "top1": {
+            "mean": 0.5364152892561984,
+            "std": 0.0352088272488488,
+            "mc_se": 0.0088022068122122,
+            "min": 0.4896694214876033,
+            "max": 0.5991735537190083
+          },
+          "macro_top1_observed_classes": {
+            "mean": 0.548249782822789,
+            "std": 0.031129974337406118,
+            "mc_se": 0.0077824935843515295,
+            "min": 0.48453736919316337,
+            "max": 0.5990548568565046
+          },
+          "nll_nats_per_row": {
+            "mean": 2.8687824655415604,
+            "std": 0.027135378318299735,
+            "mc_se": 0.006783844579574934,
+            "min": 2.8014721338763158,
+            "max": 2.912466726522992
+          },
+          "macro_nll_nats_observed_classes": {
+            "mean": 2.8888044821877097,
+            "std": 0.037978796471747955,
+            "mc_se": 0.009494699117936989,
+            "min": 2.7854861739048977,
+            "max": 2.947341981602617
+          }
+        }
+      },
+      "spectral_damping": {
+        "draw_count": 16,
+        "metrics": {
+          "top1": {
+            "mean": 0.5486398071625345,
+            "std": 0.03267287603950158,
+            "mc_se": 0.008168219009875395,
+            "min": 0.4869146005509642,
+            "max": 0.5847107438016529
+          },
+          "macro_top1_observed_classes": {
+            "mean": 0.5578507645858979,
+            "std": 0.029930034372219704,
+            "mc_se": 0.007482508593054926,
+            "min": 0.49868789364808774,
+            "max": 0.5928549874120325
+          },
+          "nll_nats_per_row": {
+            "mean": 3.1942152881796133,
+            "std": 0.01771752797666517,
+            "mc_se": 0.004429381994166292,
+            "min": 3.1502622627336985,
+            "max": 3.223166021529297
+          },
+          "macro_nll_nats_observed_classes": {
+            "mean": 3.215501696267951,
+            "std": 0.02211177568736772,
+            "mc_se": 0.00552794392184193,
+            "min": 3.15258827521041,
+            "max": 3.251685071249001
+          }
+        }
+      },
+      "dp_fedavg_v2": {
+        "metrics": {
+          "top1": {
+            "mean": 0.40556129476584024,
+            "std": 0.06532996284215584,
+            "mc_se": 0.01633249071053896,
+            "min": 0.28856749311294766,
+            "max": 0.5075757575757576
+          },
+          "macro_top1_observed_classes": {
+            "mean": 0.40135301508099086,
+            "std": 0.05674184120129449,
+            "mc_se": 0.014185460300323622,
+            "min": 0.31771303650533184,
+            "max": 0.5034469522092275
+          },
+          "nll_nats_per_row": {
+            "mean": 2.7253855721678484,
+            "std": 0.28333868630530024,
+            "mc_se": 0.07083467157632506,
+            "min": 2.29294039793101,
+            "max": 3.3281458716941685
+          },
+          "macro_nll_nats_observed_classes": {
+            "mean": 2.766870735034267,
+            "std": 0.22561827139840457,
+            "mc_se": 0.05640456784960114,
+            "min": 2.4472983362166603,
+            "max": 3.1149397681833353
+          }
+        },
+        "draw_count": 16,
+        "relative_W_error_vs_own_clean": {
+          "mean": 2.7741191768894202,
+          "std": 0.014125282893664314,
+          "mc_se": 0.0035313207234160785,
+          "min": 2.747432431142756,
+          "max": 2.8053647695570154
+        },
+        "relative_W_rmse": 2.7741528906995025,
+        "relative_W_error_of_draw_mean": 0.6907908616295568,
+        "relative_W_MC_SE_of_draw_mean": 0.6937209932177587
+      }
+    },
+    {
+      "epsilon": "inf",
+      "accountant": {
+        "sigma": 0.0,
+        "delta": null,
+        "no_noise_not_DP": true
+      },
+      "naive": {
+        "draw_count": 1,
+        "metrics": {
+          "top1": {
+            "mean": 0.6893939393939394,
+            "std": null,
+            "mc_se": null,
+            "min": 0.6893939393939394,
+            "max": 0.6893939393939394
+          },
+          "macro_top1_observed_classes": {
+            "mean": 0.6986997571457224,
+            "std": null,
+            "mc_se": null,
+            "min": 0.6986997571457224,
+            "max": 0.6986997571457224
+          },
+          "nll_nats_per_row": {
+            "mean": 1.6264575763725357,
+            "std": null,
+            "mc_se": null,
+            "min": 1.6264575763725357,
+            "max": 1.6264575763725357
+          },
+          "macro_nll_nats_observed_classes": {
+            "mean": 1.5720661009796273,
+            "std": null,
+            "mc_se": null,
+            "min": 1.5720661009796273,
+            "max": 1.5720661009796273
+          }
+        }
+      },
+      "second_order": {
+        "draw_count": 1,
+        "metrics": {
+          "top1": {
+            "mean": 0.6893939393939394,
+            "std": null,
+            "mc_se": null,
+            "min": 0.6893939393939394,
+            "max": 0.6893939393939394
+          },
+          "macro_top1_observed_classes": {
+            "mean": 0.6986997571457224,
+            "std": null,
+            "mc_se": null,
+            "min": 0.6986997571457224,
+            "max": 0.6986997571457224
+          },
+          "nll_nats_per_row": {
+            "mean": 1.6264575763725337,
+            "std": null,
+            "mc_se": null,
+            "min": 1.6264575763725337,
+            "max": 1.6264575763725337
+          },
+          "macro_nll_nats_observed_classes": {
+            "mean": 1.5720661009796206,
+            "std": null,
+            "mc_se": null,
+            "min": 1.5720661009796206,
+            "max": 1.5720661009796206
+          }
+        }
+      },
+      "spectral_damping": {
+        "draw_count": 1,
+        "metrics": {
+          "top1": {
+            "mean": 0.6893939393939394,
+            "std": null,
+            "mc_se": null,
+            "min": 0.6893939393939394,
+            "max": 0.6893939393939394
+          },
+          "macro_top1_observed_classes": {
+            "mean": 0.6986997571457224,
+            "std": null,
+            "mc_se": null,
+            "min": 0.6986997571457224,
+            "max": 0.6986997571457224
+          },
+          "nll_nats_per_row": {
+            "mean": 1.6264575763725357,
+            "std": null,
+            "mc_se": null,
+            "min": 1.6264575763725357,
+            "max": 1.6264575763725357
+          },
+          "macro_nll_nats_observed_classes": {
+            "mean": 1.5720661009796273,
+            "std": null,
+            "mc_se": null,
+            "min": 1.5720661009796273,
+            "max": 1.5720661009796273
+          }
+        }
+      },
+      "dp_fedavg_v2": {
+        "metrics": {
+          "top1": {
+            "mean": 0.6398071625344353,
+            "std": null,
+            "mc_se": null,
+            "min": 0.6398071625344353,
+            "max": 0.6398071625344353
+          },
+          "macro_top1_observed_classes": {
+            "mean": 0.6330234530893037,
+            "std": null,
+            "mc_se": null,
+            "min": 0.6330234530893037,
+            "max": 0.6330234530893037
+          },
+          "nll_nats_per_row": {
+            "mean": 1.7576399950908048,
+            "std": null,
+            "mc_se": null,
+            "min": 1.7576399950908048,
+            "max": 1.7576399950908048
+          },
+          "macro_nll_nats_observed_classes": {
+            "mean": 1.7918621782703603,
+            "std": null,
+            "mc_se": null,
+            "min": 1.7918621782703603,
+            "max": 1.7918621782703603
+          }
+        },
+        "draw_count": 1,
+        "relative_W_error_vs_own_clean": {
+          "mean": 0.0,
+          "std": null,
+          "mc_se": null,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "relative_W_rmse": 0.0,
+        "relative_W_error_of_draw_mean": 0.0,
+        "relative_W_MC_SE_of_draw_mean": null
+      }
+    }
+  ],
+  "elapsed_wall_s": 39.7482446283102
+}

@@ -1,0 +1,3623 @@
+1
+
+LiBRA-3D: Evaluation-Free Transductive Routing for
+Budget-Efficient Generalized Few-Shot 3D Segmentation
+Anonymous Authors
+
+Abstract—Vision-language assisted generalized few-shot 3D
+segmentation converts sparse novel support into dense pseudolabel evidence, but its final adaptation stage is intrinsically multiaction: small changes in pseudo-label expansion, calibration, and
+training budget can induce different base-novel flow geometries
+across 3D scenes. We formulate this stage as evaluation-free transductive routing over unlabeled logit flows. LiBRA-3D is label-free
+but transductive with respect to unlabeled query logits: query inputs are available before deployment selection, while their labels,
+evaluation metrics, dataset identity, and split identity are never
+accessed. This transductive step is scene-specific and does not
+require accumulating distinct test scenes. The resulting protocol
+replaces train-all-then-pick with a train-less-then-route workflow
+composed of two stages. First, Budgeted Candidate Allocation
+extracts high-fidelity early-convergence signals from short candidate runs while preserving the original per-epoch training parameterization. Second, Bounded Evidence Calibration performs
+geometric flow rectification on the unlabeled candidate-reference
+probability simplex, combining entropy sharpening, margin maximization, bounded novel-mass rectification, and base-to-novel
+drift suppression. Across 16 paired short/full candidate runs,
+the 15-epoch signal achieved a 0.491 mean wall-clock ratio and
+100% top-2 retention of the full-schedule best candidate within
+both ScanNet200 and ScanNet++. In a strict GPU6/7 prospective
+replay, LiBRA-3D reduced candidate-specific late-stage training
+from 41.454 to 18.440 GPU-hours, a 55.52% reduction in latestage GPU cost. The same fixed rule improves five-split HM by
++1.89%/+4.27% in 1-shot and by +5.42%/+6.89% in 5-shot across
+ScanNet200 and ScanNet++ relative to the clean local GFS-VL
+reproduction; the corresponding novel-mIoU relative gains are
++2.11%/+5.06% in 1-shot and +7.12%/+10.05% in 5-shot. These
+results establish late-stage budget routing as an evaluation-free
+ML protocol that recovers candidate-pool benefits from unlabeled
+inference-time evidence at substantially lower training cost.
+Index Terms—3D semantic segmentation, generalized few-shot
+learning, point clouds, vision-language models, evaluation-free
+transductive routing, candidate-budget allocation.
+
+I. I NTRODUCTION
+
+T
+
+HREE-DIMENSIONAL semantic segmentation assigns
+a semantic class to each point in an indoor scene.
+Generalized few-shot point cloud segmentation extends this
+problem to rare or newly introduced categories by adapting a
+base-trained segmentor with only a few support examples for
+novel classes, while preserving joint base-and-novel prediction
+at inference.
+Vision-language assisted pipelines have made this setting
+substantially more practical. GFS-VL [1], for example, uses
+a 3D vision-language model to generate dense pseudo-labels,
+filters them with support prototypes, adaptively infills novel
+evidence, and mixes support patches into base scenes. These
+operations create a rich action space, and that action space
+is a necessity rather than an artificial pool: 3D generalized
+few-shot learning is highly sensitive to support composition,
+
+background density, and scene-level class geometry, so no
+single fine-tuning configuration is expected to dominate every
+registration split. The late-stage problem is therefore a principled budget-routing problem: after a reference action and
+several candidate actions are available, a dense 3D system
+must decide which candidate deserves deployment and full
+training budget.
+This paper defines the decision as a machine-learning
+protocol rather than a post-hoc model-selection routine. The
+object being routed is the unlabeled probability flow induced
+by moving from a reference action to a candidate action.
+The protocol is label-free because it does not read validation
+labels, query/test labels, final IoU/HM, dataset identity, or split
+identity; the standard few-shot support labels remain part of
+the task definition. It is also transductive in a precise and
+deployable sense: LiBRA-3D is label-free but transductive
+with respect to unlabeled query logits; it assumes query inputs
+are available before deployment selection, while their labels
+and evaluation metrics are never accessed. This transductive
+evidence is processed scene by scene, so online deployment
+requires only the logits of the current 3D point cloud rather
+than a batch of future test scenes.
+We call this formulation Evaluation-Free Transductive Routing. Its goal is to replace expensive train-all-then-pick selection
+with a prospective train-less-then-route workflow. The key
+insight is that candidate-reference logit changes contain an
+information-geometric signature of useful adaptation before
+final segmentation metrics are available. A good candidate
+should sharpen entropy, increase decision margins, regulate
+novel-mass flow, and suppress base-to-novel drift. These conditions are evaluation-free constraints on the unlabeled probability simplex.
+LiBRA-3D implements Evaluation-Free Transductive Routing as a compact two-stage framework. Stage 1, High-Fidelity
+Early Signal Extraction via Budgeted Candidate Allocation,
+uses short candidate runs as early-convergence signal locators
+and converts them into a budgeted training plan. Stage 2,
+Geometric Flow Rectification via Bounded Evidence Calibration, applies fixed bounds to the unlabeled candidate-reference
+probability flow. The four gate clauses encode entropy sharpening, margin maximization, novel-mass rectification, and
+base-to-novel drift suppression. The method therefore transforms late-stage candidate selection into a clean inference-time
+routing problem.
+The main contributions are:
+• We formulate evaluation-free transductive routing for
+vision-language assisted generalized few-shot 3D segmentation, where candidate actions are selected from
+support-defined task context and scene-specific unlabeled
+
+2
+
+Fig. 1. LiBRA-3D turns late-stage adaptation routing into a two-stage evaluation-free transductive protocol. Budgeted Candidate Allocation extracts high-fidelity
+early-convergence signals from short candidate runs, and Bounded Evidence Calibration rectifies the candidate-reference probability flow with deterministic
+information-geometric bounds before any evaluation labels or metrics are observed.
+
+candidate-reference logits before evaluation feedback exists.
+• We propose Budgeted Candidate Allocation as a highfidelity early-convergence signal extractor: 15-epoch candidate runs retain the full-training best candidate in the
+top-2 set with 100% agreement within both datasets while
+requiring only 0.491 of full-run wall time on average.
+• We introduce Bounded Evidence Calibration, an
+information-geometric rectification layer that imposes
+deterministic bounds on unlabeled logit probability
+flows through entropy sharpening, margin maximization,
+bounded novel-mass flow, and base-to-novel drift
+suppression.
+• We demonstrate consistent efficiency and segmentation
+gains: 55.52% lower candidate-specific GPU-hours in
+the strict GPU6/7 prospective replay, relative HM improvements of +5.42%/+6.89%, and relative novel-mIoU
+improvements of +7.12%/+10.05% in the 5-shot ScanNet200/ScanNet++ settings.
+
+II. R ELATED W ORK
+A. 3D Semantic Segmentation
+Point cloud semantic segmentation predicts a semantic label
+for each point in a 3D scene. PointNet [2] and PointNet++ [3]
+introduced permutation-invariant point processing and hierarchical local aggregation. Transformer-based backbones further
+improved indoor 3D scene understanding, with Point Transformer [4] and Point Transformer V3 [5] serving as strong
+segmentation architectures. We follow the GFS-VL setting in
+which PTv3 is used as the default segmentor backbone [1].
+B. Generalized Few-Shot 3D Segmentation
+Few-shot segmentation often constructs prototypes from
+support samples and compares query features to these prototypes [6], [7]. Generalized few-shot segmentation requires
+the adapted model to recognize base and novel classes
+jointly. Prior work uses prototype adaptation, geometric words,
+support-query interaction, or distillation to improve novel
+recognition while reducing base forgetting [8]–[10]. GFSVL [1] expands the available novel evidence by combining
+sparse support masks with dense pseudo-labels from a 3D
+
+3
+
+vision-language model. LiBRA-3D is complementary to this
+line: it assumes that candidate actions have been generated and
+studies how to choose and budget them before metric feedback
+is available.
+C. 3D Vision-Language Models and Pseudo-Labels
+Vision-language models such as CLIP [11] align visual and
+textual representations. For 3D scene understanding, OpenScene [12] and RegionPLC [13] transfer language supervision
+to point clouds. Dense pseudo-labels are valuable because
+they cover far more points than few-shot support masks, but
+they are also noisy and class-dependent. GFS-VL uses support
+prototypes to filter and complete these pseudo-labels. LiBRA3D addresses the downstream problem that remains after
+this stage: how to determine whether a candidate adjustment
+improves base-novel balance or merely shifts errors.
+D. Calibration, Evaluation-Free Selection, and Test-Time Evidence
+Calibration adjusts predictive scores so that confidence
+better matches correctness. Temperature scaling is a strong
+post-hoc correction for classification [14], and logit adjustment
+can rebalance long-tailed recognition under prior shift [15]. In
+generalized few-shot segmentation, the issue is not only scalar
+confidence calibration but also the geometry between base and
+novel logits. Conventional model selection normally requires a
+labeled validation set, which is often unavailable or inappropriate in few-shot evaluation. LiBRA-3D extends evaluation-free
+selection ideas to routing over candidate adaptation flows.
+Test-time adaptation updates a model using unlabeled target
+data, for example by entropy minimization [16] or sourcefree adaptation [17]. Transductive few-shot methods exploit
+unlabeled query samples through propagation or optimization [18]–[20]. LiBRA-3D occupies a complementary position:
+it uses unlabeled query logits to route candidate actions, while
+neither query labels nor evaluation metrics enter the decision.
+E. Budgeted Model Selection and Efficient Adaptation
+Budgeted model selection allocates limited training resources across many candidate configurations. Learningcurve extrapolation can stop weak neural-network trials
+early [21], successive halving allocates more budget to promising arms [22], and Hyperband combines random search with
+adaptive resource allocation and early stopping [23]. These
+methods normally use a validation loss or validation accuracy
+as the allocation signal. LiBRA-3D addresses a different constraint: in generalized few-shot evaluation, the router cannot
+read validation labels, query/test labels, IoU, or HM, so its
+budget decision must be made from label-free candidatereference diagnostics.
+Training-efficient incremental learning also studies how to
+adapt models with reduced retraining cost. Analytic classincremental learning is one representative direction, using
+closed-form or recursive classifier updates to reduce repeated
+back-propagation and historical exemplars [24]. This line motivates the broader efficiency question. For dense 3D segmentation, point-wise base-novel logit geometry must remain stable
+
+across full scenes, so LiBRA-3D focuses on early-convergence
+signal extraction and selective full-schedule allocation among
+back-propagation-trained candidate actions.
+III. P ROBLEM S ETUP
+Let base and novel class sets be disjoint:
+C b ∩ C n = ∅,
+
+C = Cb ∪ Cn.
+
+(1)
+
+The model is first trained on base-class scenes and then
+adapted with a K-shot novel support set:
+n
+n
+n
+Dsup
+= {(Xc,k
+, Yc,k
+) | c ∈ C n , k = 1, . . . , K}.
+
+(2)
+
+At inference, the segmentor predicts all classes in C. We write
+F = Φ(X) ∈ RN ×D ,
+
+Z = H(F ) ∈ RN ×|C| ,
+
+(3)
+
+where X is one isolated 3D point cloud scene, N is the number
+of points within that scene only, Φ is the 3D backbone, H is
+the expanded classifier, and Z are per-point logits. All transductive computations below are bounded to this single-scene
+logit tensor. The protocol can therefore operate on an online
+scene stream by routing each incoming scene independently,
+without accumulating a massive batch of distinct test scenes.
+Evaluation follows the GFS-VL protocol [1]. We report allclass mIoU, base mIoU, novel mIoU, and harmonic mean:
+HM =
+
+2 mIoUb mIoUn
+.
+mIoUb + mIoUn
+
+(4)
+
+HM is the main metric because it jointly rewards base retention
+and novel excavation, which are the two objectives that latestage routing must balance.
+IV. L I BRA-3D
+A. Overview
+LiBRA-3D is a prospective decision and budget layer placed
+after a GFS-VL-style adaptation pipeline has produced candidate actions. Given a reference action a0 and a candidate
+pool A, LiBRA-3D uses support masks to define the current
+base/novel task context, computes evaluation-free diagnostics
+from candidate-reference changes in scene-specific unlabeled
+query logits, selects one deployment action, and allocates fullschedule training to the most informative candidate flows.
+The method is designed around two constraints. First,
+routing is pre-metric and identity-blind: it does not observe
+final segmentation metrics, query labels, test labels, dataset
+identifiers, or split identifiers. Second, candidate exploration is
+budget-aware: full training every plausible action is expensive
+in dense 3D segmentation, so the workflow should isolate
+a compact high-precision deployment set before full backpropagation is spent. Because candidate responses vary with
+split-level support geometry and scene composition, LiBRA3D treats candidate multiplicity as the natural search space of
+generalized few-shot adaptation, then routes that space with a
+fixed evaluation-free rule rather than exhaustive metric-driven
+selection.
+
+4
+
+Algorithm 1 LiBRA-3D evaluation-free transductive routing.
+Route-time inputs are support-defined task context and scenelocal unlabeled candidate-reference logits; validation labels,
+query/test labels, dataset id, split id, and IoU/HM feedback
+are outside the route-time input space.
+Require: Reference action a0 , instantiated candidate set A,
+support-defined task context, scene-local unlabeled query
+logits, fixed information-geometric parameters.
+Ensure: Deployment action â, prospective route state, and
+candidate-training budget plan.
+1: Record candidate availability before routing.
+2: for each candidate a ∈ A do
+3:
+Compute ϕ(a) from candidate-reference query-logit
+changes under the support-defined base/novel class set.
+4:
+Mark a as ACTIVATE only if it satisfies (8) and qcore =
+1.
+5:
+Store diagnostics and the evaluation-free activation
+state.
+6: end for
+7: if no candidate activates then
+8:
+â ← a0 .
+9: else
+10:
+â ← arg maxa:Activate S(a) using (9).
+11: end if
+12: Finalize the prospective route before any final HM/IoU is
+read.
+13: Allocate budget: continue or fully train activated candidates; preserve reserve candidates as a secondary continuation frontier.
+
+B. Candidate Action Families
+The candidate pool contains reference-preserving and
+recovery-oriented actions. Reference-preserving actions maintain the original GFS-VL-like prediction geometry when the
+evidence flow is already stable. Recovery actions adjust novel
+logits, pseudo-label balance, or candidate supervision when
+the unlabeled flow indicates under-excavated novel regions.
+Such multi-candidate exploration is required by the parameter
+sensitivity of 3D generalized few-shot adaptation: split-level
+support masks and scene layouts induce different base-novel
+logit flows, as reflected by the selected family diversity in
+Fig. 5C.
+Candidate generation is mechanical. Starting from the
+reference action, each evaluation scope instantiates the applicable Cartesian product of public knobs: expansion factors {1.25, 1.375}, background caps {1, 1.5, 2}, calibration
+strengths α ∈ {0.10, 0.50}, budget top-k ∈ {2, 3}, and the
+predefined support-balanced/background-cap probes listed in
+Table I. Combinations that are structurally unavailable for a
+shot setting or that correspond to diagnostic-only ablations
+are removed before routing. No candidate is added, deleted,
+or reordered using final HM/IoU. The router receives only
+the instantiated candidate set and unlabeled diagnostics, which
+makes candidate-pool robustness an explicit experimental axis:
+the route is evaluated under full pools, leave-one-family-out
+pools, family-collapsed pools, and noisy-injection perturba-
+
+tions.
+Appendix Tables XVII–XXI provide candidate-level route
+tables for 1-shot, 5-shot, checkpoint-archive, and fully
+prospective settings. These tables expose the probability-flow
+decisions at instance level, while the main text focuses on the
+two-stage ML formulation and its efficiency-quality gains.
+C. Evaluation-Free Diagnostic Vector
+In the deployed rule, support labels define the few-shot task
+and candidate prototypes, while the routing diagnostics in (5)
+are computed from candidate-reference query-logit changes
+and candidate-level core-action eligibility. No query labels,
+final metrics, dataset identifiers, or split identifiers are used
+by the router. For a candidate action a, let Pi0 and Pia be the
+class-probability vectors for query point i under the reference
+action and the candidate action. The router compares a to a0
+using an unlabeled diagnostic vector
+ϕ(a) = {∆mass , ∆ent , ∆margin , rb2n , rhbf , rdis , qcore }.
+The novel-mass change is
+
+1 XX
+a
+0
+Pi,c
+− Pi,c
+,
+∆mass =
+N i
+n
+
+(5)
+
+(6)
+
+c∈C
+
+and the entropy change is
+
+1 X
+∆ent =
+H(Pia ) − H(Pi0 ) .
+N i
+
+(7)
+
+The margin change ∆margin is the candidate-reference change
+in the average top-1/top-2 probability margin. The base-tonovel flow ratio rb2n is the fraction of points whose top prediction changes from a base class under the reference action to
+a novel class under the candidate action. The high-confidence
+base-flow ratio rhbf measures the same transition only among
+reference predictions with high base confidence. The disagreement ratio rdis is the overall top-label disagreement between
+the reference and candidate. Finally, qcore indicates whether
+a candidate belongs to a deployable core action family rather
+than a diagnostic-only perturbation of the original GFS-VL
+pipeline.
+D. Bounded Evidence Calibration
+Bounded Evidence Calibration is a deterministic
+information-geometric constraint that converts unlabeled
+candidate-reference probability flow into an activated
+deployment set. Rather than estimating final HM directly, it
+identifies the flow pattern that is sufficiently sharp, marginseparating, and base-preserving to justify deployment or
+full-schedule training. Each clause corresponds to a standard
+property on the probability simplex: bounded novel-mass
+rectification, entropy sharpening, margin maximization,
+base-to-novel drift suppression, and core-action deployability.
+A candidate activates only when these conditions jointly
+support base retention and novel recovery. The resulting
+policy is deliberately conservative at the activation boundary:
+in evaluation-free deployment, preserving base-class geometry
+has priority over speculative novel expansion.
+
+5
+
+TABLE I
+P UBLIC CANDIDATE - ACTION FAMILIES . T HE ROUTER OPERATES ON INFORMATION - GEOMETRIC DIAGNOSTIC VECTORS FROM INSTANTIATED
+CANDIDATES RATHER THAN ON DATASET, SPLIT, OR METRIC - DERIVED IDENTIFIERS .
+Family
+
+Operation object
+
+Public parameters
+
+Train?
+
+Design motivation
+
+Reference
+
+No candidate-side correction
+
+none
+
+no
+
+Novel expansion with background cap
+
+Pseudo-label or logit support
+for low-tail novel regions
+
+yes
+
+Class-wise base-novel calibration
+
+Per-class logits or calibrated
+classifier scores
+
+Reference-form action
+
+Reference-like candidate action
+
+expansion
+factor
+{1.25, 1.375};
+background
+cap {1, 1.5, 2}
+calibration
+strength
+α ∈ {0.10, 0.50}; budget
+top-k ∈ {2, 3}
+predefined reference-form configuration in the candidate grid
+
+Support-balanced
+probe
+
+Support balancing plus expansion/background cap
+
+support-balanced or novelbalanced sampling with the
+same expansion/cap ranges
+component off or block count
+
+yes
+
+Fallback when evidence
+does not justify intervention
+Recover under-recognized
+novel regions while limiting
+background absorption
+Rebalance base-novel logit
+geometry without changing
+the backbone
+Represent
+stable
+noexpansion
+alternatives
+without using metrics
+Test whether low-tail recovery candidates satisfy fixed
+evidence-flow bounds
+Verify that non-deployable
+perturbations remain outside
+deployment
+
+low-tail
+
+Ablation-only diagnostic
+
+Disabled or reduced GFS-VL
+components
+
+optional
+yes
+
+yes
+
+TABLE II
+C ANDIDATE - POOL GENERATION AND AVAILABILITY BY EVALUATION SETTING . C OUNTS DISTINGUISH DIAGNOSTIC - FLOW ROWS FROM FINAL
+DEPLOYED - ACTION ROWS WHEN THE TWO SERVE DIFFERENT ROLES . C ANDIDATE AVAILABILITY IS FIXED BEFORE FINAL HM/I O U IS READ , AND
+REFERENCE FALLBACK IS ALWAYS AVAILABLE . T HE TABLE DEFINES THE CANDIDATE ACTION SPACE USED BY E VALUATION -F REE T RANSDUCTIVE
+ROUTING WITHOUT RELYING ON METRIC - AWARE ADDITIONS , DELETIONS , OR REORDERING .
+Setting
+
+Candidate families available
+
+Reported count
+
+Prospective timing
+
+Main 1-shot replay
+
+Reference; expansion+cap grid; class-wise calibration grid; reference-form actions
+v3U/reference diagnostic contrast; deployed classwise calibration grid; budget top-k grid; referenceform actions
+
+1–10 per split
+
+Before routing
+
+30 across 10 one-shot
+pools
+12 across four oneshot pools
+16 paired short/full
+candidates
+
+Before post-route metrics Larger candidate-flow replay
+
+Main 5-shot replay
+
+Fixed-boundary
+low-tail
+blind replay
+Fixed-boundary checkpoint
+replay
+Strict GPU6/7 prospective
+replay
+Budget analysis
+
+Expansion+cap; support-balanced low-tail probe
+Expansion+cap;
+background-cap;
+halo+cap;
+support-balanced; reference-form actions
+Expansion+cap;
+support-balanced
+low-tail;
+background-cap-only probe
+Reference-form candidate; top-ranked short candidates; near-frontier/background-cap; ablation diagnostic
+
+Diagnostic and deployment candidate
+set
+Diagnostic: 1 contrast Before final metrics read Contrast rows calibrate the flow; derow per split; deployployed rows summarize Fig. 5C
+ment: 1 action per
+split
+4
+After boundary definition Blind prospective flow replay
+
+qcore = 1,
+−0.10 ≤ ∆mass < 0,
+∆margin > 0,
+
+(8)
+
+rb2n < 0.08,
+rhbf < 0.05.
+If no candidate activates, LiBRA-3D keeps the reference
+action. If multiple candidates activate, it selects the candidate
+with the largest fixed recovery score
+S(a) = − ∆mass − ∆ent + ∆margin
+− rb2n − rhbf − 0.25 rdis .
+
+Newly generated after Fully prospective GPU-hour and topboundary definition
+k replay
+Before rank/cost analysis Paired short/full early-signal analysis
+
+labels are used only through the few-shot task definition and
+the candidate construction that precedes routing.
+
+The deployed gate is
+
+−0.20 ≤ ∆ent < 0,
+
+Role
+
+(9)
+
+The score orders only candidates that already satisfy the
+deterministic bounds. It favors controlled reductions of noisy
+novel mass and entropy, increased decision margin, and low
+base-drift. The scalar logit-change terms are computed from
+unlabeled query logits before final evaluation, while support
+
+Threshold provenance and route freezing. The thresholds
+in (8) are fixed route-time constants rather than learned hyperparameters. They were frozen before all main-table results,
+before the checkpoint replay, and before the strict GPU6/7
+prospective replay. Subsequent analyses only replay the fixed
+gate on candidate pools; the gate, score, and candidate-family
+definitions are not adjusted from the main-table HM, IoU, or
+split outcomes. The signed inequalities encode informationgeometric priors rather than dataset-specific tuning: entropy
+should decrease, the decision margin should widen, novelmass rectification should remain bounded, and base-to-novel
+drift should stay below a conservative stability radius. Dense
+local sweeps in Appendix Tables XIII and XIV are reported
+as post-freeze stress tests, not as a search procedure for the
+constants. Thus, Bounded Evidence Calibration turns train-allthen-pick selection into prospective train-less-then-route selection with a compact and reproducible information-geometric
+boundary.
+
+6
+
+TABLE III
+C ANDIDATE ACCOUNTING FOR PROSPECTIVE ROUTING . C OUNTS REPORT INSTANTIATED ROWS IN EACH CANDIDATE SET, NOT A POST- HOC SUBSET
+CHOSEN AFTER FINAL HM. “M ETRIC ROWS ” INDICATES ROWS WITH POST- ROUTE REPORTING METRICS AVAILABLE . A PPENDIX TABLE XX REPORTS
+DIAGNOSTIC ACTIVATION STATES , WHEREAS A PPENDIX TABLE XXI REPORTS THE DEPLOYED ACTIONS SUMMARIZED IN F IG . 5C.
+Setting
+
+Public super-pool
+
+Main 1-shot diagnostic set
+6 families
+Main 5-shot reference-contrast set
+4 families
+Main 5-shot deployed action set
+calibration/budget/reference
+Fixed-boundary low-tail blind replay
+2 low-tail families
+Fixed-boundary checkpoint replay
+5 public families
+Strict GPU6/7 prospective replay
+3 public families
+Budget short/full analysis
+4 budget families
+
+Inst. Metric rows
+32
+10
+10
+4
+30
+12
+16
+
+32
+10
+10
+4
+30
+12
+16
+
+Activate
+
+Reserve
+
+Missing/NA
+
+Metric timing
+
+13
+19
+0 unrecorded after prospective route
+4
+6
+0 unrecorded after diagnostic route
+N/A
+N/A
+0 unrecorded after prospective route
+0
+4
+0 unrecorded post-route analysis
+7
+23
+0 unrecorded post-route analysis
+2
+10
+0 unrecorded post-route full 20-epoch analysis
+paired subset not a gate replay 0 unrecorded cost/rank analysis
+
+Fig. 2. The router activates candidates that provide bounded evidence correction rather than broad novel expansion. Different splits can select different actions
+under the same fixed rule because the unlabeled probability-flow distribution changes, not because the rule identity changes.
+
+E. Budgeted Candidate Allocation
+
+receive full training, top-k activation, or small continuation.
+
+Candidate exploration is expensive because each full 3D
+segmentation training run consumes substantial GPU time,
+yet it remains necessary because no single adaptation action universally fits all 3D scenes. LiBRA-3D therefore uses
+diagnostics not only for deployment selection but also for
+candidate-training budget allocation. The workflow first trains
+a candidate for a shorter schedule to obtain a high-fidelity
+early-convergence signal that locates the latent convergence
+trajectory. It then applies the same bounded evidence gate in
+(8) and the score in (9) to decide whether the candidate should
+
+Budgeted Candidate Allocation is a training-budget protocol
+layered over the original segmentor rather than a replacement
+for the backbone, loss, pseudo-label generator, or classifier
+update. The final checkpoints still use the original backpropagation-based adaptation. The budget contribution is to
+decide when full training should be spent: activated candidates
+are escalated to full training or continuation, while reserve
+candidates form a secondary continuation frontier for optional
+budget expansion. Thus, Budgeted Candidate Allocation reduces full candidate exploration without changing the deploy-
+
+7
+
+TABLE IV
+I NFORMATION - GEOMETRIC CLAUSES IN B OUNDED E VIDENCE
+C ALIBRATION . E ACH TERM IS COMPUTED FROM SCENE - LOCAL
+UNLABELED CANDIDATE - REFERENCE LOGITS BEFORE FINAL HM/I O U IS
+AVAILABLE .
+Term
+
+Probability-flow constraint
+
+ML role
+
+qcore
+∆mass
+
+Core deployable action family
+Bounded novel-probability flow
+
+Feasible action prior
+Novel-mass rectification
+Entropy sharpening
+Margin maximization
+Base-retention
+regularizer
+Deterministic safety
+boundary
+
+∆ent
+Reduced predictive entropy
+∆margin Enlarged top-1/top-2 gap
+rb2n
+Limited base-to-novel drift
+rhbf
+
+Limited high-confidence base drift
+
+unlabeled diagnostics are fixed before final HM/IoU is read,
+the route is computed from (8)–(9), and post-route full training is used only to report the resulting quality and GPUhour accounting. The strict GPU6/7 replay newly generated
+12 one-shot candidates across ScanNet200 regis2/regis5 and
+ScanNet++ regis2/regis5 with three public families per pool.
+Five-epoch short checkpoints were generated first on GPUs 6
+and 7 with batch size 12, followed by full 20-epoch training
+for the activated candidates and post-route analysis of the full
+pool.
+VI. R ESULTS
+A. Prospective Protocol and Candidate Accounting
+
+able training mechanism.
+V. E XPERIMENTAL S ETUP
+A. Datasets and Protocol
+We evaluate on ScanNet200 [25] and ScanNet++ [26]. ScanNet200 extends ScanNet [27] to a larger long-tail indoor taxonomy. ScanNet++ provides high-fidelity indoor reconstructions
+and a different class distribution. Following GFS-VL [1],
+ScanNet200 contains 12 base classes and 45 novel classes, and
+ScanNet++ contains 12 base classes and 18 novel classes in
+this generalized few-shot protocol. We report five-split means
+for both 1-shot and 5-shot settings. Each registration split is
+denoted by regis1 to regis5 in the experiment logs.
+B. Baseline and Reporting Policy
+The main baseline is our clean local reproduction of GFSVL with batch size 12 and the original training parameterization. Reported GFS-VL paper numbers are retained as external
+references, while all main deltas are computed against this
+locally consistent reproduction.
+For 1-shot, every routed result is reported as a complete
+source-consistent metric tuple. Specifically, after the fixed
+router selects an action for each registration split, we use
+the corresponding evaluation row in that action’s test log and
+average mIoU, base mIoU, novel mIoU, and HM over the
+five selected splits. This policy ensures that all four reported
+metrics come from the same deployed predictions.
+C. Implementation Details
+All main experiments use the fixed Bounded Evidence
+Calibration gate in (8) and score in (9). The deployed rule
+does not branch on dataset, split, or shot identity. The route is
+computed from the support-defined task context and unlabeled
+candidate-reference query-logit changes. Unless stated otherwise, training follows the GFS-VL reproduction setting with
+batch size 12 and the original full-training schedule. Shorttraining budget experiments use the same candidate definitions
+and the same per-epoch training parameterization, changing
+only the number of epochs because epoch budget is the
+variable under study.
+The fixed-boundary blind replay, checkpoint replay, and
+strict GPU6/7 prospective replay all use the same EvaluationFree Transductive Routing timing: candidate availability and
+
+The experiments are organized around the two-stage routing
+formulation. We first verify the evaluation-free input condition, then compare LiBRA-3D with same-budget evaluationfree transductive routing baselines, stress the informationgeometric bounds, quantify GPU-hour savings, and finally
+report segmentation quality.
+Table VI summarizes the evaluation-free input condition for
+the deployed rule. Across 20 routed rows, the rule uses no
+dataset identity, split identity, shot-specific branches, or metric
+feedback. Random-selection controls show that the selected
+subset is far from arbitrary: under the same candidate budget,
+the 1-shot prospective gain sum is far above random selection,
+and the 5-shot route remains well above the random-choice
+mean.
+B. Same-Budget Routing Baselines
+Figure 3A compares LiBRA-3D with simpler same-budget
+routers on the development diagnostic set. Each deployable
+evaluation-free baseline is allowed to route exactly ten nonreference candidates from the same 20 candidate groups,
+with remaining groups using reference fallback. Single-signal
+routers based only on entropy, margin, flip-flow, novel mass,
+or raw triads are consistently less selective than the full
+rule. Adding core-action eligibility and deterministic flow
+bounds turns these diagnostics into an active high-precision
+multi-objective filter. The full LiBRA-3D rule selects 10 of
+20 candidate groups and obtains a mean activated-candidate
+delta of +0.0089 HM. For the random top-10 control, 20,000
+sampled groups give mean ∆HM −0.0020 and an average 5.40
+below-reference activations, showing that unconstrained samebudget routing does not preserve the activated deployment set.
+Appendix Table XII separately reports 10,000-trial same-size
+random controls for pool-ablation scopes.
+We further checked whether a single diagnostic could express the full routing geometry. Across the 42 candidate-level
+rows, the Spearman correlations between individual diagnostics and ∆HM are: ∆m -0.185, ∆e -0.177, ∆g +0.211, rb2n
++0.014, rhbf +0.011, and rdis +0.199. This supports the design
+choice in Fig. 3A: LiBRA-3D uses a conjunctive informationgeometric filter rather than treating any diagnostic as a onedimensional predictor of final HM. Successive halving and Hyperband exemplify metric-driven budget allocation; Budgeted
+Candidate Allocation extends the same efficiency objective to
+
+8
+
+TABLE V
+T HRESHOLD PROVENANCE AND ROUTE FREEZING . “M ETRIC FEEDBACK USED ?” REFERS TO ANY USE OF VALIDATION METRICS , QUERY / TEST LABELS ,
+FINAL HM/I O U, OR MAIN - TABLE SPLIT OUTCOMES TO SET THE CONSTANT. A LL ENTRIES WERE FROZEN BEFORE THE MAIN RESULTS ; LATER
+EXPERIMENTS REPLAY THE SAME GATE AND SCORE WITHOUT METRIC - DRIVEN UPDATES .
+Item
+
+Frozen value
+
+Determination principle
+
+Metric feedback used?
+
+Replayed unchanged?
+
+∆mass
+
+[−0.10, 0)
+
+No
+
+Yes
+
+∆ent
+
+[−0.20, 0)
+
+No
+
+Yes
+
+∆margin
+rb2n
+rhbf
+
+(0, ∞)
+< 0.08
+< 0.05
+
+No
+No
+No
+
+Yes
+Yes
+Yes
+
+qcore
+
+1
+
+No
+
+Yes
+
+Score weights
+
+Fixed signs and 0.25rdis
+
+Require bounded novel-mass contraction,
+not broad novel expansion
+Require entropy reduction with a finite contraction radius
+Require a wider top-1/top-2 decision margin
+Limit base-to-novel top-label drift
+Limit drift from high-confidence base predictions
+Exclude diagnostic-only ablations from deployment
+Order only already-activated candidates by
+the same flow priorities
+
+No
+
+Yes
+
+TABLE VI
+E VALUATION - FREE INPUT CHECK FOR THE DEPLOYED PROSPECTIVE
+RULE .
+Protocol item
+
+Result
+
+Uses shot-specific branch
+Uses dataset identity
+Uses split identity
+Uses metric feedback
+Replay rows
+Summary rows
+1-shot prospective-pool gain sum
+1-shot random mean
+1-shot random p≥route
+5-shot prospective-pool gain sum
+5-shot random mean
+5-shot random p≥route
+
+No
+No
+No
+No
+20
+4
++0.0888
+-0.0031
+0.0001
+0.0000
+-0.0293
+0.02195
+
+TABLE VII
+P OST- ROUTE UPPER - ENVELOPE GAP WITHIN EACH CANDIDATE POOL . T HE
+UPPER ENVELOPE READS FINAL HM ONLY AFTER ROUTING AND IS
+REPORTED AS AN ANALYSIS REFERENCE , NOT AS A DEPLOYABLE INPUT.
+N EAR - ZERO GAPS SHOW THAT THE PROSPECTIVE ROUTE CLOSELY
+TRACKS THE BEST AVAILABLE CANDIDATE IN THESE POOLS .
+Shot
+
+Data
+
+Ref.
+
+1-shot ScanNet200 0.4033
+1-shot ScanNet++ 0.2837
+5-shot ScanNet200 0.4472
+5-shot ScanNet++ 0.3274
+
+LiBRA-3D Upper env.
+0.4042
+0.3005
+0.4472
+0.3274
+
+0.4043
+0.3005
+0.4472
+0.3274
+
+Gain
+
+Gap
+
++0.0009 0.0001
++0.0168 0.0000
++0.0000 0.0000
++0.0000 0.0000
+
+an evaluation-free setting by using short-run unlabeled flow
+signals and is evaluated in the paired budget study.
+Table VII reports the post-route upper-envelope gap by
+setting. This analysis asks how far the prospective route is
+from the best candidate available in the same pool after final
+HM is read. In the reported candidate sets, the evaluation-free
+route matches or nearly matches the in-pool upper envelope.
+This table uses candidate-pool HM values; source-consistent
+all-metric main-table gains against the clean local GFS-VL
+reproduction are reported separately in Table IX.
+C. Information-Geometric Stress Tests
+Figure 3C performs a leave-one-term-out study. Removing
+∆m or ∆e reshapes the activated deployment set, and removing qcore expands the deployable set to diagnostic-only
+perturbations. The margin and drift terms act as deterministic
+
+guardrails that preserve the geometry of the base-novel probability flow across candidate pools. The figure supports the
+central design: the router is not a learned black-box selector,
+but a transparent conjunction of information-geometric constraints.
+The qcore term is a deployability eligibility prior, not a
+post-hoc filter based on final performance. It keeps diagnosticonly perturbations, such as disabled-module or block-ablation
+candidates, outside the deployed action family. In the samebudget study, removing qcore keeps the selected count at 10/20
+but admits two ablation-only candidates and increases belowreference activations. This behavior explains why qcore is
+included in the deterministic constraint set even though it is
+not a scalar predictor of final HM.
+Figure 3B adds a threshold perturbation check. The nominal
+gate lies on a stable plateau rather than at a unique isolated
+optimum: nearby mass/entropy and drift settings preserve
+similar selected counts and near-zero upper-envelope gaps.
+Appendix Tables XIII and XIV provide the full dense local
+sweeps around the fixed thresholds. This stress test supports
+the interpretation of Bounded Evidence Calibration as a deterministic safety boundary over unlabeled probability flows.
+D. Budgeted Candidate Training
+The first question is whether LiBRA-3D reduces the physical cost of late-stage candidate search. Figure 4 reports the
+Budgeted Candidate Allocation evidence. A 15-epoch candidate run acts as a high-fidelity early-convergence signal locator
+at about half of the full-training wall-clock cost, with a mean
+wall ratio of 0.491 over 16 paired short/full candidates. The
+short run is used to guide candidate-budget allocation before
+full training is spent, while final quality is still reported from
+the corresponding completed checkpoints.
+In the 16 paired short/full runs, short top-2 retained the
+full-training best candidate overall and within both datasets,
+giving 100% dataset-level top-k agreement for the operational
+budget decision. Overall short top-1 also retained the fulltraining best. This shows that early training provides a highly
+informative signal for deciding where full-schedule optimization should be concentrated.
+Candidate activation further reduces candidate-search cost.
+In a large 1-shot candidate pool, keeping the top two can-
+
+9
+
+A. Same-budget evaluation-free routers
+risk 5.4
+
+Random top-10
+Entropy-only
+
+risk 4
+
+Margin-only
+
+risk 3
+
+Novel-mass-only
+
+risk 3
+
+Flip-risk-only
+
+risk 6
+
+Raw triad
+
+risk 3
+
+Triad + qcore
+
+risk 2
+
+LiBRA-3D w/o qcore
+
+risk 2
+
+LiBRA-3D rule
+
+risk 1
+
+−0.002
+
+−0.001
+
+0.000
+
+0.001
+0.002
+Mean HM gain after fallback
+
+0.002
+
+1
+
+1
+
+0.005
+
+1
+
+1
+
+labels: base-risk activations
+2
+2
+2
+
+0.003
+0.002
+0.001
+
+size: base-risk cases
+
+0.000
+
+s
+rd
+i
+
+re
+
+/o
+w
+
+/o
+
+qc
+o
+
+hb
+f
+
+b2
+n
+w
+
+/o
+
+gi
+n
+w
+
+/o
+w
+
+w
+
+/o
+
+m
+ar
+
+ro
+py
+
+s
+w
+
+/o
+
+en
+t
+
+m
+as
+
+Fu
+ll
+
+/o
+w
+
+er
+
+r
+
+tig
+ht
+
+ht
+e
+M
+
+ar
+g
+
+in
+
+tig
+
+BF
+H
+
+B2
+
+N
+
+tig
+
+ht
+e
+
+r
+
+er
+
+r
+
+tig
+ht
+
+tro
+py
+
+En
+
+tro
+py
+
+lo
+
+os
+e
+
+ht
+tig
+En
+
+M
+
+as
+s
+
+lo
+os
+
+in
+
+as
+
+s
+
+om
+
+er
+
+er
+
+0.000
+
+M
+
+N
+
+1
+
+Policy mean HM gain
+
+0.004
+
+0.004
+
+C. Leave-one-term-out study
+0.004
+
+0.006
+
+al
+
+Mean selected-candidate HM gain
+
+B. Threshold perturbation neighborhood
+
+0.003
+
+Fig. 3. Same-budget routers and information-geometric stress tests. (A) Same-budget evaluation-free transductive routers over the same 20 development
+groups. Bars show mean HM gain after reference fallback; labels report below-reference activated cases. (B) Threshold perturbations around the fixed gate.
+Marker size indicates below-reference activations. (C) Leave-one-term-out study, showing how individual clauses shape policy-level mean gain. Final HM
+values are reported after routing and are not router inputs.
+
+didates retained the best candidate in both datasets while
+reducing candidate training by 80%. Smaller gate studies
+retained approximately 40% of candidates, achieved 75–90%
+decision accuracy, and reduced candidate training by roughly
+58–60%. Across the 20 routed splits in the main reported
+setting, the original reference fallback is selected in 3 cases;
+the remaining 17 splits deploy an activated expansion, calibration, or reference-variant action. This observed 3/20 fallback
+rate makes the conservative boundary concrete: Budgeted
+Candidate Allocation concentrates full training on a compact
+frontier, while Bounded Evidence Calibration preserves the
+reference whenever the unlabeled flow does not justify intervention. When reference training is counted as one unit, diagnostic top-2 activation reduces reference-included candidatesearch cost from 11 to 3 normalized units, or by 72.7%. A
+short-to-full workflow that first runs all candidates for the
+measured 0.491 wall-clock ratio and then completes only
+the top two reduces the same reference-included trainingrun cost by 37.0%. The strict GPU6/7 prospective replay
+turns this normalized budget claim into a measured late-stage
+GPU-hour result: exhaustive full 20-epoch training of all 12
+candidates would cost 41.454 GPU-hours, whereas LiBRA-3D
+spends 10.129 GPU-hours on five-epoch short runs, at most
+
+0.193 GPU-hours on diagnostic/logit extraction, and 8.118
+GPU-hours to full-train the two activated candidates, for a
+deployable late-stage total of 18.440 GPU-hours.
+This accounting measures the late-stage routing decision
+after the shared GFS-VL pseudo-label/reference artifacts exist,
+which is the stage where train-all-then-pick and train-lessthen-route differ. Diagnostic extraction is included as an upper
+bound, and CPU routing is included. The resulting 55.52%
+reduction in candidate-specific GPU-hours is a direct trainingefficiency gain: the method spends physical training time only
+where the unlabeled evidence flow supports deployment.
+
+E. Main Results
+Table IX reports the main comparison against the clean
+local GFS-VL reproduction. LiBRA-3D improves both HM
+and novel mIoU in all four primary settings while reducing
+late-stage candidate-training cost. The strongest gains appear
+in the 5-shot setting, where the richer candidate pool provides
+a powerful action space and Bounded Evidence Calibration
+supplies split-specific flow rectification: HM improves by
++5.42%/+6.89% relative gain and novel mIoU improves by
++7.12%/+10.05% relative gain on ScanNet200/ScanNet++.
+
+10
+
+A. Paired short/full signal (n=16)
+
+Full-training HM
+
+0.400
+
+B. Descriptive rank agreement
+
+mean wall ratio = 0.491
+
+Pearson
+Spearman
+
+ScanNet++
+
+top-1 N / top-2 Y
+
+0.375
+0.350
+
+ScanNet200
+
+top-1 Y / top-2 Y
+
+Overall
+
+top-1 Y / top-2 Y
+
+0.325
+0.300
+0.275
+0.275
+
+0.300
+
+0.325 0.350 0.375
+15-epoch HM
+
+0.400
+
+0.0
+
+0.2
+
+0.4
+
+0.6
+0.8
+Correlation
+
+1.0
+
+1.2
+
+C. Reference-included candidate-search cost reduction
+diagnostic activation
+short-to-full
+
+0.6
+0.4
+
+Large top2
+S200
+
+Large top2
+S++
+
+1-shot
+small gate
+
+5-shot
+ref gate
+
+N/A
+
+0.0
+
+N/A
+
+0.2
+N/A
+
+Normalized cost reduction
+
+0.8
+
+All-active
+gate
+
+Fig. 4. Budgeted candidate allocation. (A) Paired 15-epoch/full-training HM relation for 16 candidates. (B) Pearson/Spearman rank agreement and top-k
+retention for the paired study. (C) Reference-included candidate-search cost reduction in normalized full-training-run units. The strict GPU6/7 replay in
+Table VIII gives the corresponding measured GPU-hour accounting.
+
+The same fixed routing rule also improves both 1-shot datasets
+under source-consistent selected-log aggregation.
+The contribution is not a new upper-bound segmentation
+backbone, but an evaluation-free routing protocol that recovers
+much of the candidate-pool benefit at substantially lower latestage GPU cost. The accuracy gains in Table IX should
+therefore be read together with the 55.52% candidate-specific
+GPU-hour reduction and the fixed route-frozen protocol.
+The metric breakdown clarifies how the gains arise. On
+5-shot ScanNet200, LiBRA-3D improves HM by +5.42%
+relative gain, from 0.4242 to 0.4472, and improves novel mIoU
+by +7.12% relative gain, from 0.3091 to 0.3311. On 5-shot
+ScanNet++, it improves HM by +6.89% relative gain, from
+0.3063 to 0.3274, and improves novel mIoU by +10.05% relative gain, from 0.2050 to 0.2256. These paired HM and novelclass gains across two indoor 3D benchmarks demonstrate
+the central value of proactive evaluation-free transductive
+routing: it concentrates training on candidates that improve
+the base-novel harmonic balance while directly lifting novel
+recognition. In 1-shot, both datasets improve all reported
+metrics under source-consistent selected-log aggregation, with
+relative HM improvements of +1.89%/+4.27% and relative
+novel-mIoU improvements of +2.11%/+5.06%.
+Figure 5 reports a paired split-level stability check for the
+HM gains in Table IX. The analysis pairs each routed split with
+
+the corresponding clean local GFS-VL split and bootstraps the
+five registration splits with replacement. The intervals show
+that the reported gains are not a single unreported average,
+and they highlight the especially steady 5-shot ScanNet200
+improvement.
+We additionally ran a full-training three-seed replay on 1shot regis1. For ScanNet200, the local GFS-VL baseline is
+0.4002±0.0108 HM and the routed LiBRA action is 0.3992±
+0.0121 HM, giving a paired ∆HM of −0.0010 ± 0.0210 with
+two positive seeds out of three. For ScanNet++, the baseline
+is 0.2735 ± 0.0089 HM and LiBRA is 0.2936 ± 0.0115 HM,
+giving +0.0201±0.0085 with three positive seeds out of three.
+This seed replay complements the five-split results by showing
+strong positive seed stability on ScanNet++ and split-level
+parity on ScanNet200.
+F. Split-Level Composition
+Figure 5C summarizes the selected action families across
+the 20 routed splits. The split-level HM values are reported
+after routing and are not used to choose actions. For 5shot, the corresponding deployed action for each split is
+listed in Appendix Table XXI. Appendix Table XX reports
+the v3U/reference diagnostic contrast, while the deployedaction table includes the class-wise calibration rows selected in
+several 5-shot splits. The selected families differ across splits,
+
+11
+
+TABLE VIII
+E ND - TO - END GPU- HOUR ACCOUNTING FOR THE STRICT GPU6/7 PROSPECTIVE REPLAY. GPU- HOURS ARE SUMMED FROM LOGGED SUPERVISOR
+START / FINISH TIMES . BATCH SIZE AND PER - EPOCH TRAINING PARAMETERS ARE UNCHANGED FROM THE GFS-VL REPRODUCTION ; EPOCHS DIFFER
+ONLY BECAUSE SHORT RUNS ARE THE BUDGET VARIABLE . S HARED UPSTREAM PSEUDO - LABEL AND REFERENCE ARTIFACTS ARE USED BY BOTH
+WORKFLOWS AND ARE COUNTED AS COMMON SCOPE .
+Stage
+
+Train-all-then-pick
+
+LiBRA-3D
+
+Included?
+
+Pseudo-label generation
+Reference training
+Short candidate training
+Diagnostic/logit extraction
+Full candidate training
+
+Shared GFS-VL upstream artifacts
+Same four reference checkpoints
+Not used
+Not needed for metric-pick deployment
+12 candidates × 20 epochs: 41.454 GPUh
+Not used
+41.454 GPU-h
+Baseline
+Already included in exhaustive metricpick
+Cluster-dependent
+
+Same shared upstream artifacts
+Same four reference checkpoints
+12 candidates × 5 epochs: 10.129 GPU-h
+0.193 GPU-h upper bound
+2 activated candidates × 20 epochs: 8.118
+GPU-h
+CPU seconds
+18.440 GPU-h
+55.52% lower GPU-hours
+10 reserve candidates trained only for postroute analysis
+Four-concurrent replay wall time: 12.588 h
+
+Yes, common scope
+Yes, common scope
+Yes
+Yes
+Yes
+
+Diagnostic routing
+Deployable late-stage total
+Candidate-specific reduction
+Reserve analysis
+Idle/scheduling
+
+Yes
+Yes
+Yes
+Analysis only
+Optional
+
+TABLE IX
+M AIN RESULTS AGAINST THE CLEAN LOCAL GFS-VL REPRODUCTION . T HE 1- SHOT L I BRA-3D ROWS REPORT SOURCE - CONSISTENT
+M I O U/BASE /N OVEL /HM TUPLES AVERAGED OVER THE FIVE ROUTER - SELECTED EVALUATION LOGS . R ELATIVE GAINS ARE COMPUTED AGAINST THE
+CORRESPONDING L OCAL GFS-VL METRIC .
+Shot
+
+Dataset
+
+Method
+
+mIoU
+
+Base
+
+Novel
+
+HM
+
+1-shot
+1-shot
+1-shot
+
+ScanNet200
+ScanNet200
+ScanNet200
+
+Local GFS-VL
+LiBRA-3D
+Rel. gain
+
+0.3644
+0.3712
++1.87%
+
+0.6843
+0.6943
++1.46%
+
+0.2791
+0.2850
++2.11%
+
+0.3965
+0.4040
++1.89%
+
+1-shot
+1-shot
+1-shot
+
+ScanNet++
+ScanNet++
+ScanNet++
+
+Local GFS-VL
+LiBRA-3D
+Rel. gain
+
+0.3590
+0.3715
++3.48%
+
+0.6157
+0.6326
++2.74%
+
+0.1879
+0.1974
++5.06%
+
+0.2878
+0.3001
++4.27%
+
+5-shot
+5-shot
+5-shot
+
+ScanNet200
+ScanNet200
+ScanNet200
+
+Local GFS-VL
+LiBRA-3D
+Rel. gain
+
+0.3864
+0.4064
++5.18%
+
+0.6765
+0.6886
++1.79%
+
+0.3091
+0.3311
++7.12%
+
+0.4242
+0.4472
++5.42%
+
+5-shot
+5-shot
+5-shot
+
+ScanNet++
+ScanNet++
+ScanNet++
+
+Local GFS-VL
+LiBRA-3D
+Rel. gain
+
+0.3657
+0.3747
++2.46%
+
+0.6067
+0.5982
+-1.40%
+
+0.2050
+0.2256
++10.05%
+
+0.3063
+0.3274
++6.89%
+
+TABLE X
+F ULL - TRAINING THREE - SEED STABILITY ON 1- SHOT REGIS 1. VALUES
+ARE MEAN± STD HM OVER SEEDS 580061–580063 WITH BATCH SIZE 12
+AND THE ORIGINAL PER - EPOCH TRAINING PARAMETERS .
+Dataset
+
+Local GFS-VL
+
+LiBRA-3D
+
+Paired ∆HM
+
+ScanNet200 0.4002 ± 0.0108 0.3992 ± 0.0121 −0.0010 ± 0.0210
+ScanNet++ 0.2735 ± 0.0089 0.2936 ± 0.0115 +0.0201 ± 0.0085
+
+which confirms that one global correction is insufficient. The
+generality of LiBRA-3D lies in its fixed information-geometric
+rule, not in forcing every split to choose the same candidate.
+G. Prospective Replay and Reserve-Set Analysis
+Figure 6 reports fixed-boundary replays and reserveset analysis. The low-tail blind replay was run after the
+information-geometric boundary had been defined. It contains
+four low-tail candidates whose unlabeled flows fall outside
+the activated set because they increase novel mass or entropy,
+reduce margin, or approach base-drift bounds. The resulting reference route is an intentional high-precision outcome:
+Bounded Evidence Calibration activates only candidates that
+satisfy all deterministic flow constraints. When labels and
+metrics are unavailable, this conservative boundary prioritizes
+
+base-geometry preservation over speculative marginal novel
+expansion.
+We subsequently trained all four low-tail reserve candidates
+for post-route analysis. Three reserve candidates improved
+over the reference, and the mean reserve-set delta was +0.0132
+HM. This result shows that Budgeted Candidate Allocation
+can treat reserve candidates as a secondary continuation set
+without changing the deployed rule. In other words, the
+same evaluation-free flow representation supports both highprecision deployment and a staged reserve-escalation policy
+when additional computation is available.
+We additionally ran a larger checkpoint-archive replay over
+30 candidates from 10 one-shot pools spanning ScanNet200
+and ScanNet++. The fixed rule activated 7 candidates and
+placed 23 candidates in reserve. After full continuation for
+analysis, all 7 activated candidates exceeded the corresponding
+reference HM, giving a mean activated-set ∆HM of +0.0125.
+The reserve set had a smaller mean ∆HM of +0.0028. This
+clean separation is the desired behavior: the activated set
+concentrates the strongest deployment candidates, while the
+reserve set remains available for optional budget expansion.
+We finally ran the strict GPU6/7 fully prospective replay
+after the boundary definition. Unlike the checkpoint replay,
+this experiment newly generated 12 candidates across four
+one-shot pools and routed them before final HM was read.
+
+12
+
+Mean relative HM gain (%)
+
+A. Main five-split relative HM gains with split bootstrap intervals
+15
+
++6.89%
+3/5 +
+
++4.27%
+3/5 +
+
++5.42%
+5/5 +
+
+10
++1.89%
+3/5 +
+
+5
+0
+
+1-shot
+ScanNet200
+
+1-shot
+ScanNet++
+
+5-shot
+ScanNet200
+
+Split-level relative HM gain (%)
+
+B. Split-level paired relative gains
+
+C. Routed action families across 20 splits
+
+15
+10
+
+5-shot
+ScanNet++
+
+Expansion+cap
+
+6
+
+Class-wise calibration
+
+6
+
+5
+5
+
+Reference variant
+0
+3
+
+reference
+−5
+1-shot
+ScanNet200
+
+1-shot
+ScanNet++
+
+5-shot
+ScanNet200
+
+5-shot
+ScanNet++
+
+0
+
+2
+
+4
+Selected splits
+
+6
+
+Fig. 5. Main relative HM gains and split-level routing composition. (A) Mean relative HM gain over five registration splits, with descriptive bootstrap intervals
+over splits. (B) Paired split-level relative HM gains against the clean local GFS-VL reproduction. Horizontal marks denote the five-split mean. (C) Selected
+action-family counts across the 20 reported routed splits. All split-level HM values are reported after routing and are not used as route inputs.
+
+The fixed rule activated two candidates and placed ten in
+reserve. After full 20-epoch analysis of the entire pool, the
+best full-training candidate was contained in the top-2 route
+set for three of four pools and in the top-3 route set for all
+four pools. This top-k concentration is the relevant budget
+signal: Budgeted Candidate Allocation does not need to fully
+train every candidate to recover the high-value region of the
+candidate pool.
+Figure 6C summarizes the corresponding budget-layer interpretation on the four-candidate low-tail replay. A staged
+reserve-escalation policy recovers the same positive reserve
+candidates as always-escalate, but with lower extra cost and
+a cleaner continuation frontier. This shows that reserve-set
+continuation can be formulated as a natural extension of
+Budgeted Candidate Allocation while keeping the deployed
+Bounded Evidence Calibration route evaluation-free.
+H. Continuation Geometry
+Continuation experiments further support the geometric
+view of late-stage adaptation. In a low-tail 1-shot ScanNet200
+regis4 probe, two additional epochs improved HM to 0.4050,
+while a longer continuation shifted the base-novel balance
+differently. This behavior confirms that the budget variable
+is not merely “more training” but the placement of training
+budget along a base-novel calibration trajectory. Budgeted
+
+Candidate Allocation therefore uses early-convergence signals
+to decide where continuation is most informative.
+VII. D ISCUSSION
+A. Interpreting Evaluation-Free Transductive Routing
+LiBRA-3D treats base-novel balance as a conditional decision over the unlabeled probability simplex. A candidate that
+broadly expands novel predictions can change the base-novel
+flow in a scene-specific way, whereas a candidate that reduces
+noisy novel mass, lowers entropy, and increases margin with
+low base-flip risk is geometrically aligned with boundary
+sharpening. Bounded Evidence Calibration captures this distinction using diagnostics available before final evaluation.
+The method is unified because the rule and route-time field
+exclusions are fixed, not because every split chooses the same
+action. Different selected actions across datasets or shots are
+evidence-conditioned outcomes of the same diagnostic rule.
+A deployable router can respond to different support/query
+evidence while still excluding dataset names, split names,
+labels, and final metrics from the route.
+B. Information-Geometric Routing Principle
+The routing principle is deliberately explicit because the
+goal is reproducible machine-learning selection rather than a
+
+13
+
+A. Blind reserve candidates
+
+B. Activated and reserve frontier outcomes
+12.5
+10.0
+
+0.02
+
+Candidates
+
+Post-route HM gain
+
+0.03
+
+0.01
+
+archive
+prospective
+
+7.5
+5.0
+2.5
+
+0.00
+
+0.0
+01A
+
+01B
+
+02A
+
+C. Staged reserve escalation
+
+Act.+
+
+0.6
+
+0.015
+
+Act. risk
+
+Res.+
+
+Res. risk
+
+D. Activation frontier
+
+cost 1.47
+
+activation rate
+reserve opportunity
+
+cost 1.96
+
+Rate
+
+Net post-route HM gain
+
+0.020
+
+02B
+
+0.010
+
+0.4
+
+0.2
+
+0.005
+cost 0
+
+0.000
+
+fe
+
+ce
+ren
+
+Re
+
+0.0
+e
+out
+
+r
+
+te
+ala
+esc
+s
+ay
+
+Alw
+
+e
+erv
+
+ier
+ont
+
+fr
+
+Route56
+archive
+
+Route57
+prospective
+
+s
+Re
+
+Fig. 6. Fixed-boundary replay and reserve-set analysis. (A) Post-route HM gains for the four low-tail reserve candidates. (B) Candidate-level activated/reserve
+decomposition for the checkpoint and prospective replays. (C) Staged reserve-set escalation simulation for the low-tail blind replay. (D) Activation rate and
+reserve enrichment under the fixed conservative boundary.
+
+hidden learned selector. Each diagnostic is tied to a specific
+flow property, the activate/reserve rule is fixed before analysis
+HM/IoU is read, decisions can be replayed from a fixed
+candidate set, and the router is evaluated against random
+selection, single-diagnostic routers, triad-only routers, leaveone-diagnostic-out variants, threshold perturbations, and an inpool upper envelope. This makes the method interpretable: the
+route table shows which candidate activated, which diagnostic
+shaped the decision, and how the decision changes when a
+clause is removed.
+The constants in (8) instantiate a fixed deployment boundary over the unlabeled probability simplex. The same-budget
+controls in Fig. 3A and the gaps in Table VII quantify
+the post-route candidate-pool upper envelope rather than a
+training target. The fixed-boundary analyses show the reserveset structure: an activated deployment set is separated from
+a secondary continuation set. The staged-escalation analysis
+shows how the same unlabeled flow representation can support
+optional budget expansion without allowing final metrics to
+rewrite the fixed route.
+C. Candidate-Pool Robustness
+LiBRA-3D controls the route and budget plan once candidate families have been defined. Table I describes the candidate
+
+families in public terms, Table II reports which families are
+available in each evaluation setting, and Appendix Tables XI–
+XIX separate pool-ablation analyses, the 1-shot diagnostic
+candidate set, the 5-shot reference-contrast analysis, the 5-shot
+deployed-action candidate set, the checkpoint replay, and the
+prospective replay.
+The candidate-pool analyses make the robustness story
+concrete. The leave-one-family-out analysis shows how much
+each family contributes to the activated deployment set. Samesize random controls show that a strong pool alone is not sufficient for arbitrary same-budget routing to match the fixed rule.
+Family-collapse and noise-stress analyses further test whether
+the route depends on tiny candidate variants. Collapsing classwise and budget variants to canonical family representatives
+gives ScanNet200 HM 0.4469 and ScanNet++ HM 0.3274,
+matching the clean family-level result within 0.0003 HM.
+Under the strongest feature-noise stress tested (b = 0.010,
+m = 0.10, one noisy decision channel, 1000 trials), exactroute stability remains 0.935, family stability 0.941, ScanNet200 mean HM is 0.4467 with minimum 0.4448, and ScanNet++ HM is unchanged at 0.3274. Non-deployable and noisyinjection probes appear as ablation-only and background-caponly candidates, and qcore keeps ablation-only rows outside
+the deployed action family.
+
+14
+
+D. Split-Level Reproducibility
+Split-level routing is reproducible because the route is based
+on candidate-reference diagnostic changes, core-action checks,
+and base-flow bounds before final HM is read. The 5-shot
+reference-contrast analysis and deployed-action candidate set
+are intentionally separated: the former analyzes diagnostic
+gate behavior, whereas the latter reports the final selected
+actions summarized in Fig. 5C. Random controls compare the
+selected subset with same-size random subsets, and the identity
+analysis confirms that deployed rows are dataset- and splitidentity clean. The strict prospective replay adds a temporal
+check for four one-shot pools: new candidates were generated
+after boundary definition, fixed activation was written before
+analysis metrics, and both activated and reserve candidates
+were full-trained only after activation.
+E. Practical Value of Budget Allocation
+Candidate exploration is a real cost in dense 3D segmentation. Budgeted Candidate Allocation changes the workflow:
+short training provides a high-fidelity early-convergence signal, bounded evidence activation filters candidates, and full
+training is reserved for candidates that satisfy the evaluationfree flow constraints. This makes candidate search more efficient and concentrates full GPU schedules on the activated
+deployment set.
+F. Plug-and-Play Scope
+LiBRA-3D is architecture-light because it operates on logit
+flow rather than on a particular backbone internals. This makes
+the routing principle naturally portable: any low-resource
+adaptation workflow that exposes multiple candidate branches
+and unlabeled inference-time logits can instantiate the same
+two-stage protocol. Beyond GFS-VL-style 3D segmentation,
+the same form can serve multi-branch fine-tuning, scenespecific calibration, or LoRA-expert selection, where several
+candidate adapters are available but final labels and metrics
+cannot be consulted at deployment time.
+G. Evidence Coverage
+The evidence covers the main route-time flow properties directly. The threshold provenance table states where each fixed
+boundary comes from and confirms that final HM/IoU is never
+used at route time. The fixed-boundary evidence includes a
+four-candidate low-tail blind replay, a 30-candidate checkpoint
+replay, and the strict GPU6/7 12-candidate prospective full 20epoch replay. Candidate-pool dependence is reported through
+family ablations, same-size random controls, family-collapse
+stress, feature-noise injection, and appendixed candidate sets.
+The budget claim is reported both as normalized trainingrun savings for the historical paired analysis and as measured
+GPU-hour accounting for the strict GPU6/7 replay. Finally, the
+1-shot seed question is separated from split-level bootstrap
+intervals through a full-training three-seed regis1 analysis,
+which shows strong positive seed stability on ScanNet++ and
+parity on ScanNet200.
+
+VIII. C ONCLUSION
+We presented LiBRA-3D, an evaluation-free transductive
+routing protocol for generalized few-shot 3D point cloud
+segmentation. The method combines Budgeted Candidate Allocation, a high-fidelity early-convergence signal extractor,
+with Bounded Evidence Calibration, an information-geometric
+rectification layer over support-defined task context and unlabeled candidate-reference logits. The contribution is a clean
+ML protocol that turns train-all-then-pick into train-less-thenroute. Across ScanNet200 and ScanNet++, LiBRA-3D improves HM over a clean local GFS-VL reproduction, preserves
+a 100% dataset-level top-2 retention signal in paired short/full
+runs, and reduces strict prospective late-stage GPU-hours by
+55.52%. These results position late-stage candidate-budget
+routing as a scalable and training-efficient route to lowresource 3D adaptation after vision-language pseudo-labels are
+available.
+A PPENDIX A
+A DDITIONAL A NALYSIS TABLES
+The following tables summarize additional analyses computed from the fixed candidate sets. Final HM and ∆HM
+values in this appendix are post-route reporting fields read
+after the corresponding route or simulation is defined; they
+are not deployable router inputs.
+A PPENDIX B
+D IAGNOSTIC AND D EPLOYED -ACTION C ANDIDATE S ETS
+Appendix Table XVII lists the instantiated non-reference
+candidates in the 1-shot diagnostic candidate set used for
+the rule and perturbation analyses. Its HM fields are postroute reporting values; the 1-shot main table instead uses
+source-consistent evaluation rows for all four reported metrics,
+as summarized in Fig. 5. Appendix Table XVIII lists the
+checkpoint replay, and Appendix Table XIX lists the strict
+GPU6/7 fully prospective replay generated after boundary
+definition and full-trained to 20 epochs after fixed activation.
+Appendix Table XX lists the 5-shot v3U/reference diagnostic
+contrast analysis; Appendix Table XXI lists the 5-shot actions
+summarized in Fig. 5C, including class-wise calibration and
+budget top-k actions that are outside the narrower referencecontrast table.
+R EFERENCES
+[1] Z. An, G. Sun, Y. Liu, R. Li, J. Han, E. Konukoglu, and S. Belongie,
+“Generalized few-shot 3d point cloud segmentation with vision-language
+model,” arXiv preprint arXiv:2503.16282, 2025.
+[2] C. R. Qi, H. Su, K. Mo, and L. J. Guibas, “Pointnet: Deep learning on
+point sets for 3d classification and segmentation,” in Proceedings of the
+IEEE Conference on Computer Vision and Pattern Recognition, 2017,
+pp. 652–660.
+[3] C. R. Qi, L. Yi, H. Su, and L. J. Guibas, “Pointnet++: Deep hierarchical
+feature learning on point sets in a metric space,” in Advances in Neural
+Information Processing Systems, 2017.
+[4] H. Zhao, L. Jiang, J. Jia, P. H. S. Torr, and V. Koltun, “Point transformer,”
+in Proceedings of the IEEE/CVF International Conference on Computer
+Vision, 2021, pp. 16 259–16 268.
+[5] X. Wu, L. Jiang, P.-S. Wang, Z. Liu, X. Liu, Y. Qiao, W. Ouyang,
+T. He, and H. Zhao, “Point transformer v3: Simpler, faster, stronger,”
+in Proceedings of the IEEE/CVF Conference on Computer Vision and
+Pattern Recognition, 2024, pp. 4840–4851.
+
+15
+
+TABLE XI
+C ANDIDATE - FAMILY POOL ABLATION UNDER THE FIXED RULE . T HE ANALYSIS REROUTES THE SAME DEVELOPMENT DIAGNOSTIC GROUPS AFTER
+REMOVING OR ISOLATING CANDIDATE - FAMILY BUCKETS . C LASS - WISE CALIBRATION IS MARKED NOT REROUTABLE BECAUSE THE DEVELOPMENT
+DIAGNOSTIC CANDIDATE SET CONTAINS NO INDEPENDENT CLASS - WISE DIAGNOSTIC ROWS ; DEPLOYED 5- SHOT CALIBRATION IS INSTANTIATED
+THROUGH THE DEPLOYED - ACTION CANDIDATE SET AND REPORTED SEPARATELY IN A PPENDIX TABLE XXI. HM FIELDS ARE POST- ROUTE REPORTING
+VALUES .
+Pool
+
+Status
+
+Policy HM ∆HM Upper env.
+
+Cand. Activate Sel. Selected families
+
+All diagnostic candidates ok
+Drop expansion+cap
+ok
+Drop class-wise calibration no class-wise diagnostic rows
+Drop reference variants
+ok
+Only expansion+cap
+ok
+Only calibration
+not reroutable
+Only reference variants
+ok
+
+42
+20
+42
+30
+22
+0
+12
+
+17
+5
+17
+13
+12
+0
+4
+
+10
+5
+10
+6
+6
+–
+4
+
+expansion+cap:6; reference:4
+low-tail:1; reference:4
+expansion+cap:6; reference:4
+expansion+cap:6
+expansion+cap:6
+–
+reference:4
+
+0.3698
+0.3654
+0.3698
+0.3698
+0.3698
+–
+0.3654
+
++0.0044
++0.0000
++0.0044
++0.0044
++0.0044
+–
++0.0000
+
+0.3699
+0.3654
+0.3699
+0.3699
+0.3699
+–
+0.3654
+
+Gap
+
+Cost
+
+0.0000 10
+0.0000 5
+0.0000 10
+0.0000 6
+0.0000 6
+–
+–
+0.0000 4
+
+TABLE XII
+S AME - SIZE RANDOM SUBSET CONTROLS FOR CANDIDATE - POOL ABLATIONS . E ACH RANDOM CONTROL SAMPLES THE SAME NUMBER OF
+GROUPS / CANDIDATES AS THE FIXED RULE WITHIN THE SAME POOL SCOPE FOR 10,000 TRIALS . T HE TEST SEPARATES POOL STRENGTH FROM ROUTING :
+A STRONG POOL ALONE DOES NOT MAKE ARBITRARY SAME - BUDGET ROUTING MATCH L I BRA-3D, AND COMPACT POOLS DEFINE TRANSPARENT
+OPERATING SCOPE .
+Pool
+
+Cand. Budget LiBRA-3D ∆HM LiBRA-3D base-risk Random ∆HM p≥LiBRA−3D Random base-risk Random best-hit
+
+All diagnostic candidates
+Only expansion+cap
+Drop expansion+cap
+Drop reference variants
+
+42
+22
+20
+30
+
+10
+6
+5
+6
+
++0.0044
++0.0044
++0.0000
++0.0044
+
+1
+1
+0
+1
+
+-0.0020
++0.0000
+-0.0019
+-0.0002
+
+0.0000
+0.0001
+0.0017
+0.0000
+
+5.4066
+3.3201
+2.7493
+3.4960
+
+0.4155
+0.6667
+0.7288
+0.6623
+
+TABLE XIII
+D ENSE MASS / ENTROPY THRESHOLD SWEEP AROUND THE FIXED GATE . E ACH CELL IS RECOMPUTED OVER THE SAME 20 DEVELOPMENT- ANALYSIS
+GROUPS WITH THE DRIFT BOUNDS FIXED AT rb2n < 0.08 AND rhbf < 0.05. R EPORTED VALUES ARE SELECTED COUNT, MEAN ∆HM AFTER FALLBACK ,
+BASE - RISK ACTIVATIONS , TOP -1/ TOP -2 BEST- HIT RATES , AND UPPER - ENVELOPE GAP. T HE NOMINAL GATE LIES ON A STABLE PLATEAU RATHER THAN
+AT A UNIQUE ISOLATED OPTIMUM .
+∆m lower
+
+∆e lower
+
+-0.14
+-0.14
+-0.14
+-0.12
+-0.12
+-0.12
+-0.10
+-0.10
+-0.10
+-0.10
+-0.08
+-0.08
+-0.06
+-0.06
+
+-0.28
+-0.20
+-0.12
+-0.24
+-0.20
+-0.12
+-0.28
+-0.24
+-0.20 nominal
+-0.16
+-0.20
+-0.12
+-0.20
+-0.12
+
+Sel. Mean ∆HM / Base-risk Top-1/Top-2 / Gap
+10
+10
+9
+10
+10
+9
+10
+10
+10
+10
+9
+8
+8
+8
+
++0.0037 / 2
++0.0044 / 1
++0.0043 / 1
++0.0037 / 2
++0.0044 / 1
++0.0043 / 1
++0.0044 / 1
++0.0044 / 1
++0.0044 / 1
++0.0036 / 2
++0.0008 / 2
++0.0013 / 1
++0.0006 / 1
++0.0006 / 1
+
+0.65/0.70 / 0.0008
+0.70/0.70 / 0.0000
+0.65/0.65 / 0.0001
+0.65/0.70 / 0.0008
+0.70/0.70 / 0.0000
+0.65/0.65 / 0.0001
+0.70/0.70 / 0.0000
+0.70/0.70 / 0.0000
+0.70/0.70 / 0.0000
+0.65/0.65 / 0.0008
+0.60/0.60 / 0.0037
+0.60/0.60 / 0.0032
+0.55/0.55 / 0.0039
+0.55/0.55 / 0.0039
+
+TABLE XIV
+D ENSE BASE - DRIFT THRESHOLD SWEEP AROUND THE FIXED GATE . M ASS AND ENTROPY BOUNDS ARE FIXED AT ∆m ≥ −0.10 AND ∆e ≥ −0.20. T HE
+PLATEAU SHOWS THAT SEVERAL NEARBY DRIFT BOUNDS LEAD TO THE SAME POST- FALLBACK MEAN ∆HM AND NEAR - ZERO UPPER - ENVELOPE GAP.
+rb2n bound
+
+rhbf bound Sel. Mean ∆HM / Base-risk Top-1/Top-2 / Gap
+
+0.04
+0.03–0.07
+0.06
+0.03
+0.06
+0.04–0.07
+0.08 nominal
+0.03
+0.08 nominal
+0.04
+0.08 nominal 0.05 nominal
+0.08 nominal 0.06–0.07
+0.10
+0.03
+0.10
+0.04–0.07
+0.12
+0.03
+0.12
+0.04–0.07
+
+6
+8
+10
+8
+10
+10
+10
+8
+10
+8
+10
+
++0.0033 / 1
++0.0044 / 1
++0.0044 / 1
++0.0044 / 1
++0.0044 / 1
++0.0044 / 1
++0.0044 / 1
++0.0044 / 1
++0.0044 / 1
++0.0044 / 1
++0.0044 / 1
+
+0.70/0.70 / 0.0012
+0.80/0.80 / 0.0000
+0.70/0.70 / 0.0000
+0.80/0.80 / 0.0000
+0.70/0.70 / 0.0000
+0.70/0.70 / 0.0000
+0.70/0.70 / 0.0000
+0.80/0.80 / 0.0000
+0.70/0.70 / 0.0000
+0.80/0.80 / 0.0000
+0.70/0.70 / 0.0000
+
+16
+
+[6] J. Snell, K. Swersky, and R. S. Zemel, “Prototypical networks for fewshot learning,” in Advances in Neural Information Processing Systems,
+2017.
+[7] N. Zhao, T.-S. Chua, and G. H. Lee, “Few-shot 3d point cloud semantic
+segmentation,” in Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2021, pp. 8873–8882.
+[8] Y. Xu, C. Hu, N. Zhao, and G. H. Lee, “Generalized few-shot point cloud
+segmentation via geometric words,” in Proceedings of the IEEE/CVF
+International Conference on Computer Vision, 2023, pp. 21 506–21 515.
+[9] Z. Tian, X. Lai, L. Jiang, S. Liu, H. Zhao, L. Wang, and J. Jia,
+“Generalized few-shot semantic segmentation,” in Proceedings of the
+IEEE/CVF Conference on Computer Vision and Pattern Recognition,
+2022, pp. 11 563–11 572.
+[10] F. Cermelli, M. Mancini, Y. Xian, Z. Akata, and B. Caputo, “Prototypebased incremental few-shot semantic segmentation,” in British Machine
+Vision Conference, 2021, p. 155.
+[11] A. Radford, J. W. Kim, C. Hallacy, A. Ramesh, G. Goh, S. Agarwal,
+G. Sastry, A. Askell, P. Mishkin, J. Clark, G. Krueger, and I. Sutskever,
+“Learning transferable visual models from natural language supervision,” in Proceedings of the International Conference on Machine
+Learning, 2021, pp. 8748–8763.
+[12] S. Peng, K. Genova, C. M. Jiang, A. Tagliasacchi, M. Pollefeys,
+and T. Funkhouser, “Openscene: 3d scene understanding with open
+vocabularies,” in Proceedings of the IEEE/CVF Conference on Computer
+Vision and Pattern Recognition, 2023, pp. 815–824.
+[13] Y. Yang, Y. Chen, X. Zhang, Y. Fu, and S. Chen, “Regionplc: Regional
+point-language contrastive learning for open-world 3d scene understanding,” in Proceedings of the IEEE/CVF Conference on Computer Vision
+and Pattern Recognition, 2024, pp. 19 823–19 832.
+[14] C. Guo, G. Pleiss, Y. Sun, and K. Q. Weinberger, “On calibration of
+modern neural networks,” in Proceedings of the International Conference on Machine Learning, 2017, pp. 1321–1330.
+[15] A. K. Menon, S. Jayasumana, A. S. Rawat, H. Jain, A. Veit, and
+S. Kumar, “Long-tail learning via logit adjustment,” in International
+Conference on Learning Representations, 2021.
+[16] D. Wang, E. Shelhamer, S. Liu, B. Olshausen, and T. Darrell, “Tent:
+Fully test-time adaptation by entropy minimization,” in International
+Conference on Learning Representations, 2021.
+[17] J. Liang, D. Hu, and J. Feng, “Do we really need to access the source
+data? source hypothesis transfer for unsupervised domain adaptation,”
+in Proceedings of the International Conference on Machine Learning,
+2020, pp. 6028–6039.
+[18] Y. Liu, J. Lee, M. Park, S. Kim, E. Yang, S. J. Hwang, and Y. Yang,
+“Learning to propagate labels: Transductive propagation network for
+few-shot learning,” in International Conference on Learning Representations, 2019.
+[19] G. S. Dhillon, P. Chaudhari, A. Ravichandran, and S. Soatto, “A
+baseline for few-shot image classification,” in International Conference
+on Learning Representations, 2020.
+[20] I. M. Ziko, J. Dolz, E. Granger, and I. B. Ayed, “Laplacian regularized
+few-shot learning,” in Proceedings of the International Conference on
+Machine Learning, 2020, pp. 11 660–11 670.
+[21] T. Domhan, J. T. Springenberg, and F. Hutter, “Speeding up automatic
+hyperparameter optimization of deep neural networks by extrapolation
+of learning curves,” in Proceedings of the 24th International Joint
+Conference on Artificial Intelligence, 2015, pp. 3460–3468.
+[22] K. Jamieson and A. Talwalkar, “Non-stochastic best arm identification and hyperparameter optimization,” in Proceedings of the 19th
+International Conference on Artificial Intelligence and Statistics, ser.
+Proceedings of Machine Learning Research, vol. 51, 2016, pp. 240–
+248.
+[23] L. Li, K. Jamieson, G. DeSalvo, A. Rostamizadeh, and A. Talwalkar,
+“Hyperband: A novel bandit-based approach to hyperparameter optimization,” Journal of Machine Learning Research, vol. 18, no. 185, pp.
+1–52, 2018.
+[24] H. Zhuang, Z. Weng, H. Wei, R. Xie, K.-A. Toh, and Z. Lin, “ACIL:
+Analytic class-incremental learning with absolute memorization and
+privacy protection,” arXiv preprint arXiv:2205.14922, 2022.
+[25] D. Rozenberszki, O. Litany, and A. Dai, “Language-grounded indoor
+3d semantic segmentation in the wild,” in Proceedings of the European
+Conference on Computer Vision, 2022, pp. 125–141.
+[26] C. Yeshwanth, Y.-C. Liu, M. Nießner, and A. Dai, “ScanNet++: A highfidelity dataset of 3d indoor scenes,” in Proceedings of the IEEE/CVF
+International Conference on Computer Vision, 2023, pp. 12–22.
+[27] A. Dai, A. X. Chang, M. Savva, M. Halber, T. Funkhouser, and
+M. Nießner, “ScanNet: Richly-annotated 3d reconstructions of indoor
+
+scenes,” in Proceedings of the IEEE Conference on Computer Vision
+and Pattern Recognition, 2017, pp. 5828–5839.
+
+17
+
+TABLE XV
+R ESERVE - CANDIDATE ANALYSIS . R ESERVE - POSITIVE CASES ARE RESERVE CANDIDATES WHOSE POST- ROUTE HM EXCEEDS THE REFERENCE HM. T HE
+TABLE CHARACTERIZES THE SECONDARY CONTINUATION FRONTIER UNDER THE SAME FIXED RULE .
+
+Scope
+
+Reserve category
+
+Development analysis
+Development analysis
+Development analysis
+Development analysis
+Fixed-boundary blind
+Fixed-boundary blind
+Fixed-boundary blind
+Checkpoint-archive replay
+Checkpoint-archive replay
+Checkpoint-archive replay
+Strict prospective replay
+Strict prospective replay
+Strict prospective replay
+
+all
+near-frontier
+outer reserve
+risk-heavy
+all
+near-frontier
+outer reserve
+all reserve
+ScanNet200 reserve
+ScanNet++ reserve
+all reserve
+ScanNet200 reserve
+ScanNet++ reserve
+
+Reserves Reserve+ Reserve+ rate Mean ∆HM Outer-frontier
+25
+15
+6
+4
+4
+3
+1
+23
+14
+9
+10
+6
+4
+
+2
+2
+0
+0
+3
+3
+0
+12
+9
+3
+6
+3
+3
+
+0.0800
+0.1333
+0.0000
+0.0000
+0.7500
+1.0000
+0.0000
+0.5217
+0.6429
+0.3333
+0.6000
+0.5000
+0.7500
+
+-0.0107
+-0.0086
+-0.0165
+-0.0100
++0.0132
++0.0193
+-0.0050
++0.0028
++0.0035
++0.0018
++0.0008
+-0.0057
++0.0107
+
+23
+13
+6
+4
+1
+0
+1
+11
+5
+6
+4
+3
+1
+
+TABLE XVI
+P OST- ROUTE STAGED - ESCALATION SIMULATION FOR RESERVE CANDIDATES FROM THE DEVELOPMENT ANALYSIS AND THE FOUR - CANDIDATE LOW- TAIL
+BLIND REPLAY. E XTRA COST IS MEASURED IN 15- EPOCH SHORT- RUN UNITS USING THE 0.491 WALL - RATIO . T HE SIMULATION USES POST- ROUTING HM
+ONLY TO QUANTIFY RESERVE - FRONTIER GEOMETRY WHILE PRESERVING THE FIXED DEPLOYMENT BOUNDARY. I T ILLUSTRATES HOW AN
+INDEPENDENTLY SPECIFIED NEAR - FRONTIER CONTINUATION LAYER CAN EXTEND B UDGETED C ANDIDATE A LLOCATION WITHOUT REVISING THE
+DEPLOYED B OUNDED E VIDENCE C ALIBRATION ROUTE .
+
+Scope
+
+Strategy
+
+Development
+fixed reserve
+Development
+full reserve escalation
+Development
+reserve-frontier escalate
+Fixed-boundary blind fixed reserve
+Fixed-boundary blind full reserve escalation
+Fixed-boundary blind reserve-frontier escalate
+
+Extra cost Escalated Recovered reserve+ Base-risk esc. Net ∆ if deployed Pos. recovered Pos./cost
+0.000
+12.275
+7.365
+0.000
+1.964
+1.473
+
+0
+25
+15
+0
+4
+3
+
+0
+2
+2
+0
+3
+3
+
+0
+23
+13
+0
+1
+0
+
++0.0000
+-0.0107
+-0.0086
++0.0000
++0.0132
++0.0193
+
++0.0000
++0.0197
++0.0197
++0.0000
++0.0578
++0.0578
+
+0.0000
+0.0016
+0.0027
+0.0000
+0.0294
+0.0392
+
+18
+
+TABLE XVII
+I NSTANCE - LEVEL 1- SHOT CANDIDATE SET. S200 DENOTES S CAN N ET 200 AND S++ DENOTES S CAN N ET ++.
+
+Shot Data Split Config
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+
+S200 r1
+S200 r1
+S200 r1
+S200 r1
+S200 r1
+S200 r1
+S200 r1
+S200 r1
+S200 r1
+S200 r1
+S++ r1
+S++ r1
+S++ r1
+S++ r1
+S++ r1
+S++ r1
+S++ r1
+S++ r1
+S++ r1
+S++ r1
+S200 r2
+S200 r2
+S200 r3
+S200 r4
+S200 r5
+S200 r5
+S++ r2
+S++ r3
+S++ r3
+S++ r4
+S++ r5
+S++ r5
+
+Family
+
+Eval Gate
+
+UPR tight
+reference-tight
+yes
+no adaptive infill disabled-AI
+yes
+UPR tight cap1 background-cap
+yes
+block ablation 1 ablation
+yes
+block ablation 2 ablation
+yes
+exp1.25 cap1
+balanced expansion yes
+exp1.25 cap1.5 context-preserve
+yes
+exp1.25 cap2
+background-cap
+yes
+exp1.375 cap2
+context-preserve
+yes
+exp1.5 cap1.5
+context-preserve
+yes
+UPR tight
+reference-tight
+yes
+no adaptive infill disabled-AI
+yes
+UPR tight cap1 background-cap
+yes
+block ablation 1 ablation
+yes
+block ablation 2 ablation
+yes
+exp1.25 cap1
+balanced expansion yes
+exp1.25 cap1.5 context-preserve
+yes
+exp1.25 cap2
+background-cap
+yes
+exp1.375 cap2
+context-preserve
+yes
+exp1.5 cap1.5
+context-preserve
+yes
+exp1.25 cap1
+expansion-cap
+yes
+exp1.25 cap1.5 expansion-cap
+yes
+exp1.25 cap1
+expansion-cap
+yes
+exp1.25 cap1
+expansion-cap
+yes
+exp1.25 cap1
+expansion-cap
+yes
+exp1.25 cap1.5 expansion-cap
+yes
+exp1.25 cap1
+expansion-cap
+yes
+exp1.25 cap1
+expansion-cap
+yes
+exp1.25 cap1.5 expansion-cap
+yes
+exp1.25 cap1
+expansion-cap
+yes
+exp1.25 cap1
+expansion-cap
+yes
+exp1.25 cap1.5 expansion-cap
+yes
+
+HM
+
+∆HM
+
+∆m
+
+∆e
+
+∆g
+
+reserve 0.4062 -0.0055 -0.0934 -0.1814 0.0984
+reserve 0.3601 -0.0516 -0.1165 -0.2851 0.1299
+activate 0.4130 0.0013 -0.0763 -0.1571 0.0794
+reserve 0.3918 -0.0199 -0.0747 -0.1421 0.0674
+reserve 0.4021 -0.0096 -0.0983 -0.2001 0.1081
+activate 0.4124 0.0007 -0.0728 -0.1358 0.0828
+activate 0.4018 -0.0099 -0.0744 -0.1689 0.0911
+activate 0.4136 0.0019 -0.0880 -0.1724 0.0952
+reserve 0.3986 -0.0131 -0.1050 -0.2061 0.1089
+activate 0.3976 -0.0141 -0.0990 -0.1576 0.0939
+reserve 0.2942 0.0000 -0.0409 -0.1253 0.1063
+reserve 0.2924 -0.0018 -0.1343 -0.2584 0.1550
+reserve 0.2708 -0.0234 -0.0230 0.0158 0.0008
+reserve 0.2903 -0.0039 -0.0266 0.0123 0.0513
+reserve 0.2863 -0.0079 -0.0118 -0.0127 0.0435
+reserve 0.2906 -0.0036 0.0701 0.1278 -0.0284
+activate 0.3009 0.0067 -0.0561 -0.0208 0.0597
+reserve 0.2852 -0.0090 -0.0103 0.0062 0.0372
+activate 0.3144 0.0202 -0.0609 -0.0560 0.0833
+activate 0.2948 0.0006 -0.0099 -0.0247 0.0306
+reserve 0.3936 -0.0192 0.0061 0.0455 -0.0069
+reserve 0.4134 0.0006 0.0039 0.0430 -0.0182
+reserve 0.3981 -0.0051 0.0196 0.0207 -0.0132
+activate 0.3871 -0.0001 -0.0175 -0.0045 0.0005
+activate 0.4043 0.0028 -0.0356 -0.0478 0.0125
+activate 0.4024 0.0009 -0.0282 -0.0377 0.0129
+reserve 0.2685 -0.0010 0.0302 0.0215 -0.0443
+activate 0.3567 0.0616 -0.0908 -0.1157 0.1314
+reserve 0.3142 0.0191 0.0042 -0.0895 0.0575
+activate 0.2733 0.0024 -0.0292 -0.1019 0.0539
+reserve 0.2663 -0.0224 0.0342 0.0571 -0.0531
+reserve 0.2708 -0.0179 0.0063 -0.0504 0.0231
+
+rb2n rhbf
+0.0148
+0.0140
+0.0156
+0.0143
+0.0115
+0.0163
+0.0235
+0.0141
+0.0131
+0.0112
+0.0715
+0.0314
+0.0487
+0.0579
+0.0754
+0.1088
+0.0485
+0.0760
+0.0574
+0.0611
+0.0201
+0.0190
+0.0272
+0.0132
+0.0096
+0.0081
+0.0726
+0.0330
+0.0947
+0.0575
+0.0888
+0.0492
+
+0.0008
+0.0028
+0.0023
+0.0037
+0.0011
+0.0028
+0.0083
+0.0013
+0.0025
+0.0013
+0.0409
+0.0160
+0.0266
+0.0320
+0.0471
+0.0602
+0.0237
+0.0452
+0.0299
+0.0288
+0.0038
+0.0037
+0.0105
+0.0031
+0.0013
+0.0020
+0.0386
+0.0144
+0.0511
+0.0255
+0.0806
+0.0212
+
+TABLE XVIII
+C HECKPOINT REPLAY CANDIDATE SET. A+/A0/R+/R0 ARE POST- ROUTE FRONTIER - STATUS CODES COMPUTED ONLY AFTER HM IS READ :
+ACTIVATED / RESERVE CANDIDATES WITH POSITIVE OR NON - POSITIVE REPORTING DELTAS RELATIVE TO THE SPLIT REFERENCE HM. T HE SEPARATE
+PROSPECTIVE REPLAY CANDIDATE SET IS REPORTED IN A PPENDIX TABLE XIX.
+Pool Cand.
+
+Data Split Family
+
+Decision Ref. HM Analysis HM
+
+∆HM
+
+Type
+
+P01
+P01
+P01
+P01
+P02
+P02
+P02
+P03
+P03
+P04
+P04
+P04
+P04
+P05
+P05
+P05
+P06
+P06
+P06
+P06
+P07
+P07
+P08
+P08
+P08
+P09
+P09
+P10
+P10
+P10
+
+S200
+S200
+S200
+S200
+S200
+S200
+S200
+S200
+S200
+S200
+S200
+S200
+S200
+S200
+S200
+S200
+S++
+S++
+S++
+S++
+S++
+S++
+S++
+S++
+S++
+S++
+S++
+S++
+S++
+S++
+
+reserve
+reserve
+reserve
+reserve
+reserve
+reserve
+reserve
+reserve
+reserve
+reserve
+reserve
+reserve
+reserve
+train
+train
+reserve
+reserve
+reserve
+reserve
+reserve
+reserve
+reserve
+reserve
+train
+train
+train
+train
+reserve
+reserve
+train
+
++0.0085
+-0.0017
+-0.0006
++0.0086
+-0.0066
+-0.0061
+-0.0060
++0.0127
++0.0160
++0.0037
++0.0081
++0.0080
++0.0036
++0.0042
++0.0128
++0.0033
+-0.0034
+-0.0116
+-0.0140
+-0.0063
++0.0257
++0.0109
++0.0411
++0.0427
++0.0133
++0.0037
++0.0107
+-0.0176
+-0.0126
++0.0001
+
+R+
+R0
+R0
+R+
+R0
+R0
+R0
+R+
+R+
+R+
+R+
+R+
+R+
+A+
+A+
+R+
+R0
+R0
+R0
+R0
+R+
+R+
+R+
+A+
+A+
+A+
+A+
+R0
+R0
+A+
+
+C01 01
+C01 02
+C01 03
+C01 04
+C02 01
+C02 02
+C02 03
+C03 01
+C03 02
+C04 01
+C04 02
+C04 03
+C04 04
+C05 01
+C05 02
+C05 03
+C06 01
+C06 02
+C06 03
+C06 04
+C07 01
+C07 02
+C08 01
+C08 02
+C08 03
+C09 01
+C09 02
+C10 01
+C10 02
+C10 03
+
+r1
+r1
+r1
+r1
+r2
+r2
+r2
+r3
+r3
+r4
+r4
+r4
+r4
+r5
+r5
+r5
+r1
+r1
+r1
+r1
+r2
+r2
+r3
+r3
+r3
+r4
+r4
+r5
+r5
+r5
+
+Expansion+cap
+Expansion+cap
+Bg cap
+Bg cap
+Expansion+cap
+Expansion+cap
+Reference-like
+Expansion+cap
+Reference-like
+Expansion+cap
+Expansion+cap
+Halo+cap
+Support-balanced
+Expansion+cap
+Expansion+cap
+Reference-like
+Expansion+cap
+Expansion+cap
+Halo+cap
+Support-balanced
+Expansion+cap
+Reference-like
+Expansion+cap
+Expansion+cap
+Reference-like
+Expansion+cap
+Reference-like
+Expansion+cap
+Expansion+cap
+Reference-like
+
+0.4062
+0.4062
+0.4062
+0.4062
+0.4128
+0.4128
+0.4128
+0.3994
+0.3994
+0.3874
+0.3874
+0.3874
+0.3874
+0.3918
+0.3918
+0.3918
+0.2942
+0.2942
+0.2942
+0.2942
+0.2695
+0.2695
+0.2909
+0.2909
+0.2909
+0.2677
+0.2677
+0.2887
+0.2887
+0.2887
+
+0.4147
+0.4045
+0.4056
+0.4148
+0.4062
+0.4067
+0.4068
+0.4121
+0.4154
+0.3911
+0.3955
+0.3954
+0.3910
+0.3960
+0.4046
+0.3951
+0.2908
+0.2826
+0.2802
+0.2879
+0.2952
+0.2804
+0.3320
+0.3336
+0.3042
+0.2714
+0.2784
+0.2711
+0.2761
+0.2888
+
+19
+
+TABLE XIX
+S TRICT GPU6/7 FULLY PROSPECTIVE REPLAY CANDIDATE SET. C ANDIDATES WERE NEWLY GENERATED AFTER BOUNDARY DEFINITION , ACTIVATED
+FROM FIVE - EPOCH SHORT CHECKPOINTS , AND THEN FULL - TRAINED TO 20 EPOCHS FOR POST- ROUTE ANALYSIS . R EF. HM AND ANALYSIS HM ARE
+SHOWN ONLY FOR INTERPRETATION . A+/A0/R+/R0 ARE POST- ROUTE FRONTIER - STATUS CODES COMPUTED AFTER ANALYSIS HM IS READ AND ARE
+NOT ROUTER INPUTS .
+Shot Data Split Cand. Family
+
+Decision Ref. HM Analysis HM
+
+∆HM
+
+Type
+
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+
+reserve
+reserve
+reserve
+reserve
+reserve
+reserve
+reserve
+reserve
+reserve
+activate
+activate
+reserve
+
+-0.0101
+-0.0224
+-0.0201
++0.0040
++0.0116
++0.0026
+-0.0121
++0.0269
++0.0271
+-0.0211
++0.0011
++0.0009
+
+R0
+R0
+R0
+R+
+R+
+R+
+R0
+R+
+R+
+A0
+A+
+R+
+
+S200
+S200
+S200
+S200
+S200
+S200
+S++
+S++
+S++
+S++
+S++
+S++
+
+r2
+r2
+r2
+r5
+r5
+r5
+r2
+r2
+r2
+r5
+r5
+r5
+
+c01A
+c01B
+c01C
+c02A
+c02B
+c02C
+c03A
+c03B
+c03C
+c04C
+c04B
+c04A
+
+Expansion+cap
+Support-balanced
+BG-cap only
+Expansion+cap
+Support-balanced
+BG-cap only
+Expansion+cap
+Support-balanced
+BG-cap only
+BG-cap only
+Support-balanced
+Expansion+cap
+
+0.4128
+0.4128
+0.4128
+0.3918
+0.3918
+0.3918
+0.2695
+0.2695
+0.2695
+0.2887
+0.2887
+0.2887
+
+0.4027
+0.3904
+0.3927
+0.3958
+0.4034
+0.3944
+0.2574
+0.2964
+0.2966
+0.2676
+0.2898
+0.2896
+
+TABLE XX
+I NSTANCE - LEVEL 5- SHOT REFERENCE - CONTRAST DIAGNOSTIC ANALYSIS . T HIS TABLE REPORTS THE V 3U/ REFERENCE CONTRAST ROWS USED TO
+ANALYZE THE 5- SHOT DIAGNOSTIC GATE , SEPARATE FROM THE DEPLOYED 5- SHOT ACTION CANDIDATE SET. F INAL HM AND ∆HM ARE POST- ROUTING
+ANALYSIS FIELDS AND ARE NOT ROUTER INPUTS .
+
+Shot Data Split Config
+
+Family
+
+Eval Gate
+
+HM
+
+∆HM
+
+∆m
+
+∆e
+
+∆g
+
+rb2n rhbf
+
+5
+5
+5
+5
+5
+5
+5
+5
+5
+5
+
+reference contrast
+reference contrast
+reference contrast
+reference contrast
+reference contrast
+reference contrast
+reference contrast
+reference contrast
+reference contrast
+reference contrast
+
+yes
+yes
+yes
+yes
+yes
+yes
+yes
+yes
+yes
+yes
+
+0.4444
+0.4307
+0.4477
+0.4394
+0.4413
+0.3241
+0.3392
+0.3135
+0.3184
+0.3013
+
+0.0115
+-0.0159
+-0.0094
+-0.0034
+0.0084
+-0.0133
+0.0104
+-0.0239
+0.0237
+0.0105
+
+-0.0042
+0.0059
+0.0486
+0.0104
+-0.0412
+0.0289
+-0.0185
+0.0473
+-0.0373
+0.0385
+
+-0.0298
+0.0500
+0.0889
+0.0143
+-0.1107
+-0.0237
+-0.0127
+0.0235
+-0.0421
+0.0216
+
+0.0063
+-0.0092
+-0.0418
+-0.0024
+0.0470
+0.0045
+0.0196
+-0.0151
+0.0065
+-0.0109
+
+0.0295
+0.0202
+0.0554
+0.0214
+0.0265
+0.1030
+0.0491
+0.0671
+0.0535
+0.1068
+
+S200
+S200
+S200
+S200
+S200
+S++
+S++
+S++
+S++
+S++
+
+r1
+r2
+r3
+r4
+r5
+r1
+r2
+r3
+r4
+r5
+
+v3U vs v3J
+v3U vs v3J
+v3U vs v3J
+v3U vs v3J
+v3U vs v3J
+v3U vs v3J
+v3U vs v3J
+v3U vs v3J
+v3U vs v3J
+v3U vs v3J
+
+activate
+reserve
+reserve
+reserve
+activate
+reserve
+activate
+reserve
+activate
+reserve
+
+0.0121
+0.0031
+0.0245
+0.0036
+0.0107
+0.0933
+0.0306
+0.0238
+0.0364
+0.0732
+
+TABLE XXI
+M AIN 5- SHOT DEPLOYED ACTION CANDIDATE SET SUMMARIZED IN F IG . 5C. T HESE ROWS REPORT THE FINAL ROUTED ACTIONS AFTER THE REPLAY
+CANDIDATE SET HAS COMBINED THE REFERENCE - CONTRAST DIAGNOSTIC DECISION WITH DEPLOYABLE CALIBRATION , BUDGET TOP -k, AND
+REFERENCE - VARIANT ACTIONS . “D IAG .” MARKS WHETHER THE SELECTED ROW CAME FROM THE V 3U/ REFERENCE DIAGNOSTIC CONTRAST. F INAL
+BASE , N OVEL , AND HM ARE ANALYSIS / REPORTING FIELDS AND ARE NOT ROUTER INPUTS .
+Shot Data
+
+Split Deployed action Family
+
+Diag.
+
+Base
+
+5
+5
+5
+5
+5
+
+S200
+S200
+S200
+S200
+S200
+
+r1
+r2
+r3
+r4
+r5
+
+v3U vs v3J
+BudgetCW top3
+CW 0.10
+CW 0.50
+v3U vs v3J
+
+Reference variant
+Class-wise calibration
+Class-wise calibration
+Class-wise calibration
+Reference variant
+
+yes
+no
+no
+no
+yes
+
+–
+–
+0.4444 v3U/reference contrast
+0.6902 0.3314 0.4478 replay calibration candidate set
+0.6930 0.3418 0.4578 replay calibration candidate set
+0.6935 0.3272 0.4446 replay calibration candidate set
+–
+–
+0.4413 v3U/reference contrast
+
+Novel
+
+HM
+
+Source
+
+v3U
+BudgetCW top3
+CW 0.10
+CW 0.50
+v3U
+
+Reference action Metric feedback?
+no
+no
+no
+no
+no
+
+5
+5
+5
+5
+5
+
+S++
+S++
+S++
+S++
+S++
+
+r1
+r2
+r3
+r4
+r5
+
+BudgetCW top2
+v3U vs v3J
+CW 0.50
+v3U vs v3J
+v3U
+
+Class-wise calibration
+Reference variant
+Class-wise calibration
+Reference variant
+Reference variant
+
+no
+yes
+no
+yes
+no
+
+0.5793 0.2387 0.3381 replay calibration candidate set
+–
+–
+0.3392 v3U/reference contrast
+0.6119 0.2354 0.3400 replay calibration candidate set
+–
+–
+0.3184 v3U/reference contrast
+0.5693 0.2048 0.3013 replay reference candidate set
+
+BudgetCW top2
+v3U
+CW 0.50
+v3U
+v3U
+
+no
+no
+no
+no
+no
+
+

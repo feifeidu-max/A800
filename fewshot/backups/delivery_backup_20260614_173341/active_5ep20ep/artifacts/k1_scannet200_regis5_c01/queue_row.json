@@ -1,0 +1,22 @@
+{
+  "acquisition_category": "B",
+  "acquisition_reason": "fixed gate passes but learned router is low-confidence or high-risk",
+  "boundary_violation_count": 0,
+  "candidate_id": "k1_scannet200_regis5_c01",
+  "command_template": "stage1=CUDA_VISIBLE_DEVICES=6 python scripts/auto_resume_train.py --dataset scannet200 --config semseg-pt-v3m1-0-gfsregistrain_k1_upr_ai095_nbmix_fgtight_expand125_bgcap2 --exp-name scannet200_regis5_k1_scannet200_regis5_c01_active_5ep20ep_pair --gpu 6 --num-gpus 1 --python /duqifei/duqifei/.conda/envs/pointcept/bin/python --bs-list 12 --regis regis5 --option regis_train_list=[regis5] --option backbone_weight=/duqifei/duqifei/fewshot/exp/scannet200/ptv3_bk/model/model_best.pth --option epoch=5 --option eval_epoch=5 --option batch_size=12 --option batch_size_val=1 --option batch_size_test=1 --option num_worker=0 --option seed=59120051 --poll-seconds 30 --max-attempts 1 --no-auto-speedup-on-idle --no-epoch-rebatch --rcpl-chunk-list 32768 ; stage2=CUDA_VISIBLE_DEVICES=6 python scripts/auto_resume_train.py --dataset scannet200 --config semseg-pt-v3m1-0-gfsregistrain_k1_upr_ai095_nbmix_fgtight_expand125_bgcap2 --exp-name scannet200_regis5_k1_scannet200_regis5_c01_active_5ep20ep_pair --gpu 6 --num-gpus 1 --python /duqifei/duqifei/.conda/envs/pointcept/bin/python --bs-list 12 --regis regis5 --option regis_train_list=[regis5] --option backbone_weight=/duqifei/duqifei/fewshot/exp/scannet200/ptv3_bk/model/model_best.pth --option epoch=20 --option eval_epoch=20 --option batch_size=12 --option batch_size_val=1 --option batch_size_test=1 --option num_worker=0 --option seed=59120051 --poll-seconds 30 --max-attempts 1 --no-auto-speedup-on-idle --no-epoch-rebatch --rcpl-chunk-list 32768",
+  "dataset": "scannet200",
+  "family": "expansion_cap",
+  "fixed_gate_decision": "ACTIVATE",
+  "fixed_gate_pass": true,
+  "learned_p_improve": 0.5,
+  "learned_score": 0.0125,
+  "learned_uncertainty": 0.95,
+  "notes": "learned features are route-time only; final HM/IoU is label-only; 20ep label must never enter queue scoring",
+  "pool_id": "k1_scannet200_regis5",
+  "priority_score": 0.4383703092277191,
+  "qcore": 1,
+  "recommended_batch_id": 2,
+  "recommended_gpu": 6,
+  "regis": 5.0,
+  "shot": 1
+}

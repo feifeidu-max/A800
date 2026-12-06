@@ -1,0 +1,12 @@
+item,value,unit,formula_or_source,status
+phase1_formal_cost,44.174444,GPU-hours,formal Phase-1 elapsed * 4 GPUs,measured
+phase2_regis1_worth0p1_cost,31.827778,GPU-hours,official default w_orth=0.1 regis1 measured,measured_bs8_fallback
+phase2_regis1_worth0_cost,31.460000,GPU-hours,w_orth=0 regis1 time probe measured,measured_bs8_fallback_probe
+phase2_regis1_mean_single_config_cost,31.643889,GPU-hours,(regis1 w_orth=0.1 + regis1 w_orth=0) / 2,estimated_from_two_measured_regis1_runs
+phase2_regis1_estimated_5_config_sweep_cost,158.219445,GPU-hours,5 * phase2_regis1_mean_single_config_cost,estimated_conventional_sweep_regis1
+phase2_official_default_full5_cost,157.188889,GPU-hours,sum measured w_orth=0.1 phase2 cost over regis1-regis5,measured_bs8_fallback
+phase2_official_default_mean_per_split_cost,31.437778,GPU-hours,phase2_official_default_full5_cost / 5,measured_bs8_fallback
+phase2_full5_estimated_5_config_sweep_cost,785.944445,GPU-hours,5 * phase2_official_default_full5_cost,estimated_conventional_sweep_full5
+end_to_end_official_default_full5_cost,201.363333,GPU-hours,phase1_formal_cost + phase2_official_default_full5_cost,measured_bs8_fallback
+end_to_end_estimated_5_config_full5_cost,830.118889,GPU-hours,phase1_formal_cost + phase2_full5_estimated_5_config_sweep_cost,estimated_conventional_sweep_full5
+relative_time_difference_w0p1_vs_w0_regis1,0.011622,ratio,abs(cost_w0p1 - cost_w0) / mean_cost,diagnostic

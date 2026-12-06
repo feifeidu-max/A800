@@ -1,0 +1,341 @@
+PAGE 1
+      Active Visual Learning for Robots with Dueling
+      Deep Q-Networks and Transformer Encoders
+
+
+                   Hongliang Zeng                      Ping Zhang                       Fang Li
+            South China University of Technology   South China University of Technology   South China University of Technology
+                   Guangzhou, China                    Guangzhou, China                    Guangzhou, China
+                 scutzenghongl@gmail.com                pzhang@scut.edu.cn                    cslifang@scut.edu.cn
+
+                 Qinpeng Yi                         Jiahua Wang                       Tingyu Ye10.1109/ICASSP49660.2025.10888293
+         South China University of Technology   South China University of Technology   South China University of Technology
+DOI:              Guangzhou, China                    Guangzhou, China                    Guangzhou, China
+|             csqpyi@mail.scut.edu.cn              Jh Wang scut@outlook.com            cstingyuye@mail.scut.edu.cn
+IEEE
+©2025
+            Abstract—Active vision learning aims to develop intelligent   spatial layout of their environments. Among these, DeepGCNs
+         systems capable of actively exploring and understanding their   [20] utilizes the geometric relationships between 3D point
+         surroundings to optimize detection performance. Although cur-                                                                      clouds for accurate and robust object detection. VoteNet [21]
+          rent research has begun to explore how reinforcement learning
+                                                                            learns to generate a set of 3D object proposals and then op-         can drive robots to actively perceive their environment, it often
+          overlooks the critical role of integrating historical contextual   timizes these proposals using a voting mechanism to estimate
+          information. To address this, we propose an innovative approach   the final object pose. Another significant advancement is 3D-
+           to active vision learning, designed to enhance target detection  DETR [22], which employs a transformer-based architecture to
+         performance in unknown environments. Specifically, this method                                                                                directly predict 3D object bounding boxes from RGB images979-8-3503-6874-1/25/$31.00      combines  reinforcement  learning  with deep  neural network
+|                                                             and associated point clouds. However, these algorithms heavily          techniques and cleverly designs a sliding window mechanism to
+          integrate observations over multiple steps into the state input.   rely on sufficient and meticulously curated datasets for train-
+      We employ PointNet++  for  feature  extraction and  utilize a   ing, which limits their adaptability to unknown environments.(ICASSP)       Transformer encoder module to process spatial contextual in-  When robots equipped with these detectors enter unfamiliar
+          formation, thereby constructing a comprehensive representation                                                                      environments, their performance can significantly deteriorate
+           of the robot’s environment. Additionally, our carefully designed
+                                                               due to the lack of prior knowledge.         reward mechanism encourages the robot to prioritize the explo-Processing          ration of diverse object categories. With these reward strategies,     Thus,  it  is crucial to develop effective motion strategies
+        we achieve significant improvements in detection accuracy and   that allow robots to collect new training samples in novelSignal       sampling efficiency. We validated our approach on the real-world   environments. These strategies should enable robots to actively
+and     3D dataset R3ED, and the results demonstrate that our method                                                                       explore and perceive the new environment, gather diverse
+         outperforms other baseline methods in terms of performance.
+                                                               and representative data, and adapt their detection models to            Index Terms—Active vision learning, Robotic Control, DeepSpeech         Reinforcement Learning.                                       achieve reliable performance in previously unseen scenarios.
+                                                                  Real 3D Embodied Dataset (R3ED) [23] introduces a real
+                                                  3D embodied dataset to address the performance degradation                                        I. INTRODUCTIONAcoustics,                                                                         issue associated with using synthetic data in real-world sce-
+on         Active vision learning [1]–[6] is an emerging field at the                                                                               narios. Another study [24] models active object detection as
+          intersection  of  robotics and computer  vision, focused on                                                                    a sequential action decision process and introduces a deep
+         developing intelligent systems that actively explore and per-                                                                      reinforcement learning framework. However, these methodsConference       ceive their environments. By leveraging reinforcement learning  do not sufficiently consider historical and spatial positional
+        (RL) [7]–[11] and deep neural networks [12]–[14], significant                                                                         information, which may lead to an incomplete understanding
+         progress has been made in enabling robots to make informed                                                                         of the environment.
+          decisions based on visual input. The ultimate goal is to allow                                                             To overcome this challenge, our approach introduces a stateInternational       robots to effectively adapt to new and dynamic environments,                                                                           representation rich in contextual information as the input state
+IEEE      improving detection capabilities while reducing reliance on   for the DQN [7]. Specifically, we store the robot’s historical
+          extensive data collection.
+2025         In recent years, 3D object detection [15]–[19] has been  movement trajectories in a buffer and use a sliding window-                                                          mechanism to select the most recent observations for state
+          crucial for enabling robots to perceive and understand the
+2025                                                                   encoding. To more effectively integrate observations across
+                                                                    time frames, we employ a standard transformer encoder for
+             This work was supported by the Guangdong Major Project of Basic and
+           Applied Basic Research (2023B0303000016). (Corresponding author: Ping   the encoding task. Additionally, we have newly designed theICASSP        Zhang.)                                                           action space and incorporated a dueling network architecture,
+
+
+
+
+
+        Authorized licensed use limited to: SOUTH CHINA UNIVERSITY OF TECHNOLOGY. Downloaded on March 11,2025 at 17:54:14 UTC from IEEE Xplore. Restrictions apply.
+
+PAGE 2
+    Fig. 1.  The proposed active visual learning framework. The point cloud data within the sliding window are sequentially subjected to pointnet++ feature
+    extraction followed by spatial location embedding operation. Then the features will be encoded by transformer encoder. Finally an action policy is generated
+   by a dueling dqn network.
+
+
+   allowing the robot to independently assess the current state                               III. METHOD
+   and potential action choices. We evaluated our method on the
+                                            We propose a reinforcement learning method based on
+  R3ED [23] collected in real-world scenarios and compared
+                                                            Dueling Deep Q-Networks [8]. As illustrated in Fig. 1, our
+    it with other benchmark methods. The experimental results
+                                                            approach involves processing individual point clouds within
+   demonstrate that our approach performs exceptionally well.
+                                                              a sliding window using PointNet++ [25] for feature extrac-
+  Our contributions can be summarized as follows:
+                                                                            tion. The resulting feature representations are then position-
+     1) We propose a novel reinforcement learning method in                                                      embedded to incorporate spatial information. Subsequently,
+         active vision learning, leveraging a transformer encoder                                                                    the  data stream  is encoded  using a  transformer encoder
+         to enhance object detection in unknown and dynamic en-                                                           module. Finally, the action policy is derived through the RL
+        vironments, empowering robots with active exploration                                                               network.
+        and perception capabilities.
+     2) The proposed reward design enables robots to prioritize   A. State Representation
+         object category exploration and perform real-time eval-
+                                                                     In active vision learning, the state representation is crucial         uation of detection performance at the current location,
+                                                                       for capturing relevant information about the robot’s environ-         achieving superior results on the R3ED dataset.
+                                                             ment. While previous approaches often relied solely on the
+                             II. BACKGROUND                         robot’s current position, our method takes a more selective
+   We use a six-tuple (S, A, R, p, γ, π) to describe the sequen-   approach by considering a subset of historical point cloud
+    tial action decision process for active visual learning of the   frames along with the current frame. To achieve  this, we
+   robot, and they mean the following:                              establish a cache pool  to  store a  collection of  historical
+                                                                   point cloud frames. The selected subset  is then processed     1) S is the set of states, where the robot can obtain state
+                                                                using PointNet++ [25] within a sliding window for feature        s ∈S at each time step.
+                                                                        extraction.     2) A is the set of actions, and at each time step, the robot
+         takes action a ∈A according to the current state s.                                                                    St = TE(Fextract(PCt−k:t) ⊕PE(x, y, θ)),      (1)
+     3) R is the reward, which is the sum of the rewards that
+         the robot can receive for performing action a according  where ⊕denotes vector concatenation, TE represents the
+         to state s.                                            Transformer Encoder, PCt−k:t denotes a sequence of point
+     4) p : S × A →S is the state transfer probability.           clouds within a sliding window of size k, Fextract  refers
+     5) γ ∈[0, 1] is the discount factor.                            to feature extraction using PointNet++ [25], PE represents
+     6) π : S →A is an action policy that guides the robot to   position embedding, and (x, y, θ) represents the current robot’s
+        choose an action based on the current state.               position information.
+    The robot is equipped with a pre-trained detector to enter    By integrating PointNet++ for feature extraction and lever-
+   a new environment, and in the initial state, the robot acquires   aging the Transformer encoder module with positional embed-
+   state s0. In each subsequent time step, the robot selects an   ding, our state representation captures both local geometric
+   action at = π(st−1) based on the policy and the state st−1   details and global spatial dependencies. This comprehensive
+   from the previous step. The objective of active vision learning   representation enables the robot to make informed decisions
+    is to find an optimal policy π∗, which recursively adjusts the   based on immediate visual input, historical context, and spatial
+   state of the robot to obtain a better data collection trajectory.   relationships within the environment.
+
+
+
+
+
+Authorized licensed use limited to: SOUTH CHINA UNIVERSITY OF TECHNOLOGY. Downloaded on March 11,2025 at 17:54:14 UTC from IEEE Xplore. Restrictions apply.
+
+PAGE 3
+   B. Action Representation                                                      TABLE I
+                                                                    THE DIVISION OF THE EXPERIMENTAL DATASET.
+     In our approach, we aim to enhance the robot’s motion
+   selection capabilities by dividing the action space into two                        pre-train scans                  train scans      test scans
+   components: position selection and camera angle adjustment.                                                                                              split1 Home 1 Home 2 Home 3 Home 4 Home 5 Home 6 Home 7
+  The position selection component focuses on choosing the     split2 Home 2 Home 3 Home 4 Home 5 Home 6 Home 7 Home 1
+   robot’s next position relative to its current location, allowing     split3 Home 3 Home 4 Home 5 Home 6 Home 7 Home 1 Home 2
+                                                                                              split4 Home 4 Home 5 Home 6 Home 7 Home 1 Home 2 Home 3
+  movement in eight directions: up, down, left, right, upper left,
+   lower left, upper right, and lower right, as well as remaining in
+   the current position. Meanwhile, the camera angle adjustment
+                                                            comprehensive understanding of the structure and content of
+  component enables the robot to modify its viewing angle in
+                                                                    the environment.
+   45-degree intervals, providing eight possible angle options.
+                                                       The third component, known as the performance difference
+   Additionally,  at time  t, the robot maintains a feasible set
+                                                                 reward, aims to assess the disparity between two detectors.
+  At ⊆A of candidate actions to avoid collisions.
+                                          We have  trained two VoteNet [21]  detectors:  detector  1,
+     Inspired by the dueling DQN [8] architecture, we incorpo-
+                                                         which has no knowledge of the reinforcement learning training
+   rate a similar design into our framework for action representa-
+                                                               environment, and detector 2, which incorporates data from that
+   tion, as illustrated in Fig. 1. This architecture consists of three
+                                                             environment during training. Our goal is to use policy learning
+  main components: state value Vs, action position advantage                                                                       to collect a small number of samples and enhance detector
+   Vp, and action angle advantage Va. Consequently, the output                                                                       1’s performance to match that of detector 2 in the training
+   Q-value in reinforcement learning can be expressed as:
+                                                               environment.
+    Q(s, a; θ) = Vs(s; θt, θs) + (Vp(s, ap; θt, θp) + (Va(s, aa; θt, θa)     At each time step  t, both detectors are applied to the
+                                                                    current point cloud frame, and the results are filtered based    −1 X  Vp(s, a′p; θt, θp)) −1             X  Va(s, a′a; θt, θa)),
+       Np                  Na                      on a predefined classification score threshold. The remaining
+              a′p∈Ap                        a′a∈Aa
+                                                                         (2)   detection results for each class are then used to construct a
+                                                                     cost matrix, where the elements represent the Intersection over
+   where the parameters of the common encoding  parts are                                                       Union (IoU) between corresponding bounding boxes from the
+   denoted as θt, while the parameters θs, θp, and θa correspond                                                        two detectors. We employ a binary matching algorithm based
+   to the three branches of the fully connected layers. Np and                                                       on the cost matrix to determine the matches. The sum of
+  Na are the number of selected positions and angle actions,                                                     IoU values from the matched pairs is computed to represent
+   respectively.                                                                    the performance difference between the detectors. The reward
+                                                                 value of the third component can be expressed as:   C. Reward Function
+                                                                              1
+    Our reward function comprises three components. The first                rpt = −λp × X IOU(V1, V2)            (5)
+                                                                                      nt  component focuses on the number of detectable objects in the                                        c
+   current point cloud frame, where a higher number of detected                                                         where λp is an adjustable weighting factor, nt is the number
+   objects results in a greater reward. It can be expressed as:                                                                  of objects in the point cloud frame at time step t, c represents
+                        rkt = λk × nt,                      (3)   the class of detected objects, and V1 and V2 are the two
+                                                           VoteNet [21] detectors, respectively. By considering the per-
+   where λk is an adjustable weighting factor, and nt denotes the   formance differences between detectors, we can gain insight
+  number of detectable objects in the point cloud collected at   into their effectiveness in a given environment. Higher IoU
+   time step t.                                                   values indicate that the detection results of both detectors are
+    The second component considers the entropy of the object   very similar, suggesting a lower need for further exploration in
+   classes observed in the historical collection of point cloud   that region. Conversely, lower IoU values indicate significant
+   frames. We calculate the entropy by examining the set of all   differences between the detection results of the two detectors,
+   object classes and their respective frequencies in the historical   highlighting the importance of  further exploration  in  that
+   frames. When a new point cloud frame is obtained at time   region.
+   step t, we update the set of object categories and calculate the    Combining the above three components of the reward, the
+   change in entropy compared to the previous state as a reward:   reward that can be obtained by the robot taking action at in
+                                                              a single time step t is:
+                    ret = λe × (Ht −Ht−1),                (4)
+                                                                                                 rt = rkt + ret + rpt                    (6)   where λe is an adjustable weighting factor, and Ht denotes the
+   entropy of the object classes in the collected dataset at time
+                                                                                     IV. EXPERIMENTS   step t. A higher entropy reward indicates the presence of a
+   greater variety of object classes in the environment, reflecting     In this experiment, we aim to assess the efficacy of our
+   higher environmental diversity. This encourages the robot to   proposed active vision learning approach in an unfamiliar en-
+   discover new objects during exploration, leading to a more   vironment. The robot is equipped with the pre-trained detector
+
+
+
+
+
+Authorized licensed use limited to: SOUTH CHINA UNIVERSITY OF TECHNOLOGY. Downloaded on March 11,2025 at 17:54:14 UTC from IEEE Xplore. Restrictions apply.
+
+PAGE 4
+                                                   TABLE II
+                     PERFORMANCE COMPARISON OF ACTIVE VISUAL LEARNING POLICIES ON THE R3ED [23] DATASET.
+
+
+                                              mAP@0.25                                mAP@0.5
+          Policy
+                                                    split1          split2          split3          split4          split1          split2          split3          split4
+
+           Pre-train                         19.08        18.91        20.43        19.57         8.65          8.21          9.03          7.96
+        Random                          42.78        41.62        43.12        43.74        18.14        17.89        18.21        19.33
+           Unidirectional                    49.07        48.19        49.64        48.69        23.07        22.85        23.51        24.17
+       Maximum distance                53.18        54.76        55.41        55.27        24.86        24.63        24.97        24.65
+          Semantic curiosity [1]             60.32        59.48        60.89        61.73        26.75        26.03        27.17        28.12
+       3D Divergency [23]               63.14        62.79        63.80        63.94        27.28        26.73        28.02        28.03
+          Proposed                         67.12        66.28        66.63        67.49        30.03        29.96        31.45        31.74
+         improvement                    +3.98       +3.49       +2.83       +3.55       +2.75       +3.23       +3.43       +3.71
+
+         w/o Contextual information        61.73        59.65        60.93        61.57        27.56        27.14        27.39        27.96
+         w/o Dueling Design               65.27        64.13        65.19        65.68        28.45        28.06        29.37        29.56
+
+
+
+   to develop a 100-step data acquisition strategy in the training  we evaluate several active visual learning policies. Notably, our
+   scene and then evaluate its performance in the test scene. The   proposed policy outperforms all other policies across all splits.
+   task was trained on a computer with a 14-core Intel i9-10940X    It achieves the highest mAP@0.25 scores of 67.12, 66.28,
+  CPU and a 24GB NVIDIA GeForce RTX 3090 GPU.         66.63 and 67.49 for splits 1, 2, 3 and 4, respectively. Similarly,
+                                                                                                   it achieves the highest mAP@0.5 scores of 30.03, 29.96, 31.45
+   A. Dataset                                                         and 31.74 for the respective splits.These results demonstrate
+    The experiments in this thesis use the Real 3D Embodied   the effectiveness of our proposed policy in improving object
+   Dataset (R3ED) [23]. This dataset contains over 5,800 point   detection performance in unseen environments. The proposed
+   clouds and 22,400 ground truth 3D bounding boxes. R3ED   policy  leverages a combination of  active  exploration and
+  was  collected from seven  realistic indoor scenes using a   perception strategies, enabling the robot to collect diverse and
+   dense sampling method that enables the simulation of robot   informative data to refine its detection model.
+   actions and the acquisition of realistic data. Each room features
+                                                         D. Ablation Study  more than 100 densely distributed sampling points, with each
+   point capturing data from 8 different angles. We evaluate the   We conducted two ablation studies. As shown in Table II, in
+   performance of various active vision learning policies on the   the first study, we removed the sliding window and transformer
+  R3ED dataset using three different splits: split1, split2, and   encoder, using only  the  current viewpoint observation  as
+   split3 (as described in Table I). We will train a VoteNet [21]   input and ignoring contextual information. The experimental
+   detector in a pre-training scenario, then apply our active vision   results revealed that, without the support of historical data,
+   learning policy in a training scenario, and validate it in a test   the robot tended to repeat its movements, leading to a signif-
+   scenario. The metrics used for evaluation include mAP@0.25   icant decrease in performance. In another study, we replaced
+   and mAP@0.5.                                             our proposed dueling network architecture with a traditional
+                                      DQN [7] algorithm. In this case, although the performance in
+   B. Baseline Polices                                                                    the test environment dropped by 2 mAP, it still outperformed
+    To show the effectiveness of the proposed approach, we   the baseline methods, further emphasizing the importance of
+  compared it with several benchmark strategies as follows:      considering contextual information in this task.
+     1) Random Policy: The robot takes 100 random steps in a                                                                                  V. CONCLUSION
+       new environment.
+                                                                This study presents a novel approach to active vision learn-     2) Unidirectional Policy: The robot moves in one direction
+                                                                        ing. By leveraging reinforcement learning and deep neural net-          until it encounters an obstacle and then changes direc-
+                                                              works, our method endows robots with the ability to actively          tion.
+                                                                 explore and perceive their environments, thereby enhancing     3) Maximum distance Policy: Robot moves maximum dis-
+                                             3D object detection performance in unknown environments.         tance with 100 steps movement in new environment.
+                                                     The integration of a transformer-based encoder and sliding     4) Semantic curiosity policy  [1]: Training robot motion
+                                                    window technique enables the robot to combine historical          strategies based on the reward formula in [1]
+                                                                information with  spatial  cues,  leading  to more informed     5) 3D Divergency Policy [23]: Training robot motion strate-
+                                                                decision-making. Future work could focus on further optimiz-         gies based on the reward formula in [23]
+                                                                 ing the active vision learning process, expanding datasets, and
+   C. Performance Comparison                                  exploring the integration of large language models to enhance
+                                                                    the robot’s ability to actively perceive and understand the    As shown in Table II, the results indicate that the pre-trained
+                                                                world.  model has limited performance in novel environments, high-
+   lighting the need for active visual learning approaches. Next,
+
+
+
+
+
+Authorized licensed use limited to: SOUTH CHINA UNIVERSITY OF TECHNOLOGY. Downloaded on March 11,2025 at 17:54:14 UTC from IEEE Xplore. Restrictions apply.
+
+PAGE 5
+                    REFERENCES                                 [20] G. Li, M. Muller, A. Thabet, and B. Ghanem, “Deepgcns: Can gcns
+                                                                          go as deep as cnns?” in Proceedings of the IEEE/CVF international
+     [1] D. S. Chaplot, H. Jiang, S. Gupta, and A. Gupta, “Semantic curiosity for         conference on computer vision, 2019, pp. 9267–9276.
+          active visual learning,” in Computer Vision–ECCV 2020: 16th European    [21] C. R. Qi, O. Litany, K. He, and L. J. Guibas, “Deep hough voting for
+         Conference, Glasgow, UK, August 23–28, 2020, Proceedings, Part VI 16.        3d object detection in point clouds,” in proceedings of the IEEE/CVF
+         Springer, 2020, pp. 309–326.                                                    International Conference on Computer Vision, 2019, pp. 9277–9286.
+     [2] G. Chaudhary, L. Behera, and T. Sandhan, “Active perception system for    [22]  I. Misra, R. Girdhar, and A. Joulin, “An end-to-end transformer model
+        enhanced visual signal recovery using deep reinforcement learning,” in          for 3d object detection,” in Proceedings of the IEEE/CVF International
+       ICASSP 2023-2023 IEEE International Conference on Acoustics, Speech        Conference on Computer Vision, 2021, pp. 2906–2917.
+        and Signal Processing (ICASSP).  IEEE, 2023, pp. 1–5.                  [23] Q. Zhao, L. Zhang, L. Wu, H. Qiao, and Z. Liu, “A real 3d embodied
+     [3]  S. K. Ramakrishnan, D. Jayaraman, and K. Grauman, “An exploration of          dataset for robotic active visual learning,” IEEE Robotics and Automa-
+        embodied visual exploration,” vol. 129.  Springer, 2021, pp. 1616–1649.          tion Letters, vol. 7, no. 3, pp. 6646–6652, 2022.
+     [4] H. Zeng, P. Zhang, C. Wu, J. Wang, T. Ye, and F. Li, “Mars: Multimodal    [24] X. Han, H. Liu, F. Sun, and X. Zhang, “Active object detection with
+          active robotic sensing for articulated characterization,” in Proceedings         multistep action prediction using deep q-network,” IEEE Transactions
+          of  the  Thirty-Third  International  Joint  Conference  on  Artificial        on Industrial Informatics, vol. 15, no. 6, pp. 3723–3731, 2019.
+          Intelligence, IJCAI-24, K. Larson, Ed.  International Joint Conferences    [25] C. R. Qi, L. Yi, H. Su, and L. J. Guibas, “Pointnet++: Deep hierarchical
+        on Artificial Intelligence Organization, 8 2024, pp. 1634–1642, main          feature learning on point sets in a metric space,” Advances in neural
+         Track. [Online]. Available: https://doi.org/10.24963/ijcai.2024/181              information processing systems, vol. 30, 2017.
+     [5] M. Mattamala, M. Ramezani, M. Camurri, and M. Fallon, “Learning
+        camera performance models for active multi-camera visual teach and
+          repeat,” in 2021 IEEE International Conference on Robotics and Au-
+         tomation (ICRA).  IEEE, 2021, pp. 14 346–14 352.
+     [6] E. Safronov, N. Piga, M. Colledanchise, and L. Natale, “Active percep-
+          tion for ambiguous objects classification,” in 2021 IEEE/RSJ Interna-
+          tional Conference on Intelligent Robots and Systems (IROS).   IEEE,
+        2021, pp. 4437–4444.
+     [7] V. Mnih, K. Kavukcuoglu, D. Silver, A. A. Rusu,  J. Veness, M. G.
+         Bellemare, A. Graves, M. Riedmiller, A. K. Fidjeland, G. Ostrovski
+           et  al., “Human-level control through deep reinforcement  learning,”
+         nature, vol. 518, no. 7540, pp. 529–533, 2015.
+     [8] Z. Wang, T. Schaul, M. Hessel, H. Hasselt, M. Lanctot, and N. Freitas,
+        “Dueling network architectures for deep reinforcement learning,” in
+         International conference on machine learning. PMLR, 2016, pp. 1995–
+        2003.
+     [9]  J. Schulman, F. Wolski, P. Dhariwal, A. Radford, and O. Klimov, “Prox-
+         imal policy optimization algorithms,” arXiv preprint arXiv:1707.06347,
+        2017.
+    [10] H. Zeng,  P. Zhang,  F. Li, C. Lin, and  J. Zhou, “Ahegc: Adaptive
+         hindsight experience replay with goal-amended curiosity module for
+         robot control,” IEEE Transactions on Neural Networks and Learning
+         Systems, 2023.
+    [11]  T. Ye,  P. Zhang, H. Wang, H. Zeng,  J. Wang, and T. Zeng, “Re-
+         inforcement learning-driven dual neighborhood structure artificial bee
+        colony algorithm for continuous optimization problem,” Applied Soft
+        Computing, p. 112601, 2024.
+    [12] A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez,
+         Ł. Kaiser, and I. Polosukhin, “Attention is all you need,” Advances in
+         neural information processing systems, vol. 30, 2017.
+    [13] C. R. Qi, H. Su, K. Mo, and L. J. Guibas, “Pointnet: Deep learning on
+         point sets for 3d classification and segmentation,” in Proceedings of the
+       IEEE conference on computer vision and pattern recognition, 2017, pp.
+        652–660.
+    [14] K. He, X. Zhang, S. Ren, and J. Sun, “Deep residual learning for image
+          recognition,” in Proceedings of the IEEE conference on computer vision
+        and pattern recognition, 2016, pp. 770–778.
+    [15] Z. Zhang, B. Sun, H. Yang, and Q. Huang, “H3dnet: 3d object de-
+          tection using hybrid geometric primitives,” in Computer Vision–ECCV
+        2020: 16th European Conference, Glasgow, UK, August 23–28, 2020,
+         Proceedings, Part XII 16.  Springer, 2020, pp. 311–329.
+    [16] Q. Xie, Y.-K. Lai, J. Wu, Z. Wang, Y. Zhang, K. Xu, and J. Wang,
+        “Mlcvnet: Multi-level context votenet for 3d object detection,” in Pro-
+         ceedings of the IEEE/CVF conference on computer vision and pattern
+          recognition, 2020, pp. 10 447–10 456.
+    [17] D. Rukhovich, A. Vorontsova, and A. Konushin, “Fcaf3d: fully con-
+         volutional anchor-free 3d object detection,” in Computer Vision–ECCV
+        2022: 17th European Conference, Tel Aviv, Israel, October 23–27, 2022,
+         Proceedings, Part X.  Springer, 2022, pp. 477–493.
+    [18] Z. Liu, Z. Zhang, Y. Cao, H. Hu, and X. Tong, “Group-free 3d
+         object detection via transformers,” in Proceedings of the IEEE/CVF
+         International Conference on Computer Vision, 2021, pp. 2949–2958.
+    [19]  S. Huang, Y. Xie,  S.-C. Zhu, and Y. Zhu, “Spatio-temporal  self-
+         supervised representation learning for 3d point clouds,” in Proceedings
+          of the IEEE/CVF International Conference on Computer Vision (ICCV),
+        October 2021, pp. 6535–6545.
+
+
+
+
+
+Authorized licensed use limited to: SOUTH CHINA UNIVERSITY OF TECHNOLOGY. Downloaded on March 11,2025 at 17:54:14 UTC from IEEE Xplore. Restrictions apply.

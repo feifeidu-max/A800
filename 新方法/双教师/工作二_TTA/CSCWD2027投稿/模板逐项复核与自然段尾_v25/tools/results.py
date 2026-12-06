@@ -1,0 +1,29 @@
+import json,re
+from pathlib import Path
+import pymupdf
+root=Path(__file__).resolve().parents[1]
+f=pymupdf.Font('tiro')
+def width(x):
+    x=re.sub(r'~?\\ref\{[^}]*\}', ' I', x)
+    x=re.sub(r'~?\\cite\{[^}]*\}', ' [19]', x)
+    return f.text_length(x.replace('~',' ').replace(r'\%','%'),fontsize=9.96264)
+patch=[]
+def choose(old,gap,options):
+    options.sort(key=lambda x:abs(width(x)-width(old)-gap+6))
+    best=options[0]
+    patch.append(dict(old=old,new=best))
+    print(round(gap-(width(best)-width(old)),1),best)
+choose('and remove duplicates.',31.49,['and remove duplicate points.','and discard any duplicate points.','and then remove duplicate points.'])
+choose(r'adaptation gains use our frozen reproduction~\cite{du2026}.',45.65,[r'we measure gains against our frozen HOP3D reproduction~\cite{du2026}.',r'the paired gains use our own frozen HOP3D implementation~\cite{du2026}.',r'we measure adaptation gains using our frozen reproduction~\cite{du2026}.'])
+choose('on identical checkpoints, supports, and query passes.',85.76,['using identical checkpoints, supports, and query passes for each registration.','on identical checkpoints, supports, and query passes within each registration.','on identical checkpoints, support points, and query passes for each registration.','on identical checkpoints, supports, and query passes for each registration.'])
+choose('gains use unrounded pairs.',65.61,['gains are computed from unrounded paired scores.','we compute paired gains before rounding the scores.','we take paired differences before rounding either score.','each gain is computed from unrounded score pairs.'])
+choose('On ScanNet200 five-shot, novel IoU rises from 33.39 to 34.31 and base IoU from 67.04 to 67.08.',125.99,['On ScanNet200 five-shot the change is concentrated in the novel classes: novel IoU rises from 33.39 to 34.31 and base IoU from 67.04 to 67.08.','The ScanNet200 five-shot gain comes mainly from novel classes: novel IoU rises from 33.39 to 34.31, while base IoU moves from 67.04 to 67.08.','On ScanNet200 five-shot the gain comes mainly from novel classes: their IoU rises from 33.39 to 34.31, while base IoU changes from 67.04 to 67.08.'])
+choose('each averaged over two inference seeds).',56.11,['each averaged over the same two inference seeds).','each averaged over the same pair of inference seeds).','each averaging the paired runs for both inference seeds).'])
+choose('Points formerly labeled as shelving now outline the sink basin.',58.93,['Points initially labeled as shelving now trace the outline of the sink basin.','Points the frozen model labels as shelving now trace the outline of the basin.','Points that HOP3D labeled as shelving now trace the outline of the sink basin.','Points previously labeled as shelving now trace the contours of the sink basin.'])
+choose(r'On ScanNet++ one-shot SGCA reduces source NLL by 42.4\%.',123.13,[r'On ScanNet++ one-shot SGCA lowers the frozen source NLL by 42.4\% on the held-out supports.',r'On ScanNet++ one-shot the NLL on held-out supports falls by 42.4\% relative to the frozen source.',r'On ScanNet++ one-shot SGCA reduces the NLL of the frozen classifier by 42.4\% on held-out points.',r'SGCA reduces the frozen classifier\'s NLL on held-out ScanNet++ one-shot supports by 42.4\%.'.replace("\\'","'")])
+choose(r'On independent query scenes, the corresponding ScanNet++ one-shot gain is 2.552 HM points (Table~\ref{tab:main}).',165.86,[r'On independent query scenes, a change in IoU requires a change in the predicted labels. The corresponding ScanNet++ one-shot gain is 2.552 HM points (Table~\ref{tab:main}).',r'Query IoU, by contrast, counts predicted labels rather than probabilities. The corresponding gain on independent ScanNet++ one-shot scenes is 2.552 HM points (Table~\ref{tab:main}).',r'On independent query scenes, IoU reflects label changes rather than confidence alone: the corresponding ScanNet++ one-shot gain is 2.552 HM points (Table~\ref{tab:main}).'])
+choose('Raw features reach this range with half the coefficients (14,592 versus 29,184).',71.05,['Raw features reach this range using half as many classifier coefficients (14,592 versus 29,184).','The raw features reach the same HM range with half the classifier coefficients (14,592 versus 29,184).','With raw features, SGCA reaches this HM range with half the coefficients (14,592 versus 29,184).'])
+choose('On 27 development scans at five shots and one registration, probability smoothing, feature smoothing, and grouped fusion change HM by',171.14,['A separate diagnostic on 27 development scans keeps the five-shot registration fixed and examines three changes to the predictions. Probability smoothing, feature smoothing, and grouped fusion change HM by','A separate test on 27 development scans holds the five-shot registration fixed. Across these scans, probability smoothing, feature smoothing, and grouped fusion change HM by','A separate diagnostic on 27 development scans uses a single five-shot registration. Across these scans, probability smoothing, feature smoothing, and grouped fusion change HM by'])
+choose('with the same encoder and annotation budget.',62.39,['without updating the encoder or collecting additional annotations.','without changing the trained encoder or adding annotations.','with the same frozen encoder and the same annotation budget.','without changing the encoder or increasing the annotation budget.'])
+choose('This work received partial support from',41.96,['The authors gratefully acknowledge partial support from','The authors acknowledge partial financial support from','This research received partial financial support from','This work received partial financial support from'])
+with (root/'tools/prose_results.json').open('x',encoding='utf-8') as out:json.dump(patch,out,ensure_ascii=False,indent=2)

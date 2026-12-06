@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "eval_weight_rule": "class_room",
+  "note": "Stage 1 attribution controls. Every variant shares the same support out-of-fold selection rule, the same class-room evaluation weights, and candidate grids declared here before any query result is read.",
+  "variants": [
+    {"name": "ridge_uniform", "type": "ridge", "weight": "uniform", "alphas": "A22",
+     "question": "plain ridge on frozen features"},
+    {"name": "ridge_class", "type": "ridge", "weight": "class", "alphas": "A22",
+     "question": "class-balanced only"},
+    {"name": "ridge_room13", "type": "ridge", "weight": "class_room", "alphas": "A13",
+     "question": "sealed historical rule; parity anchor"},
+    {"name": "ridge_room22", "type": "ridge", "weight": "class_room", "alphas": "A22",
+     "question": "sealed rule with extended mixing range"},
+    {"name": "proto_room", "type": "prototype", "weight": "class_room", "alphas": "A22",
+     "question": "room-balanced nearest prototype"}
+  ]
+}

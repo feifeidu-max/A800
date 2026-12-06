@@ -1,0 +1,135 @@
+{
+  "frozen_before_test": true,
+  "frozen_unix": 1793929278.4381342,
+  "selection": "maximum aggregate base IoU on authorized train-base dev scenes; lexicographic tie break",
+  "source_dev_run": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_joint_20261106/runs/dev/run.json",
+  "source_dev_sha256": "68222b4fbf0158940379c8b701a0d18db39f2de4be0b14f6dc918c274ae37881",
+  "bank_sha256": "c75f7a5e5e7a52e7748fcd57a1d3f7efa5ecaf7d8eb61dccd8a54861727bf4e8",
+  "manifest_sha256": "e0faca20dc510c06f2c2329405c373919051425c09b600dc275a92716654cfbb",
+  "checkpoint_sha256": "9e1818014dfae8aad6389f355b0970c18c0869f59ebf5092e7e2d79022658f65",
+  "config_sha256": "4d644aa87034d1fa0163ee25e82f821d9b127aab913ea1b06526ddd94b9933b2",
+  "dev_scenes": [
+    "scene0044_01",
+    "scene0563_00",
+    "scene0106_01",
+    "scene0596_02",
+    "scene0274_00",
+    "scene0087_01",
+    "scene0150_02",
+    "scene0248_00",
+    "scene0572_02",
+    "scene0115_00",
+    "scene0285_00",
+    "scene0641_00"
+  ],
+  "dev_seeds": [
+    20261106
+  ],
+  "chosen": {
+    "baseline": "c00_conservative",
+    "knn": "c00_conservative",
+    "graph": "c02_permissive",
+    "no_structure": "c01_moderate",
+    "fixed": "c02_permissive",
+    "joint": "c01_moderate",
+    "shuffled": "c01_moderate"
+  },
+  "scores_base_iou": {
+    "baseline": {
+      "c00_conservative": 62.43325210779217,
+      "c01_moderate": 62.43325210779217,
+      "c02_permissive": 62.43325210779217,
+      "c03_structure": 62.43325210779217
+    },
+    "knn": {
+      "c00_conservative": 62.559684981606935,
+      "c01_moderate": 62.41457102900301,
+      "c02_permissive": 60.793009889312366,
+      "c03_structure": 62.41457102900301
+    },
+    "graph": {
+      "c00_conservative": 55.990956730342326,
+      "c01_moderate": 56.78531552639122,
+      "c02_permissive": 57.6939503931421,
+      "c03_structure": 57.68753907989158
+    },
+    "no_structure": {
+      "c00_conservative": 62.740335980103765,
+      "c01_moderate": 62.912929567900086,
+      "c02_permissive": 62.65159025152077,
+      "c03_structure": 62.912929567900086
+    },
+    "fixed": {
+      "c00_conservative": 62.669592684640264,
+      "c01_moderate": 62.810279735772546,
+      "c02_permissive": 62.95942563944161,
+      "c03_structure": 62.69850635324875
+    },
+    "joint": {
+      "c00_conservative": 62.75445511693702,
+      "c01_moderate": 62.950043894654264,
+      "c02_permissive": 62.68677778745414,
+      "c03_structure": 62.873543493761964
+    }
+  },
+  "configs": [
+    {
+      "name": "c00_conservative",
+      "settings": {
+        "patch_radius": 0.5,
+        "lambda": 0.25,
+        "kappa": 0.35,
+        "gamma": 0.1,
+        "knn_alpha": 0.1,
+        "graph_strength": 0.1
+      },
+      "arms": [
+        "baseline",
+        "knn"
+      ]
+    },
+    {
+      "name": "c01_moderate",
+      "settings": {
+        "patch_radius": 0.5,
+        "lambda": 0.5,
+        "kappa": 0.6,
+        "gamma": 0.2,
+        "knn_alpha": 0.25,
+        "graph_strength": 0.25
+      },
+      "arms": [
+        "baseline",
+        "knn",
+        "graph",
+        "no_structure",
+        "fixed",
+        "joint",
+        "shuffled"
+      ]
+    },
+    {
+      "name": "c02_permissive",
+      "settings": {
+        "patch_radius": 0.5,
+        "lambda": 0.5,
+        "kappa": 1.0,
+        "gamma": 0.2,
+        "knn_alpha": 0.4,
+        "graph_strength": 0.5
+      },
+      "arms": [
+        "baseline",
+        "graph",
+        "fixed"
+      ]
+    }
+  ],
+  "limits": {
+    "hm_gain": 0.5,
+    "base_floor": -0.3,
+    "gain_over_strongest": 0.3,
+    "total_latency_ratio": 2.0
+  },
+  "warning": "Encoder was trained on source data; this is not an independent unseen-model test."
+}

@@ -1,0 +1,552 @@
+{
+  "scene": "scene0392_00",
+  "purpose": "point_identity_and_visibility_only",
+  "script_sha256": "6bfa2092287b7da9ceb8d14f69446ef44e29dba05417a6a6ba6a9f59671bd17b",
+  "status": "partial_pass_rgb_registration_blocked",
+  "checks": {
+    "exact_row_identity": true,
+    "depth_projection_reproduced_on_cpu": true,
+    "positive_measured_depth_support_exists": true,
+    "legacy_mask_grid_mapping_reproduced": true
+  },
+  "blockers": [
+    "The exact train cache-generation YAML is not bound; cut_bound=0/10 are disclosed diagnostics, not a recovered run configuration.",
+    "Physical RGB-depth registration/extrinsics are unproven. Reproducing the legacy resize rule does not certify a calibrated point-to-RGB-mask association."
+  ],
+  "data_boundary": {
+    "query_arrays_allowlist": [
+      "coord",
+      "point_id"
+    ],
+    "tensor_storage_loaded_from_mask_cache": false,
+    "gt_loaded": false,
+    "locked_or_val_loaded": false,
+    "predictions_generated": false,
+    "model_loaded": false
+  },
+  "source_sha256": {
+    "/chencen005/users/duqifei/open3dis_repo/open3dis/src/mapper.py": "2b9c6921feb84612b158225dd3baf21a81081839930f3b6c69202ebf5f5e3c13",
+    "/chencen005/users/duqifei/open3dis_repo/open3dis/dataset/scannet_loader.py": "d4d8f40694cde0785a3a7ee32a41f1b13018e39a6cd43e032ac2b8b141ce90e0",
+    "/chencen005/users/duqifei/open3dis_repo/util2d/grounded_sam.py": "58bc3ed951a3b52fae51d099506c0cbdea531d9f0b67b64ef682634775e0ced4",
+    "/duqifei/duqifei/fewshot/HOP3D/pointcept/datasets/preprocessing/scannet/preprocess_scannet.py": "26c8b28a3257f1a489b0670e2f63dc1b393dd05f1a957d868f2a803d0438d891"
+  },
+  "source_contract": {
+    "executed_nodes": [
+      "PointCloudToImageMapper.compute_mapping_torch (CPU tensors)",
+      "scaling_mapping"
+    ],
+    "source_imports_executed": false,
+    "pose_direction": "camera_to_world; mapper explicitly takes its inverse",
+    "pixel_axis": "mapping[:,0]=row(v), mapping[:,1]=column(u)",
+    "depth_scale": 1000.0,
+    "depth_K_from_loader": [
+      [
+        577.870605,
+        0.0,
+        319.5
+      ],
+      [
+        0.0,
+        577.870605,
+        239.5
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "constructor_global_K_overridden_by_frame_K": [
+      [
+        571.623718,
+        0.0,
+        319.5
+      ],
+      [
+        0.0,
+        571.623718,
+        239.5
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "rounding": "torch.round (ties-to-even); integer depth pixels, then resize and integer truncation",
+    "occlusion": "torch path: abs(depth_m - camera_z_m) <= 0.1 m (absolute), no z-buffer",
+    "numpy_path_not_used": "relative 0.1*depth plus rounded-z scatter_min; differs from torch path",
+    "cache_generation_config_bound": false,
+    "boundary_policy": "diagnostics at mapper default cut=0 and previously inspected repository example cut=10; neither inferred from GT or selected by score"
+  },
+  "calibration": {
+    "metadata_path": "/chencen005/users/duqifei/scannet_raw/scannet-dataset/scene0392_00/scene0392_00.txt",
+    "metadata_sha256": "2cc203a9c534ad37ce3b22d10661e6fe9f56ae5166e63f216f4427da84966fa3",
+    "axis_alignment": [
+      [
+        -0.96363,
+        0.267238,
+        0.0,
+        2.91743
+      ],
+      [
+        -0.267238,
+        -0.96363,
+        0.0,
+        4.91131
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        -0.100604
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "K_depth_metadata": [
+      [
+        577.870605,
+        0.0,
+        319.5
+      ],
+      [
+        0.0,
+        577.870605,
+        239.5
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "K_color_metadata": [
+      [
+        1170.187988,
+        0.0,
+        647.75
+      ],
+      [
+        0.0,
+        1170.187988,
+        483.75
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "intrinsic_txt": [
+      [
+        1170.187988,
+        0.0,
+        647.75,
+        0.0
+      ],
+      [
+        0.0,
+        1170.187988,
+        483.75,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "intrinsic_txt_matches_color_K": true,
+    "loader_depth_K_matches_metadata": true,
+    "color_to_depth_extrinsics_in_text_metadata": [],
+    "known_raw_sens_path": "/chencen005/users/duqifei/scannet_raw/scannet-dataset/scene0392_00/scene0392_00.sens",
+    "known_raw_sens_exists": false
+  },
+  "query_member_sha256": {
+    "coord": "0e54b7034aed09267f01b971835d537c82f51ed185ea0f18d498ec8f7f88ad5b",
+    "point_id": "80494e2ab3236ec2ccbbf5876686cd9c925f3db05ce77bddcd5e47405ef7d56b"
+  },
+  "point_identity": {
+    "ply": {
+      "path": "/chencen005/users/duqifei/open3dis_data/Scannet200_3D/original_ply_files/scene0392_00.ply",
+      "resolved_path": "/chencen005/users/duqifei/scannet_raw/scannet-dataset/scene0392_00/scene0392_00_vh_clean_2.ply",
+      "vertex_count": 237895,
+      "header": [
+        "ply",
+        "format binary_little_endian 1.0",
+        "comment MLIB generated",
+        "element vertex 237895",
+        "property float x",
+        "property float y",
+        "property float z",
+        "property uchar red",
+        "property uchar green",
+        "property uchar blue",
+        "property uchar alpha",
+        "element face 458065",
+        "property list uchar int vertex_indices",
+        "end_header"
+      ],
+      "vertex_records_sha256": "832d1b7486dbad50664b22c6bd30a2962d185c51d6d5ba97780e56ba5061440e",
+      "xyz": {
+        "shape": [
+          237895,
+          3
+        ],
+        "dtype": "<f4",
+        "sha256_array_bytes": "7951d128172b9780cb60d08c7a04127628127921959e257c3c7ce3b07c8af1d7"
+      }
+    },
+    "hop3d_coord_path": "/duqifei/duqifei/fewshot/HOP3D/data/ScanNet200/train/scene0392_00/coord.npy",
+    "hop3d_coord": {
+      "shape": [
+        237895,
+        3
+      ],
+      "dtype": "<f4",
+      "sha256_array_bytes": "7951d128172b9780cb60d08c7a04127628127921959e257c3c7ce3b07c8af1d7"
+    },
+    "query_path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_selective_20261106/runs/dev/scenes/scene0392_00/query.npz",
+    "query_archive_schema": [
+      "point_id.npy",
+      "coord.npy",
+      "feat.npy",
+      "prob.npy"
+    ],
+    "query_arrays_actually_loaded": [
+      "coord",
+      "point_id"
+    ],
+    "query_coord": {
+      "shape": [
+        237895,
+        3
+      ],
+      "dtype": "<f4",
+      "sha256_array_bytes": "7951d128172b9780cb60d08c7a04127628127921959e257c3c7ce3b07c8af1d7"
+    },
+    "query_point_id": {
+      "shape": [
+        237895
+      ],
+      "dtype": "<i8",
+      "sha256_array_bytes": "addf40839fdc42952c11f2ba600cf9d27509d48558261e0f029d297588dc2d7f"
+    },
+    "point_id_is_arange": true,
+    "ply_vs_hop3d_all_rows": {
+      "shape_match": true,
+      "rows": 237895,
+      "exact_equal": true,
+      "nonidentical_rows": 0,
+      "max_abs_per_axis_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "euclidean_error_m": {
+        "count": 237895,
+        "min": 0.0,
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      }
+    },
+    "hop3d_vs_query_all_rows": {
+      "shape_match": true,
+      "rows": 237895,
+      "exact_equal": true,
+      "nonidentical_rows": 0,
+      "max_abs_per_axis_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "euclidean_error_m": {
+        "count": 237895,
+        "min": 0.0,
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      }
+    },
+    "ply_vs_query_all_rows": {
+      "shape_match": true,
+      "rows": 237895,
+      "exact_equal": true,
+      "nonidentical_rows": 0,
+      "max_abs_per_axis_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "euclidean_error_m": {
+        "count": 237895,
+        "min": 0.0,
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      }
+    },
+    "axis_alignment_required": false,
+    "preprocess_axis_alignment_block_is_commented_out": true
+  },
+  "mask_cache": {
+    "path": "/chencen005/users/duqifei/open3dis_exp/train_isb_v1/mask2d/scene0392_00.pth",
+    "sha256": "4d9e80c22da7039bf208f05425411f21c0cda29bdb2263f1999028ac2d7f7a6e",
+    "frames": 150,
+    "masks": 1351,
+    "frame_selection": "lexicographically first cached frame with nonempty masks, finite invertible pose, valid nonempty depth, RGB size matching masks; no GT or visibility ranking",
+    "frame_selection_attempts": [
+      {
+        "frame_id": "00000",
+        "selected": true
+      }
+    ]
+  },
+  "selected_frame": {
+    "frame_id": "00000",
+    "paths": {
+      "pose": "/chencen005/users/duqifei/open3dis_data/Scannet200_2D_2interval/train/scene0392_00/pose/00000.txt",
+      "depth": "/chencen005/users/duqifei/open3dis_data/Scannet200_2D_2interval/train/scene0392_00/depth/00000.png",
+      "color": "/chencen005/users/duqifei/open3dis_data/Scannet200_2D_2interval/train/scene0392_00/color/00000.jpg"
+    },
+    "input_sha256": {
+      "pose": "74b7356dc9ac612d9e19c7b12f33193a0d6b601afd11c44b3e981fa42df0a56a",
+      "depth": "0358ee2f0da5382ab030c6ec5e7ddf2b8a85750fb89d7fef6a835c8b1623c50e",
+      "color": "2350d28890ed9fe216b022ed74c75aa1f5bd206b025cf77e29d63acd68a7d673"
+    },
+    "depth_shape_hw": [
+      480,
+      640
+    ],
+    "depth_storage_dtype": "uint16",
+    "depth_png_bit_depth": 16,
+    "mask_shape_hw": [
+      968,
+      1296
+    ],
+    "positive_depth_fraction": 0.9284440104166667,
+    "pose_camera_to_world": [
+      [
+        0.859827,
+        0.196603,
+        -0.471217,
+        4.525681
+      ],
+      [
+        0.509177,
+        -0.398687,
+        0.76275,
+        4.162366
+      ],
+      [
+        -0.037909,
+        -0.895766,
+        -0.442907,
+        1.336695
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "rotation_det": 1.0000006020553076,
+    "rotation_orthogonality_max_abs": 7.903340000225967e-07
+  },
+  "projection": {
+    "sample_rule": "20000 uniformly spaced raw row IDs, no label/mask/visibility-based sampling",
+    "sample_point_ids_sha256": "d227879350c29b1e2caa035939bca2a275ddf239faa72eedc6046770b4bb99b5",
+    "by_cut_bound": {
+      "0": {
+        "cut_bound_pixels": 0,
+        "absolute_depth_tolerance_m": 0.1,
+        "sample_count": 20000,
+        "inside_count": 2768,
+        "inside_fraction_of_sample": 0.1384,
+        "front_count": 11989,
+        "visible_count": 896,
+        "visible_fraction_of_sample": 0.0448,
+        "visible_fraction_of_inside": 0.3236994219653179,
+        "positive_depth_inside_count": 2398,
+        "source_visible_but_nonpositive_z_or_depth_count": 0,
+        "source_vs_explicit_contract_exact": true,
+        "depth_residual_inside_m": {
+          "count": 2768,
+          "min": 0.00012831592559825467,
+          "mean": 1.9807633508126858,
+          "p50": 1.124072410583496,
+          "p95": 5.538573165035248,
+          "max": 5.870651844024659
+        },
+        "depth_residual_visible_m": {
+          "count": 896,
+          "min": 0.00012831592559825467,
+          "mean": 0.028242533622043466,
+          "p50": 0.02087154674530034,
+          "p95": 0.07940167212486254,
+          "max": 0.09837271118164059
+        },
+        "legacy_scale_exact_vs_numpy_truncation": true,
+        "visible_scaled_out_of_mask_bounds": 0,
+        "measured_depth_backproject_vs_ply_xyz_m": {
+          "count": 896,
+          "min": 0.0005085311734101088,
+          "mean": 0.030418814413878868,
+          "p50": 0.022648393653332845,
+          "p95": 0.0860237024345403,
+          "max": 0.11119987688719667
+        },
+        "numeric_backprojection_roundtrip_pixel_error": {
+          "count": 896,
+          "min": 0.0,
+          "mean": 1.5010789257308622e-13,
+          "p50": 1.2710574864626038e-13,
+          "p95": 3.431232812330146e-13,
+          "max": 8.038873388460929e-13
+        },
+        "legacy_vs_colocated_color_K_pixel_distance_CONDITIONAL_ONLY": {
+          "count": 896,
+          "min": 0.03773178599145775,
+          "mean": 1.7895125221570045,
+          "p50": 1.75893510075124,
+          "p95": 3.2607712588239512,
+          "max": 4.562991907762257
+        }
+      },
+      "10": {
+        "cut_bound_pixels": 10,
+        "absolute_depth_tolerance_m": 0.1,
+        "sample_count": 20000,
+        "inside_count": 2624,
+        "inside_fraction_of_sample": 0.1312,
+        "front_count": 11989,
+        "visible_count": 848,
+        "visible_fraction_of_sample": 0.0424,
+        "visible_fraction_of_inside": 0.3231707317073171,
+        "positive_depth_inside_count": 2304,
+        "source_visible_but_nonpositive_z_or_depth_count": 0,
+        "source_vs_explicit_contract_exact": true,
+        "depth_residual_inside_m": {
+          "count": 2624,
+          "min": 0.00012831592559825467,
+          "mean": 1.9888016961536759,
+          "p50": 1.111646288871765,
+          "p95": 5.5503512517929074,
+          "max": 5.870651844024659
+        },
+        "depth_residual_visible_m": {
+          "count": 848,
+          "min": 0.00012831592559825467,
+          "mean": 0.027839026012510613,
+          "p50": 0.019782511711120554,
+          "p95": 0.07972991576194753,
+          "max": 0.09837271118164059
+        },
+        "legacy_scale_exact_vs_numpy_truncation": true,
+        "visible_scaled_out_of_mask_bounds": 0,
+        "measured_depth_backproject_vs_ply_xyz_m": {
+          "count": 848,
+          "min": 0.0005085311734101088,
+          "mean": 0.029827446247638865,
+          "p50": 0.02172033571738532,
+          "p95": 0.08612879152537883,
+          "max": 0.11119987688719667
+        },
+        "numeric_backprojection_roundtrip_pixel_error": {
+          "count": 848,
+          "min": 0.0,
+          "mean": 1.502047514282676e-13,
+          "p50": 1.2710574864626038e-13,
+          "p95": 3.445322076903774e-13,
+          "max": 8.038873388460929e-13
+        },
+        "legacy_vs_colocated_color_K_pixel_distance_CONDITIONAL_ONLY": {
+          "count": 848,
+          "min": 0.03773178599145775,
+          "mean": 1.7954533926016434,
+          "p50": 1.7620884578079332,
+          "p95": 3.2621504060418367,
+          "max": 4.562991907762257
+        }
+      }
+    }
+  },
+  "rgb_mapping": {
+    "historical_code_rule": "depth mapping row *= 968/480; col *= 1296/640; assignment truncates to integer",
+    "row_scale": 2.0166666666666666,
+    "column_scale": 2.025,
+    "shared_camera_intrinsic_ratio_xy_CONDITIONAL_ONLY": [
+      2.025000022280074,
+      2.025000022280074
+    ],
+    "shared_camera_offset_uv_CONDITIONAL_ONLY": [
+      0.762492881516323,
+      -1.2375053360777315
+    ],
+    "physical_rgb_depth_registration_proven": false,
+    "explanation": "The loader implements image-size scaling, not a calibrated depth-to-color rigid transform. Intrinsic.txt is color K. Scene text has both K matrices but no color/depth extrinsics; known .sens is absent. Colocated-color calculation is an explicitly conditional diagnostic and is NOT used as replacement mapping."
+  },
+  "decision": {
+    "raw_row_join_ready": true,
+    "depth_view_visibility_ready_under_explicit_contract": true,
+    "legacy_cached_grid_replay_ready_under_explicit_contract": true,
+    "calibrated_rgb_mask_association_ready": false,
+    "new_prediction_or_method_experiment_authorized_by_this_result": false
+  },
+  "data_files_and_sources_read": [
+    "/chencen005/users/duqifei/open3dis_data/Scannet200_2D_2interval/train/scene0392_00/color/00000.jpg",
+    "/chencen005/users/duqifei/open3dis_data/Scannet200_2D_2interval/train/scene0392_00/depth/00000.png",
+    "/chencen005/users/duqifei/open3dis_data/Scannet200_2D_2interval/train/scene0392_00/intrinsic.txt",
+    "/chencen005/users/duqifei/open3dis_data/Scannet200_2D_2interval/train/scene0392_00/pose/00000.txt",
+    "/chencen005/users/duqifei/open3dis_data/Scannet200_3D/original_ply_files/scene0392_00.ply",
+    "/chencen005/users/duqifei/open3dis_exp/train_isb_v1/mask2d/scene0392_00.pth",
+    "/chencen005/users/duqifei/open3dis_repo/open3dis/dataset/scannet_loader.py",
+    "/chencen005/users/duqifei/open3dis_repo/open3dis/src/mapper.py",
+    "/chencen005/users/duqifei/open3dis_repo/util2d/grounded_sam.py",
+    "/chencen005/users/duqifei/scannet_raw/scannet-dataset/scene0392_00/scene0392_00.txt",
+    "/duqifei/duqifei/fewshot/HOP3D/data/ScanNet200/train/scene0392_00/coord.npy",
+    "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_selective_20261106/runs/dev/scenes/scene0392_00/query.npz",
+    "/duqifei/duqifei/fewshot/HOP3D/pointcept/datasets/preprocessing/scannet/preprocess_scannet.py"
+  ],
+  "runtime": {
+    "elapsed_seconds": 1.677978292107582,
+    "internal_wall_limit_seconds": 175,
+    "external_wall_limit_seconds": 180,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "torch_threads": 4,
+    "torch_interop_threads": 1,
+    "thread_env": {
+      "OMP_NUM_THREADS": "4",
+      "MKL_NUM_THREADS": "4",
+      "OPENBLAS_NUM_THREADS": "4",
+      "NUMEXPR_NUM_THREADS": "4",
+      "CUDA_VISIBLE_DEVICES": ""
+    },
+    "torch_version": "2.1.0+cu118",
+    "numpy_version": "1.24.3",
+    "max_rss_kib": 395768,
+    "exit_code": 0
+  }
+}

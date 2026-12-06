@@ -1,0 +1,56 @@
+{
+  "schema": "cross_domain_method_figure_design_v1",
+  "scientific_message": "在不访问源样本和目标基类标签的条件下，冻结源模型，以相同授权新类支持预算分别比较原型适配、完整特征线性头和概率质量保护，所有查询预测完成后独立评价。",
+  "audience": "毕业论文读者",
+  "reading_order": "从左至右：合法输入与冻结源路径、三个分别训练的对照方案、固定模型预测与独立评分。",
+  "canvas": {"width": 1320, "height": 880, "background": "#ffffff", "export_dpi": 160},
+  "tokens": {"margin": 24, "panel_gap": 20, "node_radius": 12, "line_width": 1.4, "title_px": 30, "section_px": 23, "body_px": 19, "note_px": 16},
+  "palette": {"ink": "#17324d", "muted": "#506477", "frozen": "#e7f0f8", "train": "#e8f4ef", "protect": "#fff3da", "evaluation": "#f0edf7", "stroke": "#7a90a5", "arrow": "#516a82"},
+  "labels": [
+    {"id": "title", "box": [24, 18, 1272, 42], "text": "无源跨域少样本点云分割：适应方案与评价边界", "size": 30, "weight": "bold", "color": "#17324d"},
+    {"id": "subtitle", "box": [24, 64, 1272, 30], "text": "冻结源知识 · 官方注册正点监督 · 固定验证集确认", "size": 18, "color": "#506477"},
+    {"id": "caption", "box": [30, 803, 1260, 55], "text": "三个方案分别训练，不做分支融合；LF01为预指定保护对照，本图不表示性能排序。\nx为输入点，f(x)为冻结特征，u(x)为固定源得分；引用编号与章节正文一致。", "size": 17, "color": "#506477"}
+  ],
+  "panels": [
+    {"id": "inputs", "box": [24, 112, 350, 674], "title": "① 合法输入与冻结路径", "fill": "#f5f8fb"},
+    {"id": "adapt", "box": [394, 112, 512, 674], "title": "② 三种对照配置（分别训练）", "fill": "#f6f9f7"},
+    {"id": "eval", "box": [926, 112, 370, 674], "title": "③ 固定预测与独立评分", "fill": "#f8f7fb"}
+  ],
+  "nodes": [
+    {"id": "source", "box": [48, 176, 302, 72], "fill": "#e7f0f8", "lines": ["源第一阶段12类模型", "ScanNet200 [2] · 不访问源样本"]},
+    {"id": "frozen", "box": [48, 288, 302, 102], "fill": "#e7f0f8", "lines": ["冻结 PTv3 骨干 [5] 与源头", "256维特征 f(x)", "12类固定源得分 u(x)"]},
+    {"id": "support", "box": [48, 460, 302, 104], "fill": "#e8f4ef", "lines": ["ScanNet++ [2] 新类支持", "每类 K 个官方注册块，K=1/5", "仅当前注册类正点有标签"]},
+    {"id": "boundary", "box": [48, 610, 302, 138], "fill": "#ffffff", "lines": ["监督边界", "其余点保持未标注", "不读取目标基类标签", "高置信代理不等于真实精度"], "note": true},
+    {"id": "b2", "box": [450, 176, 420, 118], "fill": "#e7f0f8", "lines": ["HOP3D [3] 派生适配基线 B2", "源投影残差 → 新类原型与共享分类器", "授权正点 CE + 原型正交约束"]},
+    {"id": "lf0", "box": [450, 338, 420, 104], "fill": "#e8f4ef", "lines": ["完整特征线性头 LF0", "完整 f(x) → 18类线性得分", "授权正点 CE"]},
+    {"id": "lf01", "box": [450, 486, 420, 118], "fill": "#fff3da", "lines": ["概率质量保护对照 LF01", "与LF0同结构、同种子初始化", "正点 CE + 0.1 × 源概率质量保护"]},
+    {"id": "head_contract", "box": [450, 650, 420, 94], "fill": "#ffffff", "lines": ["各方案均拼接相同 u(x)，得到30类概率", "仅更新新类头，源参数与缓冲区均冻结", "保护仅作用于选中的未标注源教师代理"], "note": true},
+    {"id": "query", "box": [950, 176, 322, 72], "fill": "#f0edf7", "lines": ["查询场景几何", "此时不读取查询真值"]},
+    {"id": "fixed", "box": [950, 306, 322, 108], "fill": "#e8f4ef", "lines": ["适应后的固定模型", "每次使用一个已固定方案", "源12类 + 新18类共同预测"]},
+    {"id": "predictions", "box": [950, 462, 322, 76], "fill": "#f0edf7", "lines": ["保存全部原点预测", "50原场景 × 68个固定模型"]},
+    {"id": "score", "box": [950, 586, 322, 82], "fill": "#f0edf7", "lines": ["评价：7共同基类 + 18新类", "源私有5类输出保留，预测到它们计错"]},
+    {"id": "gt", "box": [950, 716, 322, 48], "fill": "#ffffff", "lines": ["查询真值：仅完整预检后用于评分"], "note": true}
+  ],
+  "connectors": [
+    {"id": "source_frozen", "source": "source", "target": "frozen", "points": [[199, 248], [199, 288]], "arrow": true},
+    {"id": "support_geometry", "source": "support", "target": "frozen", "points": [[199, 460], [199, 390]], "arrow": true, "label": {"box": [210, 412, 130, 24], "text": "几何输入"}},
+    {"id": "feature_bus", "source": "frozen", "target": null, "points": [[350, 339], [418, 339]], "arrow": false},
+    {"id": "feature_trunk", "source": null, "target": null, "points": [[418, 235], [418, 545]], "arrow": false},
+    {"id": "features_b2", "source": null, "target": "b2", "points": [[418, 235], [450, 235]], "arrow": true},
+    {"id": "features_lf0", "source": null, "target": "lf0", "points": [[418, 390], [450, 390]], "arrow": true},
+    {"id": "features_lf01", "source": null, "target": "lf01", "points": [[418, 545], [450, 545]], "arrow": true},
+    {"id": "b2_out", "source": "b2", "target": null, "points": [[870, 235], [916, 235]], "arrow": false},
+    {"id": "lf0_out", "source": "lf0", "target": null, "points": [[870, 390], [916, 390]], "arrow": false},
+    {"id": "lf01_out", "source": "lf01", "target": null, "points": [[870, 545], [916, 545]], "arrow": false},
+    {"id": "config_trunk", "source": null, "target": null, "points": [[916, 235], [916, 545]], "arrow": false},
+    {"id": "config_fixed", "source": null, "target": "fixed", "points": [[916, 360], [950, 360]], "arrow": true},
+    {"id": "query_fixed", "source": "query", "target": "fixed", "points": [[1111, 248], [1111, 306]], "arrow": true},
+    {"id": "fixed_predictions", "source": "fixed", "target": "predictions", "points": [[1111, 414], [1111, 462]], "arrow": true},
+    {"id": "predictions_score", "source": "predictions", "target": "score", "points": [[1111, 538], [1111, 586]], "arrow": true},
+    {"id": "gt_score", "source": "gt", "target": "score", "points": [[1111, 716], [1111, 668]], "arrow": true, "dashed": true}
+  ],
+  "editability": {"drawio": "所有文字、面板、节点和连线均为独立可编辑对象；有源/目标节点的连线绑定节点，汇流线为可编辑几何折线。", "svg": "保留文字与矢量路径；字体引用本机SimHei。", "raster_objects": 0},
+  "z_order": ["panels", "connectors", "nodes", "text"],
+  "acceptance": ["所有标签与方案定义一致，不暗示性能结论", "无文字裁切与无意重叠", "源/目标标签边界明确", "每次一个方案，无分支融合", "导出图经独立视觉评审后交付"],
+  "backend": "本地draw.io XML和matplotlib矢量导出；实时Scientific Illustrator MCP在本会话不可用，未声称软件实时编辑"
+}

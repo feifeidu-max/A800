@@ -1,0 +1,102 @@
+{
+  "tag": "route54_blind_lowtail_diag_p1_20260603_run1",
+  "method": "LiBRA-3D Route54 blind low-tail diagnostic screening",
+  "rule": {
+    "delta_novel_mass": "0 > value >= -0.10",
+    "delta_entropy": "0 > value >= -0.20",
+    "delta_abs_margin": "value > 0",
+    "base_to_novel_ratio": "value < 0.08",
+    "high_conf_base_flip_ratio": "value < 0.05"
+  },
+  "score": "-delta_novel_mass - delta_entropy + delta_abs_margin - base_to_novel_ratio - high_conf_base_flip_ratio - 0.25*disagreement_ratio",
+  "forbidden_inputs": [
+    "HM",
+    "IoU",
+    "query labels",
+    "test labels",
+    "dataset id",
+    "split id"
+  ],
+  "gpu_ids": [
+    6,
+    7
+  ],
+  "batch_size": 12,
+  "max_val_batches": 12,
+  "decision_locked_before_training": true,
+  "scheduler": "one diagnostic process per GPU at a time",
+  "tasks": [
+    {
+      "candidate_id": "s200_r4_nbmix_ep15",
+      "blind_pool_id": "blind_pool_01",
+      "blind_candidate_id": "blind_candidate_01A",
+      "dataset": "scannet200",
+      "split": "regis4",
+      "family": "novel_expansion_background_cap",
+      "candidate": "upr_ai095_nbmix_fgtight_expand125_bgcap2",
+      "reference_name": "upr_ai095_nbmix_fgtight",
+      "reference_config": "exp/scannet200/scannet200_k1_upr_ai095_nbmix_fgtight_regis4_route21_p4_ai095_fgtight_full5_gpu67_20260530_run1_bs12/config.py",
+      "reference_weight": "exp/scannet200/scannet200_k1_upr_ai095_nbmix_fgtight_regis4_route21_p4_ai095_fgtight_full5_gpu67_20260530_run1_bs12/model/regis4_model_last.pth",
+      "candidate_config": "exp/scannet200/scannet200_k1_upr_ai095_nbmix_fgtight_expand125_bgcap2_regis4_route44_k1_lowtail_nbmix_probe_p1_20260603_run1_ep15_bs12_attempt01_bs12_chunk32768/config.py",
+      "candidate_weight": "exp/scannet200/scannet200_k1_upr_ai095_nbmix_fgtight_expand125_bgcap2_regis4_route44_k1_lowtail_nbmix_probe_p1_20260603_run1_ep15_bs12_attempt01_bs12_chunk32768/model/regis4_model_last.pth",
+      "train_config_name": "semseg-pt-v3m1-0-gfsregistrain_k1_upr_ai095_nbmix_fgtight_expand125_bgcap2",
+      "init_checkpoint": "/duqifei/duqifei/fewshot/gfs-vl-rcpl-incremental-exp/exp/scannet200/scannet200_k1_upr_ai095_nbmix_fgtight_expand125_bgcap2_regis4_route44_k1_lowtail_nbmix_probe_p1_20260603_run1_ep15_bs12_attempt01_bs12_chunk32768/model/regis4_model_last.pth",
+      "seed": 59546064,
+      "gpu": 6
+    },
+    {
+      "candidate_id": "s200_r4_sbal_ep15",
+      "blind_pool_id": "blind_pool_01",
+      "blind_candidate_id": "blind_candidate_01B",
+      "dataset": "scannet200",
+      "split": "regis4",
+      "family": "support_balanced_expansion_background_cap",
+      "candidate": "upr_ai095_sbal_fgtight_expand125_bgcap2",
+      "reference_name": "upr_ai095_nbmix_fgtight",
+      "reference_config": "exp/scannet200/scannet200_k1_upr_ai095_nbmix_fgtight_regis4_route21_p4_ai095_fgtight_full5_gpu67_20260530_run1_bs12/config.py",
+      "reference_weight": "exp/scannet200/scannet200_k1_upr_ai095_nbmix_fgtight_regis4_route21_p4_ai095_fgtight_full5_gpu67_20260530_run1_bs12/model/regis4_model_last.pth",
+      "candidate_config": "exp/scannet200/scannet200_k1_upr_ai095_sbal_fgtight_expand125_bgcap2_regis4_route48_k1_support_balanced_probe_p1_20260603_run1_ep15_bs12_attempt01_bs12_chunk32768/config.py",
+      "candidate_weight": "exp/scannet200/scannet200_k1_upr_ai095_sbal_fgtight_expand125_bgcap2_regis4_route48_k1_support_balanced_probe_p1_20260603_run1_ep15_bs12_attempt01_bs12_chunk32768/model/regis4_model_last.pth",
+      "train_config_name": "semseg-pt-v3m1-0-gfsregistrain_k1_upr_ai095_sbal_fgtight_expand125_bgcap2",
+      "init_checkpoint": "/duqifei/duqifei/fewshot/gfs-vl-rcpl-incremental-exp/exp/scannet200/scannet200_k1_upr_ai095_sbal_fgtight_expand125_bgcap2_regis4_route48_k1_support_balanced_probe_p1_20260603_run1_ep15_bs12_attempt01_bs12_chunk32768/model/regis4_model_last.pth",
+      "seed": 17715001,
+      "gpu": 6
+    },
+    {
+      "candidate_id": "spp_r1_nbmix_ep15",
+      "blind_pool_id": "blind_pool_02",
+      "blind_candidate_id": "blind_candidate_02A",
+      "dataset": "scannetpp",
+      "split": "regis1",
+      "family": "novel_expansion_background_cap",
+      "candidate": "upr_ai095_nbmix_fgtight_expand1375_bgcap2",
+      "reference_name": "upr_ai095_nbmix_fgtight",
+      "reference_config": "exp/scannetpp/scannetpp_k1_upr_ai095_nbmix_fgtight_regis1_route21_p2a_nbmix_k1_regis1_gpu67_20260530_run1_bs12/config.py",
+      "reference_weight": "exp/scannetpp/scannetpp_k1_upr_ai095_nbmix_fgtight_regis1_route21_p2a_nbmix_k1_regis1_gpu67_20260530_run1_bs12/model/regis1_model_last.pth",
+      "candidate_config": "exp/scannetpp/scannetpp_k1_upr_ai095_nbmix_fgtight_expand1375_bgcap2_regis1_route44_k1_lowtail_nbmix_probe_p1_20260603_run1_ep15_bs12_attempt01_bs12_chunk32768/config.py",
+      "candidate_weight": "exp/scannetpp/scannetpp_k1_upr_ai095_nbmix_fgtight_expand1375_bgcap2_regis1_route44_k1_lowtail_nbmix_probe_p1_20260603_run1_ep15_bs12_attempt01_bs12_chunk32768/model/regis1_model_last.pth",
+      "train_config_name": "semseg-pt-v3m1-0-gfsregistrain_k1_upr_ai095_nbmix_fgtight_expand1375_bgcap2",
+      "init_checkpoint": "/duqifei/duqifei/fewshot/gfs-vl-rcpl-incremental-exp/exp/scannetpp/scannetpp_k1_upr_ai095_nbmix_fgtight_expand1375_bgcap2_regis1_route44_k1_lowtail_nbmix_probe_p1_20260603_run1_ep15_bs12_attempt01_bs12_chunk32768/model/regis1_model_last.pth",
+      "seed": 59132051,
+      "gpu": 7
+    },
+    {
+      "candidate_id": "spp_r1_sbal_ep15",
+      "blind_pool_id": "blind_pool_02",
+      "blind_candidate_id": "blind_candidate_02B",
+      "dataset": "scannetpp",
+      "split": "regis1",
+      "family": "support_balanced_expansion_background_cap",
+      "candidate": "upr_ai095_sbal_fgtight_expand1375_bgcap2",
+      "reference_name": "upr_ai095_nbmix_fgtight",
+      "reference_config": "exp/scannetpp/scannetpp_k1_upr_ai095_nbmix_fgtight_regis1_route21_p2a_nbmix_k1_regis1_gpu67_20260530_run1_bs12/config.py",
+      "reference_weight": "exp/scannetpp/scannetpp_k1_upr_ai095_nbmix_fgtight_regis1_route21_p2a_nbmix_k1_regis1_gpu67_20260530_run1_bs12/model/regis1_model_last.pth",
+      "candidate_config": "exp/scannetpp/scannetpp_k1_upr_ai095_sbal_fgtight_expand1375_bgcap2_regis1_route48_k1_support_balanced_probe_p1_20260603_run1_ep15_bs12_attempt01_bs12_chunk32768/config.py",
+      "candidate_weight": "exp/scannetpp/scannetpp_k1_upr_ai095_sbal_fgtight_expand1375_bgcap2_regis1_route48_k1_support_balanced_probe_p1_20260603_run1_ep15_bs12_attempt01_bs12_chunk32768/model/regis1_model_last.pth",
+      "train_config_name": "semseg-pt-v3m1-0-gfsregistrain_k1_upr_ai095_sbal_fgtight_expand1375_bgcap2",
+      "init_checkpoint": "/duqifei/duqifei/fewshot/gfs-vl-rcpl-incremental-exp/exp/scannetpp/scannetpp_k1_upr_ai095_sbal_fgtight_expand1375_bgcap2_regis1_route48_k1_support_balanced_probe_p1_20260603_run1_ep15_bs12_attempt01_bs12_chunk32768/model/regis1_model_last.pth",
+      "seed": 17699548,
+      "gpu": 7
+    }
+  ]
+}

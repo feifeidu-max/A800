@@ -1,0 +1,70 @@
+{
+  "recorded_date": "2026-11-06",
+  "collection": "Read-only ssh a800; AST of official taxonomy constants; config/log/loader inspection; no GPU and no target GT arrays",
+  "root": "/duqifei/duqifei/fewshot/HOP3D",
+  "raw_id_semantics": {"source": "zero-based CLASS_LABELS_200 index in segment200.npy", "target": "zero-based CLASS_LABELS_100 index in segment.npy column 0"},
+  "source_base": [
+    {"name":"refrigerator","raw_id":23},{"name":"desk","raw_id":8},{"name":"curtain","raw_id":18},{"name":"bookshelf","raw_id":16},{"name":"bed","raw_id":10},{"name":"table","raw_id":3},{"name":"window","raw_id":14},{"name":"cabinet","raw_id":6},{"name":"door","raw_id":4},{"name":"chair","raw_id":1},{"name":"floor","raw_id":2},{"name":"wall","raw_id":0}
+  ],
+  "source_novel": [
+    {"name":"trash can","raw_id":48},{"name":"ceiling","raw_id":35},{"name":"doorframe","raw_id":118},{"name":"object","raw_id":172},{"name":"shelf","raw_id":7},{"name":"sink","raw_id":12},{"name":"picture","raw_id":13},{"name":"backpack","raw_id":41},{"name":"couch","raw_id":5},{"name":"box","raw_id":22},{"name":"pillow","raw_id":11},{"name":"radiator","raw_id":80},{"name":"mirror","raw_id":61},{"name":"whiteboard","raw_id":45},{"name":"lamp","raw_id":24},{"name":"toilet","raw_id":15},{"name":"book","raw_id":19},{"name":"monitor","raw_id":17},{"name":"towel","raw_id":26},{"name":"tv","raw_id":28},{"name":"clothes","raw_id":27},{"name":"coffee table","raw_id":21},{"name":"office chair","raw_id":9},{"name":"nightstand","raw_id":29},{"name":"bag","raw_id":40},{"name":"dresser","raw_id":31},{"name":"toilet paper","raw_id":42},{"name":"recycling bin","raw_id":81},{"name":"kitchen cabinet","raw_id":25},{"name":"bathtub","raw_id":36},{"name":"telephone","raw_id":85},{"name":"plant","raw_id":34},{"name":"stool","raw_id":32},{"name":"keyboard","raw_id":39},{"name":"shoe","raw_id":53},{"name":"jacket","raw_id":103},{"name":"shower curtain","raw_id":47},{"name":"armchair","raw_id":20},{"name":"microwave","raw_id":51},{"name":"computer tower","raw_id":54},{"name":"bathroom vanity","raw_id":173},{"name":"kitchen counter","raw_id":117},{"name":"shower wall","raw_id":101},{"name":"paper towel dispenser","raw_id":71},{"name":"file cabinet","raw_id":65}
+  ],
+  "target_base": [
+    {"name":"wall","raw_id":0},{"name":"floor","raw_id":2},{"name":"door","raw_id":4},{"name":"ceiling","raw_id":1},{"name":"table","raw_id":3},{"name":"window","raw_id":14},{"name":"box","raw_id":15},{"name":"ceiling lamp","raw_id":5},{"name":"light switch","raw_id":70},{"name":"cabinet","raw_id":6},{"name":"chair","raw_id":9},{"name":"heater","raw_id":21}
+  ],
+  "target_novel": [
+    {"name":"monitor","raw_id":17},{"name":"whiteboard","raw_id":13},{"name":"office chair","raw_id":11},{"name":"bottle","raw_id":56},{"name":"doorframe","raw_id":19},{"name":"keyboard","raw_id":45},{"name":"window frame","raw_id":16},{"name":"mouse","raw_id":81},{"name":"paper","raw_id":48},{"name":"blinds","raw_id":7},{"name":"trash can","raw_id":27},{"name":"telephone","raw_id":61},{"name":"book","raw_id":28},{"name":"shelf","raw_id":18},{"name":"sink","raw_id":37},{"name":"windowsill","raw_id":24},{"name":"bag","raw_id":38},{"name":"smoke detector","raw_id":76}
+  ],
+  "source_only_relative_to_target_gfs30": [
+    {"name":"refrigerator","target_raw_id":34},{"name":"desk","target_raw_id":null},{"name":"curtain","target_raw_id":8},{"name":"bookshelf","target_raw_id":12},{"name":"bed","target_raw_id":25}
+  ],
+  "semantic_pending": ["bookshelf/shelf", "chair/office chair", "curtain/blinds", "door/doorframe", "window/window frame/windowsill", "source desk vs target table inclusion"],
+  "phase1": {
+    "checkpoint": "/duqifei/duqifei/fewshot/HOP3D/exp/scannet200/hop3d_formal_phase1_scannet200_5shot_gpu4567_20260701_run1/model/model_best.pth",
+    "exists": true, "bytes": 723860120, "checkpoint_loaded": false,
+    "config": "/duqifei/duqifei/fewshot/HOP3D/exp/scannet200/hop3d_formal_phase1_scannet200_5shot_gpu4567_20260701_run1/config.py",
+    "model": "OrthoProtoSegmentorBase", "num_classes": 12, "feature_dim": 256,
+    "weight": null, "resume": false, "dataset": "ScanNet200Dataset_BASETrain",
+    "source_train_root": "/datasets/public/ScanNet200", "target_data_usage_in_checked_records": false,
+    "init_evidence": "train.log:223-224 No weight found at None; source config weight=None; no external pretrained weight loading in checked PTv3 source",
+    "supervision_evidence": "BASETrain maps all non-12-base labels to -1; this does not mean novel objects were absent from geometry",
+    "checkpoint_hash_pending": true
+  },
+  "phase2": {
+    "checkpoint": "/duqifei/duqifei/fewshot/HOP3D/exp/scannet200/dualteach_f2_anchor_v2a12_k5_regis1_20260902/model/regis1_model_last.pth",
+    "num_base": 12, "num_novel": 45, "registered_source_novel_classes": 45,
+    "target_novel_exposed_count": 11, "usable_as_novel_clean_source": false
+  },
+  "target_split": {
+    "root": "/datasets/public/ScanNetpp",
+    "train_list": "/datasets/public/ScanNetpp/splits/nvs_sem_train.txt",
+    "val_list": "/datasets/public/ScanNetpp/splits/nvs_sem_val.txt",
+    "train_scenes": 230, "val_scenes": 50, "train_val_scene_overlap": [],
+    "train_chunk_root": "/datasets/public/ScanNetpp/train_grid1mm_chunk6x6_stride3x3",
+    "train_chunks": 712, "train_chunk_scenes": 222,
+    "val_chunk_root": "/datasets/public/ScanNetpp/val_grid1mm_chunk6x6_stride3x3",
+    "val_chunks": 178, "val_chunk_scenes": 47,
+    "evaluation_split": "val original scenes, not val chunks",
+    "parent_scene_rule": "Path(chunk).name.rsplit('_', 1)[0]",
+    "registration_template": "/datasets/public/ScanNetpp/scpp_regis_{shot}_{seed}.txt",
+    "registration_shots_checked": [1,5], "registration_seeds_checked": [10,20,30,40,50],
+    "all_registration_paths_exist_train_only": true,
+    "k1_rows": 18, "k1_unique_parent_scenes": [18,18,18,18,16],
+    "k5_rows": 90, "k5_unique_parent_scenes": [78,74,75,75,77],
+    "gt_arrays_read": false
+  },
+  "evidence": [
+    {"path":"pointcept/datasets/preprocessing/scannet/meta_data/scannet200_constants.py","sha256":"868ee0946d7aa382526d858fe89377a567da2761518bfffa9194d0253187f362","lines":"330-606"},
+    {"path":"pointcept/datasets/preprocessing/scannetpp/metadata/semantic_benchmark/top100.py","sha256":"44a93927c9c9478ec01b430821581af350feb57ab6c8dd7a72f1b2d2b2a257ab","lines":"1-150"},
+    {"path":"exp/scannet200/hop3d_formal_phase1_scannet200_5shot_gpu4567_20260701_run1/config.py","sha256":"d8ce104eb36b6b7f0400ccf0fdca9163508fe1c4507ef1400ed37f18bb018549","lines":"1-2,31-44,90-100,149-173"},
+    {"path":"pointcept/models/default.py","sha256":"1e3b44e4ffc9404e02cccd5999584ebac2997bd7e8a3574a48488d64fb90128b","lines":"110-124,160-172,225-255,276-290,311-334"},
+    {"path":"pointcept/datasets/scannet.py","sha256":"22e0866f25174b5c9fea75fcb62c97911ced16a4369c70d8956f1c5165387934","lines":"175-192,206-237,263-271,413-435"},
+    {"path":"pointcept/datasets/scannetpp.py","sha256":"ae112c661305ba2e36b4ce025b4b6d74f36f2c2dcb79d198308981d797191639","lines":"149-166,180-211,363-389,432-464,475-535,547-571"},
+    {"path":"pointcept/datasets/preprocessing/sampling_chunking_data.py","sha256":"9ff60c29e83ba40a428a1ba2df79a59b401423247f684dc9cb32e677de7bfdc2","lines":"17-24,55-85"},
+    {"path":"pointcept/datasets/preprocessing/scannetpp/preprocess_scannetpp.py","sha256":"ebf7f37858f956613c799729fb77127481d030bc41dfd1226b92427fbcd06bc2","lines":"186-210"},
+    {"path":"data/ScanNetpp/splits/nvs_sem_train.txt","sha256":"7a10cf5a86429981fb787c155f440ddc4613b0a338af768cb7aa584f0364d5eb","lines":"1-230"},
+    {"path":"data/ScanNetpp/splits/nvs_sem_val.txt","sha256":"8311ec10655f2405ea407bc91c521e28598483ddff4fa05ef083404b969e1507","lines":"1-50"},
+    {"path":"data/ScanNetpp/scpp_regis_1_10.txt","sha256":"7ba6ec8120092b13b9574517cec3462212f8fe632dd0979e154d50f5da0512f4","lines":"1-18"},
+    {"path":"data/ScanNetpp/scpp_regis_5_10.txt","sha256":"943d325783f4f789b825b8cdf997996949f8ecca31b39bfe9fe815675eb23986","lines":"1-90"}
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "schema": "cross_domain_confirmation_training_v1",
+  "protocol_sha256": "9383535441dc3d979a4ca721d9914943bbb9c60cc043f1c5b19e175debcec1e0",
+  "source_checkpoint_sha256": "4cea217dd2059556dbd60c7caa840734544250a0c3e91cb9ecb9daf29e30ec2d",
+  "selected_from_development": "a99661f8fec22192c0738dab89dbdde9b09369222dc5768fdd9bd3dd1355556b",
+  "feature_seed": 20261106,
+  "seeds": [
+    20261106,
+    20261107
+  ],
+  "training": {
+    "passes": 10,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "positive_points": 1024,
+    "unlabelled_points": 1024,
+    "gradient_clip": 5.0,
+    "source_confidence_threshold": 0.9,
+    "optimizer": "AdamW",
+    "validation_chunk_points": 2048,
+    "checkpoint_selection": "fixed last step only"
+  },
+  "resources": {
+    "gpu": 7,
+    "device": "cuda:0",
+    "memory_fraction": 0.85,
+    "concurrent_processes": 1
+  },
+  "scope": "固定已见50query确认，不按query选择方法；LF0为支持选择优胜者，LF01是预指定保护消融，所有正负结果报告。",
+  "experiments": [
+    {
+      "shot": 5,
+      "trial": 1
+    }
+  ],
+  "candidates": [
+    {
+      "id": "B2_ORTH",
+      "role": "baseline",
+      "init": "random",
+      "orth_weight": 1.0,
+      "anchor_weight": 0.0,
+      "anchor": "uniform"
+    },
+    {
+      "id": "LF0",
+      "role": "method",
+      "init": "linear_full",
+      "orth_weight": 0.0,
+      "anchor_weight": 0.0,
+      "anchor": "uniform",
+      "feature_space": "full"
+    },
+    {
+      "id": "LF01",
+      "role": "ablation",
+      "init": "linear_full",
+      "orth_weight": 0.0,
+      "anchor_weight": 0.1,
+      "anchor": "uniform",
+      "feature_space": "full"
+    },
+    {
+      "id": "B1",
+      "role": "ablation",
+      "init": "random",
+      "orth_weight": 0.0,
+      "anchor_weight": 0.0,
+      "anchor": "uniform"
+    },
+    {
+      "id": "A1",
+      "role": "ablation",
+      "init": "random",
+      "orth_weight": 0.0,
+      "anchor_weight": 0.1,
+      "anchor": "uniform"
+    },
+    {
+      "id": "LR0",
+      "role": "ablation",
+      "init": "linear_residual",
+      "orth_weight": 0.0,
+      "anchor_weight": 0.0,
+      "anchor": "uniform",
+      "feature_space": "residual"
+    },
+    {
+      "id": "LF1",
+      "role": "ablation",
+      "init": "linear_full",
+      "orth_weight": 0.0,
+      "anchor_weight": 1.0,
+      "anchor": "uniform",
+      "feature_space": "full"
+    }
+  ]
+}

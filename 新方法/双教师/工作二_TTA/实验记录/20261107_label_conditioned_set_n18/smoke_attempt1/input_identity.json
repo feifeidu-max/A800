@@ -1,0 +1,42 @@
+{
+  "inputs": {
+    "source_cache": "3352d37b3b9436b136cd286165c5e884c96f869c3b87a855b5399364eefd3920",
+    "bank": "0dc5c1a1a507b46d3740af1100f45faa5e56b5aea93568070b811756e3ee189a",
+    "bank_manifest": "ced53873d551eb0fd44e3df73cc2f7e951c0b58a2861fe530d9178857da3bb42",
+    "operators": "a34c1cd8af3af13000e064c1caa7e1fcd99554199c5fc78a7b0bf69b45fde101",
+    "protocol": "b672b4ae00f9443ba9710fc2cf898ad6d71b89ab2f707a79b7ac45af44fc27e3",
+    "worker": "1aaa374fd0f2ef4cac6e5d8f0c472a27ab346638c07a02177cb3335daa98e904"
+  },
+  "paths": {
+    "source_cache": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_native_semantics_20261107/runs/source_cache_attempt1/source_support.npz",
+    "bank": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_selective_20261106/runs/bank/control_memory.npz",
+    "bank_manifest": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_selective_20261106/runs/bank/manifest.json",
+    "operators": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_label_conditioned_set_20261107/code_v1/operators.py",
+    "protocol": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_label_conditioned_set_20261107/code_v1/protocol.md",
+    "worker": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_label_conditioned_set_20261107/code_v1/smoke.py"
+  },
+  "source_p0_normalized": false,
+  "module_seeds": [
+    42,
+    43
+  ],
+  "formal_two_source_seeds": false,
+  "source_bank_byte_identity": [
+    "scene",
+    "point_id",
+    "coord",
+    "feat"
+  ],
+  "limitations": [
+    "The frozen source backbone and support-conditioned head already saw the complete support set.",
+    "Room holdout isolates this additional conditional module, not unseen support for the full source pipeline.",
+    "Features are unnormalized per-visit means; source p0 aggregates the original per-visit head softmax.",
+    "Outer-training normalization may contain inner-query-room unlabeled features; context tokens exclude the entire query room.",
+    "Singleton-room classes remain context and outer-held predictions, but may not be supervised inner-query targets.",
+    "ZIP skipping can decompress uninterpreted held bytes; held label values are never interpreted by this worker.",
+    "Seeds 42/43 initialize the conditional module; they are not two formal source-inference seeds.",
+    "Blind/pair branches retain nominal parameters although beta is inactive; effective dimensions differ.",
+    "Engineering output response is descriptive, not accuracy or effectiveness evidence; repeated support screening can bias selection.",
+    "Cached-support fitting costs are not end-to-end scene deployment costs."
+  ]
+}

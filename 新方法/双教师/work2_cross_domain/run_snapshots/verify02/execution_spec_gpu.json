@@ -1,0 +1,81 @@
+{
+  "version": 2,
+  "scope": "cross_domain_trial1_k5_gpu_experiment",
+  "previous_preparation_spec": "execution_spec.json",
+  "authorization": "用户最新明确指示：GPU 已经空闲 请你进行接下来的实验",
+  "gpu_execution_allowed": true,
+  "allowed_future_gpu": 7,
+  "gpu_execution": {
+    "cuda_visible_devices": "7",
+    "device": "cuda:0",
+    "max_concurrent_processes": 1,
+    "torch_memory_fraction": 0.35,
+    "max_fragment_points": 102400,
+    "threads": 4,
+    "terminate_existing_processes": false,
+    "last_resource_probe": {"total_mib": 81920, "free_mib": 81216, "used_mib": 6, "utilization_percent": 0}
+  },
+  "protocol_sha256": "9383535441dc3d979a4ca721d9914943bbb9c60cc043f1c5b19e175debcec1e0",
+  "source_checkpoint_sha256": "4cea217dd2059556dbd60c7caa840734544250a0c3e91cb9ecb9daf29e30ec2d",
+  "source_config_sha256": "d8ce104eb36b6b7f0400ccf0fdca9163508fe1c4507ef1400ed37f18bb018549",
+  "internal_classes": 30,
+  "evaluation_base_classes": 7,
+  "evaluation_novel_classes": 18,
+  "source_base_internal_ids": [0,1,2,3,4,5,6,7,8,9,10,11],
+  "protected_common_base_internal_ids": [5,6,7,8,9,10,11],
+  "trainable_parameters": ["novel_proto", "classifier_n"],
+  "frozen_parameters": ["backbone", "base_proto", "classifier"],
+  "frozen_backbone_mode": "eval",
+  "arms": ["S0", "Sinit", "B1", "A1"],
+  "initialization_seeds": [20261106,20261107],
+  "feature_seed": 20261106,
+  "first_trial": 1,
+  "first_shot": 5,
+  "support_cache": {
+    "entries": 90,
+    "positive_points_per_entry_max": 4096,
+    "unlabelled_points_per_entry_max": 4096,
+    "sampling": "fixed deterministic raw point sampling after label-independent full geometry forwards",
+    "feature_aggregation": "mean frozen per-fragment features on prepared points then inverse to raw; teacher computed from cached mean features",
+    "note": "This fixed training feature approximation is shared by B1/A1. Query evaluation aggregates per-fragment probabilities instead."
+  },
+  "head_training": {
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "steps_per_entry": 10,
+    "positive_points_per_entry": 1024,
+    "unlabelled_points_per_entry": 1024,
+    "gradient_clip_norm": 5.0,
+    "anchor_weight_B1": 0.0,
+    "anchor_weight_A1": 0.1,
+    "source_confidence_threshold": 0.9,
+    "exclude_authorized_novel_from_anchor": true,
+    "sampling": "equal cyclic support-entry exposure; per-step deterministic point sampling",
+    "hyperparameter_status": "predeclared engineering defaults, not tuned on target validation"
+  },
+  "evaluation": {
+    "original_scenes": 50,
+    "feature_forward_shared_across_arms": true,
+    "probability_accumulation_dtype": "torch.float32",
+    "argmax_internal_classes": 30,
+    "source_private_predictions_count_as_error": true,
+    "query_ground_truth": "separate scoring process after all predictions saved",
+    "live_verification_required": true
+  },
+  "early_continuation_gate": {
+    "HM_gain_over_B1_percentage_points": 0.3,
+    "Base_change_min_percentage_points": -0.3,
+    "both_seeds_same_direction": true,
+    "evaluation_original_scenes": 50,
+    "model_effectiveness_verified": false
+  },
+  "pre_gpu_requirements": [
+    "source checkpoint/class/recipe hashes bound",
+    "CPU head and gradient tests pass",
+    "official preprocessing equivalence verified before formal evaluation",
+    "same initialization and support exposure across B1/A1",
+    "query ground truth excluded until predictions saved",
+    "user releases GPU7 for this task"
+  ]
+}

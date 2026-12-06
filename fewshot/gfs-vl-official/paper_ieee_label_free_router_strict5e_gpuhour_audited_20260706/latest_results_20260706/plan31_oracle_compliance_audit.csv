@@ -1,0 +1,11 @@
+selector,selection_uses_final_HM_or_IoU,selection_uses_query_or_test_label,selection_uses_validation_metric,selection_uses_dataset_id_branch,selection_uses_split_id_branch,uses_standard_support_labels,selection_is_deployable,reported_selected_set_upper_uses_final_HM_after_selection,notes
+LiBRA_LFER_fixed,False,False,False,False,False,True,True,True,Frozen fixed_gate_pass/ACTIVATE rule; no threshold changes in this replay.
+Exhaustive_Full_oracle,True,False,False,False,False,True,False,True,Oracle-like upper envelope; reads final HM and is not deployable.
+EntropyOnly,False,False,False,False,False,True,True,True,Uses candidate query entropy from frozen short5 checkpoint when available; falls back to delta_entropy score only if absent.
+MarginOnly,False,False,False,False,False,True,True,True,Uses delta_abs_margin_5ep only.
+ConfidenceOnly,False,False,False,False,False,True,True,True,Uses mean max probability from unlabeled query forward pass.
+InfoMax,False,False,False,False,False,True,True,True,Uses -conditional entropy + marginal prediction diversity from unlabeled query forward pass.
+LossCurve,False,False,False,False,False,True,True,True,Uses parsed short5 train loss curve when logs are available.
+LF_ASHA_Entropy,False,False,False,False,False,True,True,True,ASHA-style top ceil(K/3) promotion using entropy/margin flow score.
+LF_PASHA_LossCurve,False,False,False,False,False,True,True,True,PASHA-style dynamic frontier using loss-curve and entropy/margin score.
+RandomTopK_1000x_set_upper,False,False,False,False,False,False,True,True,Random selection is deployable as a control; the set-upper HM is an audit value after training selected candidates.

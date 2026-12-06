@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-18",
+  "verification_source": "本会话只读资产核查子代理实际执行结果；未由主代理重复扫描29GB数据包。",
+  "remote_inspection_performed": false,
+  "archives": [
+    {
+      "path": "C:/Ai/fewshot/data/ScanNet200.tar.gz",
+      "bytes": 5978373243,
+      "tar_member_stream_completed": true,
+      "tar_member_stream_seconds": 45.0,
+      "gzip_test_returncode": 0,
+      "gzip_test_seconds": 32,
+      "gzip_crc32_isize_passed": true,
+      "scene_counts": {"train": 1201, "val": 312, "test": 100},
+      "support_txt_sha256_matches_ledger": 10,
+      "support_txt_expected": 10,
+      "missing_support_txt": [],
+      "val_ids_set_compared_to_sealed_query": false
+    },
+    {
+      "path": "C:/Ai/fewshot/data/ScanNetpp.tar.gz",
+      "bytes": 23142919323,
+      "tar_member_stream_completed": true,
+      "tar_member_stream_seconds": 168.5,
+      "gzip_test_returncode": 0,
+      "gzip_test_seconds": 142,
+      "gzip_crc32_isize_passed": true,
+      "scene_counts": {"train": 230, "val": 50, "test": 50},
+      "support_txt_sha256_matches_ledger": 10,
+      "support_txt_expected": 10,
+      "missing_support_txt": [],
+      "val_ids_set_compared_to_sealed_query": true,
+      "val_vs_query": {"intersection": 50, "val_only": 0, "query_only": 0},
+      "test_vs_query": {"intersection": 0, "test_only": 50, "query_only": 50},
+      "train_chunk_layout_matches_production": false,
+      "layout_note": "归档train为230个完整场景，未包含生产侧712个train chunk布局；需要恢复预处理及chunk映射。"
+    }
+  ],
+  "ledger": "C:/Ai/a800/新方法/双教师/工作二_TTA/实验记录/20261109_scannetpp_audit/predictions_attempt1/artifacts/plans_v1/source_ledger.json",
+  "ledger_sha256": "bae05dafa62dbb7d277896c86f48583182da48274c7a620de64904a7c039d471",
+  "support_txt_matches_total": 20,
+  "data_type": "预处理点云数组和注册清单，非完整原始RGB-D采集数据",
+  "limitations": [
+    "完整性与支持清单SHA匹配不等于所有点云数组已经与生产预处理逐字节对齐。",
+    "尚未解压恢复至服务器，未读取查询真值进行评分，未启动推理或训练。",
+    "ScanNet200验证场景数量已核，场景ID集合未在此次数据包检查中独立比较。",
+    "两包完整读取与gzip校验任务均已结束，无该子代理遗留后台任务。"
+  ]
+}

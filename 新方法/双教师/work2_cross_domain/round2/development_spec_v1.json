@@ -1,0 +1,53 @@
+{
+  "schema": "cross_domain_round2_support_development_v1",
+  "purpose": "毕业论文可信基线与可靠迁移候选；仅支持内部开发，先固定后读取OOF分数",
+  "protocol_sha256": "9383535441dc3d979a4ca721d9914943bbb9c60cc043f1c5b19e175debcec1e0",
+  "cache_identity_sha256": "ef852a0b310c46b6bb6f520f207b43c81036e4c508f998b5af4f4976a94c4c36",
+  "folds_canonical_sha256": "8a1541a5320a1dd2baac705ea23c0a7835b564d8b69bf39ccbf662978c23cc24",
+  "seeds": [20261106, 20261107],
+  "folds": [1, 2, 3],
+  "training": {
+    "passes": 10, "learning_rate": 0.001, "weight_decay": 0.01,
+    "positive_points": 1024, "unlabelled_points": 1024, "gradient_clip": 5.0,
+    "source_confidence_threshold": 0.9, "optimizer": "AdamW",
+    "validation_chunk_points": 2048, "checkpoint_selection": "fixed last step only"
+  },
+  "candidates": [
+    {"id": "B1", "role": "original_weak_reference", "init": "random", "orth_weight": 0.0, "anchor_weight": 0.0, "anchor": "uniform"},
+    {"id": "A1", "role": "original_method_reference", "init": "random", "orth_weight": 0.0, "anchor_weight": 0.1, "anchor": "uniform"},
+    {"id": "B2_ORTH", "role": "prototype_training_baseline", "init": "random", "orth_weight": 1.0, "anchor_weight": 0.0, "anchor": "uniform"},
+    {"id": "B3_COPY", "role": "classifier_transfer_baseline", "init": "copy", "orth_weight": 1.0, "anchor_weight": 0.0, "anchor": "uniform"},
+    {"id": "B4_IMPRINT", "role": "support_imprinting_baseline", "init": "imprint_copy", "orth_weight": 1.0, "anchor_weight": 0.0, "anchor": "uniform"},
+    {"id": "D1_DISTILL", "role": "source_teacher_baseline", "init": "imprint_copy", "orth_weight": 1.0, "anchor_weight": 1.0, "anchor": "uniform"},
+    {"id": "R1_BALANCED", "role": "reliability_candidate", "init": "imprint_copy", "orth_weight": 1.0, "anchor_weight": 1.0, "anchor": "class_balanced"},
+    {"id": "R2_AWARE", "role": "reliability_candidate", "init": "imprint_copy", "orth_weight": 1.0, "anchor_weight": 1.0, "anchor": "class_balanced_novel_aware", "novel_similarity_quantile": 0.1}
+  ],
+  "initialization": {
+    "copy": "新类共享MLP从源共享MLP独立复制；源路径不改；新原型仍为固定seed正交随机",
+    "imprint_copy": "先用本fold训练授权正点计算每entry等权的归一化源残差均值，再每类等权平均并归一化；新MLP复制源MLP。不能使用val parent拟合。",
+    "orthogonality": "复现当前源代码的novel对[novel,base]相似矩阵严格上三角绝对值均值；权重1。明确是本地HOP3D派生实现的适配基线，非未修改官方全协议复现。"
+  },
+  "anchor": {
+    "uniform": "与原A1同teacher q12补18零，在source max>=0.9/top1为共同base且未授权novel的点上均值full30 forwardKL",
+    "class_balanced": "相同固定mask，每个源预测共同base类分别均值，再对本步存在的类等权平均，防wall/floor点数主导",
+    "class_balanced_novel_aware": "在class-balanced基础上，排除与任一固定支持残差原型相似度达到该类训练正点q0.1的点；阈值在每fold训练支持拟合，novel证据只做候选排除，绝非新标签或已知precision"
+  },
+  "selection": {
+    "protocol": "开发确认协议.md 第6节",
+    "candidate_registration_frozen_before_oof": true,
+    "report_all_candidates": true,
+    "query_scoring_during_selection": false,
+    "require_both_seeds_accuracy_ge_B1": true,
+    "require_mean_accuracy_strict_gain": true,
+    "require_both_seeds_ce_le_B1": true,
+    "require_both_seeds_mass_loss_and_takeover_le_B1": true,
+    "minimum_nonnegative_folds": 4,
+    "tie_break": ["macro_positive_accuracy_desc", "macro_positive_ce_asc", "proxy_mass_loss_asc", "candidate_id_asc"]
+  },
+  "limits": [
+    "原始query50已看；OOF仅支持内部分类指标和教师代理，不能冒称base精度/partialHM。",
+    "本轮固定8候选，若均失效先解释失效再登记新探索；不能按query表偷偷选另一个。",
+    "跨trial和1shot尚未运行；不能把本规范当作完成证据。"
+  ],
+  "resources": {"gpu": 7, "device": "cuda:0", "memory_fraction": 0.85, "concurrent_processes": 1}
+}

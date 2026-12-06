@@ -1,0 +1,321 @@
+{
+  "meta": {
+    "id": "fedfold3d-fig1-redraw",
+    "title": "FedFold-3D end-to-end architecture",
+    "system": {
+      "name": "FedFold-3D",
+      "one_liner": "Folded on-device streaming with one-shot federated adaptation"
+    },
+    "family": "systems",
+    "kind": "architecture",
+    "figure_kind": "whole-system",
+    "column": "single",
+    "width_pt": 392,
+    "max_height_pt": 222,
+    "template": "multi-tier",
+    "direction": "left-right",
+    "panels": 1,
+    "palette": "pastel-regions",
+    "font": "helvetica",
+    "step_markers": "circled-numbers",
+    "language": "en",
+    "version": 1,
+    "caption_draft": "FedFold-3D architecture across cloud pre-training, multi-site edge streaming, and federated coordination: (1) one-time 241.0 MB cold-start bundle; (2) chunked dual-head GPU streaming; (3) one-round FP16 sufficient-statistic upload; (4–5) exact aggregation and unlearning, spectral-damped differential privacy, and safe auditing and fallback; (6) broadcast of a 123 KB FP64 folded head update.",
+    "notes": "Full print width is 392 pt under the HCIS layout, not a systems-conference column band. Reference: user-supplied drawing and the HCIS architectural overview and equations. The unscaled spectra, board and point cloud are schematic. The three pale planes, labelled point colors, and downweighted row each have a separate purpose. Dashed means only the return broadcast."
+  },
+  "containers": [
+    {
+      "id": "cloud",
+      "label": "Cloud Pre-Training",
+      "role": "existing",
+      "kind": "solid",
+      "title_position": "top-left",
+      "order": 0
+    },
+    {
+      "id": "edge",
+      "label": "Multi-Site Edge Runtime",
+      "role": "novel",
+      "kind": "solid",
+      "title_position": "top-left",
+      "order": 1
+    },
+    {
+      "id": "coord",
+      "label": "Federated Coordinator",
+      "role": "novel",
+      "kind": "solid",
+      "title_position": "top-left",
+      "order": 2
+    }
+  ],
+  "nodes": [
+    {
+      "id": "teachers",
+      "parent": "cloud",
+      "label": "Dual-Teacher Consensus",
+      "role": "existing",
+      "kind": "module",
+      "order": 0
+    },
+    {
+      "id": "backbone",
+      "parent": "cloud",
+      "label": "Frozen PTv3 Backbone",
+      "role": "existing",
+      "kind": "module",
+      "order": 1
+    },
+    {
+      "id": "prototype",
+      "parent": "cloud",
+      "label": "Prototype Folding",
+      "role": "novel",
+      "kind": "module",
+      "order": 2
+    },
+    {
+      "id": "bundle",
+      "parent": "cloud",
+      "label": "Cold-Start Bundle",
+      "role": "novel",
+      "kind": "store",
+      "order": 3
+    },
+    {
+      "id": "point-cloud",
+      "parent": "edge",
+      "label": "Indoor 3D Point Cloud",
+      "role": "external",
+      "kind": "module",
+      "order": 4,
+      "note": "Analytically drawn schematic of an indoor scan, not a dataset example."
+    },
+    {
+      "id": "stream",
+      "parent": "edge",
+      "label": "Folded GPU In-Flight Stream",
+      "role": "novel",
+      "kind": "compute",
+      "order": 5,
+      "emphasis": "accent"
+    },
+    {
+      "id": "stats",
+      "parent": "edge",
+      "label": "Local Support Stats",
+      "role": "novel",
+      "kind": "store",
+      "order": 6
+    },
+    {
+      "id": "aggregate",
+      "parent": "coord",
+      "label": "One-Shot Exact Aggregator",
+      "role": "novel",
+      "kind": "module",
+      "order": 7,
+      "emphasis": "accent"
+    },
+    {
+      "id": "spectral",
+      "parent": "coord",
+      "label": "Spectral-Damped DP",
+      "role": "novel",
+      "kind": "module",
+      "order": 8,
+      "note": "Unscaled eigenvalue cartoons of the noisy and damped Gram matrix; no measured values."
+    },
+    {
+      "id": "gate",
+      "parent": "coord",
+      "label": "LOSO Audit & OOF Safe Gate",
+      "role": "novel",
+      "kind": "module",
+      "order": 9
+    },
+    {
+      "id": "head",
+      "parent": "coord",
+      "label": "Folded Head Update",
+      "role": "novel",
+      "kind": "store",
+      "order": 10
+    }
+  ],
+  "edges": [
+    {
+      "id": "distill",
+      "from": "teachers",
+      "to": "backbone",
+      "kind": "data",
+      "style": "solid",
+      "weight": "normal",
+      "from_side": "bottom",
+      "to_side": "top"
+    },
+    {
+      "id": "fold",
+      "from": "backbone",
+      "to": "prototype",
+      "kind": "data",
+      "style": "solid",
+      "weight": "normal",
+      "from_side": "bottom",
+      "to_side": "top"
+    },
+    {
+      "id": "pack",
+      "from": "prototype",
+      "to": "bundle",
+      "kind": "data",
+      "style": "solid",
+      "weight": "normal",
+      "from_side": "bottom",
+      "to_side": "top"
+    },
+    {
+      "id": "deploy",
+      "from": "bundle",
+      "to": "stream",
+      "kind": "data",
+      "style": "solid",
+      "weight": "main",
+      "from_side": "right",
+      "to_side": "left",
+      "step": 1
+    },
+    {
+      "id": "slice",
+      "from": "point-cloud",
+      "to": "stream",
+      "kind": "data",
+      "style": "solid",
+      "weight": "main",
+      "from_side": "bottom",
+      "to_side": "top",
+      "label": "Chunk slicing",
+      "step": 2
+    },
+    {
+      "id": "extract",
+      "from": "stream",
+      "to": "stats",
+      "kind": "data",
+      "style": "solid",
+      "weight": "normal",
+      "from_side": "bottom",
+      "to_side": "top",
+      "label": "Support features"
+    },
+    {
+      "id": "upload",
+      "from": "stats",
+      "to": "aggregate",
+      "kind": "data",
+      "style": "solid",
+      "weight": "main",
+      "from_side": "right",
+      "to_side": "left",
+      "step": 3
+    },
+    {
+      "id": "privatize",
+      "from": "aggregate",
+      "to": "spectral",
+      "kind": "data",
+      "style": "solid",
+      "weight": "main",
+      "from_side": "bottom",
+      "to_side": "top",
+      "step": 4
+    },
+    {
+      "id": "audit",
+      "from": "spectral",
+      "to": "gate",
+      "kind": "data",
+      "style": "solid",
+      "weight": "main",
+      "from_side": "bottom",
+      "to_side": "top",
+      "step": 5
+    },
+    {
+      "id": "emit",
+      "from": "gate",
+      "to": "head",
+      "kind": "data",
+      "style": "solid",
+      "weight": "normal",
+      "from_side": "bottom",
+      "to_side": "top"
+    },
+    {
+      "id": "broadcast",
+      "from": "head",
+      "to": "stream",
+      "kind": "feedback",
+      "style": "dashed",
+      "weight": "main",
+      "from_side": "bottom",
+      "to_side": "bottom",
+      "label": "123 KB folded head broadcast",
+      "step": 6
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "attached_to": "deploy",
+      "text": "Deploy the cold bundle once"
+    },
+    {
+      "n": 2,
+      "attached_to": "slice",
+      "text": "Slice and stream local points on device"
+    },
+    {
+      "n": 3,
+      "attached_to": "upload",
+      "text": "Upload only sufficient statistics, not the scans"
+    },
+    {
+      "n": 4,
+      "attached_to": "privatize",
+      "text": "Apply spectral-damped differential privacy"
+    },
+    {
+      "n": 5,
+      "attached_to": "audit",
+      "text": "Audit sites and gate the update"
+    },
+    {
+      "n": 6,
+      "attached_to": "broadcast",
+      "text": "Broadcast folded head with no edge retraining"
+    }
+  ],
+  "legend": {
+    "mode": "explicit",
+    "placement": "inside",
+    "items": [
+      {
+        "id": "wall",
+        "label": "Wall"
+      },
+      {
+        "id": "floor",
+        "label": "Floor"
+      },
+      {
+        "id": "table",
+        "label": "Table"
+      },
+      {
+        "id": "chair",
+        "label": "Chair"
+      }
+    ]
+  }
+}

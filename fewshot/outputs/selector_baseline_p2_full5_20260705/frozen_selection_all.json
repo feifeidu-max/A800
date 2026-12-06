@@ -1,0 +1,2378 @@
+{
+  "created_at": "2026-07-06T18:49:46+08:00",
+  "selection_rule_frozen": true,
+  "note": "Selections are replayed from frozen route-time fields. Exhaustive_Full_oracle is explicitly non-deployable.",
+  "tasks": [
+    {
+      "task_id": "k1_scannet200_regis1",
+      "dataset": "scannet200",
+      "shot": 1,
+      "split": "regis1",
+      "selection_time": "2026-07-06T18:49:46+08:00",
+      "full_metric_available_at_selection": false,
+      "retrospective_replay_from_frozen_records": true,
+      "selectors": [
+        {
+          "selector": "ConfidenceOnly",
+          "selected_candidates": [
+            "k1_scannet200_regis1_c07",
+            "k1_scannet200_regis1_c06",
+            "k1_scannet200_regis1_c05",
+            "k1_scannet200_regis1_c01"
+          ],
+          "top1_by_route_score": "k1_scannet200_regis1_c07",
+          "selected_count": 4,
+          "score_field": "Uses mean max probability from unlabeled query forward pass.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "EntropyOnly",
+          "selected_candidates": [
+            "k1_scannet200_regis1_c07",
+            "k1_scannet200_regis1_c06",
+            "k1_scannet200_regis1_c05",
+            "k1_scannet200_regis1_c01"
+          ],
+          "top1_by_route_score": "k1_scannet200_regis1_c07",
+          "selected_count": 4,
+          "score_field": "Uses candidate query entropy from frozen short5 checkpoint when available; falls back to delta_entropy score only if absent.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "Exhaustive_Full_oracle",
+          "selected_candidates": [
+            "k1_scannet200_regis1_c01",
+            "k1_scannet200_regis1_c04",
+            "k1_scannet200_regis1_c05",
+            "k1_scannet200_regis1_c06",
+            "k1_scannet200_regis1_c07"
+          ],
+          "top1_by_route_score": "k1_scannet200_regis1_c07",
+          "selected_count": 5,
+          "score_field": "Oracle-like upper envelope; reads final HM and is not deployable.",
+          "forbidden_inputs_used": true,
+          "deployable": false
+        },
+        {
+          "selector": "InfoMax",
+          "selected_candidates": [
+            "k1_scannet200_regis1_c05",
+            "k1_scannet200_regis1_c06",
+            "k1_scannet200_regis1_c04",
+            "k1_scannet200_regis1_c07"
+          ],
+          "top1_by_route_score": "k1_scannet200_regis1_c05",
+          "selected_count": 4,
+          "score_field": "Uses -conditional entropy + marginal prediction diversity from unlabeled query forward pass.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LF_ASHA_Entropy",
+          "selected_candidates": [
+            "k1_scannet200_regis1_c07",
+            "k1_scannet200_regis1_c06"
+          ],
+          "top1_by_route_score": "k1_scannet200_regis1_c07",
+          "selected_count": 2,
+          "score_field": "ASHA-style top ceil(K/3) promotion using entropy/margin flow score.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LF_PASHA_LossCurve",
+          "selected_candidates": [
+            "k1_scannet200_regis1_c07",
+            "k1_scannet200_regis1_c06"
+          ],
+          "top1_by_route_score": "k1_scannet200_regis1_c07",
+          "selected_count": 2,
+          "score_field": "PASHA-style dynamic frontier using loss-curve and entropy/margin score.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LiBRA_LFER_fixed",
+          "selected_candidates": [
+            "k1_scannet200_regis1_c01",
+            "k1_scannet200_regis1_c04",
+            "k1_scannet200_regis1_c05",
+            "k1_scannet200_regis1_c06"
+          ],
+          "top1_by_route_score": "k1_scannet200_regis1_c06",
+          "selected_count": 4,
+          "score_field": "Frozen fixed_gate_pass/ACTIVATE rule; no threshold changes in this replay.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LossCurve",
+          "selected_candidates": [
+            "k1_scannet200_regis1_c06",
+            "k1_scannet200_regis1_c01",
+            "k1_scannet200_regis1_c05",
+            "k1_scannet200_regis1_c07"
+          ],
+          "top1_by_route_score": "k1_scannet200_regis1_c06",
+          "selected_count": 4,
+          "score_field": "Uses parsed short5 train loss curve when logs are available.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "MarginOnly",
+          "selected_candidates": [
+            "k1_scannet200_regis1_c07",
+            "k1_scannet200_regis1_c06",
+            "k1_scannet200_regis1_c05",
+            "k1_scannet200_regis1_c01"
+          ],
+          "top1_by_route_score": "k1_scannet200_regis1_c07",
+          "selected_count": 4,
+          "score_field": "Uses delta_abs_margin_5ep only.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        }
+      ]
+    },
+    {
+      "task_id": "k1_scannet200_regis2",
+      "dataset": "scannet200",
+      "shot": 1,
+      "split": "regis2",
+      "selection_time": "2026-07-06T18:49:46+08:00",
+      "full_metric_available_at_selection": false,
+      "retrospective_replay_from_frozen_records": true,
+      "selectors": [
+        {
+          "selector": "ConfidenceOnly",
+          "selected_candidates": [
+            "k1_scannet200_regis2_c07",
+            "k1_scannet200_regis2_c02",
+            "k1_scannet200_regis2_c06",
+            "k1_scannet200_regis2_c05",
+            "k1_scannet200_regis2_c01"
+          ],
+          "top1_by_route_score": "k1_scannet200_regis2_c07",
+          "selected_count": 5,
+          "score_field": "Uses mean max probability from unlabeled query forward pass.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "EntropyOnly",
+          "selected_candidates": [
+            "k1_scannet200_regis2_c07",
+            "k1_scannet200_regis2_c02",
+            "k1_scannet200_regis2_c06",
+            "k1_scannet200_regis2_c01",
+            "k1_scannet200_regis2_c05"
+          ],
+          "top1_by_route_score": "k1_scannet200_regis2_c07",
+          "selected_count": 5,
+          "score_field": "Uses candidate query entropy from frozen short5 checkpoint when available; falls back to delta_entropy score only if absent.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "Exhaustive_Full_oracle",
+          "selected_candidates": [
+            "k1_scannet200_regis2_c01",
+            "k1_scannet200_regis2_c02",
+            "k1_scannet200_regis2_c05",
+            "k1_scannet200_regis2_c06",
+            "k1_scannet200_regis2_c07"
+          ],
+          "top1_by_route_score": "",
+          "selected_count": 5,
+          "score_field": "Oracle-like upper envelope; reads final HM and is not deployable.",
+          "forbidden_inputs_used": true,
+          "deployable": false
+        },
+        {
+          "selector": "InfoMax",
+          "selected_candidates": [
+            "k1_scannet200_regis2_c05",
+            "k1_scannet200_regis2_c07",
+            "k1_scannet200_regis2_c06",
+            "k1_scannet200_regis2_c01",
+            "k1_scannet200_regis2_c02"
+          ],
+          "top1_by_route_score": "k1_scannet200_regis2_c05",
+          "selected_count": 5,
+          "score_field": "Uses -conditional entropy + marginal prediction diversity from unlabeled query forward pass.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LF_ASHA_Entropy",
+          "selected_candidates": [
+            "k1_scannet200_regis2_c07",
+            "k1_scannet200_regis2_c02"
+          ],
+          "top1_by_route_score": "k1_scannet200_regis2_c07",
+          "selected_count": 2,
+          "score_field": "ASHA-style top ceil(K/3) promotion using entropy/margin flow score.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LF_PASHA_LossCurve",
+          "selected_candidates": [
+            "k1_scannet200_regis2_c07"
+          ],
+          "top1_by_route_score": "k1_scannet200_regis2_c07",
+          "selected_count": 1,
+          "score_field": "PASHA-style dynamic frontier using loss-curve and entropy/margin score.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LiBRA_LFER_fixed",
+          "selected_candidates": [
+            "k1_scannet200_regis2_c01",
+            "k1_scannet200_regis2_c02",
+            "k1_scannet200_regis2_c05",
+            "k1_scannet200_regis2_c06",
+            "k1_scannet200_regis2_c07"
+          ],
+          "top1_by_route_score": "k1_scannet200_regis2_c07",
+          "selected_count": 5,
+          "score_field": "Frozen fixed_gate_pass/ACTIVATE rule; no threshold changes in this replay.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LossCurve",
+          "selected_candidates": [
+            "k1_scannet200_regis2_c06",
+            "k1_scannet200_regis2_c02",
+            "k1_scannet200_regis2_c07",
+            "k1_scannet200_regis2_c01",
+            "k1_scannet200_regis2_c05"
+          ],
+          "top1_by_route_score": "k1_scannet200_regis2_c06",
+          "selected_count": 5,
+          "score_field": "Uses parsed short5 train loss curve when logs are available.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "MarginOnly",
+          "selected_candidates": [
+            "k1_scannet200_regis2_c07",
+            "k1_scannet200_regis2_c02",
+            "k1_scannet200_regis2_c06",
+            "k1_scannet200_regis2_c05",
+            "k1_scannet200_regis2_c01"
+          ],
+          "top1_by_route_score": "k1_scannet200_regis2_c07",
+          "selected_count": 5,
+          "score_field": "Uses delta_abs_margin_5ep only.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        }
+      ]
+    },
+    {
+      "task_id": "k1_scannet200_regis3",
+      "dataset": "scannet200",
+      "shot": 1,
+      "split": "regis3",
+      "selection_time": "2026-07-06T18:49:46+08:00",
+      "full_metric_available_at_selection": false,
+      "retrospective_replay_from_frozen_records": true,
+      "selectors": [
+        {
+          "selector": "ConfidenceOnly",
+          "selected_candidates": [
+            "k1_scannet200_regis3_c06",
+            "k1_scannet200_regis3_c07"
+          ],
+          "top1_by_route_score": "k1_scannet200_regis3_c06",
+          "selected_count": 2,
+          "score_field": "Uses mean max probability from unlabeled query forward pass.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "EntropyOnly",
+          "selected_candidates": [
+            "k1_scannet200_regis3_c07",
+            "k1_scannet200_regis3_c06"
+          ],
+          "top1_by_route_score": "k1_scannet200_regis3_c07",
+          "selected_count": 2,
+          "score_field": "Uses candidate query entropy from frozen short5 checkpoint when available; falls back to delta_entropy score only if absent.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "Exhaustive_Full_oracle",
+          "selected_candidates": [
+            "k1_scannet200_regis3_c01",
+            "k1_scannet200_regis3_c02",
+            "k1_scannet200_regis3_c05",
+            "k1_scannet200_regis3_c06",
+            "k1_scannet200_regis3_c07"
+          ],
+          "top1_by_route_score": "k1_scannet200_regis3_c07",
+          "selected_count": 5,
+          "score_field": "Oracle-like upper envelope; reads final HM and is not deployable.",
+          "forbidden_inputs_used": true,
+          "deployable": false
+        },
+        {
+          "selector": "InfoMax",
+          "selected_candidates": [
+            "k1_scannet200_regis3_c05",
+            "k1_scannet200_regis3_c01"
+          ],
+          "top1_by_route_score": "k1_scannet200_regis3_c05",
+          "selected_count": 2,
+          "score_field": "Uses -conditional entropy + marginal prediction diversity from unlabeled query forward pass.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LF_ASHA_Entropy",
+          "selected_candidates": [
+            "k1_scannet200_regis3_c07",
+            "k1_scannet200_regis3_c06"
+          ],
+          "top1_by_route_score": "k1_scannet200_regis3_c07",
+          "selected_count": 2,
+          "score_field": "ASHA-style top ceil(K/3) promotion using entropy/margin flow score.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LF_PASHA_LossCurve",
+          "selected_candidates": [
+            "k1_scannet200_regis3_c06",
+            "k1_scannet200_regis3_c07"
+          ],
+          "top1_by_route_score": "k1_scannet200_regis3_c06",
+          "selected_count": 2,
+          "score_field": "PASHA-style dynamic frontier using loss-curve and entropy/margin score.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LiBRA_LFER_fixed",
+          "selected_candidates": [
+            "k1_scannet200_regis3_c01",
+            "k1_scannet200_regis3_c02"
+          ],
+          "top1_by_route_score": "k1_scannet200_regis3_c01",
+          "selected_count": 2,
+          "score_field": "Frozen fixed_gate_pass/ACTIVATE rule; no threshold changes in this replay.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LossCurve",
+          "selected_candidates": [
+            "k1_scannet200_regis3_c06",
+            "k1_scannet200_regis3_c02"
+          ],
+          "top1_by_route_score": "k1_scannet200_regis3_c06",
+          "selected_count": 2,
+          "score_field": "Uses parsed short5 train loss curve when logs are available.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "MarginOnly",
+          "selected_candidates": [
+            "k1_scannet200_regis3_c06",
+            "k1_scannet200_regis3_c07"
+          ],
+          "top1_by_route_score": "k1_scannet200_regis3_c06",
+          "selected_count": 2,
+          "score_field": "Uses delta_abs_margin_5ep only.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        }
+      ]
+    },
+    {
+      "task_id": "k1_scannet200_regis4",
+      "dataset": "scannet200",
+      "shot": 1,
+      "split": "regis4",
+      "selection_time": "2026-07-06T18:49:46+08:00",
+      "full_metric_available_at_selection": false,
+      "retrospective_replay_from_frozen_records": true,
+      "selectors": [
+        {
+          "selector": "ConfidenceOnly",
+          "selected_candidates": [
+            "k1_scannet200_regis4_c07"
+          ],
+          "top1_by_route_score": "k1_scannet200_regis4_c07",
+          "selected_count": 1,
+          "score_field": "Uses mean max probability from unlabeled query forward pass.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "EntropyOnly",
+          "selected_candidates": [
+            "k1_scannet200_regis4_c07"
+          ],
+          "top1_by_route_score": "k1_scannet200_regis4_c07",
+          "selected_count": 1,
+          "score_field": "Uses candidate query entropy from frozen short5 checkpoint when available; falls back to delta_entropy score only if absent.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "Exhaustive_Full_oracle",
+          "selected_candidates": [
+            "k1_scannet200_regis4_c02",
+            "k1_scannet200_regis4_c04",
+            "k1_scannet200_regis4_c05",
+            "k1_scannet200_regis4_c06",
+            "k1_scannet200_regis4_c07"
+          ],
+          "top1_by_route_score": "",
+          "selected_count": 5,
+          "score_field": "Oracle-like upper envelope; reads final HM and is not deployable.",
+          "forbidden_inputs_used": true,
+          "deployable": false
+        },
+        {
+          "selector": "InfoMax",
+          "selected_candidates": [
+            "k1_scannet200_regis4_c06"
+          ],
+          "top1_by_route_score": "k1_scannet200_regis4_c06",
+          "selected_count": 1,
+          "score_field": "Uses -conditional entropy + marginal prediction diversity from unlabeled query forward pass.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LF_ASHA_Entropy",
+          "selected_candidates": [
+            "k1_scannet200_regis4_c07",
+            "k1_scannet200_regis4_c06"
+          ],
+          "top1_by_route_score": "k1_scannet200_regis4_c07",
+          "selected_count": 2,
+          "score_field": "ASHA-style top ceil(K/3) promotion using entropy/margin flow score.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LF_PASHA_LossCurve",
+          "selected_candidates": [
+            "k1_scannet200_regis4_c07"
+          ],
+          "top1_by_route_score": "k1_scannet200_regis4_c07",
+          "selected_count": 1,
+          "score_field": "PASHA-style dynamic frontier using loss-curve and entropy/margin score.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LiBRA_LFER_fixed",
+          "selected_candidates": [
+            "k1_scannet200_regis4_c04"
+          ],
+          "top1_by_route_score": "k1_scannet200_regis4_c04",
+          "selected_count": 1,
+          "score_field": "Frozen fixed_gate_pass/ACTIVATE rule; no threshold changes in this replay.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LossCurve",
+          "selected_candidates": [
+            "k1_scannet200_regis4_c02"
+          ],
+          "top1_by_route_score": "k1_scannet200_regis4_c02",
+          "selected_count": 1,
+          "score_field": "Uses parsed short5 train loss curve when logs are available.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "MarginOnly",
+          "selected_candidates": [
+            "k1_scannet200_regis4_c07"
+          ],
+          "top1_by_route_score": "k1_scannet200_regis4_c07",
+          "selected_count": 1,
+          "score_field": "Uses delta_abs_margin_5ep only.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        }
+      ]
+    },
+    {
+      "task_id": "k1_scannet200_regis5",
+      "dataset": "scannet200",
+      "shot": 1,
+      "split": "regis5",
+      "selection_time": "2026-07-06T18:49:46+08:00",
+      "full_metric_available_at_selection": false,
+      "retrospective_replay_from_frozen_records": true,
+      "selectors": [
+        {
+          "selector": "ConfidenceOnly",
+          "selected_candidates": [
+            "k1_scannet200_regis5_c02",
+            "k1_scannet200_regis5_c06",
+            "k1_scannet200_regis5_c07",
+            "k1_scannet200_regis5_c05",
+            "k1_scannet200_regis5_c01"
+          ],
+          "top1_by_route_score": "k1_scannet200_regis5_c02",
+          "selected_count": 5,
+          "score_field": "Uses mean max probability from unlabeled query forward pass.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "EntropyOnly",
+          "selected_candidates": [
+            "k1_scannet200_regis5_c02",
+            "k1_scannet200_regis5_c07",
+            "k1_scannet200_regis5_c05",
+            "k1_scannet200_regis5_c06",
+            "k1_scannet200_regis5_c01"
+          ],
+          "top1_by_route_score": "k1_scannet200_regis5_c02",
+          "selected_count": 5,
+          "score_field": "Uses candidate query entropy from frozen short5 checkpoint when available; falls back to delta_entropy score only if absent.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "Exhaustive_Full_oracle",
+          "selected_candidates": [
+            "k1_scannet200_regis5_c01",
+            "k1_scannet200_regis5_c02",
+            "k1_scannet200_regis5_c05",
+            "k1_scannet200_regis5_c06",
+            "k1_scannet200_regis5_c07"
+          ],
+          "top1_by_route_score": "k1_scannet200_regis5_c07",
+          "selected_count": 5,
+          "score_field": "Oracle-like upper envelope; reads final HM and is not deployable.",
+          "forbidden_inputs_used": true,
+          "deployable": false
+        },
+        {
+          "selector": "InfoMax",
+          "selected_candidates": [
+            "k1_scannet200_regis5_c01",
+            "k1_scannet200_regis5_c02",
+            "k1_scannet200_regis5_c07",
+            "k1_scannet200_regis5_c06",
+            "k1_scannet200_regis5_c05"
+          ],
+          "top1_by_route_score": "k1_scannet200_regis5_c01",
+          "selected_count": 5,
+          "score_field": "Uses -conditional entropy + marginal prediction diversity from unlabeled query forward pass.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LF_ASHA_Entropy",
+          "selected_candidates": [
+            "k1_scannet200_regis5_c02",
+            "k1_scannet200_regis5_c06"
+          ],
+          "top1_by_route_score": "k1_scannet200_regis5_c02",
+          "selected_count": 2,
+          "score_field": "ASHA-style top ceil(K/3) promotion using entropy/margin flow score.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LF_PASHA_LossCurve",
+          "selected_candidates": [
+            "k1_scannet200_regis5_c02"
+          ],
+          "top1_by_route_score": "k1_scannet200_regis5_c02",
+          "selected_count": 1,
+          "score_field": "PASHA-style dynamic frontier using loss-curve and entropy/margin score.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LiBRA_LFER_fixed",
+          "selected_candidates": [
+            "k1_scannet200_regis5_c01",
+            "k1_scannet200_regis5_c02",
+            "k1_scannet200_regis5_c05",
+            "k1_scannet200_regis5_c06",
+            "k1_scannet200_regis5_c07"
+          ],
+          "top1_by_route_score": "k1_scannet200_regis5_c02",
+          "selected_count": 5,
+          "score_field": "Frozen fixed_gate_pass/ACTIVATE rule; no threshold changes in this replay.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LossCurve",
+          "selected_candidates": [
+            "k1_scannet200_regis5_c02",
+            "k1_scannet200_regis5_c06",
+            "k1_scannet200_regis5_c01",
+            "k1_scannet200_regis5_c07",
+            "k1_scannet200_regis5_c05"
+          ],
+          "top1_by_route_score": "k1_scannet200_regis5_c02",
+          "selected_count": 5,
+          "score_field": "Uses parsed short5 train loss curve when logs are available.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "MarginOnly",
+          "selected_candidates": [
+            "k1_scannet200_regis5_c02",
+            "k1_scannet200_regis5_c06",
+            "k1_scannet200_regis5_c05",
+            "k1_scannet200_regis5_c01",
+            "k1_scannet200_regis5_c07"
+          ],
+          "top1_by_route_score": "k1_scannet200_regis5_c02",
+          "selected_count": 5,
+          "score_field": "Uses delta_abs_margin_5ep only.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        }
+      ]
+    },
+    {
+      "task_id": "k1_scannetpp_regis1",
+      "dataset": "scannetpp",
+      "shot": 1,
+      "split": "regis1",
+      "selection_time": "2026-07-06T18:49:46+08:00",
+      "full_metric_available_at_selection": false,
+      "retrospective_replay_from_frozen_records": true,
+      "selectors": [
+        {
+          "selector": "ConfidenceOnly",
+          "selected_candidates": [
+            "k1_scannetpp_regis1_c03"
+          ],
+          "top1_by_route_score": "k1_scannetpp_regis1_c03",
+          "selected_count": 1,
+          "score_field": "Uses mean max probability from unlabeled query forward pass.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "EntropyOnly",
+          "selected_candidates": [
+            "k1_scannetpp_regis1_c03"
+          ],
+          "top1_by_route_score": "k1_scannetpp_regis1_c03",
+          "selected_count": 1,
+          "score_field": "Uses candidate query entropy from frozen short5 checkpoint when available; falls back to delta_entropy score only if absent.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "Exhaustive_Full_oracle",
+          "selected_candidates": [
+            "k1_scannetpp_regis1_c01",
+            "k1_scannetpp_regis1_c03",
+            "k1_scannetpp_regis1_c04",
+            "k1_scannetpp_regis1_c06",
+            "k1_scannetpp_regis1_c07"
+          ],
+          "top1_by_route_score": "k1_scannetpp_regis1_c06",
+          "selected_count": 5,
+          "score_field": "Oracle-like upper envelope; reads final HM and is not deployable.",
+          "forbidden_inputs_used": true,
+          "deployable": false
+        },
+        {
+          "selector": "InfoMax",
+          "selected_candidates": [
+            "k1_scannetpp_regis1_c01"
+          ],
+          "top1_by_route_score": "k1_scannetpp_regis1_c01",
+          "selected_count": 1,
+          "score_field": "Uses -conditional entropy + marginal prediction diversity from unlabeled query forward pass.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LF_ASHA_Entropy",
+          "selected_candidates": [
+            "k1_scannetpp_regis1_c03",
+            "k1_scannetpp_regis1_c01"
+          ],
+          "top1_by_route_score": "k1_scannetpp_regis1_c03",
+          "selected_count": 2,
+          "score_field": "ASHA-style top ceil(K/3) promotion using entropy/margin flow score.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LF_PASHA_LossCurve",
+          "selected_candidates": [
+            "k1_scannetpp_regis1_c03"
+          ],
+          "top1_by_route_score": "k1_scannetpp_regis1_c03",
+          "selected_count": 1,
+          "score_field": "PASHA-style dynamic frontier using loss-curve and entropy/margin score.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LiBRA_LFER_fixed",
+          "selected_candidates": [],
+          "top1_by_route_score": "",
+          "selected_count": 0,
+          "score_field": "Frozen fixed_gate_pass/ACTIVATE rule; no threshold changes in this replay.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LossCurve",
+          "selected_candidates": [
+            "k1_scannetpp_regis1_c03"
+          ],
+          "top1_by_route_score": "k1_scannetpp_regis1_c03",
+          "selected_count": 1,
+          "score_field": "Uses parsed short5 train loss curve when logs are available.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "MarginOnly",
+          "selected_candidates": [
+            "k1_scannetpp_regis1_c03"
+          ],
+          "top1_by_route_score": "k1_scannetpp_regis1_c03",
+          "selected_count": 1,
+          "score_field": "Uses delta_abs_margin_5ep only.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        }
+      ]
+    },
+    {
+      "task_id": "k1_scannetpp_regis2",
+      "dataset": "scannetpp",
+      "shot": 1,
+      "split": "regis2",
+      "selection_time": "2026-07-06T18:49:46+08:00",
+      "full_metric_available_at_selection": false,
+      "retrospective_replay_from_frozen_records": true,
+      "selectors": [
+        {
+          "selector": "ConfidenceOnly",
+          "selected_candidates": [
+            "k1_scannetpp_regis2_c02",
+            "k1_scannetpp_regis2_c05",
+            "k1_scannetpp_regis2_c07",
+            "k1_scannetpp_regis2_c04"
+          ],
+          "top1_by_route_score": "k1_scannetpp_regis2_c02",
+          "selected_count": 4,
+          "score_field": "Uses mean max probability from unlabeled query forward pass.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "EntropyOnly",
+          "selected_candidates": [
+            "k1_scannetpp_regis2_c02",
+            "k1_scannetpp_regis2_c05",
+            "k1_scannetpp_regis2_c04",
+            "k1_scannetpp_regis2_c07"
+          ],
+          "top1_by_route_score": "k1_scannetpp_regis2_c02",
+          "selected_count": 4,
+          "score_field": "Uses candidate query entropy from frozen short5 checkpoint when available; falls back to delta_entropy score only if absent.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "Exhaustive_Full_oracle",
+          "selected_candidates": [
+            "k1_scannetpp_regis2_c02",
+            "k1_scannetpp_regis2_c04",
+            "k1_scannetpp_regis2_c05",
+            "k1_scannetpp_regis2_c06",
+            "k1_scannetpp_regis2_c07"
+          ],
+          "top1_by_route_score": "k1_scannetpp_regis2_c05",
+          "selected_count": 5,
+          "score_field": "Oracle-like upper envelope; reads final HM and is not deployable.",
+          "forbidden_inputs_used": true,
+          "deployable": false
+        },
+        {
+          "selector": "InfoMax",
+          "selected_candidates": [
+            "k1_scannetpp_regis2_c02",
+            "k1_scannetpp_regis2_c06",
+            "k1_scannetpp_regis2_c05",
+            "k1_scannetpp_regis2_c07"
+          ],
+          "top1_by_route_score": "k1_scannetpp_regis2_c02",
+          "selected_count": 4,
+          "score_field": "Uses -conditional entropy + marginal prediction diversity from unlabeled query forward pass.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LF_ASHA_Entropy",
+          "selected_candidates": [
+            "k1_scannetpp_regis2_c02",
+            "k1_scannetpp_regis2_c05"
+          ],
+          "top1_by_route_score": "k1_scannetpp_regis2_c02",
+          "selected_count": 2,
+          "score_field": "ASHA-style top ceil(K/3) promotion using entropy/margin flow score.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LF_PASHA_LossCurve",
+          "selected_candidates": [
+            "k1_scannetpp_regis2_c02"
+          ],
+          "top1_by_route_score": "k1_scannetpp_regis2_c02",
+          "selected_count": 1,
+          "score_field": "PASHA-style dynamic frontier using loss-curve and entropy/margin score.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LiBRA_LFER_fixed",
+          "selected_candidates": [
+            "k1_scannetpp_regis2_c02",
+            "k1_scannetpp_regis2_c04",
+            "k1_scannetpp_regis2_c05",
+            "k1_scannetpp_regis2_c07"
+          ],
+          "top1_by_route_score": "k1_scannetpp_regis2_c04",
+          "selected_count": 4,
+          "score_field": "Frozen fixed_gate_pass/ACTIVATE rule; no threshold changes in this replay.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LossCurve",
+          "selected_candidates": [
+            "k1_scannetpp_regis2_c06",
+            "k1_scannetpp_regis2_c02",
+            "k1_scannetpp_regis2_c07",
+            "k1_scannetpp_regis2_c05"
+          ],
+          "top1_by_route_score": "k1_scannetpp_regis2_c06",
+          "selected_count": 4,
+          "score_field": "Uses parsed short5 train loss curve when logs are available.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "MarginOnly",
+          "selected_candidates": [
+            "k1_scannetpp_regis2_c02",
+            "k1_scannetpp_regis2_c05",
+            "k1_scannetpp_regis2_c07",
+            "k1_scannetpp_regis2_c04"
+          ],
+          "top1_by_route_score": "k1_scannetpp_regis2_c02",
+          "selected_count": 4,
+          "score_field": "Uses delta_abs_margin_5ep only.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        }
+      ]
+    },
+    {
+      "task_id": "k1_scannetpp_regis3",
+      "dataset": "scannetpp",
+      "shot": 1,
+      "split": "regis3",
+      "selection_time": "2026-07-06T18:49:46+08:00",
+      "full_metric_available_at_selection": false,
+      "retrospective_replay_from_frozen_records": true,
+      "selectors": [
+        {
+          "selector": "ConfidenceOnly",
+          "selected_candidates": [
+            "k1_scannetpp_regis3_c03"
+          ],
+          "top1_by_route_score": "k1_scannetpp_regis3_c03",
+          "selected_count": 1,
+          "score_field": "Uses mean max probability from unlabeled query forward pass.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "EntropyOnly",
+          "selected_candidates": [
+            "k1_scannetpp_regis3_c03"
+          ],
+          "top1_by_route_score": "k1_scannetpp_regis3_c03",
+          "selected_count": 1,
+          "score_field": "Uses candidate query entropy from frozen short5 checkpoint when available; falls back to delta_entropy score only if absent.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "Exhaustive_Full_oracle",
+          "selected_candidates": [
+            "k1_scannetpp_regis3_c02",
+            "k1_scannetpp_regis3_c03",
+            "k1_scannetpp_regis3_c05",
+            "k1_scannetpp_regis3_c06",
+            "k1_scannetpp_regis3_c07"
+          ],
+          "top1_by_route_score": "",
+          "selected_count": 5,
+          "score_field": "Oracle-like upper envelope; reads final HM and is not deployable.",
+          "forbidden_inputs_used": true,
+          "deployable": false
+        },
+        {
+          "selector": "InfoMax",
+          "selected_candidates": [
+            "k1_scannetpp_regis3_c02"
+          ],
+          "top1_by_route_score": "k1_scannetpp_regis3_c02",
+          "selected_count": 1,
+          "score_field": "Uses -conditional entropy + marginal prediction diversity from unlabeled query forward pass.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LF_ASHA_Entropy",
+          "selected_candidates": [
+            "k1_scannetpp_regis3_c03",
+            "k1_scannetpp_regis3_c02"
+          ],
+          "top1_by_route_score": "k1_scannetpp_regis3_c03",
+          "selected_count": 2,
+          "score_field": "ASHA-style top ceil(K/3) promotion using entropy/margin flow score.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LF_PASHA_LossCurve",
+          "selected_candidates": [
+            "k1_scannetpp_regis3_c03"
+          ],
+          "top1_by_route_score": "k1_scannetpp_regis3_c03",
+          "selected_count": 1,
+          "score_field": "PASHA-style dynamic frontier using loss-curve and entropy/margin score.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LiBRA_LFER_fixed",
+          "selected_candidates": [
+            "k1_scannetpp_regis3_c03"
+          ],
+          "top1_by_route_score": "k1_scannetpp_regis3_c03",
+          "selected_count": 1,
+          "score_field": "Frozen fixed_gate_pass/ACTIVATE rule; no threshold changes in this replay.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LossCurve",
+          "selected_candidates": [
+            "k1_scannetpp_regis3_c03"
+          ],
+          "top1_by_route_score": "k1_scannetpp_regis3_c03",
+          "selected_count": 1,
+          "score_field": "Uses parsed short5 train loss curve when logs are available.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "MarginOnly",
+          "selected_candidates": [
+            "k1_scannetpp_regis3_c03"
+          ],
+          "top1_by_route_score": "k1_scannetpp_regis3_c03",
+          "selected_count": 1,
+          "score_field": "Uses delta_abs_margin_5ep only.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        }
+      ]
+    },
+    {
+      "task_id": "k1_scannetpp_regis4",
+      "dataset": "scannetpp",
+      "shot": 1,
+      "split": "regis4",
+      "selection_time": "2026-07-06T18:49:46+08:00",
+      "full_metric_available_at_selection": false,
+      "retrospective_replay_from_frozen_records": true,
+      "selectors": [
+        {
+          "selector": "ConfidenceOnly",
+          "selected_candidates": [
+            "k1_scannetpp_regis4_c03"
+          ],
+          "top1_by_route_score": "k1_scannetpp_regis4_c03",
+          "selected_count": 1,
+          "score_field": "Uses mean max probability from unlabeled query forward pass.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "EntropyOnly",
+          "selected_candidates": [
+            "k1_scannetpp_regis4_c03"
+          ],
+          "top1_by_route_score": "k1_scannetpp_regis4_c03",
+          "selected_count": 1,
+          "score_field": "Uses candidate query entropy from frozen short5 checkpoint when available; falls back to delta_entropy score only if absent.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "Exhaustive_Full_oracle",
+          "selected_candidates": [
+            "k1_scannetpp_regis4_c02",
+            "k1_scannetpp_regis4_c03",
+            "k1_scannetpp_regis4_c05",
+            "k1_scannetpp_regis4_c07"
+          ],
+          "top1_by_route_score": "",
+          "selected_count": 4,
+          "score_field": "Oracle-like upper envelope; reads final HM and is not deployable.",
+          "forbidden_inputs_used": true,
+          "deployable": false
+        },
+        {
+          "selector": "InfoMax",
+          "selected_candidates": [
+            "k1_scannetpp_regis4_c05"
+          ],
+          "top1_by_route_score": "k1_scannetpp_regis4_c05",
+          "selected_count": 1,
+          "score_field": "Uses -conditional entropy + marginal prediction diversity from unlabeled query forward pass.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LF_ASHA_Entropy",
+          "selected_candidates": [
+            "k1_scannetpp_regis4_c03",
+            "k1_scannetpp_regis4_c05"
+          ],
+          "top1_by_route_score": "k1_scannetpp_regis4_c03",
+          "selected_count": 2,
+          "score_field": "ASHA-style top ceil(K/3) promotion using entropy/margin flow score.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LF_PASHA_LossCurve",
+          "selected_candidates": [
+            "k1_scannetpp_regis4_c03"
+          ],
+          "top1_by_route_score": "k1_scannetpp_regis4_c03",
+          "selected_count": 1,
+          "score_field": "PASHA-style dynamic frontier using loss-curve and entropy/margin score.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LiBRA_LFER_fixed",
+          "selected_candidates": [
+            "k1_scannetpp_regis4_c03"
+          ],
+          "top1_by_route_score": "k1_scannetpp_regis4_c03",
+          "selected_count": 1,
+          "score_field": "Frozen fixed_gate_pass/ACTIVATE rule; no threshold changes in this replay.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LossCurve",
+          "selected_candidates": [
+            "k1_scannetpp_regis4_c03"
+          ],
+          "top1_by_route_score": "k1_scannetpp_regis4_c03",
+          "selected_count": 1,
+          "score_field": "Uses parsed short5 train loss curve when logs are available.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "MarginOnly",
+          "selected_candidates": [
+            "k1_scannetpp_regis4_c03"
+          ],
+          "top1_by_route_score": "k1_scannetpp_regis4_c03",
+          "selected_count": 1,
+          "score_field": "Uses delta_abs_margin_5ep only.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        }
+      ]
+    },
+    {
+      "task_id": "k1_scannetpp_regis5",
+      "dataset": "scannetpp",
+      "shot": 1,
+      "split": "regis5",
+      "selection_time": "2026-07-06T18:49:46+08:00",
+      "full_metric_available_at_selection": false,
+      "retrospective_replay_from_frozen_records": true,
+      "selectors": [
+        {
+          "selector": "ConfidenceOnly",
+          "selected_candidates": [
+            "k1_scannetpp_regis5_c06"
+          ],
+          "top1_by_route_score": "k1_scannetpp_regis5_c06",
+          "selected_count": 1,
+          "score_field": "Uses mean max probability from unlabeled query forward pass.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "EntropyOnly",
+          "selected_candidates": [
+            "k1_scannetpp_regis5_c06"
+          ],
+          "top1_by_route_score": "k1_scannetpp_regis5_c06",
+          "selected_count": 1,
+          "score_field": "Uses candidate query entropy from frozen short5 checkpoint when available; falls back to delta_entropy score only if absent.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "Exhaustive_Full_oracle",
+          "selected_candidates": [
+            "k1_scannetpp_regis5_c01",
+            "k1_scannetpp_regis5_c02",
+            "k1_scannetpp_regis5_c05",
+            "k1_scannetpp_regis5_c06",
+            "k1_scannetpp_regis5_c07"
+          ],
+          "top1_by_route_score": "k1_scannetpp_regis5_c06",
+          "selected_count": 5,
+          "score_field": "Oracle-like upper envelope; reads final HM and is not deployable.",
+          "forbidden_inputs_used": true,
+          "deployable": false
+        },
+        {
+          "selector": "InfoMax",
+          "selected_candidates": [
+            "k1_scannetpp_regis5_c02"
+          ],
+          "top1_by_route_score": "k1_scannetpp_regis5_c02",
+          "selected_count": 1,
+          "score_field": "Uses -conditional entropy + marginal prediction diversity from unlabeled query forward pass.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LF_ASHA_Entropy",
+          "selected_candidates": [
+            "k1_scannetpp_regis5_c06",
+            "k1_scannetpp_regis5_c05"
+          ],
+          "top1_by_route_score": "k1_scannetpp_regis5_c06",
+          "selected_count": 2,
+          "score_field": "ASHA-style top ceil(K/3) promotion using entropy/margin flow score.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LF_PASHA_LossCurve",
+          "selected_candidates": [
+            "k1_scannetpp_regis5_c06",
+            "k1_scannetpp_regis5_c02"
+          ],
+          "top1_by_route_score": "k1_scannetpp_regis5_c06",
+          "selected_count": 2,
+          "score_field": "PASHA-style dynamic frontier using loss-curve and entropy/margin score.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LiBRA_LFER_fixed",
+          "selected_candidates": [
+            "k1_scannetpp_regis5_c06"
+          ],
+          "top1_by_route_score": "k1_scannetpp_regis5_c06",
+          "selected_count": 1,
+          "score_field": "Frozen fixed_gate_pass/ACTIVATE rule; no threshold changes in this replay.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LossCurve",
+          "selected_candidates": [
+            "k1_scannetpp_regis5_c02"
+          ],
+          "top1_by_route_score": "k1_scannetpp_regis5_c02",
+          "selected_count": 1,
+          "score_field": "Uses parsed short5 train loss curve when logs are available.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "MarginOnly",
+          "selected_candidates": [
+            "k1_scannetpp_regis5_c06"
+          ],
+          "top1_by_route_score": "k1_scannetpp_regis5_c06",
+          "selected_count": 1,
+          "score_field": "Uses delta_abs_margin_5ep only.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        }
+      ]
+    },
+    {
+      "task_id": "k5_scannet200_regis1",
+      "dataset": "scannet200",
+      "shot": 5,
+      "split": "regis1",
+      "selection_time": "2026-07-06T18:49:46+08:00",
+      "full_metric_available_at_selection": false,
+      "retrospective_replay_from_frozen_records": true,
+      "selectors": [
+        {
+          "selector": "ConfidenceOnly",
+          "selected_candidates": [
+            "k5_scannet200_regis1_c02"
+          ],
+          "top1_by_route_score": "k5_scannet200_regis1_c02",
+          "selected_count": 1,
+          "score_field": "Uses mean max probability from unlabeled query forward pass.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "EntropyOnly",
+          "selected_candidates": [
+            "k5_scannet200_regis1_c02"
+          ],
+          "top1_by_route_score": "k5_scannet200_regis1_c02",
+          "selected_count": 1,
+          "score_field": "Uses candidate query entropy from frozen short5 checkpoint when available; falls back to delta_entropy score only if absent.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "Exhaustive_Full_oracle",
+          "selected_candidates": [
+            "k5_scannet200_regis1_c01",
+            "k5_scannet200_regis1_c02",
+            "k5_scannet200_regis1_c04",
+            "k5_scannet200_regis1_c05",
+            "k5_scannet200_regis1_c06"
+          ],
+          "top1_by_route_score": "k5_scannet200_regis1_c06",
+          "selected_count": 5,
+          "score_field": "Oracle-like upper envelope; reads final HM and is not deployable.",
+          "forbidden_inputs_used": true,
+          "deployable": false
+        },
+        {
+          "selector": "InfoMax",
+          "selected_candidates": [
+            "k5_scannet200_regis1_c05"
+          ],
+          "top1_by_route_score": "k5_scannet200_regis1_c05",
+          "selected_count": 1,
+          "score_field": "Uses -conditional entropy + marginal prediction diversity from unlabeled query forward pass.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LF_ASHA_Entropy",
+          "selected_candidates": [
+            "k5_scannet200_regis1_c02",
+            "k5_scannet200_regis1_c05"
+          ],
+          "top1_by_route_score": "k5_scannet200_regis1_c02",
+          "selected_count": 2,
+          "score_field": "ASHA-style top ceil(K/3) promotion using entropy/margin flow score.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LF_PASHA_LossCurve",
+          "selected_candidates": [
+            "k5_scannet200_regis1_c02"
+          ],
+          "top1_by_route_score": "k5_scannet200_regis1_c02",
+          "selected_count": 1,
+          "score_field": "PASHA-style dynamic frontier using loss-curve and entropy/margin score.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LiBRA_LFER_fixed",
+          "selected_candidates": [],
+          "top1_by_route_score": "",
+          "selected_count": 0,
+          "score_field": "Frozen fixed_gate_pass/ACTIVATE rule; no threshold changes in this replay.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LossCurve",
+          "selected_candidates": [
+            "k5_scannet200_regis1_c02"
+          ],
+          "top1_by_route_score": "k5_scannet200_regis1_c02",
+          "selected_count": 1,
+          "score_field": "Uses parsed short5 train loss curve when logs are available.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "MarginOnly",
+          "selected_candidates": [
+            "k5_scannet200_regis1_c02"
+          ],
+          "top1_by_route_score": "k5_scannet200_regis1_c02",
+          "selected_count": 1,
+          "score_field": "Uses delta_abs_margin_5ep only.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        }
+      ]
+    },
+    {
+      "task_id": "k5_scannet200_regis2",
+      "dataset": "scannet200",
+      "shot": 5,
+      "split": "regis2",
+      "selection_time": "2026-07-06T18:49:46+08:00",
+      "full_metric_available_at_selection": false,
+      "retrospective_replay_from_frozen_records": true,
+      "selectors": [
+        {
+          "selector": "ConfidenceOnly",
+          "selected_candidates": [
+            "k5_scannet200_regis2_c02"
+          ],
+          "top1_by_route_score": "k5_scannet200_regis2_c02",
+          "selected_count": 1,
+          "score_field": "Uses mean max probability from unlabeled query forward pass.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "EntropyOnly",
+          "selected_candidates": [
+            "k5_scannet200_regis2_c02"
+          ],
+          "top1_by_route_score": "k5_scannet200_regis2_c02",
+          "selected_count": 1,
+          "score_field": "Uses candidate query entropy from frozen short5 checkpoint when available; falls back to delta_entropy score only if absent.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "Exhaustive_Full_oracle",
+          "selected_candidates": [
+            "k5_scannet200_regis2_c01",
+            "k5_scannet200_regis2_c02",
+            "k5_scannet200_regis2_c04",
+            "k5_scannet200_regis2_c05",
+            "k5_scannet200_regis2_c06"
+          ],
+          "top1_by_route_score": "",
+          "selected_count": 5,
+          "score_field": "Oracle-like upper envelope; reads final HM and is not deployable.",
+          "forbidden_inputs_used": true,
+          "deployable": false
+        },
+        {
+          "selector": "InfoMax",
+          "selected_candidates": [
+            "k5_scannet200_regis2_c06"
+          ],
+          "top1_by_route_score": "k5_scannet200_regis2_c06",
+          "selected_count": 1,
+          "score_field": "Uses -conditional entropy + marginal prediction diversity from unlabeled query forward pass.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LF_ASHA_Entropy",
+          "selected_candidates": [
+            "k5_scannet200_regis2_c02",
+            "k5_scannet200_regis2_c01"
+          ],
+          "top1_by_route_score": "k5_scannet200_regis2_c02",
+          "selected_count": 2,
+          "score_field": "ASHA-style top ceil(K/3) promotion using entropy/margin flow score.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LF_PASHA_LossCurve",
+          "selected_candidates": [
+            "k5_scannet200_regis2_c02"
+          ],
+          "top1_by_route_score": "k5_scannet200_regis2_c02",
+          "selected_count": 1,
+          "score_field": "PASHA-style dynamic frontier using loss-curve and entropy/margin score.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LiBRA_LFER_fixed",
+          "selected_candidates": [],
+          "top1_by_route_score": "",
+          "selected_count": 0,
+          "score_field": "Frozen fixed_gate_pass/ACTIVATE rule; no threshold changes in this replay.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LossCurve",
+          "selected_candidates": [
+            "k5_scannet200_regis2_c02"
+          ],
+          "top1_by_route_score": "k5_scannet200_regis2_c02",
+          "selected_count": 1,
+          "score_field": "Uses parsed short5 train loss curve when logs are available.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "MarginOnly",
+          "selected_candidates": [
+            "k5_scannet200_regis2_c02"
+          ],
+          "top1_by_route_score": "k5_scannet200_regis2_c02",
+          "selected_count": 1,
+          "score_field": "Uses delta_abs_margin_5ep only.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        }
+      ]
+    },
+    {
+      "task_id": "k5_scannet200_regis3",
+      "dataset": "scannet200",
+      "shot": 5,
+      "split": "regis3",
+      "selection_time": "2026-07-06T18:49:46+08:00",
+      "full_metric_available_at_selection": false,
+      "retrospective_replay_from_frozen_records": true,
+      "selectors": [
+        {
+          "selector": "ConfidenceOnly",
+          "selected_candidates": [
+            "k5_scannet200_regis3_c02"
+          ],
+          "top1_by_route_score": "k5_scannet200_regis3_c02",
+          "selected_count": 1,
+          "score_field": "Uses mean max probability from unlabeled query forward pass.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "EntropyOnly",
+          "selected_candidates": [
+            "k5_scannet200_regis3_c02"
+          ],
+          "top1_by_route_score": "k5_scannet200_regis3_c02",
+          "selected_count": 1,
+          "score_field": "Uses candidate query entropy from frozen short5 checkpoint when available; falls back to delta_entropy score only if absent.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "Exhaustive_Full_oracle",
+          "selected_candidates": [
+            "k5_scannet200_regis3_c01",
+            "k5_scannet200_regis3_c02",
+            "k5_scannet200_regis3_c04",
+            "k5_scannet200_regis3_c05",
+            "k5_scannet200_regis3_c06"
+          ],
+          "top1_by_route_score": "",
+          "selected_count": 5,
+          "score_field": "Oracle-like upper envelope; reads final HM and is not deployable.",
+          "forbidden_inputs_used": true,
+          "deployable": false
+        },
+        {
+          "selector": "InfoMax",
+          "selected_candidates": [
+            "k5_scannet200_regis3_c04"
+          ],
+          "top1_by_route_score": "k5_scannet200_regis3_c04",
+          "selected_count": 1,
+          "score_field": "Uses -conditional entropy + marginal prediction diversity from unlabeled query forward pass.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LF_ASHA_Entropy",
+          "selected_candidates": [
+            "k5_scannet200_regis3_c02",
+            "k5_scannet200_regis3_c04"
+          ],
+          "top1_by_route_score": "k5_scannet200_regis3_c02",
+          "selected_count": 2,
+          "score_field": "ASHA-style top ceil(K/3) promotion using entropy/margin flow score.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LF_PASHA_LossCurve",
+          "selected_candidates": [
+            "k5_scannet200_regis3_c02"
+          ],
+          "top1_by_route_score": "k5_scannet200_regis3_c02",
+          "selected_count": 1,
+          "score_field": "PASHA-style dynamic frontier using loss-curve and entropy/margin score.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LiBRA_LFER_fixed",
+          "selected_candidates": [],
+          "top1_by_route_score": "",
+          "selected_count": 0,
+          "score_field": "Frozen fixed_gate_pass/ACTIVATE rule; no threshold changes in this replay.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LossCurve",
+          "selected_candidates": [
+            "k5_scannet200_regis3_c02"
+          ],
+          "top1_by_route_score": "k5_scannet200_regis3_c02",
+          "selected_count": 1,
+          "score_field": "Uses parsed short5 train loss curve when logs are available.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "MarginOnly",
+          "selected_candidates": [
+            "k5_scannet200_regis3_c02"
+          ],
+          "top1_by_route_score": "k5_scannet200_regis3_c02",
+          "selected_count": 1,
+          "score_field": "Uses delta_abs_margin_5ep only.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        }
+      ]
+    },
+    {
+      "task_id": "k5_scannet200_regis4",
+      "dataset": "scannet200",
+      "shot": 5,
+      "split": "regis4",
+      "selection_time": "2026-07-06T18:49:46+08:00",
+      "full_metric_available_at_selection": false,
+      "retrospective_replay_from_frozen_records": true,
+      "selectors": [
+        {
+          "selector": "ConfidenceOnly",
+          "selected_candidates": [
+            "k5_scannet200_regis4_c02"
+          ],
+          "top1_by_route_score": "k5_scannet200_regis4_c02",
+          "selected_count": 1,
+          "score_field": "Uses mean max probability from unlabeled query forward pass.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "EntropyOnly",
+          "selected_candidates": [
+            "k5_scannet200_regis4_c02"
+          ],
+          "top1_by_route_score": "k5_scannet200_regis4_c02",
+          "selected_count": 1,
+          "score_field": "Uses candidate query entropy from frozen short5 checkpoint when available; falls back to delta_entropy score only if absent.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "Exhaustive_Full_oracle",
+          "selected_candidates": [
+            "k5_scannet200_regis4_c01",
+            "k5_scannet200_regis4_c02",
+            "k5_scannet200_regis4_c04",
+            "k5_scannet200_regis4_c05",
+            "k5_scannet200_regis4_c06"
+          ],
+          "top1_by_route_score": "",
+          "selected_count": 5,
+          "score_field": "Oracle-like upper envelope; reads final HM and is not deployable.",
+          "forbidden_inputs_used": true,
+          "deployable": false
+        },
+        {
+          "selector": "InfoMax",
+          "selected_candidates": [
+            "k5_scannet200_regis4_c05"
+          ],
+          "top1_by_route_score": "k5_scannet200_regis4_c05",
+          "selected_count": 1,
+          "score_field": "Uses -conditional entropy + marginal prediction diversity from unlabeled query forward pass.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LF_ASHA_Entropy",
+          "selected_candidates": [
+            "k5_scannet200_regis4_c02",
+            "k5_scannet200_regis4_c05"
+          ],
+          "top1_by_route_score": "k5_scannet200_regis4_c02",
+          "selected_count": 2,
+          "score_field": "ASHA-style top ceil(K/3) promotion using entropy/margin flow score.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LF_PASHA_LossCurve",
+          "selected_candidates": [
+            "k5_scannet200_regis4_c02"
+          ],
+          "top1_by_route_score": "k5_scannet200_regis4_c02",
+          "selected_count": 1,
+          "score_field": "PASHA-style dynamic frontier using loss-curve and entropy/margin score.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LiBRA_LFER_fixed",
+          "selected_candidates": [],
+          "top1_by_route_score": "",
+          "selected_count": 0,
+          "score_field": "Frozen fixed_gate_pass/ACTIVATE rule; no threshold changes in this replay.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LossCurve",
+          "selected_candidates": [
+            "k5_scannet200_regis4_c02"
+          ],
+          "top1_by_route_score": "k5_scannet200_regis4_c02",
+          "selected_count": 1,
+          "score_field": "Uses parsed short5 train loss curve when logs are available.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "MarginOnly",
+          "selected_candidates": [
+            "k5_scannet200_regis4_c02"
+          ],
+          "top1_by_route_score": "k5_scannet200_regis4_c02",
+          "selected_count": 1,
+          "score_field": "Uses delta_abs_margin_5ep only.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        }
+      ]
+    },
+    {
+      "task_id": "k5_scannet200_regis5",
+      "dataset": "scannet200",
+      "shot": 5,
+      "split": "regis5",
+      "selection_time": "2026-07-06T18:49:46+08:00",
+      "full_metric_available_at_selection": false,
+      "retrospective_replay_from_frozen_records": true,
+      "selectors": [
+        {
+          "selector": "ConfidenceOnly",
+          "selected_candidates": [
+            "k5_scannet200_regis5_c05"
+          ],
+          "top1_by_route_score": "k5_scannet200_regis5_c05",
+          "selected_count": 1,
+          "score_field": "Uses mean max probability from unlabeled query forward pass.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "EntropyOnly",
+          "selected_candidates": [
+            "k5_scannet200_regis5_c05"
+          ],
+          "top1_by_route_score": "k5_scannet200_regis5_c05",
+          "selected_count": 1,
+          "score_field": "Uses candidate query entropy from frozen short5 checkpoint when available; falls back to delta_entropy score only if absent.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "Exhaustive_Full_oracle",
+          "selected_candidates": [
+            "k5_scannet200_regis5_c01",
+            "k5_scannet200_regis5_c04",
+            "k5_scannet200_regis5_c05",
+            "k5_scannet200_regis5_c06"
+          ],
+          "top1_by_route_score": "",
+          "selected_count": 4,
+          "score_field": "Oracle-like upper envelope; reads final HM and is not deployable.",
+          "forbidden_inputs_used": true,
+          "deployable": false
+        },
+        {
+          "selector": "InfoMax",
+          "selected_candidates": [
+            "k5_scannet200_regis5_c01"
+          ],
+          "top1_by_route_score": "k5_scannet200_regis5_c01",
+          "selected_count": 1,
+          "score_field": "Uses -conditional entropy + marginal prediction diversity from unlabeled query forward pass.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LF_ASHA_Entropy",
+          "selected_candidates": [
+            "k5_scannet200_regis5_c05",
+            "k5_scannet200_regis5_c01"
+          ],
+          "top1_by_route_score": "k5_scannet200_regis5_c05",
+          "selected_count": 2,
+          "score_field": "ASHA-style top ceil(K/3) promotion using entropy/margin flow score.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LF_PASHA_LossCurve",
+          "selected_candidates": [
+            "k5_scannet200_regis5_c05"
+          ],
+          "top1_by_route_score": "k5_scannet200_regis5_c05",
+          "selected_count": 1,
+          "score_field": "PASHA-style dynamic frontier using loss-curve and entropy/margin score.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LiBRA_LFER_fixed",
+          "selected_candidates": [],
+          "top1_by_route_score": "",
+          "selected_count": 0,
+          "score_field": "Frozen fixed_gate_pass/ACTIVATE rule; no threshold changes in this replay.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LossCurve",
+          "selected_candidates": [
+            "k5_scannet200_regis5_c05"
+          ],
+          "top1_by_route_score": "k5_scannet200_regis5_c05",
+          "selected_count": 1,
+          "score_field": "Uses parsed short5 train loss curve when logs are available.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "MarginOnly",
+          "selected_candidates": [
+            "k5_scannet200_regis5_c05"
+          ],
+          "top1_by_route_score": "k5_scannet200_regis5_c05",
+          "selected_count": 1,
+          "score_field": "Uses delta_abs_margin_5ep only.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        }
+      ]
+    },
+    {
+      "task_id": "k5_scannetpp_regis1",
+      "dataset": "scannetpp",
+      "shot": 5,
+      "split": "regis1",
+      "selection_time": "2026-07-06T18:49:46+08:00",
+      "full_metric_available_at_selection": false,
+      "retrospective_replay_from_frozen_records": true,
+      "selectors": [
+        {
+          "selector": "ConfidenceOnly",
+          "selected_candidates": [
+            "k5_scannetpp_regis1_c04"
+          ],
+          "top1_by_route_score": "k5_scannetpp_regis1_c04",
+          "selected_count": 1,
+          "score_field": "Uses mean max probability from unlabeled query forward pass.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "EntropyOnly",
+          "selected_candidates": [
+            "k5_scannetpp_regis1_c04"
+          ],
+          "top1_by_route_score": "k5_scannetpp_regis1_c04",
+          "selected_count": 1,
+          "score_field": "Uses candidate query entropy from frozen short5 checkpoint when available; falls back to delta_entropy score only if absent.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "Exhaustive_Full_oracle",
+          "selected_candidates": [
+            "k5_scannetpp_regis1_c01",
+            "k5_scannetpp_regis1_c02",
+            "k5_scannetpp_regis1_c04",
+            "k5_scannetpp_regis1_c05",
+            "k5_scannetpp_regis1_c06"
+          ],
+          "top1_by_route_score": "",
+          "selected_count": 5,
+          "score_field": "Oracle-like upper envelope; reads final HM and is not deployable.",
+          "forbidden_inputs_used": true,
+          "deployable": false
+        },
+        {
+          "selector": "InfoMax",
+          "selected_candidates": [
+            "k5_scannetpp_regis1_c05"
+          ],
+          "top1_by_route_score": "k5_scannetpp_regis1_c05",
+          "selected_count": 1,
+          "score_field": "Uses -conditional entropy + marginal prediction diversity from unlabeled query forward pass.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LF_ASHA_Entropy",
+          "selected_candidates": [
+            "k5_scannetpp_regis1_c04",
+            "k5_scannetpp_regis1_c02"
+          ],
+          "top1_by_route_score": "k5_scannetpp_regis1_c04",
+          "selected_count": 2,
+          "score_field": "ASHA-style top ceil(K/3) promotion using entropy/margin flow score.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LF_PASHA_LossCurve",
+          "selected_candidates": [
+            "k5_scannetpp_regis1_c02",
+            "k5_scannetpp_regis1_c04"
+          ],
+          "top1_by_route_score": "k5_scannetpp_regis1_c02",
+          "selected_count": 2,
+          "score_field": "PASHA-style dynamic frontier using loss-curve and entropy/margin score.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LiBRA_LFER_fixed",
+          "selected_candidates": [],
+          "top1_by_route_score": "",
+          "selected_count": 0,
+          "score_field": "Frozen fixed_gate_pass/ACTIVATE rule; no threshold changes in this replay.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LossCurve",
+          "selected_candidates": [
+            "k5_scannetpp_regis1_c02"
+          ],
+          "top1_by_route_score": "k5_scannetpp_regis1_c02",
+          "selected_count": 1,
+          "score_field": "Uses parsed short5 train loss curve when logs are available.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "MarginOnly",
+          "selected_candidates": [
+            "k5_scannetpp_regis1_c04"
+          ],
+          "top1_by_route_score": "k5_scannetpp_regis1_c04",
+          "selected_count": 1,
+          "score_field": "Uses delta_abs_margin_5ep only.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        }
+      ]
+    },
+    {
+      "task_id": "k5_scannetpp_regis2",
+      "dataset": "scannetpp",
+      "shot": 5,
+      "split": "regis2",
+      "selection_time": "2026-07-06T18:49:46+08:00",
+      "full_metric_available_at_selection": false,
+      "retrospective_replay_from_frozen_records": true,
+      "selectors": [
+        {
+          "selector": "ConfidenceOnly",
+          "selected_candidates": [
+            "k5_scannetpp_regis2_c02"
+          ],
+          "top1_by_route_score": "k5_scannetpp_regis2_c02",
+          "selected_count": 1,
+          "score_field": "Uses mean max probability from unlabeled query forward pass.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "EntropyOnly",
+          "selected_candidates": [
+            "k5_scannetpp_regis2_c02"
+          ],
+          "top1_by_route_score": "k5_scannetpp_regis2_c02",
+          "selected_count": 1,
+          "score_field": "Uses candidate query entropy from frozen short5 checkpoint when available; falls back to delta_entropy score only if absent.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "Exhaustive_Full_oracle",
+          "selected_candidates": [
+            "k5_scannetpp_regis2_c01",
+            "k5_scannetpp_regis2_c02",
+            "k5_scannetpp_regis2_c04",
+            "k5_scannetpp_regis2_c05",
+            "k5_scannetpp_regis2_c06"
+          ],
+          "top1_by_route_score": "k5_scannetpp_regis2_c06",
+          "selected_count": 5,
+          "score_field": "Oracle-like upper envelope; reads final HM and is not deployable.",
+          "forbidden_inputs_used": true,
+          "deployable": false
+        },
+        {
+          "selector": "InfoMax",
+          "selected_candidates": [
+            "k5_scannetpp_regis2_c06"
+          ],
+          "top1_by_route_score": "k5_scannetpp_regis2_c06",
+          "selected_count": 1,
+          "score_field": "Uses -conditional entropy + marginal prediction diversity from unlabeled query forward pass.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LF_ASHA_Entropy",
+          "selected_candidates": [
+            "k5_scannetpp_regis2_c02",
+            "k5_scannetpp_regis2_c05"
+          ],
+          "top1_by_route_score": "k5_scannetpp_regis2_c02",
+          "selected_count": 2,
+          "score_field": "ASHA-style top ceil(K/3) promotion using entropy/margin flow score.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LF_PASHA_LossCurve",
+          "selected_candidates": [
+            "k5_scannetpp_regis2_c02"
+          ],
+          "top1_by_route_score": "k5_scannetpp_regis2_c02",
+          "selected_count": 1,
+          "score_field": "PASHA-style dynamic frontier using loss-curve and entropy/margin score.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LiBRA_LFER_fixed",
+          "selected_candidates": [],
+          "top1_by_route_score": "",
+          "selected_count": 0,
+          "score_field": "Frozen fixed_gate_pass/ACTIVATE rule; no threshold changes in this replay.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LossCurve",
+          "selected_candidates": [
+            "k5_scannetpp_regis2_c05"
+          ],
+          "top1_by_route_score": "k5_scannetpp_regis2_c05",
+          "selected_count": 1,
+          "score_field": "Uses parsed short5 train loss curve when logs are available.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "MarginOnly",
+          "selected_candidates": [
+            "k5_scannetpp_regis2_c02"
+          ],
+          "top1_by_route_score": "k5_scannetpp_regis2_c02",
+          "selected_count": 1,
+          "score_field": "Uses delta_abs_margin_5ep only.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        }
+      ]
+    },
+    {
+      "task_id": "k5_scannetpp_regis3",
+      "dataset": "scannetpp",
+      "shot": 5,
+      "split": "regis3",
+      "selection_time": "2026-07-06T18:49:46+08:00",
+      "full_metric_available_at_selection": false,
+      "retrospective_replay_from_frozen_records": true,
+      "selectors": [
+        {
+          "selector": "ConfidenceOnly",
+          "selected_candidates": [
+            "k5_scannetpp_regis3_c02"
+          ],
+          "top1_by_route_score": "k5_scannetpp_regis3_c02",
+          "selected_count": 1,
+          "score_field": "Uses mean max probability from unlabeled query forward pass.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "EntropyOnly",
+          "selected_candidates": [
+            "k5_scannetpp_regis3_c02"
+          ],
+          "top1_by_route_score": "k5_scannetpp_regis3_c02",
+          "selected_count": 1,
+          "score_field": "Uses candidate query entropy from frozen short5 checkpoint when available; falls back to delta_entropy score only if absent.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "Exhaustive_Full_oracle",
+          "selected_candidates": [
+            "k5_scannetpp_regis3_c01",
+            "k5_scannetpp_regis3_c02",
+            "k5_scannetpp_regis3_c04",
+            "k5_scannetpp_regis3_c05",
+            "k5_scannetpp_regis3_c06"
+          ],
+          "top1_by_route_score": "",
+          "selected_count": 5,
+          "score_field": "Oracle-like upper envelope; reads final HM and is not deployable.",
+          "forbidden_inputs_used": true,
+          "deployable": false
+        },
+        {
+          "selector": "InfoMax",
+          "selected_candidates": [
+            "k5_scannetpp_regis3_c05"
+          ],
+          "top1_by_route_score": "k5_scannetpp_regis3_c05",
+          "selected_count": 1,
+          "score_field": "Uses -conditional entropy + marginal prediction diversity from unlabeled query forward pass.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LF_ASHA_Entropy",
+          "selected_candidates": [
+            "k5_scannetpp_regis3_c02",
+            "k5_scannetpp_regis3_c01"
+          ],
+          "top1_by_route_score": "k5_scannetpp_regis3_c02",
+          "selected_count": 2,
+          "score_field": "ASHA-style top ceil(K/3) promotion using entropy/margin flow score.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LF_PASHA_LossCurve",
+          "selected_candidates": [
+            "k5_scannetpp_regis3_c02",
+            "k5_scannetpp_regis3_c01"
+          ],
+          "top1_by_route_score": "k5_scannetpp_regis3_c02",
+          "selected_count": 2,
+          "score_field": "PASHA-style dynamic frontier using loss-curve and entropy/margin score.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LiBRA_LFER_fixed",
+          "selected_candidates": [],
+          "top1_by_route_score": "",
+          "selected_count": 0,
+          "score_field": "Frozen fixed_gate_pass/ACTIVATE rule; no threshold changes in this replay.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LossCurve",
+          "selected_candidates": [
+            "k5_scannetpp_regis3_c02"
+          ],
+          "top1_by_route_score": "k5_scannetpp_regis3_c02",
+          "selected_count": 1,
+          "score_field": "Uses parsed short5 train loss curve when logs are available.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "MarginOnly",
+          "selected_candidates": [
+            "k5_scannetpp_regis3_c02"
+          ],
+          "top1_by_route_score": "k5_scannetpp_regis3_c02",
+          "selected_count": 1,
+          "score_field": "Uses delta_abs_margin_5ep only.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        }
+      ]
+    },
+    {
+      "task_id": "k5_scannetpp_regis4",
+      "dataset": "scannetpp",
+      "shot": 5,
+      "split": "regis4",
+      "selection_time": "2026-07-06T18:49:46+08:00",
+      "full_metric_available_at_selection": false,
+      "retrospective_replay_from_frozen_records": true,
+      "selectors": [
+        {
+          "selector": "ConfidenceOnly",
+          "selected_candidates": [
+            "k5_scannetpp_regis4_c01"
+          ],
+          "top1_by_route_score": "k5_scannetpp_regis4_c01",
+          "selected_count": 1,
+          "score_field": "Uses mean max probability from unlabeled query forward pass.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "EntropyOnly",
+          "selected_candidates": [
+            "k5_scannetpp_regis4_c05"
+          ],
+          "top1_by_route_score": "k5_scannetpp_regis4_c05",
+          "selected_count": 1,
+          "score_field": "Uses candidate query entropy from frozen short5 checkpoint when available; falls back to delta_entropy score only if absent.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "Exhaustive_Full_oracle",
+          "selected_candidates": [
+            "k5_scannetpp_regis4_c01",
+            "k5_scannetpp_regis4_c04",
+            "k5_scannetpp_regis4_c05",
+            "k5_scannetpp_regis4_c06"
+          ],
+          "top1_by_route_score": "k5_scannetpp_regis4_c06",
+          "selected_count": 4,
+          "score_field": "Oracle-like upper envelope; reads final HM and is not deployable.",
+          "forbidden_inputs_used": true,
+          "deployable": false
+        },
+        {
+          "selector": "InfoMax",
+          "selected_candidates": [
+            "k5_scannetpp_regis4_c01"
+          ],
+          "top1_by_route_score": "k5_scannetpp_regis4_c01",
+          "selected_count": 1,
+          "score_field": "Uses -conditional entropy + marginal prediction diversity from unlabeled query forward pass.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LF_ASHA_Entropy",
+          "selected_candidates": [
+            "k5_scannetpp_regis4_c01",
+            "k5_scannetpp_regis4_c05"
+          ],
+          "top1_by_route_score": "k5_scannetpp_regis4_c01",
+          "selected_count": 2,
+          "score_field": "ASHA-style top ceil(K/3) promotion using entropy/margin flow score.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LF_PASHA_LossCurve",
+          "selected_candidates": [
+            "k5_scannetpp_regis4_c05",
+            "k5_scannetpp_regis4_c01"
+          ],
+          "top1_by_route_score": "k5_scannetpp_regis4_c05",
+          "selected_count": 2,
+          "score_field": "PASHA-style dynamic frontier using loss-curve and entropy/margin score.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LiBRA_LFER_fixed",
+          "selected_candidates": [],
+          "top1_by_route_score": "",
+          "selected_count": 0,
+          "score_field": "Frozen fixed_gate_pass/ACTIVATE rule; no threshold changes in this replay.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LossCurve",
+          "selected_candidates": [
+            "k5_scannetpp_regis4_c05"
+          ],
+          "top1_by_route_score": "k5_scannetpp_regis4_c05",
+          "selected_count": 1,
+          "score_field": "Uses parsed short5 train loss curve when logs are available.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "MarginOnly",
+          "selected_candidates": [
+            "k5_scannetpp_regis4_c01"
+          ],
+          "top1_by_route_score": "k5_scannetpp_regis4_c01",
+          "selected_count": 1,
+          "score_field": "Uses delta_abs_margin_5ep only.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        }
+      ]
+    },
+    {
+      "task_id": "k5_scannetpp_regis5",
+      "dataset": "scannetpp",
+      "shot": 5,
+      "split": "regis5",
+      "selection_time": "2026-07-06T18:49:46+08:00",
+      "full_metric_available_at_selection": false,
+      "retrospective_replay_from_frozen_records": true,
+      "selectors": [
+        {
+          "selector": "ConfidenceOnly",
+          "selected_candidates": [
+            "k5_scannetpp_regis5_c04"
+          ],
+          "top1_by_route_score": "k5_scannetpp_regis5_c04",
+          "selected_count": 1,
+          "score_field": "Uses mean max probability from unlabeled query forward pass.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "EntropyOnly",
+          "selected_candidates": [
+            "k5_scannetpp_regis5_c04"
+          ],
+          "top1_by_route_score": "k5_scannetpp_regis5_c04",
+          "selected_count": 1,
+          "score_field": "Uses candidate query entropy from frozen short5 checkpoint when available; falls back to delta_entropy score only if absent.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "Exhaustive_Full_oracle",
+          "selected_candidates": [
+            "k5_scannetpp_regis5_c01",
+            "k5_scannetpp_regis5_c04",
+            "k5_scannetpp_regis5_c05",
+            "k5_scannetpp_regis5_c06"
+          ],
+          "top1_by_route_score": "k5_scannetpp_regis5_c04",
+          "selected_count": 4,
+          "score_field": "Oracle-like upper envelope; reads final HM and is not deployable.",
+          "forbidden_inputs_used": true,
+          "deployable": false
+        },
+        {
+          "selector": "InfoMax",
+          "selected_candidates": [
+            "k5_scannetpp_regis5_c05"
+          ],
+          "top1_by_route_score": "k5_scannetpp_regis5_c05",
+          "selected_count": 1,
+          "score_field": "Uses -conditional entropy + marginal prediction diversity from unlabeled query forward pass.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LF_ASHA_Entropy",
+          "selected_candidates": [
+            "k5_scannetpp_regis5_c04",
+            "k5_scannetpp_regis5_c05"
+          ],
+          "top1_by_route_score": "k5_scannetpp_regis5_c04",
+          "selected_count": 2,
+          "score_field": "ASHA-style top ceil(K/3) promotion using entropy/margin flow score.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LF_PASHA_LossCurve",
+          "selected_candidates": [
+            "k5_scannetpp_regis5_c04",
+            "k5_scannetpp_regis5_c05"
+          ],
+          "top1_by_route_score": "k5_scannetpp_regis5_c04",
+          "selected_count": 2,
+          "score_field": "PASHA-style dynamic frontier using loss-curve and entropy/margin score.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LiBRA_LFER_fixed",
+          "selected_candidates": [],
+          "top1_by_route_score": "",
+          "selected_count": 0,
+          "score_field": "Frozen fixed_gate_pass/ACTIVATE rule; no threshold changes in this replay.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "LossCurve",
+          "selected_candidates": [
+            "k5_scannetpp_regis5_c04"
+          ],
+          "top1_by_route_score": "k5_scannetpp_regis5_c04",
+          "selected_count": 1,
+          "score_field": "Uses parsed short5 train loss curve when logs are available.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        },
+        {
+          "selector": "MarginOnly",
+          "selected_candidates": [
+            "k5_scannetpp_regis5_c04"
+          ],
+          "top1_by_route_score": "k5_scannetpp_regis5_c04",
+          "selected_count": 1,
+          "score_field": "Uses delta_abs_margin_5ep only.",
+          "forbidden_inputs_used": false,
+          "deployable": true
+        }
+      ]
+    }
+  ]
+}

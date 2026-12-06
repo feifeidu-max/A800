@@ -1,0 +1,68 @@
+{
+  "status": "passed",
+  "checked_at_date": "2026-11-07",
+  "python": "3.10.12 (main, Nov 20 2023, 15:14:05) [GCC 11.4.0]",
+  "executable": "/usr/bin/python3.10",
+  "environment": {
+    "CUDA_VISIBLE_DEVICES": "",
+    "PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION": "python",
+    "OMP_NUM_THREADS": "4",
+    "MKL_NUM_THREADS": "4",
+    "OPENBLAS_NUM_THREADS": "4"
+  },
+  "package_metadata": {
+    "torch": {"version": "2.4.0a0+f70bd71a48.nv24.6", "requires_python": ">=3.8.0"},
+    "torchvision": {"version": "0.19.0a0", "requires_python": ">=3.8"},
+    "onnx": {"version": "1.16.0", "requires_python": ">=3.8"},
+    "protobuf": {"version": "4.24.4", "requires_python": ">=3.7"},
+    "numpy": {"version": "1.24.4", "requires_python": ">=3.8"},
+    "opencv": {"version": "4.7.0", "requires_python": null},
+    "Pillow": {"version": "10.3.0", "requires_python": ">=3.8"},
+    "scipy": {"version": "1.13.1", "requires_python": ">=3.9"},
+    "pandas": {"version": "2.2.1", "requires_python": ">=3.9"},
+    "PyYAML": {"version": "6.0.1", "requires_python": ">=3.6"},
+    "requests": {"version": "2.32.3", "requires_python": ">=3.8"},
+    "psutil": {"version": "5.9.8", "requires_python": ">=2.7, !=3.0.*, !=3.1.*, !=3.2.*, !=3.3.*, !=3.4.*, !=3.5.*"},
+    "pycocotools": {"version": "2.0+nv0.8.0", "requires_python": null},
+    "regex": {"version": "2024.5.15", "requires_python": ">=3.8"},
+    "ftfy": null,
+    "timm": null,
+    "open-clip-torch": null,
+    "mobileclip": null,
+    "transformers": null,
+    "tokenizers": null,
+    "ultralytics": null,
+    "huggingface-hub": null,
+    "safetensors": null
+  },
+  "gpu_forward": false,
+  "cuda_device_query": false,
+  "environment_scope": "this subprocess only",
+  "installed_or_upgraded": false,
+  "torch_runtime": {
+    "version": "2.4.0a0+f70bd71a48.nv24.06",
+    "compiled_cuda": "12.5",
+    "threads": 4
+  },
+  "torchvision_runtime": {"version": "0.19.0a0"},
+  "nms_cpu": {
+    "boxes": [[0.0, 0.0, 10.0, 10.0], [1.0, 1.0, 9.0, 9.0], [20.0, 20.0, 30.0, 30.0]],
+    "scores": [0.9, 0.8, 0.7],
+    "input_device": "cpu",
+    "output_device": "cpu",
+    "iou_threshold": 0.5,
+    "kept_indices": [0, 2],
+    "expected_indices": [0, 2],
+    "passed": true
+  },
+  "elapsed_seconds": 2.0500262938439846,
+  "previous_without_process_override": {
+    "status": "failed_at_torchvision_import",
+    "error_type": "TypeError",
+    "message": "Descriptors cannot not be created directly.",
+    "import_chain": ["torchvision.ops._register_onnx_ops", "torch.onnx", "onnx.onnx_ml_pb2", "google.protobuf.descriptor"],
+    "nms_executed": false
+  },
+  "conclusion_zh": "设置仅限任务进程的PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python后，现有系统Python3.10的Torch/torchvision导入和CPU NMS通过。可作为N6私有target依赖路线的基础，无需修改pointcept或重新下载Torch。",
+  "limits_zh": "仅证明可信包导入及CPU NMS可用；未加载YOLOE/MobileCLIP、未访问GPU或验证CUDA NMS/模型前向。所有缺失包仍未安装，timm0.9.5与文本编码依赖的完整兼容性尚待后续隔离验收。"
+}

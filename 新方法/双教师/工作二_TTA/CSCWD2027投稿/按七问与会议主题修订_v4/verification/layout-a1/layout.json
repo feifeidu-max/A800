@@ -1,0 +1,276 @@
+{
+  "pages": 7,
+  "page_details": [
+    {
+      "page": 1,
+      "size": [
+        612.0,
+        792.0
+      ],
+      "words": 760,
+      "left_bottom": 718.9,
+      "right_bottom": 718.9,
+      "headings": [
+        {
+          "y": 206.8,
+          "text": "Existing methods develop category representations and"
+        },
+        {
+          "y": 661.1,
+          "text": "A neighborhood probability reconstruction step additionally"
+        }
+      ],
+      "last_text": "tion, temperature, and fusion strength.\nThe classifier is then refitted on all supports. During infer-\nence, the frozen encoder feeds the readout and source head\nin parallel, and probability fusion combines their evidence.\nA neighborhood probability reconstruction step additionally\nrefines original-point predictions when the query protocol\nincludes downsampling and replication.\nThe main pipeline improves mean HM in all four dataset–\nshot settings with a dual-teacher source and all four with our\n"
+    },
+    {
+      "page": 2,
+      "size": [
+        612.0,
+        792.0
+      ],
+      "words": 848,
+      "left_bottom": 723.2,
+      "right_bottom": 721.4,
+      "headings": [
+        {
+          "y": 198.7,
+          "text": "II. PROBLEM DEFINITION"
+        },
+        {
+          "y": 528.8,
+          "text": "III. METHOD"
+        },
+        {
+          "y": 546.5,
+          "text": "The two stages in Fig. 1 connect support evidence to a"
+        },
+        {
+          "y": 87.2,
+          "text": "balance illustrated in Fig. 1: a dense observation contributes"
+        },
+        {
+          "y": 677.6,
+          "text": "k indexes classes. The source-model probabilities in Fig. 1"
+        }
+      ],
+      "last_text": " 1}, temperature scaling [17] fits Tγ > 0 to the out-\nof-fold scores:\nTγ = arg\nmin\nT ∈[10−4,104] −\n∑︂\ni\nwi log[softmax(zγ\ni /T)]yi.\n(5)\nWe solve for inverse temperature 1/T by an endpoint deriva-\ntive check or 80 bisection steps. The full support bank’s\nclass–scene weights aggregate this evidence. For score row\nz, [softmax(z/T)]c = exp(zc/T)/ ∑︁C\nk=1 exp(zk/T), where\nk indexes classes. The source-model probabilities in Fig. 1\nthen enter the mixture\npγ,α\ni\n= (1 −α)p0\ni + α softmax(zγ\ni /Tγ).\n(6)\n"
+    },
+    {
+      "page": 3,
+      "size": [
+        612.0,
+        792.0
+      ],
+      "words": 576,
+      "left_bottom": 718.9,
+      "right_bottom": 718.9,
+      "headings": [
+        {
+          "y": 261.3,
+          "text": "Fig. 1. Support-guided readout in two stages. Support setup: the frozen model supplies features and source-model probabilities; support labels and scene"
+        },
+        {
+          "y": 450.8,
+          "text": "in Fig. 1. The readout is configured once per registration and"
+        },
+        {
+          "y": 612.3,
+          "text": "paths in Fig. 1: the source head contributes trained category"
+        },
+        {
+          "y": 680.8,
+          "text": "D. Neighborhood Probability Reconstruction"
+        },
+        {
+          "y": 330.6,
+          "text": "r = |P|/|C|. We activate reconstruction for r > 1 and retain"
+        },
+        {
+          "y": 673.0,
+          "text": "is the reconstruction weight, and superscript B denotes the"
+        }
+      ],
+      "last_text": "\n−d2\njm\n2σ2u\n−∥vj −¯vm∥2\n2\n2σ2v\n−1 −qjm\nσn\n)︃\n,\n(9)\nwhere σu = 0.02 m, σv = 0.10, and σn = 0.10 control spatial,\ncolor, and normal scales. With sj = ∑︁\nm∈Nj κjm > 0, we\nform\n˜pj =\n∑︁\nm∈Nj κjmprep\nm\nmax(sj, ε)\n,\npB\nj = (1 −β)pj + β˜pj,\n(10)\nwhere ε = 10−300 protects the denominator, β = 0.75\nis the reconstruction weight, and superscript B denotes the\nreconstructed output. If sj = 0, we set ˜pj = pj. This\nmapping-aware step uses original geometry and appearance\nto refine replicated probabilities.\n"
+    },
+    {
+      "page": 4,
+      "size": [
+        612.0,
+        792.0
+      ],
+      "words": 885,
+      "left_bottom": 718.9,
+      "right_bottom": 718.9,
+      "headings": [
+        {
+          "y": 51.4,
+          "text": "IV. EXPERIMENTS"
+        },
+        {
+          "y": 65.9,
+          "text": "A. Experimental Setup"
+        },
+        {
+          "y": 403.2,
+          "text": "uses their corresponding visit-averaged features. Experiments"
+        },
+        {
+          "y": 570.2,
+          "text": "in Fig. 1. Query labels enter the independent evaluator after"
+        },
+        {
+          "y": 613.2,
+          "text": "Table I compares prototype, geometric, and vision-language"
+        },
+        {
+          "y": 171.7,
+          "text": "Stable gains under changing support evidence. Figure 2"
+        },
+        {
+          "y": 255.5,
+          "text": "in Fig. 1 can produce useful query decisions from different"
+        },
+        {
+          "y": 293.4,
+          "text": "C. Component Ablation"
+        },
+        {
+          "y": 311.7,
+          "text": "Table"
+        },
+        {
+          "y": 323.7,
+          "text": "calibration, and probability-fusion components in Fig. 1."
+        },
+        {
+          "y": 625.2,
+          "text": "and 0.711/1.228, whereas the calibrated full method reaches"
+        }
+      ],
+      "last_text": "ields NLL values of 0.391/0.925\nand 0.711/1.228, whereas the calibrated full method reaches\n0.254/0.862 and 0.410/0.932. Fusion further reduces five-shot\nNLL relative to the standalone readout, from 1.065 to 0.862\non ScanNet200 and from 0.967 to 0.932 on ScanNet++. The\ncomponents thus address distinct parts of the same decision\nproblem: balancing organizes the evidence, temperature cali-\nbrates its scale, and fusion combines support-specific decisions\nwith the source model’s category knowledge.\n"
+    },
+    {
+      "page": 5,
+      "size": [
+        612.0,
+        792.0
+      ],
+      "words": 669,
+      "left_bottom": 718.9,
+      "right_bottom": 718.9,
+      "headings": [
+        {
+          "y": 52.9,
+          "text": "TABLE I"
+        },
+        {
+          "y": 97.7,
+          "text": "BEFORE OPTIONAL RECONSTRUCTION."
+        },
+        {
+          "y": 134.4,
+          "text": "Method"
+        },
+        {
+          "y": 449.2,
+          "text": "Fig. 2. Paired HM gain across support registrations. Each dot is a source–registration pair after averaging its two inference seeds; the horizontal segment and"
+        },
+        {
+          "y": 514.5,
+          "text": "Figure 3 visualizes the final base–novel output in Fig. 1,"
+        },
+        {
+          "y": 634.0,
+          "text": "methods. The selected scenes expose coherent corrections of"
+        },
+        {
+          "y": 685.0,
+          "text": "Table III evaluates the representation supplied to balanced"
+        },
+        {
+          "y": 598.3,
+          "text": "F. Query Mapping and Neighborhood Reconstruction"
+        },
+        {
+          "y": 625.2,
+          "text": "is approximately 1.16–1.77. Table IV studies refinement of"
+        }
+      ],
+      "last_text": "y units\nis approximately 1.16–1.77. Table IV studies refinement of\nthe replicated output, using the fixed β = 0.75 configuration\nchosen on 24 historical five-shot development scenes. Recon-\nstruction raises one-shot HM from 34.111 to 34.332 and five-\nshot HM from 39.137 to 39.343, gains of 0.221 and 0.206\npoints; all five registrations improve in each setting. The full-\nvalidation results at β = 0.75 and 1 differ by 0.001 point at the\ndisplayed precision, supporting a shared mixed configuration\n"
+    },
+    {
+      "page": 6,
+      "size": [
+        612.0,
+        792.0
+      ],
+      "words": 354,
+      "left_bottom": 718.9,
+      "right_bottom": 718.9,
+      "headings": [
+        {
+          "y": 52.9,
+          "text": "TABLE II"
+        },
+        {
+          "y": 61.5,
+          "text": "COMPONENT ABLATION ON OUR HOP3D REPRODUCTION. ENTRIES ARE WEIGHTED OUT-OF-FOLD NLL (↓), AVERAGED OVER FIVE REGISTRATIONS."
+        },
+        {
+          "y": 463.0,
+          "text": "Fig. 3. Real point clouds regenerated on the server from sealed five-shot predictions. Columns are query RGB, ground truth, HOP3D reproduction, and the"
+        },
+        {
+          "y": 481.0,
+          "text": "shelves, and chairs. Target and confusion classes are colored consistently; other and ignored classes are gray. Full-query results are reported in Table I."
+        },
+        {
+          "y": 513.2,
+          "text": "TABLE III"
+        },
+        {
+          "y": 513.2,
+          "text": "TABLE IV"
+        },
+        {
+          "y": 522.1,
+          "text": "RECONSTRUCTION WEIGHT ON ALL 50 SCANNET++ VALIDATION"
+        },
+        {
+          "y": 696.9,
+          "text": "for applying original-point reconstruction where prediction"
+        }
+      ],
+      "last_text": " FIXED CONFIGURATION IS β = 0.75.\nShot\nβ = 0\n0.50\n0.75\n1.00\n1-shot\n34.111\n34.297\n34.332\n34.333\n5-shot\n39.137\n39.310\n39.343\n39.342\nFor ScanNet200, r = 1 activates the identity path and\nretains the main output. On a 27-scan development diagnos-\ntic, probability smoothing, feature smoothing, and grouped\nfusion changed HM by +0.002, −0.009, and +0.025 points,\nrespectively. The mapping condition provides an explicit rule\nfor applying original-point reconstruction where prediction\nreplication occurs.\n"
+    },
+    {
+      "page": 7,
+      "size": [
+        612.0,
+        792.0
+      ],
+      "words": 625,
+      "left_bottom": 718.4,
+      "right_bottom": 195.3,
+      "headings": [
+        {
+          "y": 51.4,
+          "text": "V. CONCLUSION"
+        },
+        {
+          "y": 165.3,
+          "text": "Mapping-aware neighborhood reconstruction further refines"
+        },
+        {
+          "y": 278.4,
+          "text": "on the authors’ methods and experimental records."
+        },
+        {
+          "y": 301.6,
+          "text": "REFERENCES"
+        }
+      ],
+      "last_text": "\n[18] D. Rozenberszki, O. Litany, and A. Dai, “Language-grounded indoor 3D\nsemantic segmentation in the wild,” in Proc. ECCV, 2022, pp. 125–141,\ndoi: 10.1007/978-3-031-19827-4 8.\n[19] C. Yeshwanth, Y.-C. Liu, M. Nießner, and A. Dai, “ScanNet++: A high-\nfidelity dataset of 3D indoor scenes,” in Proc. ICCV, 2023, pp. 12–22,\ndoi: 10.1109/ICCV51070.2023.00008.\n[20] X. Wu et al., “Point Transformer V3: Simpler, faster, stronger,” in Proc.\nCVPR, 2024, pp. 4840–4851, doi: 10.1109/CVPR52733.2024.00463.\n"
+    }
+  ]
+}

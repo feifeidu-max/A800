@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "eval_weight_rule": "class_room",
+  "note": "Stage-1 CPU attribution on the frozen D12 dumps. Selection is support out-of-fold only; query labels are never used. The eight ridge variants answer four separate questions: (a) does the wider A22 fusion range change anything (raw13 vs raw22); (b) does the evidence-building weight rule matter when the selection weight is held fixed (uniform22 / class22 vs raw22); (c) is the weight-rule ranking an artefact of the class_room selection weight (raw22_selu / uniform22_selu); (d) is source mixing necessary (pure22 = alpha 1 only). The prototype and source-calibration variants bound how much of the gain could come from a mere class mean or from scalar/bias recalibration.",
+  "variants": [
+    {"name": "raw13", "type": "ridge", "weight": "class_room", "alphas": "A13",
+     "select": "class_room", "question": "connection to the historical raw pipeline (alpha capped at 0.4)"},
+    {"name": "raw22", "type": "ridge", "weight": "class_room", "alphas": "A22",
+     "select": "class_room", "question": "same weights, extended fusion range"},
+    {"name": "uniform22", "type": "ridge", "weight": "uniform", "alphas": "A22",
+     "select": "class_room", "question": "does dropping class/room balancing help when selection is unchanged"},
+    {"name": "class22", "type": "ridge", "weight": "class", "alphas": "A22",
+     "select": "class_room", "question": "is the room level needed on top of the class level"},
+    {"name": "raw22_selu", "type": "ridge", "weight": "class_room", "alphas": "A22",
+     "select": "uniform", "question": "fit x select decoupling: class_room fit under a uniform selector"},
+    {"name": "uniform22_selu", "type": "ridge", "weight": "uniform", "alphas": "A22",
+     "select": "uniform", "question": "fit x select decoupling: uniform fit under a uniform selector"},
+    {"name": "proto_room", "type": "prototype", "weight": "class_room", "alphas": "A22",
+     "select": "class_room", "question": "class means under the same evidence rule; smaller candidate budget"},
+    {"name": "pure22", "type": "ridge", "weight": "class_room", "alphas": "A1",
+     "select": "class_room", "question": "alpha fixed to 1: is source mixing necessary at all"},
+    {"name": "calib_src", "type": "calibrated", "taus": [0.5, 1.0, 2.0],
+     "deltas": [-0.5, 0.0, 0.5], "select": "class_room",
+     "question": "source-only temperature plus Base/Novel bias; no feature readout"}
+  ],
+  "derived": [
+    {"name": "raw22_notemp", "from": "raw22", "temperature": 1.0,
+     "question": "temperature effect at the deployed lambda/alpha, not re-selected"}
+  ]
+}

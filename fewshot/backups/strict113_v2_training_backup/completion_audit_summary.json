@@ -1,0 +1,89 @@
+{
+  "missing_required": [],
+  "missing_bundle": [],
+  "rows": 113,
+  "forbidden_features_used_count": 0,
+  "forbidden_features_used": [],
+  "fold_count": 31,
+  "protocols": {
+    "leave-one-pool-out": 17,
+    "leave-one-registration-out": 5,
+    "leave-one-family-out": 5,
+    "leave-one-dataset-out": 2,
+    "leave-one-shot-out": 2
+  },
+  "models": [
+    "budget_multinomial",
+    "fixed_gate_replay",
+    "logistic_elasticnet",
+    "random_same_budget",
+    "shallow_tree",
+    "single_delta_entropy",
+    "single_delta_margin",
+    "single_delta_mass",
+    "small_gbdt_classifier",
+    "small_gbdt_regressor",
+    "triad",
+    "triad_qcore",
+    "utility_elasticnet",
+    "utility_ridge"
+  ],
+  "feature_sets": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "baseline"
+  ],
+  "model_selection_roles": [
+    {
+      "selection_role": "v2_main",
+      "model": "budget_multinomial",
+      "feature_set": "F2",
+      "AUROC": 0.5782667981540871,
+      "AUPRC": 0.6326810311041259,
+      "mean_utility_after_fallback": -0.0013591373502894,
+      "base_risk_mean_base_drop": 0.0048255522334507,
+      "topk_retention": 0.7512820512820513,
+      "gpu_cost_proxy_reduction": 0.935940599564888
+    },
+    {
+      "selection_role": "v2_supplement",
+      "model": "budget_multinomial",
+      "feature_set": "F1",
+      "AUROC": 0.6301082339478431,
+      "AUPRC": 0.6576450651720372,
+      "mean_utility_after_fallback": -0.0033296475072373,
+      "base_risk_mean_base_drop": 0.0041957636270028,
+      "topk_retention": 0.7125999448580094,
+      "gpu_cost_proxy_reduction": 0.938050475773436
+    },
+    {
+      "selection_role": "v2_interpretable_tree",
+      "model": "shallow_tree",
+      "feature_set": "F1",
+      "AUROC": 0.5040081549853468,
+      "AUPRC": 0.5104272778580204,
+      "mean_utility_after_fallback": -0.0082077520305191,
+      "base_risk_mean_base_drop": 0.0064009055644689,
+      "topk_retention": 0.6267812832328962,
+      "gpu_cost_proxy_reduction": 0.8321561582108297
+    }
+  ],
+  "v1_v2_sources": [
+    "fixed_gate_on_strict113",
+    "v2_strict113_qc_pass",
+    "v1_active96_selected:paper_main_strict",
+    "v1_active96_selected:supplement_all_usable",
+    "historical_active96_table:strict-only best learned router",
+    "historical_active96_table:all-usable best learned router",
+    "historical_active96_table:fixed gate replay"
+  ],
+  "unique_missed_positive_candidates": 42,
+  "unique_missed_positive_pools": 10,
+  "unique_missed_positive_families": 5,
+  "cpu_only": true,
+  "gpu_used": false,
+  "n_jobs": 8,
+  "script_included": true
+}

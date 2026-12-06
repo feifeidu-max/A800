@@ -1,0 +1,63 @@
+{
+  "version": "baseline_correct_semantic_20260820_nativeAI_always_on",
+  "note": "GFS-VL 5-shot ScanNet200, S0-G = vanilla PS + native AI always on + GFS-VL student (20ep/regis). Open3DIS NOT involved. Replaces deprecated results_regis.json entries.",
+  "budget_note": "HOP3D 80ep vs GFS-VL 20ep is different budget (plan 9.2); delta_S must be reported as reference comparison, not same-budget gain",
+  "manifest": {
+    "static_v3": "static_v3_manifest_v1.json",
+    "mapping_sha": {
+      "open3dis_fc2scannet200_v3.yaml": "b0a7c42b487390fe631d0cd4df30f2e58722a3c4501b38c109244e9bc4110993",
+      "gfs57_to_scannet200_v1.yaml": "17695958fb737adba15c13a08673f43d1787686c01238401a828fbd238f12326"
+    },
+    "regionplc_evidence": "regionplc_val_evidence/v8 (gt_align=1.0)",
+    "open3dis_evidence": "point_evidence_v3/{gsam,isb}"
+  },
+  "S0_G_GFSVL_vanilla_PS_nativeAI_on": {
+    "family": "s0g_baseline",
+    "student": "GFS-VL vanilla (ptv3_bk, 20ep)",
+    "teacher": "vanilla PS (no Open3DIS), native adaptive infill always on",
+    "regis": {
+      "1": {"run_id": "s0g_baseline_regis1_20260820", "mIoU": 0.399, "Base": 0.6579, "Novel": 0.3299, "HM": 0.4395, "has_final": true},
+      "2": {"run_id": "s0g_baseline_regis2_20260820", "mIoU": 0.3935, "Base": 0.645, "Novel": 0.3264, "HM": 0.4335, "has_final": true},
+      "3": {"run_id": "s0g_baseline_regis3_20260820", "mIoU": 0.3873, "Base": 0.6823, "Novel": 0.3086, "HM": 0.425, "has_final": true},
+      "4": {"run_id": "s0g_baseline_regis4_20260820", "mIoU": 0.387, "Base": 0.676, "Novel": 0.3099, "HM": 0.425, "has_final": true},
+      "5": {"run_id": "s0g_baseline_regis5_20260820", "mIoU": 0.3922, "Base": 0.6746, "Novel": 0.3169, "HM": 0.4312, "has_final": true}
+    },
+    "full5": {
+      "mean_mIoU": 0.3918,
+      "mean_Base": 0.66716,
+      "mean_Novel": 0.31834,
+      "mean_HM": 0.43084,
+      "sample_std_HM": 0.0061,
+      "HM_range": [0.425, 0.4395],
+      "n": 5,
+      "completed_at": "2026-08-20T05:39 UTC"
+    }
+  },
+  "S0_H_HOP3D_vanilla_PS_nativeAI_on": {
+    "family": "s0h_baseline",
+    "student": "HOP3D (80ep, w_orth=0.1, ogd, hop-ent, bs1+65536)",
+    "teacher": "vanilla PS (no Open3DIS), native adaptive infill always on",
+    "phase1": "hop3d_formal_phase1_scannet200_5shot_gpu4567_20260701_run1/model/model_best.pth",
+    "queue": "mega_baseline.py FIFO 0-2",
+    "status_at": "2026-08-20T05:58 UTC",
+    "regis": {
+      "1": {"run_id": "s0h_baseline_regis1_20260820", "progress": "12/80", "has_final": false},
+      "2": {"run_id": "s0h_baseline_regis2_20260820", "progress": "2/80", "has_final": false},
+      "3": {"run_id": "s0h_baseline_regis3_20260820", "progress": "2/80", "has_final": false},
+      "4": {"run_id": "s0h_baseline_regis4_20260820", "progress": "queued", "has_final": false},
+      "5": {"run_id": "s0h_baseline_regis5_20260820", "progress": "queued", "has_final": false}
+    },
+    "eta": "~27h for full5 on 3 GPUs (16h per cell, parallel)",
+    "blocked": false
+  },
+  "blocked_arms": {
+    "reason": "no train-side Open3DIS cache (official val-only) per plan 8.2",
+    "arms": ["S1-H agreement-only", "S2-H selective-override", "S3-H veto", "S4-H matched-random"],
+    "allowed_diagnostic": "val-only target audit per plan 8.2 + 11"
+  },
+  "authority": {
+    "p1v3_known_G": {"gsam": "p1v3_known_gsam.json (B-PS 58.6% vs A-PS 52.7%, agr 77.3%, Qor 38.3%, rho 0.38)", "isb": "p1v3_known_isb.json"},
+    "arm_audit": "p1arms_{gsam,isb}.json (S1 90.2%@3.1% vs S4 58.2%)",
+    "deprecated": ["p1_audit_*.json (old mapping)", "p1b/c/d/e", "point_evidence_v2", "open3dis_fc_map_confident*.json", "fork_seg2gfs.json", "results_regis.json s0h/s0hon/s0g formal aoff entries"]
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "predictions_before_query_evaluation": true,
+  "artifacts": {
+    "split_identity.npz": "f5d6cf5325b8502b1884581f75d6fc8a19b6575bdd60bb5c767897a0c4b83ee5",
+    "candidate_room_indices.npz": "a6433c070a79f5f83aec8c72d4d699db1fc1486c7fe2454fd57657fda6dc9fbe",
+    "seed_20261107/episodes.npz": "c7f39a34f3a64f2201355c645dab77636d6c6bd120028ffa314be70eff4dff62",
+    "seed_20261108/episodes.npz": "52fd5a3f2173de9cfc8a26c746af1426a0ef672ce38b04caea4a812998cb27db",
+    "seed_20261107/linear_relation.pt": "17a99fc392b4603a542b09f57ec44c0a824b6fb0ebaafcc81e27c431f186c65d",
+    "seed_20261107/linear_relation_training.json": "aa075e452a4c7ce81167b155ced9c3d1f2a98413cc00d93c07bc34a3698acfad",
+    "seed_20261107/embedding_cosine.pt": "2c118feea5d8f04b68aed58c66d2a3800db511208f1750cc9a47b3bac4766213",
+    "seed_20261107/embedding_cosine_training.json": "7e4fd4a699811c972f1a57ded0517551bec7e2fff8be63046016b04fd53ec967",
+    "seed_20261107/nonlinear_relation.pt": "a7f51dbc4cf0e6154df82f89ce3993b779f8e1eb4a51ea05d30aa70926103d7a",
+    "seed_20261107/nonlinear_relation_training.json": "e8c42d8c065e360044600ece605b1c002739374c7fcf4f60f654f9593cdfd3ae",
+    "seed_20261107/predictions.npz": "1967253550b3bba8c53eb7a255c78cd3ae5092f1c0cfe73a0b8ce2ebf95c1a0d",
+    "seed_20261108/linear_relation.pt": "b3e16575d5b5d518999d4c52f517bffb4cd864c3d9c629eb92c4b5b2428c839b",
+    "seed_20261108/linear_relation_training.json": "4391ba061d185ad413bb4b65b85c853da65cae31f0af00f2fb3cc203fd1c5da1",
+    "seed_20261108/embedding_cosine.pt": "93f7afe086589219aac37a902ed577b29ba62073d152cd22561667897e3f7578",
+    "seed_20261108/embedding_cosine_training.json": "d27d3c0e67759213d737a55f9889936e78d75c3bf5f6cfa698972f1f4ccd6510",
+    "seed_20261108/nonlinear_relation.pt": "ccd35cf6183fa03a9c310698290e4296e5da7edc2c12b9227cbc88eb7fd93e62",
+    "seed_20261108/nonlinear_relation_training.json": "af3d6221727758559eee36900402f195971761372d5c46377687ff114d5367c3",
+    "seed_20261108/predictions.npz": "74e1afcf20c5bdb67b6650aba29630b4f1d98a73cabb9de5a3b0e3442ea585c6"
+  },
+  "input_sha256": {
+    "control_memory": "0dc5c1a1a507b46d3740af1100f45faa5e56b5aea93568070b811756e3ee189a",
+    "manifest": "ced53873d551eb0fd44e3df73cc2f7e951c0b58a2861fe530d9178857da3bb42"
+  },
+  "source_sha256": {
+    "run_probe.py": "898513ce9a39d7064f41c4abbe22bf14bada94dea43d37f7b9a16cead31083f1",
+    "test_probe.py": "c719dbb8304b44a94c14755a319608547c538cb55d0312be16eb5fc7be130f20"
+  },
+  "seeds": [
+    20261107,
+    20261108
+  ],
+  "branches": [
+    "raw_cosine",
+    "linear_relation",
+    "embedding_cosine",
+    "nonlinear_relation"
+  ],
+  "parameters": {
+    "seeds": [
+      20261107,
+      20261108
+    ],
+    "steps": 600,
+    "way": 4,
+    "support": 16,
+    "query": 16,
+    "input_dim": 256,
+    "hidden": 64,
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "logit_scale": 10.0,
+    "grad_clip": 5.0,
+    "dtype": "float32",
+    "AMP": false,
+    "scheduler": false,
+    "dropout": false,
+    "early_stopping": false,
+    "room_sides": {
+      "A": [
+        "scene0055",
+        "scene0066",
+        "scene0115",
+        "scene0118",
+        "scene0126",
+        "scene0201"
+      ],
+      "B": [
+        "scene0078",
+        "scene0173",
+        "scene0467",
+        "scene0487",
+        "scene0489",
+        "scene0602"
+      ]
+    },
+    "episode_rng": "numpy.default_rng(seed), class choice then independent equal-probability A/B direction",
+    "control_tie_order": [
+      "raw_cosine",
+      "linear_relation",
+      "embedding_cosine"
+    ],
+    "room_score_weight": "equal weight per remaining physical room within class",
+    "raw_normalization": "row L2, zero stays zero; float32 norm floor 1e-12",
+    "support_summary": "mean raw-L2 support then L2; no source prototype edits"
+  },
+  "trained_models": [
+    {
+      "seed": 20261107,
+      "branch": "linear_relation",
+      "episode_sha256": "c7f39a34f3a64f2201355c645dab77636d6c6bd120028ffa314be70eff4dff62",
+      "parameter_count": 513
+    },
+    {
+      "seed": 20261107,
+      "branch": "embedding_cosine",
+      "episode_sha256": "c7f39a34f3a64f2201355c645dab77636d6c6bd120028ffa314be70eff4dff62",
+      "parameter_count": 33088
+    },
+    {
+      "seed": 20261107,
+      "branch": "nonlinear_relation",
+      "episode_sha256": "c7f39a34f3a64f2201355c645dab77636d6c6bd120028ffa314be70eff4dff62",
+      "parameter_count": 32897
+    },
+    {
+      "seed": 20261108,
+      "branch": "linear_relation",
+      "episode_sha256": "52fd5a3f2173de9cfc8a26c746af1426a0ef672ce38b04caea4a812998cb27db",
+      "parameter_count": 513
+    },
+    {
+      "seed": 20261108,
+      "branch": "embedding_cosine",
+      "episode_sha256": "52fd5a3f2173de9cfc8a26c746af1426a0ef672ce38b04caea4a812998cb27db",
+      "parameter_count": 33088
+    },
+    {
+      "seed": 20261108,
+      "branch": "nonlinear_relation",
+      "episode_sha256": "52fd5a3f2173de9cfc8a26c746af1426a0ef672ce38b04caea4a812998cb27db",
+      "parameter_count": 32897
+    }
+  ],
+  "total_steps": 3600,
+  "data_boundary_sha256": "8a246afdc486982c1cdb95e8ba58ed380ed2d1ddd92a9d63637d9c19661e7b4c",
+  "runtime_sha256": "f284856596402e365c8c43b267af3d308a6a44828f89e6bb682f6efe96d61244"
+}

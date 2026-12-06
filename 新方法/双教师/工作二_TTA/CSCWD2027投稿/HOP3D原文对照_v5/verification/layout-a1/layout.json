@@ -1,0 +1,255 @@
+{
+  "pages": 7,
+  "page_details": [
+    {
+      "page": 1,
+      "size": [
+        612.0,
+        792.0
+      ],
+      "words": 724,
+      "left_bottom": 718.9,
+      "right_bottom": 720.7,
+      "headings": [
+        {
+          "y": 625.2,
+          "text": "Existing methods develop category representations and"
+        },
+        {
+          "y": 685.0,
+          "text": "methods connect 3D features with visual, language, and mask"
+        },
+        {
+          "y": 422.0,
+          "text": "ity reconstruction additionally refines the original-point output."
+        },
+        {
+          "y": 586.2,
+          "text": "II. PROBLEM DEFINITION"
+        }
+      ],
+      "last_text": "tion (GFS-\nPCS) partitions the vocabulary into disjoint base and novel\nsets Yb and Yn [2], [3]. Queries require joint predictions over\nY = Yb ∪Yn, with C = |Y| classes. A support registration\nspecifies K labeled scans or blocks per novel class, where K\nis the shot count, together with available base-class training\nannotations.\nWe study support adaptation of a trained source model\nwith all parameters θ fixed. Its support bank is S\n=\n{(xi, yi, gi)}Ns\ni=1, where Ns is the number of support points,\n"
+    },
+    {
+      "page": 2,
+      "size": [
+        612.0,
+        792.0
+      ],
+      "words": 581,
+      "left_bottom": 718.9,
+      "right_bottom": 718.9,
+      "headings": [
+        {
+          "y": 261.3,
+          "text": "Fig. 1. Support-guided readout in two stages. Support setup: the frozen model supplies features and source-model probabilities; support labels and scene"
+        },
+        {
+          "y": 510.1,
+          "text": "III. METHOD"
+        }
+      ],
+      "last_text": " half receives\nthe extra point when needed. These folds hold points out of the\nnew ridge fit. Five-shot requires at least two physical scenes\nper class, and one-shot requires two distinct original points per\nclass. Each training fold retains all classes and recomputes its\nweights and regularization scale. Point i receives score row\nzγ\ni = xiW(−f(i))\nγ\n,\n(4)\nwhere f(i) ∈{1, . . . , F} identifies the held-out fold among\nF folds, and the superscript (−f(i)) denotes a fit on the\nremaining supports.\n"
+    },
+    {
+      "page": 3,
+      "size": [
+        612.0,
+        792.0
+      ],
+      "words": 807,
+      "left_bottom": 721.5,
+      "right_bottom": 718.9,
+      "headings": [
+        {
+          "y": 176.2,
+          "text": "k indexes classes. The source-model probabilities in Fig. 1"
+        },
+        {
+          "y": 353.9,
+          "text": "Fig. 1 are reused across query scenes."
+        },
+        {
+          "y": 531.8,
+          "text": "D. Neighborhood Probability Reconstruction"
+        },
+        {
+          "y": 585.6,
+          "text": "r = |P|/|C|. We activate reconstruction for r > 1 and retain"
+        },
+        {
+          "y": 251.3,
+          "text": "is the reconstruction weight, and superscript B denotes the"
+        },
+        {
+          "y": 306.8,
+          "text": "IV. EXPERIMENTS"
+        },
+        {
+          "y": 322.4,
+          "text": "A. Experimental Setup"
+        }
+      ],
+      "last_text": "e our locally reproduced HOP3D implementation as\nan auxiliary frozen evaluation source.\nPaired evaluation. Each run computes B, N, A, and HM\nfrom a full-validation confusion matrix, excluding ignored la-\nbels and assigning zero IoU to zero-union classes. We average\ninference seeds 20261106/20261107 within each registration,\nthen average five registrations equally. These are repeated\nevaluations of fixed checkpoints. Paired ∆HM uses matched\nunrounded metrics, with source and readout sharing each\n"
+    },
+    {
+      "page": 4,
+      "size": [
+        612.0,
+        792.0
+      ],
+      "words": 796,
+      "left_bottom": 718.9,
+      "right_bottom": 718.9,
+      "headings": [
+        {
+          "y": 98.9,
+          "text": "Table I compares published prototype, geometric, and"
+        },
+        {
+          "y": 110.8,
+          "text": "vision-language methods with our support-guided readout."
+        },
+        {
+          "y": 338.2,
+          "text": "Stable gains under changing support evidence. Figure 2"
+        },
+        {
+          "y": 489.6,
+          "text": "C. Component Ablation"
+        },
+        {
+          "y": 505.4,
+          "text": "Table II examines our HOP3D reproduction using weighted"
+        },
+        {
+          "y": 637.2,
+          "text": "the full method attains 0.254/0.862 and 0.410/0.932. Calibra-"
+        },
+        {
+          "y": 225.9,
+          "text": "Table III compares separately selected readouts. L2 nor-"
+        },
+        {
+          "y": 327.9,
+          "text": "F. Query Mapping and Neighborhood Reconstruction"
+        },
+        {
+          "y": 342.7,
+          "text": "ScanNet++ has r ≈1.16–1.77. Table IV uses β = 0.75,"
+        },
+        {
+          "y": 367.0,
+          "text": "all 50 scenes, reconstruction raises one/five-shot HM by"
+        },
+        {
+          "y": 402.9,
+          "text": "These single-seed results characterize reconstruction sepa-"
+        },
+        {
+          "y": 414.8,
+          "text": "rately from the two-seed main table."
+        },
+        {
+          "y": 474.6,
+          "text": "where reconstruction acts on replicated predictions."
+        },
+        {
+          "y": 646.0,
+          "text": "V. CONCLUSION"
+        },
+        {
+          "y": 708.9,
+          "text": "Net++. Neighborhood reconstruction further refines replicated"
+        }
+      ],
+      "last_text": "s on ScanNet++ support this\nshared vocabulary. For indoor inspection or assistive robotics,\nthe resulting pointwise labels can provide spatial context for\nplanning and interaction.\nV. CONCLUSION\nExisting support annotations improve decisions after train-\ning. Class–scene-balanced ridge fitting, held-out calibration,\nand source-probability fusion yield gains in all four dataset–\nshot mean comparisons, reaching 4.794 HM points on Scan-\nNet++. Neighborhood reconstruction further refines replicated\n"
+    },
+    {
+      "page": 5,
+      "size": [
+        612.0,
+        792.0
+      ],
+      "words": 683,
+      "left_bottom": 718.4,
+      "right_bottom": 718.4,
+      "headings": [
+        {
+          "y": 52.9,
+          "text": "TABLE I"
+        },
+        {
+          "y": 79.8,
+          "text": "OPTIONAL RECONSTRUCTION. SHADING MARKS OUR READOUT; BOLD MARKS MAXIMA EXCLUDING FULL SUPERVISION."
+        },
+        {
+          "y": 117.5,
+          "text": "Method"
+        },
+        {
+          "y": 422.3,
+          "text": "Fig. 2. Paired HM gain on the frozen dual-teacher source. Each dot is one support registration after averaging two inference seeds; horizontal segments and"
+        },
+        {
+          "y": 565.6,
+          "text": "on the authors’ methods and experimental records."
+        },
+        {
+          "y": 590.1,
+          "text": "REFERENCES"
+        }
+      ],
+      "last_text": "n-vocabulary 3D instance segmenta-\ntion with 2D mask guidance,” in Proc. CVPR, 2024, pp. 4018–4028,\ndoi: 10.1109/CVPR52733.2024.00385.\n[12] Q. Du, Y. Chen, and C. Chen, “Efficient dual-teacher consensus distil-\nlation with reliability-aware re-weighting for generalized few-shot 3D\nsemantic segmentation,” in Proc. PDCAT, 2026, accepted for publica-\ntion.\n[13] W.-Y. Chen, Y.-C. Liu, Z. Kira, Y.-C. F. Wang, and J.-B. Huang, “A\ncloser look at few-shot classification,” in Proc. ICLR, 2019. [Online].\n"
+    },
+    {
+      "page": 6,
+      "size": [
+        612.0,
+        792.0
+      ],
+      "words": 374,
+      "left_bottom": 718.4,
+      "right_bottom": 718.4,
+      "headings": [
+        {
+          "y": 52.9,
+          "text": "TABLE II"
+        },
+        {
+          "y": 61.5,
+          "text": "COMPONENT ABLATION ON OUR HOP3D REPRODUCTION: SELECTED WEIGHTED OUT-OF-FOLD NLL (↓), AVERAGED OVER FIVE REGISTRATIONS."
+        },
+        {
+          "y": 463.0,
+          "text": "Fig. 3. Real point-cloud comparison from five-shot predictions: query RGB, ground truth, our HOP3D reproduction, and HOP3D with readout. Whiteboards,"
+        },
+        {
+          "y": 504.2,
+          "text": "TABLE III"
+        },
+        {
+          "y": 504.2,
+          "text": "TABLE IV"
+        },
+        {
+          "y": 513.2,
+          "text": "RECONSTRUCTION WEIGHT ON ALL 50 SCANNET++ VALIDATION"
+        }
+      ],
+      "last_text": "019.01091.\n[16] R. Zhang et al., “Tip-Adapter: Training-free adaption of CLIP for few-\nshot classification,” in Proc. ECCV, 2022, pp. 493–510, doi: 10.1007/\n978-3-031-19833-5 29.\n[17] C. Guo, G. Pleiss, Y. Sun, and K. Q. Weinberger, “On calibration of\nmodern neural networks,” in Proc. ICML, vol. 70, 2017, pp. 1321–1330.\n[18] D. Rozenberszki, O. Litany, and A. Dai, “Language-grounded indoor 3D\nsemantic segmentation in the wild,” in Proc. ECCV, 2022, pp. 125–141,\ndoi: 10.1007/978-3-031-19827-4 8.\n"
+    },
+    {
+      "page": 7,
+      "size": [
+        612.0,
+        792.0
+      ],
+      "words": 46,
+      "left_bottom": 96.7,
+      "right_bottom": null,
+      "headings": [],
+      "last_text": "[19] C. Yeshwanth, Y.-C. Liu, M. Nießner, and A. Dai, “ScanNet++: A high-\nfidelity dataset of 3D indoor scenes,” in Proc. ICCV, 2023, pp. 12–22,\ndoi: 10.1109/ICCV51070.2023.00008.\n[20] X. Wu et al., “Point Transformer V3: Simpler, faster, stronger,” in Proc.\nCVPR, 2024, pp. 4840–4851, doi: 10.1109/CVPR52733.2024.00463.\n"
+    }
+  ]
+}

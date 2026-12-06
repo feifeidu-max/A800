@@ -1,0 +1,1772 @@
+{
+  "default_head": [
+    {
+      "line": 1,
+      "text": "import os"
+    },
+    {
+      "line": 2,
+      "text": "import torch"
+    },
+    {
+      "line": 3,
+      "text": "import torch.nn as nn"
+    },
+    {
+      "line": 4,
+      "text": "import torch.nn.functional as F"
+    },
+    {
+      "line": 5,
+      "text": "from torch.utils.checkpoint import checkpoint"
+    },
+    {
+      "line": 6,
+      "text": "import torch_scatter"
+    },
+    {
+      "line": 7,
+      "text": ""
+    },
+    {
+      "line": 8,
+      "text": "from pointcept.models.losses import build_criteria"
+    },
+    {
+      "line": 9,
+      "text": "from pointcept.models.utils.structure import Point"
+    },
+    {
+      "line": 10,
+      "text": "from .builder import MODELS, build_model"
+    },
+    {
+      "line": 11,
+      "text": "from collections import OrderedDict"
+    },
+    {
+      "line": 12,
+      "text": ""
+    },
+    {
+      "line": 13,
+      "text": ""
+    },
+    {
+      "line": 14,
+      "text": "@MODELS.register_module()"
+    },
+    {
+      "line": 15,
+      "text": "class DefaultSegmentor(nn.Module):"
+    },
+    {
+      "line": 16,
+      "text": "    def __init__(self, backbone=None, criteria=None):"
+    },
+    {
+      "line": 17,
+      "text": "        super().__init__()"
+    },
+    {
+      "line": 18,
+      "text": "        self.backbone = build_model(backbone)"
+    },
+    {
+      "line": 19,
+      "text": "        self.criteria = build_criteria(criteria)"
+    },
+    {
+      "line": 20,
+      "text": ""
+    },
+    {
+      "line": 21,
+      "text": "    def forward(self, input_dict):"
+    },
+    {
+      "line": 22,
+      "text": "        if \"condition\" in input_dict.keys():"
+    },
+    {
+      "line": 23,
+      "text": "            # PPT (https://arxiv.org/abs/2308.09718)"
+    },
+    {
+      "line": 24,
+      "text": "            # currently, only support one batch one condition"
+    },
+    {
+      "line": 25,
+      "text": "            input_dict[\"condition\"] = input_dict[\"condition\"][0]"
+    },
+    {
+      "line": 26,
+      "text": "        seg_logits = self.backbone(input_dict)"
+    },
+    {
+      "line": 27,
+      "text": "        # train"
+    },
+    {
+      "line": 28,
+      "text": "        if self.training:"
+    },
+    {
+      "line": 29,
+      "text": "            loss = self.criteria(seg_logits, input_dict[\"segment\"])"
+    },
+    {
+      "line": 30,
+      "text": "            return dict(loss=loss)"
+    }
+  ],
+  "default_regis": [
+    {
+      "line": 185,
+      "text": "            return dict(loss=loss, seg_logits=seg_logits)"
+    },
+    {
+      "line": 186,
+      "text": "        # test"
+    },
+    {
+      "line": 187,
+      "text": "        else:"
+    },
+    {
+      "line": 188,
+      "text": "            return dict(seg_logits=seg_logits)"
+    },
+    {
+      "line": 189,
+      "text": ""
+    },
+    {
+      "line": 190,
+      "text": ""
+    },
+    {
+      "line": 191,
+      "text": "@MODELS.register_module()"
+    },
+    {
+      "line": 192,
+      "text": "class RegisTrainSegmentor(nn.Module):"
+    },
+    {
+      "line": 193,
+      "text": "    \"\"\""
+    },
+    {
+      "line": 194,
+      "text": "    Phase-2 model: orthogonal-prototype implementation matching the paper."
+    },
+    {
+      "line": 195,
+      "text": ""
+    },
+    {
+      "line": 196,
+      "text": "    Match the paper: Learning Orthogonal Prototypes for GFSS"
+    },
+    {
+      "line": 197,
+      "text": "    - Learnable prototype parameters (`base_proto` + `novel_proto`)"
+    },
+    {
+      "line": 198,
+      "text": "    - Orthogonally decompose features into each prototype subspace"
+    },
+    {
+      "line": 199,
+      "text": "    - Dual MLP classifiers (`classifier` + `classifier_n`)"
+    },
+    {
+      "line": 200,
+      "text": "    - Return prototype similarity matrix for orthogonality-loss computation"
+    },
+    {
+      "line": 201,
+      "text": ""
+    },
+    {
+      "line": 202,
+      "text": "    OGD support:"
+    },
+    {
+      "line": 203,
+      "text": "    - freeze_base=False: `base_proto` is trainable, protected by OGD soft constraints"
+    },
+    {
+      "line": 204,
+      "text": "    - freeze_base=True: `base_proto` is hard-frozen (legacy mode)"
+    },
+    {
+      "line": 205,
+      "text": "    \"\"\""
+    },
+    {
+      "line": 206,
+      "text": "    def __init__("
+    },
+    {
+      "line": 207,
+      "text": "        self,"
+    },
+    {
+      "line": 208,
+      "text": "        num_base_classes,"
+    },
+    {
+      "line": 209,
+      "text": "        num_novel_classes,"
+    },
+    {
+      "line": 210,
+      "text": "        backbone_out_channels,"
+    },
+    {
+      "line": 211,
+      "text": "        backbone=None,"
+    },
+    {
+      "line": 212,
+      "text": "        criteria=None,"
+    },
+    {
+      "line": 213,
+      "text": "        freeze_base=False,  # whether to freeze base_proto (default False, for OGD)"
+    },
+    {
+      "line": 214,
+      "text": "    ):"
+    },
+    {
+      "line": 215,
+      "text": "        super().__init__()"
+    },
+    {
+      "line": 216,
+      "text": "        self.backbone = build_model(backbone)"
+    },
+    {
+      "line": 217,
+      "text": "        self.criteria = build_criteria(criteria)"
+    },
+    {
+      "line": 218,
+      "text": "        self.num_base = num_base_classes"
+    },
+    {
+      "line": 219,
+      "text": "        self.num_novel = num_novel_classes"
+    },
+    {
+      "line": 220,
+      "text": "        self.freeze_base = freeze_base"
+    },
+    {
+      "line": 221,
+      "text": "        d_model = backbone_out_channels"
+    },
+    {
+      "line": 222,
+      "text": "        "
+    },
+    {
+      "line": 223,
+      "text": "        # ========== Prototype parameters (match the paper's base_emb/novel_emb) =========="
+    },
+    {
+      "line": 224,
+      "text": "        # Base prototypes (frozen or trainable depending on freeze_base)"
+    },
+    {
+      "line": 225,
+      "text": "        self.base_proto = nn.Parameter("
+    },
+    {
+      "line": 226,
+      "text": "            torch.randn(num_base_classes, d_model),"
+    },
+    {
+      "line": 227,
+      "text": "            requires_grad=(not freeze_base)  # trainable for OGD or hard-frozen"
+    },
+    {
+      "line": 228,
+      "text": "        )"
+    },
+    {
+      "line": 229,
+      "text": "        "
+    },
+    {
+      "line": 230,
+      "text": "        # Novel prototypes (trained in Phase 2)"
+    },
+    {
+      "line": 231,
+      "text": "        self.novel_proto = nn.Parameter("
+    },
+    {
+      "line": 232,
+      "text": "            torch.randn(num_novel_classes, d_model),"
+    },
+    {
+      "line": 233,
+      "text": "            requires_grad=True"
+    },
+    {
+      "line": 234,
+      "text": "        )"
+    },
+    {
+      "line": 235,
+      "text": "        # Orthogonal initialization"
+    },
+    {
+      "line": 236,
+      "text": "        nn.init.orthogonal_(self.novel_proto)"
+    },
+    {
+      "line": 237,
+      "text": "        "
+    },
+    {
+      "line": 238,
+      "text": "        # ========== MLP classifiers (match the paper's classifier) =========="
+    },
+    {
+      "line": 239,
+      "text": "        # Base classifier: for components decomposed onto base prototypes"
+    },
+    {
+      "line": 240,
+      "text": "        self.classifier = nn.Sequential("
+    },
+    {
+      "line": 241,
+      "text": "            nn.Linear(d_model, d_model, bias=False),"
+    },
+    {
+      "line": 242,
+      "text": "            nn.ReLU(inplace=True),"
+    },
+    {
+      "line": 243,
+      "text": "            nn.Linear(d_model, d_model, bias=False),"
+    },
+    {
+      "line": 244,
+      "text": "            nn.ReLU(inplace=True),"
+    },
+    {
+      "line": 245,
+      "text": "            nn.Linear(d_model, 1, bias=False)"
+    },
+    {
+      "line": 246,
+      "text": "        )"
+    },
+    {
+      "line": 247,
+      "text": "        "
+    },
+    {
+      "line": 248,
+      "text": "        # Novel classifier: for background + components decomposed onto novel prototypes"
+    },
+    {
+      "line": 249,
+      "text": "        self.classifier_n = nn.Sequential("
+    },
+    {
+      "line": 250,
+      "text": "            nn.Linear(d_model, d_model, bias=False),"
+    },
+    {
+      "line": 251,
+      "text": "            nn.ReLU(inplace=True),"
+    },
+    {
+      "line": 252,
+      "text": "            nn.Linear(d_model, d_model, bias=False),"
+    },
+    {
+      "line": 253,
+      "text": "            nn.ReLU(inplace=True),"
+    },
+    {
+      "line": 254,
+      "text": "            nn.Linear(d_model, 1, bias=False)"
+    },
+    {
+      "line": 255,
+      "text": "        )"
+    },
+    {
+      "line": 256,
+      "text": "    "
+    },
+    {
+      "line": 257,
+      "text": "    @torch.cuda.amp.autocast(enabled=False)"
+    },
+    {
+      "line": 258,
+      "text": "    def orthogonal_decompose(self, feats, bases_b, bases_n=None):"
+    },
+    {
+      "line": 259,
+      "text": "        \"\"\""
+    },
+    {
+      "line": 260,
+      "text": "        Orthogonally decompose features into prototype subspaces (match the paper)."
+    },
+    {
+      "line": 261,
+      "text": "        "
+    },
+    {
+      "line": 262,
+      "text": "        Args:"
+    },
+    {
+      "line": 263,
+      "text": "            feats: [N, C] point features"
+    },
+    {
+      "line": 264,
+      "text": "            bases_b: [K_b, C] base prototypes"
+    },
+    {
+      "line": 265,
+      "text": "            bases_n: [K_n, C] novel prototypes (optional)"
+    },
+    {
+      "line": 266,
+      "text": "        "
+    },
+    {
+      "line": 267,
+      "text": "        Returns:"
+    },
+    {
+      "line": 268,
+      "text": "            If bases_n is None:"
+    },
+    {
+      "line": 269,
+      "text": "                out_fg: [N, K_b, C] projection onto the base subspace"
+    },
+    {
+      "line": 270,
+      "text": "                out_bg: [N, 1, C] background (orthogonal residual)"
+    }
+  ],
+  "ptv3_head": [
+    {
+      "line": 1,
+      "text": "\"\"\""
+    },
+    {
+      "line": 2,
+      "text": "Point Transformer - V3 Mode1"
+    },
+    {
+      "line": 3,
+      "text": ""
+    },
+    {
+      "line": 4,
+      "text": "Author: Zhaochong An (anzhaochong@outlook.com)"
+    },
+    {
+      "line": 5,
+      "text": "Please cite our work if the code is helpful to you."
+    },
+    {
+      "line": 6,
+      "text": "\"\"\""
+    },
+    {
+      "line": 7,
+      "text": ""
+    },
+    {
+      "line": 8,
+      "text": "from functools import partial"
+    },
+    {
+      "line": 9,
+      "text": "from addict import Dict"
+    },
+    {
+      "line": 10,
+      "text": "import math"
+    },
+    {
+      "line": 11,
+      "text": "import torch"
+    },
+    {
+      "line": 12,
+      "text": "import torch.nn as nn"
+    },
+    {
+      "line": 13,
+      "text": "import spconv.pytorch as spconv"
+    },
+    {
+      "line": 14,
+      "text": "import torch_scatter"
+    },
+    {
+      "line": 15,
+      "text": "from timm.models.layers import DropPath"
+    },
+    {
+      "line": 16,
+      "text": ""
+    },
+    {
+      "line": 17,
+      "text": "try:"
+    },
+    {
+      "line": 18,
+      "text": "    import flash_attn"
+    },
+    {
+      "line": 19,
+      "text": "except ImportError:"
+    },
+    {
+      "line": 20,
+      "text": "    flash_attn = None"
+    },
+    {
+      "line": 21,
+      "text": ""
+    },
+    {
+      "line": 22,
+      "text": "from pointcept.models.point_prompt_training import PDNorm"
+    },
+    {
+      "line": 23,
+      "text": "from pointcept.models.builder import MODELS"
+    },
+    {
+      "line": 24,
+      "text": "from pointcept.models.utils.misc import offset2bincount"
+    },
+    {
+      "line": 25,
+      "text": "from pointcept.models.utils.structure import Point"
+    },
+    {
+      "line": 26,
+      "text": "from pointcept.models.modules import PointModule, PointSequential"
+    },
+    {
+      "line": 27,
+      "text": ""
+    },
+    {
+      "line": 28,
+      "text": ""
+    },
+    {
+      "line": 29,
+      "text": "class RPE(torch.nn.Module):"
+    },
+    {
+      "line": 30,
+      "text": "    def __init__(self, patch_size, num_heads):"
+    },
+    {
+      "line": 31,
+      "text": "        super().__init__()"
+    },
+    {
+      "line": 32,
+      "text": "        self.patch_size = patch_size"
+    },
+    {
+      "line": 33,
+      "text": "        self.num_heads = num_heads"
+    },
+    {
+      "line": 34,
+      "text": "        self.pos_bnd = int((4 * patch_size) ** (1 / 3) * 2)"
+    },
+    {
+      "line": 35,
+      "text": "        self.rpe_num = 2 * self.pos_bnd + 1"
+    }
+  ],
+  "pt_prompt_files": {
+    "prompt_driven_normalization.py": [
+      {
+        "line": 1,
+        "text": "import torch.nn as nn"
+      },
+      {
+        "line": 2,
+        "text": ""
+      },
+      {
+        "line": 3,
+        "text": "from pointcept.models.modules import PointModule, PointSequential"
+      },
+      {
+        "line": 4,
+        "text": "from pointcept.models.builder import MODULES"
+      },
+      {
+        "line": 5,
+        "text": ""
+      },
+      {
+        "line": 6,
+        "text": ""
+      },
+      {
+        "line": 7,
+        "text": "@MODULES.register_module()"
+      },
+      {
+        "line": 8,
+        "text": "class PDNorm(PointModule):"
+      },
+      {
+        "line": 9,
+        "text": "    def __init__("
+      },
+      {
+        "line": 10,
+        "text": "        self,"
+      },
+      {
+        "line": 11,
+        "text": "        num_features,"
+      },
+      {
+        "line": 12,
+        "text": "        norm_layer,"
+      },
+      {
+        "line": 13,
+        "text": "        context_channels=256,"
+      },
+      {
+        "line": 14,
+        "text": "        conditions=(\"ScanNet\", \"S3DIS\", \"Structured3D\"),"
+      },
+      {
+        "line": 15,
+        "text": "        decouple=True,"
+      },
+      {
+        "line": 16,
+        "text": "        adaptive=False,"
+      },
+      {
+        "line": 17,
+        "text": "    ):"
+      },
+      {
+        "line": 18,
+        "text": "        super().__init__()"
+      },
+      {
+        "line": 19,
+        "text": "        self.conditions = conditions"
+      },
+      {
+        "line": 20,
+        "text": "        self.decouple = decouple"
+      },
+      {
+        "line": 21,
+        "text": "        self.adaptive = adaptive"
+      },
+      {
+        "line": 22,
+        "text": "        if self.decouple:"
+      },
+      {
+        "line": 23,
+        "text": "            self.norm = nn.ModuleList([norm_layer(num_features) for _ in conditions])"
+      },
+      {
+        "line": 24,
+        "text": "        else:"
+      },
+      {
+        "line": 25,
+        "text": "            self.norm = norm_layer"
+      },
+      {
+        "line": 26,
+        "text": "        if self.adaptive:"
+      },
+      {
+        "line": 27,
+        "text": "            self.modulation = nn.Sequential("
+      },
+      {
+        "line": 28,
+        "text": "                nn.SiLU(), nn.Linear(context_channels, 2 * num_features, bias=True)"
+      },
+      {
+        "line": 29,
+        "text": "            )"
+      },
+      {
+        "line": 30,
+        "text": ""
+      },
+      {
+        "line": 31,
+        "text": "    def forward(self, point):"
+      },
+      {
+        "line": 32,
+        "text": "        assert {\"feat\", \"condition\"}.issubset(point.keys())"
+      },
+      {
+        "line": 33,
+        "text": "        if isinstance(point.condition, str):"
+      },
+      {
+        "line": 34,
+        "text": "            condition = point.condition"
+      },
+      {
+        "line": 35,
+        "text": "        else:"
+      },
+      {
+        "line": 36,
+        "text": "            condition = point.condition[0]"
+      },
+      {
+        "line": 37,
+        "text": "        if self.decouple:"
+      },
+      {
+        "line": 38,
+        "text": "            assert condition in self.conditions"
+      },
+      {
+        "line": 39,
+        "text": "            norm = self.norm[self.conditions.index(condition)]"
+      },
+      {
+        "line": 40,
+        "text": "        else:"
+      }
+    ],
+    "__init__.py": [
+      {
+        "line": 1,
+        "text": "from .point_prompt_training_v1m1_language_guided import *"
+      },
+      {
+        "line": 2,
+        "text": "from .point_prompt_training_v1m2_decoupled import *"
+      },
+      {
+        "line": 3,
+        "text": ""
+      },
+      {
+        "line": 4,
+        "text": "from .prompt_driven_normalization import PDNorm"
+      }
+    ],
+    "point_prompt_training_v1m2_decoupled.py": [
+      {
+        "line": 1,
+        "text": "\"\"\""
+      },
+      {
+        "line": 2,
+        "text": "Point Prompt Training with decoupled segmentation head"
+      },
+      {
+        "line": 3,
+        "text": ""
+      },
+      {
+        "line": 4,
+        "text": "Author: Zhaochong An (anzhaochong@outlook.com)"
+      },
+      {
+        "line": 5,
+        "text": "Please cite our work if the code is helpful to you."
+      },
+      {
+        "line": 6,
+        "text": "\"\"\""
+      },
+      {
+        "line": 7,
+        "text": ""
+      },
+      {
+        "line": 8,
+        "text": "from functools import partial"
+      },
+      {
+        "line": 9,
+        "text": "from collections import OrderedDict"
+      },
+      {
+        "line": 10,
+        "text": ""
+      },
+      {
+        "line": 11,
+        "text": "import torch"
+      },
+      {
+        "line": 12,
+        "text": "import torch.nn as nn"
+      },
+      {
+        "line": 13,
+        "text": "from pointcept.models.utils.structure import Point"
+      },
+      {
+        "line": 14,
+        "text": "from pointcept.models.builder import MODELS"
+      },
+      {
+        "line": 15,
+        "text": "from pointcept.models.losses import build_criteria"
+      },
+      {
+        "line": 16,
+        "text": ""
+      },
+      {
+        "line": 17,
+        "text": ""
+      },
+      {
+        "line": 18,
+        "text": "@MODELS.register_module(\"PPT-v1m2\")"
+      },
+      {
+        "line": 19,
+        "text": "class PointPromptTraining(nn.Module):"
+      },
+      {
+        "line": 20,
+        "text": "    \"\"\""
+      },
+      {
+        "line": 21,
+        "text": "    PointPromptTraining v1m2 provides Data-driven Context and enables multi-dataset training with"
+      },
+      {
+        "line": 22,
+        "text": "    Decoupled Segmentation Head. PDNorm is supported by SpUNet-v1m3 to adapt the"
+      },
+      {
+        "line": 23,
+        "text": "    backbone to a specific dataset with a given dataset condition and context."
+      },
+      {
+        "line": 24,
+        "text": "    \"\"\""
+      },
+      {
+        "line": 25,
+        "text": ""
+      },
+      {
+        "line": 26,
+        "text": "    def __init__("
+      },
+      {
+        "line": 27,
+        "text": "        self,"
+      },
+      {
+        "line": 28,
+        "text": "        backbone=None,"
+      },
+      {
+        "line": 29,
+        "text": "        criteria=None,"
+      },
+      {
+        "line": 30,
+        "text": "        backbone_out_channels=96,"
+      },
+      {
+        "line": 31,
+        "text": "        context_channels=256,"
+      },
+      {
+        "line": 32,
+        "text": "        conditions=(\"Structured3D\", \"ScanNet\", \"S3DIS\"),"
+      },
+      {
+        "line": 33,
+        "text": "        num_classes=(25, 20, 13),"
+      },
+      {
+        "line": 34,
+        "text": "        backbone_mode=False,"
+      },
+      {
+        "line": 35,
+        "text": "    ):"
+      },
+      {
+        "line": 36,
+        "text": "        super().__init__()"
+      },
+      {
+        "line": 37,
+        "text": "        assert len(conditions) == len(num_classes)"
+      },
+      {
+        "line": 38,
+        "text": "        assert backbone.type in [\"SpUNet-v1m3\", \"PT-v2m3\", \"PT-v3m1\"]"
+      },
+      {
+        "line": 39,
+        "text": "        self.backbone = MODELS.build(backbone)"
+      },
+      {
+        "line": 40,
+        "text": "        self.criteria = build_criteria(criteria)"
+      }
+    ],
+    "point_prompt_training_v1m1_language_guided.py": [
+      {
+        "line": 1,
+        "text": "\"\"\""
+      },
+      {
+        "line": 2,
+        "text": "Point Prompt Training"
+      },
+      {
+        "line": 3,
+        "text": ""
+      },
+      {
+        "line": 4,
+        "text": "Author: Zhaochong An (anzhaochong@outlook.com)"
+      },
+      {
+        "line": 5,
+        "text": "Please cite our work if the code is helpful to you."
+      },
+      {
+        "line": 6,
+        "text": "\"\"\""
+      },
+      {
+        "line": 7,
+        "text": ""
+      },
+      {
+        "line": 8,
+        "text": "from functools import partial"
+      },
+      {
+        "line": 9,
+        "text": "from collections import OrderedDict"
+      },
+      {
+        "line": 10,
+        "text": ""
+      },
+      {
+        "line": 11,
+        "text": "import torch"
+      },
+      {
+        "line": 12,
+        "text": "import torch.nn as nn"
+      },
+      {
+        "line": 13,
+        "text": "from pointcept.models.utils.structure import Point"
+      },
+      {
+        "line": 14,
+        "text": "from pointcept.models.builder import MODELS"
+      },
+      {
+        "line": 15,
+        "text": "from pointcept.models.losses import build_criteria"
+      },
+      {
+        "line": 16,
+        "text": ""
+      },
+      {
+        "line": 17,
+        "text": ""
+      },
+      {
+        "line": 18,
+        "text": "@MODELS.register_module(\"PPT-v1m1\")"
+      },
+      {
+        "line": 19,
+        "text": "class PointPromptTraining(nn.Module):"
+      },
+      {
+        "line": 20,
+        "text": "    \"\"\""
+      },
+      {
+        "line": 21,
+        "text": "    PointPromptTraining provides Data-driven Context and enables multi-dataset training with"
+      },
+      {
+        "line": 22,
+        "text": "    Language-driven Categorical Alignment. PDNorm is supported by SpUNet-v1m3 to adapt the"
+      },
+      {
+        "line": 23,
+        "text": "    backbone to a specific dataset with a given dataset condition and context."
+      },
+      {
+        "line": 24,
+        "text": "    \"\"\""
+      },
+      {
+        "line": 25,
+        "text": ""
+      },
+      {
+        "line": 26,
+        "text": "    def __init__("
+      },
+      {
+        "line": 27,
+        "text": "        self,"
+      },
+      {
+        "line": 28,
+        "text": "        backbone=None,"
+      },
+      {
+        "line": 29,
+        "text": "        criteria=None,"
+      },
+      {
+        "line": 30,
+        "text": "        backbone_out_channels=96,"
+      },
+      {
+        "line": 31,
+        "text": "        context_channels=256,"
+      },
+      {
+        "line": 32,
+        "text": "        conditions=(\"Structured3D\", \"ScanNet\", \"S3DIS\"),"
+      },
+      {
+        "line": 33,
+        "text": "        template=\"[x]\","
+      },
+      {
+        "line": 34,
+        "text": "        clip_model=\"ViT-B/16\","
+      },
+      {
+        "line": 35,
+        "text": "        # fmt: off"
+      },
+      {
+        "line": 36,
+        "text": "        class_name=("
+      },
+      {
+        "line": 37,
+        "text": "            \"wall\", \"floor\", \"cabinet\", \"bed\", \"chair\", \"sofa\", \"table\", \"door\","
+      },
+      {
+        "line": 38,
+        "text": "            \"window\", \"bookshelf\", \"bookcase\", \"picture\", \"counter\", \"desk\", \"shelves\", \"curtain\","
+      },
+      {
+        "line": 39,
+        "text": "            \"dresser\", \"pillow\", \"mirror\", \"ceiling\", \"refrigerator\", \"television\", \"shower curtain\", \"nightstand\","
+      },
+      {
+        "line": 40,
+        "text": "            \"toilet\", \"sink\", \"lamp\", \"bathtub\", \"garbagebin\", \"board\", \"beam\", \"column\","
+      }
+    ]
+  },
+  "pla_refs": {
+    "repo/pointcept/models/PLA/setup.py": [
+      {
+        "line": 32,
+        "text": "write_version_to_file(version, 'pcseg/version.py')"
+      },
+      {
+        "line": 35,
+        "text": "name='pcseg',"
+      },
+      {
+        "line": 58,
+        "text": "module='pcseg.ops.pool_by_idx',"
+      }
+    ],
+    "repo/pointcept/models/PLA/tools/test.py": [
+      {
+        "line": 15,
+        "text": "from pcseg.config import ("
+      },
+      {
+        "line": 21,
+        "text": "from pcseg.datasets import build_dataloader"
+      },
+      {
+        "line": 22,
+        "text": "from pcseg.models import build_vision_network, build_text_network"
+      },
+      {
+        "line": 23,
+        "text": "from pcseg.models.text_networks import ("
+      },
+      {
+        "line": 27,
+        "text": "from pcseg.utils import common_utils"
+      }
+    ],
+    "repo/pointcept/models/PLA/tools/train.py": [
+      {
+        "line": 13,
+        "text": "from pcseg.config import cfg, cfg_from_list, cfg_from_yaml_file, log_config_to_file"
+      },
+      {
+        "line": 14,
+        "text": "from pcseg.datasets import build_dataloader"
+      },
+      {
+        "line": 15,
+        "text": "from pcseg.models import build_vision_network, build_text_network"
+      },
+      {
+        "line": 16,
+        "text": "from pcseg.models.text_networks import load_text_embedding_from_encoder, load_text_embedding_from_path"
+      },
+      {
+        "line": 17,
+        "text": "from pcseg.models.model_utils import load_best_metric"
+      },
+      {
+        "line": 18,
+        "text": "from pcseg.utils import common_utils, caption_utils, commu_utils"
+      }
+    ],
+    "repo/pointcept/models/PLA/tools/train_utils/train_utils.py": [
+      {
+        "line": 10,
+        "text": "from pcseg.utils import common_utils, commu_utils, caption_utils"
+      },
+      {
+        "line": 11,
+        "text": "from pcseg.utils import pseudo_label_utils"
+      },
+      {
+        "line": 12,
+        "text": "from pcseg.config import cfg"
+      },
+      {
+        "line": 13,
+        "text": "from pcseg.models import load_data_to_gpu"
+      },
+      {
+        "line": 267,
+        "text": "import pcseg"
+      },
+      {
+        "line": 268,
+        "text": "version = 'pcseg+' + pcseg.__version__"
+      },
+      {
+        "line": 297,
+        "text": "import pcseg"
+      },
+      {
+        "line": 298,
+        "text": "version = 'pcseg+' + pcseg.__version__"
+      }
+    ],
+    "repo/pointcept/models/PLA/tools/process_tools/generate_category_embedding.py": [
+      {
+        "line": 6,
+        "text": "from pcseg.models.text_networks.text_models import get_clip_model"
+      }
+    ],
+    "repo/pointcept/models/PLA/tools/process_tools/generate_caption.py": [
+      {
+        "line": 18,
+        "text": "from pcseg.utils import common_utils"
+      },
+      {
+        "line": 19,
+        "text": "from pcseg.utils.caption_utils import get_sliding_windows, enlarge_boxes_size"
+      }
+    ],
+    "repo/pointcept/models/PLA/tools/process_tools/generate_caption_idx.py": [
+      {
+        "line": 13,
+        "text": "from pcseg.datasets.nuscenes.nuscenes_dataset import NuScenesDataset"
+      },
+      {
+        "line": 14,
+        "text": "from pcseg.datasets.scannet.scannet_dataset import ScanNetDataset"
+      },
+      {
+        "line": 15,
+        "text": "from pcseg.datasets.kitti.kitti_dataset import KittiDataset"
+      },
+      {
+        "line": 16,
+        "text": "from pcseg.utils import common_utils, caption_utils"
+      },
+      {
+        "line": 274,
+        "text": "python -m pcseg.datasets.nuscenes.nuscenes_caption --dataset nuscenes --func create_caption_idx_basic_crop \\"
+      },
+      {
+        "line": 300,
+        "text": "python -m pcseg.datasets.nuscenes.nuscenes_caption --func create_nuscenes_caption_idx_detic_crop_caption \\"
+      }
+    ],
+    "repo/pointcept/models/PLA/tools/cfgs/scannet_models/spconv_clip_base10_caption.yaml": [
+      {
+        "line": 111,
+        "text": "TEMPLATE: identity"
+      }
+    ],
+    "repo/pointcept/models/PLA/tools/cfgs/scannet_models/spconv_clip_base12_caption.yaml": [
+      {
+        "line": 111,
+        "text": "TEMPLATE: identity"
+      }
+    ],
+    "repo/pointcept/models/PLA/tools/cfgs/scannet_models/spconv_clip_base15_caption.yaml": [
+      {
+        "line": 111,
+        "text": "TEMPLATE: identity"
+      }
+    ],
+    "repo/pointcept/models/PLA/tools/cfgs/scannet_models/inst/softgroup_clip_base13_caption.yaml": [
+      {
+        "line": 148,
+        "text": "TEMPLATE: identity"
+      }
+    ],
+    "repo/pointcept/models/PLA/tools/cfgs/scannet_models/inst/softgroup_clip_base8_caption.yaml": [
+      {
+        "line": 148,
+        "text": "TEMPLATE: identity"
+      }
+    ],
+    "repo/pointcept/models/PLA/tools/cfgs/scannet_models/inst/softgroup_clip_base10_caption.yaml": [
+      {
+        "line": 148,
+        "text": "TEMPLATE: identity"
+      }
+    ],
+    "repo/pointcept/models/PLA/tools/cfgs/scannet_models/zs/spconv_clip_caption_sparseunet32_openscene.yaml": [
+      {
+        "line": 114,
+        "text": "TEMPLATE: lseg"
+      }
+    ],
+    "repo/pointcept/models/PLA/tools/cfgs/scannet_models/zs/spconv_clip_caption_sparseunet32.yaml": [
+      {
+        "line": 99,
+        "text": "TEMPLATE: identity"
+      }
+    ],
+    "repo/pointcept/models/PLA/tools/cfgs/scannet_models/zs/spconv_clip_caption_sparseunet16.yaml": [
+      {
+        "line": 99,
+        "text": "TEMPLATE: identity"
+      }
+    ],
+    "repo/pointcept/models/PLA/tools/cfgs/scannet_models/zs/spconv_clip_caption_sparseunet16_openscene.yaml": [
+      {
+        "line": 114,
+        "text": "TEMPLATE: lseg"
+      }
+    ],
+    "repo/pointcept/models/PLA/tools/cfgs/scannet200_models/spconv_clip_base150_caption.yaml": [
+      {
+        "line": 139,
+        "text": "TEMPLATE: identity"
+      }
+    ],
+    "repo/pointcept/models/PLA/tools/cfgs/scannet200_models/spconv_clip_base170_caption.yaml": [
+      {
+        "line": 141,
+        "text": "TEMPLATE: identity"
+      }
+    ],
+    "repo/pointcept/models/PLA/tools/cfgs/scannet200_models/zs/spconv_clip_caption.yaml": [
+      {
+        "line": 118,
+        "text": "TEMPLATE: identity"
+      }
+    ],
+    "repo/pointcept/models/PLA/tools/cfgs/scannet200_models/zs/spconv_clip_caption_openscene.yaml": [
+      {
+        "line": 23,
+        "text": "_BASE_CONFIG_: ./pointcept/models/PLA/tools/cfgs/dataset_configs/scannet200_dataset.yaml"
+      },
+      {
+        "line": 133,
+        "text": "TEMPLATE: lseg"
+      }
+    ],
+    "repo/pointcept/models/PLA/tools/cfgs/nuscenes_models/sparseunet_clip_base12_caption.yaml": [
+      {
+        "line": 120,
+        "text": "TEMPLATE: identity"
+      }
+    ],
+    "repo/pointcept/models/PLA/tools/cfgs/nuscenes_models/sparseunet_clip_base10_caption.yaml": [
+      {
+        "line": 121,
+        "text": "TEMPLATE: identity"
+      }
+    ],
+    "repo/pointcept/models/PLA/tools/eval_utils/eval_utils.py": [
+      {
+        "line": 7,
+        "text": "from pcseg.models import load_data_to_gpu"
+      },
+      {
+        "line": 8,
+        "text": "from pcseg.utils import common_utils, commu_utils, metric_utils"
+      }
+    ],
+    "repo/pointcept/models/PLA/tools/eval_utils/save_utils.py": [
+      {
+        "line": 5,
+        "text": "from pcseg.models.model_utils.rle_utils import rle_decode"
+      }
+    ],
+    "repo/pointcept/models/PLA/tools/eval_utils/inst_eval/eval_utils.py": [
+      {
+        "line": 5,
+        "text": "from pcseg.models.model_utils.rle_utils import rle_decode"
+      }
+    ],
+    "repo/pointcept/models/PLA/pcseg/datasets/__init__.py": [
+      {
+        "line": 6,
+        "text": "from pcseg.utils import common_utils"
+      }
+    ],
+    "repo/pointcept/models/PLA/pcseg/datasets/indoor_dataset.py": [
+      {
+        "line": 6,
+        "text": "from pcseg.utils.common_utils import check_exists"
+      }
+    ],
+    "repo/pointcept/models/PLA/pcseg/datasets/nuscenes/nuscenes_caption.py": [
+      {
+        "line": 10,
+        "text": "from pcseg.utils import common_utils, caption_utils"
+      },
+      {
+        "line": 207,
+        "text": "python -m pcseg.datasets.nuscenes.nuscenes_caption --func create_nuscenes_caption_idx \\"
+      },
+      {
+        "line": 215,
+        "text": "python -m pcseg.datasets.nuscenes.nuscenes_caption --func create_nuscenes_caption_idx_detic_crop \\"
+      },
+      {
+        "line": 226,
+        "text": "python -m pcseg.datasets.nuscenes.nuscenes_caption --func create_nuscenes_caption_idx_basic_crop \\"
+      },
+      {
+        "line": 236,
+        "text": "python -m pcseg.datasets.nuscenes.nuscenes_caption --func create_nuscenes_caption_idx_detic_crop_caption \\"
+      },
+      {
+        "line": 245,
+        "text": "python -m pcseg.datasets.nuscenes.nuscenes_caption --func create_nuscenes_caption_idx_detic_crop_caption \\"
+      }
+    ],
+    "repo/pointcept/models/PLA/pcseg/utils/pseudo_label_utils.py": [
+      {
+        "line": 10,
+        "text": "from pcseg.models import load_data_to_gpu"
+      }
+    ],
+    "repo/pointcept/models/PLA/pcseg/models/head/binary_head.py": [
+      {
+        "line": 5,
+        "text": "from pcseg.utils.spconv_utils import spconv"
+      },
+      {
+        "line": 6,
+        "text": "from pcseg.models.model_utils.unet_blocks import ResidualBlock, VGGBlock, UBlockDecoder"
+      },
+      {
+        "line": 7,
+        "text": "from pcseg.utils import common_utils"
+      }
+    ],
+    "repo/pointcept/models/PLA/pcseg/models/head/inst_head.py": [
+      {
+        "line": 14,
+        "text": "from pcseg.config import cfg"
+      },
+      {
+        "line": 15,
+        "text": "from pcseg.utils import common_utils, loss_utils"
+      }
+    ],
+    "repo/pointcept/models/PLA/pcseg/models/head/text_seg_head.py": [
+      {
+        "line": 9,
+        "text": "from pcseg.utils import category_remap_utils"
+      },
+      {
+        "line": 10,
+        "text": "from pcseg.config import cfg"
+      },
+      {
+        "line": 11,
+        "text": "from pcseg.utils import common_utils"
+      }
+    ],
+    "repo/pointcept/models/PLA/pcseg/models/head/caption_head.py": [
+      {
+        "line": 5,
+        "text": "from pcseg.utils import loss_utils"
+      },
+      {
+        "line": 6,
+        "text": "from pcseg.ops.pool_by_idx.pool_by_idx_utils import avg_pool_by_idx"
+      }
+    ],
+    "repo/pointcept/models/PLA/pcseg/models/head/linear_head.py": [
+      {
+        "line": 4,
+        "text": "from pcseg.config import cfg"
+      }
+    ],
+    "repo/pointcept/models/PLA/pcseg/models/head/kd_head.py": [
+      {
+        "line": 5,
+        "text": "from pcseg.utils import loss_utils"
+      },
+      {
+        "line": 6,
+        "text": "from pcseg.models.model_utils.basic_block_1d import build_block"
+      }
+    ],
+    "repo/pointcept/models/PLA/pcseg/models/text_networks/text_models.py": [
+      {
+        "line": 6,
+        "text": "from pcseg.config import cfg"
+      }
+    ],
+    "repo/pointcept/models/PLA/pcseg/models/text_networks/__init__.py": [
+      {
+        "line": 8,
+        "text": "from pcseg.config import cfg"
+      },
+      {
+        "line": 55,
+        "text": "model_cfg.TEMPLATE == \"lseg\""
+      },
+      {
+        "line": 59,
+        "text": "template_meta[model_cfg.TEMPLATE][0].format(c)"
+      },
+      {
+        "line": 67,
+        "text": "template_meta[model_cfg.TEMPLATE][0].format(c) for c in class_names"
+      }
+    ],
+    "repo/pointcept/models/PLA/pcseg/models/vision_networks/network_template.py": [
+      {
+        "line": 9,
+        "text": "from pcseg.config import cfg"
+      }
+    ],
+    "repo/pointcept/models/sparse_unet/mink_unet.py": [
+      {
+        "line": 161,
+        "text": "PLANES = None"
+      },
+      {
+        "line": 164,
+        "text": "PLANES = (32, 64, 128, 256, 256, 128, 96, 96)"
+      },
+      {
+        "line": 193,
+        "text": "self.BLOCK, self.PLANES[0], self.LAYERS[0]"
+      },
+      {
+        "line": 206,
+        "text": "self.BLOCK, self.PLANES[1], self.LAYERS[1]"
+      },
+      {
+        "line": 219,
+        "text": "self.BLOCK, self.PLANES[2], self.LAYERS[2]"
+      },
+      {
+        "line": 231,
+        "text": "self.BLOCK, self.PLANES[3], self.LAYERS[3]"
+      },
+      {
+        "line": 236,
+        "text": "self.PLANES[4],"
+      },
+      {
+        "line": 241,
+        "text": "self.bntr4 = ME.MinkowskiBatchNorm(self.PLANES[4])"
+      },
+      {
+        "line": 243,
+        "text": "self.inplanes = self.PLANES[4] + self.PLANES[2] * self.BLOCK.expansion"
+      },
+      {
+        "line": 245,
+        "text": "self.BLOCK, self.PLANES[4], self.LAYERS[4]"
+      },
+      {
+        "line": 249,
+        "text": "self.PLANES[5],"
+      },
+      {
+        "line": 254,
+        "text": "self.bntr5 = ME.MinkowskiBatchNorm(self.PLANES[5])"
+      },
+      {
+        "line": 256,
+        "text": "self.inplanes = self.PLANES[5] + self.PLANES[1] * self.BLOCK.expansion"
+      },
+      {
+        "line": 258,
+        "text": "self.BLOCK, self.PLANES[5], self.LAYERS[5]"
+      },
+      {
+        "line": 262,
+        "text": "self.PLANES[6],"
+      },
+      {
+        "line": 267,
+        "text": "self.bntr6 = ME.MinkowskiBatchNorm(self.PLANES[6])"
+      },
+      {
+        "line": 269,
+        "text": "self.inplanes = self.PLANES[6] + self.PLANES[0] * self.BLOCK.expansion"
+      },
+      {
+        "line": 271,
+        "text": "self.BLOCK, self.PLANES[6], self.LAYERS[6]"
+      },
+      {
+        "line": 275,
+        "text": "self.PLANES[7],"
+      },
+      {
+        "line": 280,
+        "text": "self.bntr7 = ME.MinkowskiBatchNorm(self.PLANES[7])"
+      }
+    ],
+    "repo/pointcept/engines/train.py": [
+      {
+        "line": 56,
+        "text": "from pcseg.config import ("
+      },
+      {
+        "line": 62,
+        "text": "from pointcept.models.PLA.pcseg.models.text_networks import ("
+      },
+      {
+        "line": 66,
+        "text": "from pointcept.models.PLA.pcseg.models import ("
+      },
+      {
+        "line": 731,
+        "text": "cfg_file = \"./pointcept/models/PLA/tools/cfgs/scannet200_models/zs/spconv_clip_caption_openscene.yaml\""
+      }
+    ]
+  },
+  "pla_tree": [
+    {
+      "name": "LICENSE",
+      "dir": false
+    },
+    {
+      "name": "README.md",
+      "dir": false
+    },
+    {
+      "name": "pcseg",
+      "dir": true
+    },
+    {
+      "name": "requirements.txt",
+      "dir": false
+    },
+    {
+      "name": "setup.py",
+      "dir": false
+    },
+    {
+      "name": "tools",
+      "dir": true
+    }
+  ],
+  "pla_setup": [
+    "import os",
+    "import subprocess",
+    "",
+    "from setuptools import find_packages, setup",
+    "from torch.utils.cpp_extension import BuildExtension, CUDAExtension",
+    "",
+    "",
+    "def get_git_commit_number():",
+    "    if not os.path.exists('.git'):",
+    "        return '0000000'",
+    "",
+    "    cmd_out = subprocess.run(['git', 'rev-parse', 'HEAD'], stdout=subprocess.PIPE)",
+    "    git_commit_number = cmd_out.stdout.decode('utf-8')[:7]",
+    "    return git_commit_number",
+    "",
+    "",
+    "def make_cuda_ext(name, module, sources):",
+    "    cuda_ext = CUDAExtension(",
+    "        name='%s.%s' % (module, name),",
+    "        sources=[os.path.join(*module.split('.'), src) for src in sources]",
+    "    )",
+    "    return cuda_ext",
+    "",
+    "",
+    "def write_version_to_file(version, target_file):",
+    "    with open(target_file, 'w') as f:",
+    "        print('__version__ = \"%s\"' % version, file=f)",
+    "",
+    "",
+    "if __name__ == '__main__':",
+    "    version = '0.2.0+%s' % get_git_commit_number()",
+    "    write_version_to_file(version, 'pcseg/version.py')",
+    "",
+    "    setup(",
+    "        name='pcseg',",
+    "        version=version,",
+    "        description='PCSeg',",
+    "        install_requires=[",
+    "            'numpy',",
+    "            'tensorboardX',",
+    "            'easydict',",
+    "            'pyyaml',",
+    "            'tqdm',",
+    "            'SharedArray',",
+    "            # 'spconv',  # spconv has different names depending on the cuda version",
+    "        ],",
+    "",
+    "        author='Jihan Yang',",
+    "        author_email='jihanyang13@gmail.com',",
+    "        license='Apache License 2.0',",
+    "        packages=find_packages(exclude=['tools', 'data', 'output']),",
+    "        cmdclass={",
+    "            'build_ext': BuildExtension,",
+    "        },",
+    "        ext_modules=[",
+    "            make_cuda_ext(",
+    "                name='pool_by_idx',",
+    "                module='pcseg.ops.pool_by_idx',",
+    "                sources=[",
+    "                    'src/avg_pool_by_idx.cpp',",
+    "                    'src/avg_pool_by_idx_kernel.cu',",
+    "                ]",
+    "            ),",
+    "        ],",
+    "    )"
+  ],
+  "pcseg_tree": [
+    {
+      "name": "__init__.py",
+      "dir": false
+    },
+    {
+      "name": "config.py",
+      "dir": false
+    },
+    {
+      "name": "datasets",
+      "dir": true
+    },
+    {
+      "name": "external_libs",
+      "dir": true
+    },
+    {
+      "name": "models",
+      "dir": true
+    },
+    {
+      "name": "ops",
+      "dir": true
+    },
+    {
+      "name": "utils",
+      "dir": true
+    },
+    {
+      "name": "version.py",
+      "dir": false
+    }
+  ],
+  "pcseg_init": [
+    "import subprocess",
+    "from pathlib import Path",
+    "",
+    "from .version import __version__",
+    "",
+    "__all__ = [",
+    "    '__version__'",
+    "]",
+    "",
+    "",
+    "def get_git_commit_number():",
+    "    if not (Path(__file__).parent / '../.git').exists():",
+    "        return '0000000'",
+    "",
+    "    cmd_out = subprocess.run(['git', 'rev-parse', 'HEAD'], stdout=subprocess.PIPE)",
+    "    git_commit_number = cmd_out.stdout.decode('utf-8')[:7]",
+    "    return git_commit_number",
+    "",
+    "",
+    "script_version = get_git_commit_number()",
+    "",
+    "",
+    "if script_version not in __version__:",
+    "    __version__ = __version__ + '+py%s' % script_version"
+  ],
+  "configs_with_PLA": []
+}

@@ -1,0 +1,53 @@
+{
+  "kind": "auditor_numeric_identity_correction",
+  "scene": "scene0392_00",
+  "source": "Actual CPU-only diagnostic output between savedpred_audit_20261107.json and savedpred_audit_20261107_v2.json; recorded without further method execution",
+  "first_audit": {
+    "file": "savedpred_audit_20261107.json",
+    "status": "failed",
+    "failed_checks": 14,
+    "reason": "The auditor incorrectly required sum_c q_c*mu_c == mu within 1e-10 despite unmodified float32 source probabilities only summing approximately to one.",
+    "original_script_preserved": "audit_results_attempt1.py"
+  },
+  "measured_diagnostic": {
+    "sample_probability_row_sum_max_abs_error": 3.0321196220484126e-7,
+    "main_weighted_mu_max_abs_difference": 7.987995820357696e-9,
+    "shuffle_weighted_mu_max_abs_difference": 7.2291331254525915e-9,
+    "main_saved_vs_recomputed_max_abs_difference": {
+      "q": 0.0,
+      "label": 0.0,
+      "n": 0.0,
+      "rho": 0.0,
+      "delta": 0.0,
+      "g": 2.220446049250313e-16,
+      "b": 0.0,
+      "reward": 1.1102230246251565e-16,
+      "penalty": 0.0,
+      "U": 3.469446951953614e-18,
+      "confidence": 0.0
+    },
+    "shuffle_saved_vs_recomputed_max_abs_difference": {
+      "q": 0.0,
+      "label": 0.0,
+      "n": 0.0,
+      "rho": 0.0,
+      "delta": 0.0,
+      "g": 1.1102230246251565e-16,
+      "b": 0.0,
+      "reward": 5.551115123125783e-17,
+      "penalty": 0.0,
+      "U": 1.734723475976807e-18,
+      "confidence": 0.0
+    }
+  },
+  "corrected_audit_condition": {
+    "analytic_bound": "For unit-norm or zero feature vectors, max_component_abs(sum_c q_c mu_c - mu) <= mean_points(abs(sum_c p_ic - 1)); add only 1e-10 arithmetic tolerance.",
+    "derivation": "sum_c q_c mu_c = mean_i[(sum_c p_ic) f_i]; subtract mean_i[f_i], then apply triangle inequality and abs(f_id)<=1.",
+    "source_probability_renormalized": false,
+    "method_or_prediction_changed": false,
+    "result_file": "savedpred_audit_20261107_v2.json",
+    "result": "passed",
+    "scientific_decision": "stop",
+    "per_scene_raw_moment_error_and_mass_bound_recorded_in_v2": true
+  }
+}

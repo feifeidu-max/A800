@@ -1,0 +1,261 @@
+PAGE 1
+“© 2023 IEEE. Personal use of this material is permitted. Permission from IEEE must be
+obtained for all other uses, in any current or future media, including reprinting/republishing
+this material for advertising or promotional purposes, creating new collective works, for
+resale or redistribution to servers or lists, or reuse of any copyrighted component of this
+work in other works.”
+
+PAGE 2
+ ANOMALOUS SOUND DETECTION USING AUDIO REPRESENTATION WITH MACHINE
+               ID BASED CONTRASTIVE LEARNING PRETRAINING
+
+                 Jian Guan1, Feiyang Xiao1, Youde Liu2, Qiaoxi Zhu3, Wenwu Wang4
+
+        1Group of Intelligent Signal Processing, College of Computer Science and Technology,
+                      Harbin Engineering University, Harbin, 150001, China
+  2School of Computer Science and Technology, Harbin Institute of Technology, Harbin, 150001, China
+ 3Centre for Audio, Acoustics and Vibration, University of Technology Sydney, Ultimo, NSW, Australia
+    4Centre for Vision Speech and Signal Processing, University of Surrey, Guildford, GU2 7XH, UK
+
+
+              ABSTRACT                            the anomaly score for anomalous sound detection [1,2]. How-
+                                                                     ever, these methods often ignore the use of metadata about au-
+Existing contrastive learning methods for anomalous sound                                                             dio les that can describe the states or properties of machines,
+detection rene the audio representation of each audio sam-                                                                             e.g., machine ID. The operating sounds of machines with dif-
+ple by using the contrast between the samples’ augmentations                                                                   ferent IDs often have unique characteristics reecting the dif-
+(e.g., with time or frequency masking). However, they might                                                              ference between machines. In this case, the learnt audio rep-
+be biased by the augmented data, due to the lack of physi-                                                                  resentation may be degraded by the difference between ma-
+cal properties of machine sound, thereby limiting the detec-                                                             chines of different IDs under the same machine type, which
+tion performance. This paper uses contrastive learning to re-                                                         can limit the detection performance [3,9].
+ne audio representations for each machine ID, rather than
+for each audio sample. The proposed two-stage method uses      As a solution, the self-supervised classication methods
+contrastive learning to pretrain the audio representation model    [3,4] employ machine IDs accompanying the machine sound
+by incorporating machine ID and a self-supervised ID classi-    as labels to improve the learning of audio features from dif-
+er to ne-tune the learnt model, while enhancing the rela-    ferent IDs, which may offer better performance [3]. How-
+tion between audio features from the same ID. Experiments     ever, these methods do not effectively enhance the inter-class
+show that our method outperforms the state-of-the-art meth-    relation between audio features with the same machine ID.
+ods using contrastive learning or self-supervised classica-   As a result, the learnt features may not be sufciently ne-
+tion in overall anomaly detection performance and stability    grained for anomalous sound detection. These methods may
+on DCASE 2020 Challenge Task2 dataset.                    perform differently even for machines of the same type, lead-
+                                                             ing to instability for anomaly detection [4, 9]. In our recent
+   Index Terms— Anomalous sound detection, metadata in-                                                         work, we have further improved the performance and stabil-
+formation, contrastive learning, self-supervised learning                                                                          ity of the self-supervised classication method by introducing
+                                                                the spectral-temporal feature, i.e., STgram [9]. However, the
+                    1. INTRODUCTION                         inter-class relation between the learnt features from the same
+                                                  ID is rarely considered.  Thus, the normal and anomalous
+Anomalous sound detection (ASD) aims to detect the un-    sounds from the same ID cannot be well distinguished. The
+known anomalous sounds with only normal sounds available    learnt feature still has the potential to be further improved.
+in training [1–7]. It has the potential in acoustic scene mon-    Recent studies in image representation learning indicate that
+itoring [3], quality assurance [8], and articial intelligence-    contrastive learning may perform better for feature learning
+based factory automation [5]. Due to the unavailability of    than self-supervised classication methods [11,12], and could
+anomalous sounds, the audio feature acquisition and repre-    help enhance the inter-class relation between samples [12].
+sentation of normal sounds is key to distinguishing the normal       Following the success of contrastive learning in image
+and unknown anomalous sounds [9,10].                          representation, e.g., SimCLR [11], contrastive learning has
+   To learn the audio representation, early methods employ    also been introduced for audio representation in recent ASD
+auto-encoder for reconstructing the input audio feature (i.e.,    studies [13, 14], where each audio signal is represented with
+log-Mel spectrogram) and employ the reconstruction error as    audio embeddings using data augmentation (e.g., time mask-
+                                                                     ing, frequency masking). More specically, the embeddings    This work was partly supported by the Natural Science Foundation of
+Heilongjiang Province under Grant No. YQ2020F010, and a Newton Insti-    from the same audio signal are moved closer together, while
+tutional Links Award from the British Council with Grant No. 623805725.      the embeddings from different machine sounds are moved
+
+PAGE 3
+                    (a) Training procedure of the proposed CLP-SCF method.                 (b) Different model structures in two stages.
+Fig. 1. Framework of the proposed CLP-SCF method, where the training procedure includes two phases: contrastive learning
+based pretraining and self-supervised classication based ne-tuning.  Different model structures are adopted in these two
+stages. In the pretraining stage, the model consists of a backbone module (i.e., STgram-MFN [9]) for audio feature extraction
+and a projector module P for audio feature embedding. In the ne-tuning stage, a self-supervised classier C is used in addition
+to the backbone and projector modules for ne-tuning the model.
+away from each other via contrastive processing, when learn-    cedure are shown in Fig. 1. In our method, a novel metadata-
+ing the audio feature representation of the normal sounds.    based contrastive learning (CL-Meta) loss is introduced for
+However, in practice, the embeddings of these audio signals    audio feature pretraining, and a self-supervised classier is
+may still be far away from each other. In other words, these    then adopted for ne-tuning the model to learn improved
+methods can only learn general representation of normal ma-    audio representation. Our model includes a backbone mod-
+chine sounds, which may not be ne-grained enough to dis-    ule (i.e., STgram-MFN [9]) for audio feature extraction and
+tinguish the anomalous sounds from the normal sounds.        an MLP projector module to obtain audio embeddings, with
+    In this paper, we introduce contrastive learning to exploit    different structures in two stages as shown in Fig. 1(b).
+the latent relation between the machine sound and its cor-
+responding metadata (machine ID), and present a two-stage                                                                      2.1. Contrastive Learning Based Pretraining
+training method for representation learning of audio features
+in anomalous sound detection by combining contrastive learn-    In the pretraining stage, a novel metadata-based contrastive
+ing based pretraining and self-supervised classication based    learning (CL-Meta) loss is introduced for audio feature pre-
+ne-tuning (CLP-SCF). In our method, a backbone module     training. As the learnt feature captures the relation between
+(i.e., STgram-MFN [9]) is employed for audio feature extrac-    audio signals and their corresponding machine IDs, it offers
+tion, and a multi-layer perception (MLP) is adopted to map    a better ability to identify the sound from different IDs and
+the extracted audio feature to the audio embedding for con-    enhance the relation between sounds from the same ID.
+trastive learning. In the pretraining stage, a metadata-based       Supposing X = [x1, · · · , xi, · · · , xN] is a set of inputcontrastive learning (CL-Meta) loss is introduced for ne-    audio signals that includes N machine sounds. We select the
+grained feature learning, which not only increases the intra-     i-th machine sound xi (1 ≤i ≤N) as the anchor, and build
+class difference between audio features from different IDs by    the contrast with the remaining (N −1) audio signals. Thepushing their audio embeddings away from each other, but    machine ID label of xi, dened as li, and its audio embedding
+also enhances the inter-class relation between audio features    zi ∈RD can be extracted via the backbone and the projec-
+from the same ID by clustering their audio embeddings to-     tor modules, as shown in Fig. 1. For the remaining (N −1)
+gether. In the ne-tuning stage, a self-supervised ID classier    audio signals xj (1 ≤j ≤N, j̸ = i), we can obtain their cor-is adopted to ne-tune our model by distinguishing the audio    responding ID label lj and audio embedding zj in the same
+features of different IDs to further enhance the distinguishing    way. For contrastive learning, we can use the cosine similar-
+ability of the learnt audio representation. Experiments con-     ity score dened in terms of the audio embeddings zi and zj
+ducted on DCASE 2020 dataset [1] show that the proposed    as
+method outperforms the state-of-the-art methods in both de-                      z⊤i                                                                                                         si,j =     ∗zj                     (1)tection performance and stability.                                                                               ∥zi∥2∥zj∥2
+                                                      where ∗denotes matrix multiplication, ⊤represents transpo-
+                 2. PROPOSED METHOD                      sition operation, and ∥· ∥2 is the l2-norm function.                                                      To capture the relation of the audio embeddings from the
+This  section  presents  the proposed two-stage CLP-SCF   same ID and distinguish audio embeddings from different
+method in detail. The overall framework and the training pro-    IDs, the cosine similarity score of audio embeddings from
+
+PAGE 4
+the same ID is expected to be maximized, whereas the cosine   Pump, Slider and Valve) from the MIMII dataset [16] and
+similarity score of the embeddings from different IDs to be   two machine types (i.e., ToyCar and ToyConveyor) from the
+minimized. Therefore, following [12], our CL-Meta loss for   ToyADMOS dataset [17]. Each machine type has seven dif-
+audio feature learning can be dened as                          ferent machines, except for ToyConveyor, which only has six
+                                                                     different machines.  Therefore, we have audio signals from
+           N
+                   1               exp(si,kτ)         41 different machines (41 ID labels), where each audio signal
+ LCL-Meta                        log                     (2)                                                                              is                                                           around                                                             10                                                                          seconds.                                                                     The                                                                                                training                                                                                                  data                                                                                                       of the                                                                                                  development                                         exp(si,jτ)
+                                                                  dataset                                                             and                                                                            the                                                                                 additional                                                                                            dataset                                                                                                 are                                                                                   combined                                                                                                            as                                                                                                                 the training     =−1N                 i=1 K(i) k∈K(i)           j̸=i                  N                           set, and our model is trained for all machine IDs. The normalwhere τ is the temperature scalar to scale the cosine simi-
+                                                      and anomalous sound from the test data of the developmentlarity scores, which is used to enlarge the distance between
+                                                                  dataset is adopted for model evaluation.                                K(i) =audio     embeddings                from different                                 IDs.                                           k1                           ≤k                              ≤       Note that in our experiments, the DCASE 2022 ChallengeN, and                              the set                                    of indexes                                                    that                                              have                                                         the     = i, li =            k̸               lkdenotes                                                       Task2 dataset [5] was not used since it is designed to investi-same ID        as audio index                                i. k is an index from K(i), and                                                   K(i)    gate domain shift, where the distribution of audio features ofrepresents the number of indexes in K(i).
+                                                      machine sounds may change from the known source domain   With the contrastive learning loss Eq. (2), we can ob-
+                                                                   to the unknown target domain. This is out of the scope of ourtain a more effective audio representation to enhance the rela-
+                                                   work here, as we address the audio representation of soundstion between sound from the same ID and the difference be-
+                                                         under known status. Therefore, we use DCASE 2020 datasettween different machine sounds. We can then use the learnt
+                                                                 instead in our experiments.model parameters for the initialization of the model in the
+ne-tuning stage.                                         Implementation Details In the pretraining stage, we ran-
+                                                   domly select 6 machine sounds from each ID to construct the
+                                                                       set of input audio signals with the batch size of 246 (41   6),2.2. Self-supervised Classication Based Fine-tuning                                 ×                                                      which is used to build the contrast for the signals from all ID
+With the pretrained audio representation, we then ne-tune     labels. Adam optimizer [18] with a learning rate of 0.0005 is
+our model by a self-supervised ID classier with ArcFace loss    used for model optimization, and the model is pretrained with
+[15] to further enhance the distinguishing ability of the learnt   100 epochs. The temperature score τ in Eq. (2) is empirically
+audio representation.                                            selected as 0.05 following [12].
+   Note that, a different model structure is applied in this        In the ne-tuning stage, the batch size is converted to 128,
+stage as illustrated in Fig. 1 (a) and (b), where a simple classi-    the learning rate is set as 0.0001, and our model is ne-tuned
+er is introduced after the projector to learn the latent feature    with 300 epochs. For the self-supervised classication, the
+hi from the audio embedding zi for ID prediction. Then, fol-    margin and scale hyper-parameters of the ArcFace loss are
+lowing [9], we employ the self-supervised classication loss,     set as 1.0 and 30, respectively. Note that, the cosine annealing
+i.e., ArcFace loss [15] for the model ne-tuning, which can    strategy is adopted as the learning rate decay schedule in both
+further improve the ability to distinguish the audio features    stages [19].
+from different IDs. The ArcFace loss is calculated as          Performance Metrics Following [1–4,9], we employ the area
+                                                         under the receiver operating characteristic curve (AUC) and
+                  LArcFace = ArcFace(hi, li)              (3)                                                                the partial-AUC (pAUC) for performance evaluation. Here,
+                                         pAUC denotes the AUC value over a low false-positive rate   For the anomalous sound detection, we use the proposed
+                                                           range [0, p], where p is set as 0.1 following [1,9]. Meanwhile,CLP-SCF method to predict the ID of an estimated ma-
+                                               minimum AUC (mAUC) is also adopted for detection stabilitychine sound, and calculate the negative log probability of
+                                                                  evaluation, which reects the worst detection performance ofthe estimated machine sound and its corresponding ID as
+                                                                the machines from the same machine type [4,9].the anomaly score for anomalous sound detection.  That
+is, a normal sound is less likely to be predicted as a non-
+corresponding ID. Therefore, in the inference stage, if the     3.2. Performance Comparison
+predicted ID differs from the actual ID, it will be considered
+                                                   To show the performance of the proposed CLP-SCF, we com-an anomalous sound.
+                                                             pare our method with the state-of-the-art methods on DCASE
+                                                    2020 Task2 dataset, including IDNN [2], MobileNetV2 [3],
+            3. EXPERIMENTS AND RESULTS                                                Glow Aff [4], STgram-MFN (ArcFace) [9] and AADCL [13].
+                                                            Here, IDNN is the AE-based method without machine in-3.1. Experimental Setup
+                                                              formation, and MobileNetV2, Glow Aff, and STgram-MFN
+Dataset Following [9], our CLP-SCF method is evaluated on    (ArcFace) are the state-of-the-art self-supervised classica-
+the DCASE 2020 Challenge Task2 development and addi-    tion methods that also adopt machine ID for anomaly detec-
+tional datasets, which include four machine types (i.e., Fan,     tion. The AADCL is the method using contrastive learning
+
+PAGE 5
+     Table 1. Performance comparison in terms of AUC (%) and pAUC (%) on the test data of the development dataset.
+                                    Fan         Pump            Slider           Valve         ToyCar      ToyConveyor      Average              Methods
+                       AUC  pAUC  AUC  pAUC  AUC  pAUC  AUC  pAUC  AUC  pAUC  AUC  pAUC  AUC  pAUC
+           IDNN [2]           67.71   52.90   73.76   61.07   86.45   67.58   84.09   64.94   78.69   69.22   71.07   59.70   76.96   62.57
+          MobileNetV2 [3]        80.19   74.40   82.53   76.50   95.27   85.22   88.65   87.98   87.66   85.92   69.71   56.43   84.34   77.74
+           Glow Aff [4]         74.90   65.30   83.40   73.80   94.60   82.80   91.40   75.00   92.20   84.10   71.50   59.00   85.20   73.90
+     STgram-MFN (ArcFace) [9]   94.04   88.97   91.94   81.75   99.55   97.61   99.64   98.44   94.44   87.68   74.57   63.60   92.36   86.34
+         AADCL [13]         85.27   68.93   86.75   70.85   77.74   61.62   68.62   55.03   88.79   75.95   71.26   57.40   79.74   64.96
+           CLP-SCF           96.98   93.23   94.97   87.39   99.57   97.73   99.89   99.51   95.85   90.19   75.21   62.79   93.75   88.48
+
+ Table 2. Performance comparison in terms of mAUC (%).
+      Methods    STgram-MFN (ArcFace) [9]  CLP-SCF
+        Fan                 81.39               88.27
+      Pump                83.48               87.27
+         Slider                98.22               98.28
+        Valve                98.83               99.58
+       ToyCar                83.07               86.87
+    ToyConveyor             64.16               65.46
+       Average               84.86               87.62
+
+to learn audio representation via data augmentation, without                              (a) STgram-MFN (ArcFace) [9]
+exploring the relation between machine sound and its corre-
+sponding metadata. The results are shown in Table 1.
+   Our proposed method can achieve the best performance
+in terms of average AUC and average pAUC on all machine
+types, which provides 1.39% and 2.14% improvements in
+terms of average AUC and average pAUC, respectively, over
+the second best method, i.e., STgram-MFN (ArcFace), which
+is the backbone of our method. Except for the pAUC perfor-
+mance on ToyConveyor, the proposed method offers better
+detection performance in terms of both AUC and pAUC for
+all machine types, than the state-of-the-art self-supervised                                 (b) Proposed CLP-SCF
+                                                                Fig. 2.  The t-SNE visualization of STgram-MFN (Arc-classication methods that also adopt machine IDs as self-
+                                                           Face) [9] and the proposed CLP-SCF for the machine typesupervision labels, and the contrastive learning based ASD
+                                                            Fan. (a) denotes the latent feature distribution obtained usingmethod, i.e., AADCL.
+                                                                the STgram-MFN (ArcFace) method. (b) denotes the latent
+                                                                  feature distribution obtained using the proposed CLP-SCF
+3.3. Detection Stability
+                                                        method. The symbol “•” and “×” denote normal and anoma-Table 2 presents the mAUC performance of our CLP-SCF,    lous sound classes, respectively. The normal and anomalous
+as compared with that of STgram-MFN (ArcFace) [9]. The     latent feature distributions for “ID 00” and “ID 02” are high-
+study in [9] signicantly improved the detection stability and    lighted by the red contours.
+performance via its proposed spectral-temporal fusion fea-                                                                        sult further demonstrates the effectiveness of the proposed
+ture (STgram). From Table 2, we can see that our proposed                                                        method.
+method can further improve detection stability with signi-
+cant improvement in mAUC for all machine types, especially
+for the machine types of Fan, Pump, and ToyCar. The results                          4. CONCLUSION
+from Tables 1 and 2 verify the effectiveness of the proposed
+method for improving detection performance and stability.       In  this paper, we have studied the relation between the
+   To illustrate the effect of the learnt audio feature repre-    metadata and the machine sound in audio representation for
+sentation, Fig. 2 shows the t-distributed stochastic neighbour    anomalous sound detection. We have presented a two-stage
+embedding (t-SNE) cluster visualization of the latent features   method to improve the quality of the audio representation,
+of these two methods, where we can see that our method   which consists of model pretraining using the metadata-based
+shows better distinguishing ability. For example, compared to    contrastive learning in the rst stage, and model ne-tuning
+STgram-MFN (ArcFace), the proposed method signicantly    using the self-supervised ID classication in the second stage.
+reduces the overlapping between the normal and anomalous    Experiments show that the proposed method achieves better
+latent features of “ID 00” and “ID 02” in Fig. 2. The re-    detection performance than the state-of-the-art methods.
+
+PAGE 6
+                     5. REFERENCES                        [10] R. Giri, F. Cheng, K. Helwani, S. V. Tenneti, U. Isik, and
+                                                         A. Krishnaswamy, “Group masked autoencoder based
+[1] Y. Koizumi, Y. Kawaguchi, K. Imoto, T. Nakamura,         density estimator for audio anomaly detection,” in Proc.
+    Y. Nikaido, R. Tanabe, H. Purohit, K. Suefusa, T. Endo,          of Detection and Classication of Acoustic Scenes and
+   M. Yasuda, and N. Harada, “Description and discussion         Events Workshop (DCASE), 2020, pp. 51–55.
+   on DCASE2020 challenge task2: Unsupervised anoma-
+    lous sound detection for machine condition monitor-    [11] T. Chen, S. Kornblith, M. Norouzi, and G. Hinton, “A
+    ing,” in Proc. of Detection and Classication of Acoustic         simple framework for contrastive learning of visual rep-
+    Scenes and Events Workshop (DCASE), 2020, pp. 81–          resentations,” in Proc. of International Conference on
+    85.                                                      Lachine Learning (ICML).  PMLR, 2020, pp. 1597–
+                                                              1607.
+[2] K. Suefusa, T. Nishida, H. Purohit, R. Tanabe, T. Endo,
+   and Y. Kawaguchi, “Anomalous sound detection based    [12] P. Khosla, P. Teterwak, C. Wang, A. Sarna, Y. Tian,
+   on interpolation deep neural network,” in Proc. of In-           P. Isola, A. Maschinot, C. Liu, and D. Krishnan, “Su-
+    ternational Conference on Acoustics, Speech and Signal         pervised contrastive learning,” in Proc. of Advances in
+    Processing (ICASSP).  IEEE, 2020, pp. 271–275.             Neural Information Processing Systems (NIPS), vol. 33.
+                                                            Curran Associates, Inc., 2020, pp. 18 661–18 673.
+[3] R. Giri, S. V. Tenneti, F. Cheng, K. Helwani, U. Isik,
+                                                              [13] H. Hojjati and N. Armanfard, “Self-supervised acoustic   and A. Krishnaswamy, “Self-supervised classication
+                                                         anomaly detection via contrastive learning,” in Proc. of    for detecting anomalous sounds,” in Proc. of Detection
+                                                                     International Conference on Acoustics, Speech and Sig-   and Classication of Acoustic Scenes and Events Work-
+                                                                 nal Processing (ICASSP).  IEEE, 2022, pp. 3253–3257.    shop (DCASE), 2020, pp. 46–50.
+                                                              [14] X. Cai and H. Dinkel, “A contrastive semi-supervised[4] K.  Dohi,  T.  Endo,  H.  Purohit,  R.  Tanabe,  and
+                                                                    learning framework for anomaly sound detection,” in    Y. Kawaguchi, “Flow-based self-supervised density es-
+                                                                 Proc. of Detection and Classication of Acoustic Scenes    timation for anomalous sound detection,” in Proc. of In-
+                                                        and Events Workshop (DCASE), 2021, pp. 31–34.    ternational Conference on Acoustics, Speech and Signal
+    Processing (ICASSP).  IEEE, 2021, pp. 336–340.                                                              [15]  J. Deng, J. Guo, N. Xue, and S. Zafeiriou, “Arcface:
+                                                                Additive angular margin loss for deep face recognition,”[5] K. Dohi, K. Imoto, N. Harada, D. Niizumi, Y. Koizumi,
+                                                                        in Proc. of Computer Vision and Pattern Recognition    T. Nishida, H. Purohit, T. Endo, M. Yamamoto, and
+                                                         (CVPR), 2019, pp. 4690–4699.    Y. Kawaguchi, “Description and discussion on DCASE
+   2022 challenge task 2: Unsupervised anomalous sound                                                              [16] H. Purohit, R. Tanabe, T. Ichige, T. Endo, Y. Nikaido,
+    detection for machine condition monitoring applying                                                         K. Suefusa, and Y. Kawaguchi, “MIMII dataset: Sound
+   domain generalization techniques,” In arXiv e-prints:                                                                      dataset for malfunctioning industrial machine inves-
+    2206.05876, 2022.                                                                         tigation and inspection,”  in Proc. of Detection and
+                                                                  Classication of Acoustic Scenes and Events Workshop[6] F. Xiao, Y. Liu, Y. Wei, J. Guan, Q. Zhu, T. Zheng,
+                                                       (DCASE), 2019, pp. 209–213.   and J. Han, “The DCASE2022 challenge task 2 sys-
+    tem: Anomalous sound detection with self-supervised                                                              [17] Y. Koizumi, S. Saito, H. Uematsu, N. Harada, and
+     attribute  classication and GMM-based  clustering,”                                                         K.  Imoto, “ToyADMOS: A  dataset  of  miniature-
+   DCASE2022 Challenge, Tech. Rep., July 2022.                                                          machine operating sounds for anomalous sound detec-
+                                                                             tion,” in Proc. of IEEE Workshop on Applications of Sig-[7] Y. Wei,  J. Guan, H. Lan, and W. Wang, “Anoma-
+                                                                 nal Processing to Audio and Acoustics (WASPAA), 2019,    lous sound detection system with self-challenge and
+                                                                   pp. 308–312.    metric evaluation for DCASE2022 challenge task 2,”
+   DCASE2022 Challenge, Tech. Rep., July 2022.                                                              [18] D. P. Kingma and J. Ba, “Adam: A method for stochastic
+                                                                     optimization,” arXiv preprint arXiv:1412.6980, 2014.[8] B. Chen, L. Bondi, and S. Das, “Learning to adapt to do-
+   main shifts with few-shot samples in anomalous sound    [19]  I. Loshchilov and F. Hutter, “Sgdr:  Stochastic gradi-
+    detection,” arXiv preprint arXiv:2204.01905, 2022.              ent descent with warm restarts,” in Proc. of Interna-
+                                                                        tional Conference on Learning Representations (ICLR).[9] Y. Liu, J. Guan, Q. Zhu, and W. Wang, “Anomalous
+                                                             OpenReview.net, 2017.   sound detection using spectral-temporal information fu-
+    sion,” in Proc. of International Conference on Acoustics,
+    Speech and Signal Processing (ICASSP).  IEEE, 2022,
+    pp. 816–820.

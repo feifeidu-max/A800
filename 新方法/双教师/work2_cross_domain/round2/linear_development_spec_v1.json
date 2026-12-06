@@ -1,0 +1,20 @@
+{
+  "schema": "cross_domain_linear_development_v1",
+  "round": 2,
+  "reason": "原型分解八候选未通过固定支持OOF门槛，检验输入子空间与新头结构瓶颈；不改已失败选择结果",
+  "seeds": [20261106,20261107],
+  "folds": [1,2,3],
+  "candidates": [
+    {"id":"LF0", "feature_space":"full", "anchor_weight":0.0, "anchor":"uniform"},
+    {"id":"LF01", "feature_space":"full", "anchor_weight":0.1, "anchor":"uniform"},
+    {"id":"LF1", "feature_space":"full", "anchor_weight":1.0, "anchor":"uniform"},
+    {"id":"LR0", "feature_space":"residual", "anchor_weight":0.0, "anchor":"uniform"},
+    {"id":"LR01", "feature_space":"residual", "anchor_weight":0.1, "anchor":"uniform"},
+    {"id":"LR1", "feature_space":"residual", "anchor_weight":1.0, "anchor":"uniform"}
+  ],
+  "training": {"passes":10,"learning_rate":0.001,"weight_decay":0.01,"positive_points":1024,"unlabelled_points":1024,"gradient_clip":5.0,"source_confidence_threshold":0.9,"optimizer":"AdamW","validation_chunk_points":2048},
+  "selection": "沿用第一次开发的固定门槛与B1 OOF参照；两训练种子正点accuracy/CE和源代理保持都须合格，至少4/6折不劣，排序同前，不用query指标选候选。",
+  "baseline_reference_summary_sha256": "to_be_bound_to_actual_file_at_run",
+  "data_boundary": "只load合法已冻结支持缓存；训练/验证parent隔离；未读取query GT；OOF已经探索过，结果仅作开发。",
+  "resources": {"gpu":7,"memory_fraction":0.85,"concurrent_processes":1}
+}

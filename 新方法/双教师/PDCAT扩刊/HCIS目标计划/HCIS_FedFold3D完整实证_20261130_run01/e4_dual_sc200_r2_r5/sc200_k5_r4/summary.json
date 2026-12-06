@@ -1,0 +1,3472 @@
+{
+  "input": {
+    "kind": "real_authorized_sealed_dualteacher_support",
+    "dataset": "ScanNet200",
+    "shot": 5,
+    "registration": 4,
+    "source_model": "DualTeacher_frozen_student",
+    "encoder_sha256": "79981f3723bc8837f35bbf0d5b6040c6fad5ce4a3affaf17e83b6534416b764a",
+    "model_state_sha256": "2da7141a2ff4db5018f3577a0b36241bb9976a7d9205ab106cb17a66dfc3c76a",
+    "native_base_classes": 12,
+    "class_order": "base_first_native_local_indices",
+    "row_alignment_and_whitelist_verified": true,
+    "role": "train_support",
+    "scans": 236,
+    "room_definition": "sealed physical_room, not individual scan",
+    "input_feature_bytes": 7279616,
+    "files": {
+      "source": {
+        "file": "C:\\Ai\\a800\\\u65b0\u65b9\u6cd5\\\u53cc\u6559\u5e08\\\u5de5\u4f5c\u4e8c_TTA\\\u5b9e\u9a8c\u8bb0\u5f55\\20261108_regis345_validation\\regis4_support_full_attempt1_fetch1\\artifacts\\source_support.npz",
+        "sha256": "cf7d64d9b08be42aaa6dc09e1da397dd7ec5489dfd9486a73e932b2235008cf9",
+        "arrays_read": [
+          "coord",
+          "feat",
+          "point_id",
+          "prob",
+          "row_index",
+          "scene"
+        ]
+      },
+      "labeled_memory": {
+        "file": "C:\\Ai\\a800\\\u65b0\u65b9\u6cd5\\\u53cc\u6559\u5e08\\\u5de5\u4f5c\u4e8c_TTA\\\u5b9e\u9a8c\u8bb0\u5f55\\20261108_regis345_validation\\regis4_support_full_attempt1_fetch1\\artifacts\\control_memory.npz",
+        "sha256": "eb57da683fea0d6abf2b19bbe91018b6c2450261bf8eb08e9363c8a27ab3ac10",
+        "arrays_read": [
+          "label",
+          "scene",
+          "point_id",
+          "coord",
+          "feat"
+        ]
+      }
+    },
+    "seal_sha256": "f60c9785cc8fb87dcfa9cece5075d7f3cf1b78c54248100c919ff58805e68570",
+    "whitelist_sha256": "c392d29b3cb2d942e715c93f67feea291a04e74e0da1c4baa0ad4ba6c48f6e75",
+    "identity_sha256": "badc93c2811d0b1da26742ddb371cab9cb42ab591d264ccf5b0e4b84357c0410",
+    "support_rows": 7109,
+    "feature_dim": 256,
+    "local_classes": 57
+  },
+  "holdout_split": {
+    "training_points": 5667,
+    "held_out_points": 1442,
+    "held_out_classes": 33,
+    "held_out_rooms": 43,
+    "train_test_room_overlap": 0,
+    "held_out_position_sha256": "c62240d614a158d43e7e9c155b3480675b821d9a8fd1c0a6d0ab7e75dfe9aa5c",
+    "seed": 20001130,
+    "rule": "target ceil(20% rows), remove seeded whole rooms while keeping >=2 training rooms per class",
+    "used_for_selection": false,
+    "query_labels_used": false
+  },
+  "clip_internal_diagnostics": {
+    "norm_limit": 4.0,
+    "num_rows_clipped": 7109,
+    "raw_max_norm": 56.95447269877961,
+    "clipped_max_norm": 4.000000000000001,
+    "ridge_fixed_public": 0.000625
+  },
+  "slot_bounds": {
+    "full": {
+      "fixed_public_slot_summary": {
+        "slots": 7109,
+        "rooms": 190,
+        "class_room_pairs": 246,
+        "classes": 57,
+        "min_max_rooms_per_class": [
+          2,
+          5
+        ],
+        "min_max_slots_per_present_class_room": [
+          16,
+          64
+        ],
+        "min_public_weight_denominator": 3648,
+        "max_public_slot_weight": 0.00027412280701754384,
+        "universal_weight_cap_if_at_least_two_rooms_per_class": 0.008771929824561403
+      },
+      "sensitivity": {
+        "normalized_joint_L2_exact": 0.0005815022871599897,
+        "normalized_witness_L2": 0.0005815022871599897,
+        "normalized_witness_exercise": "unit vectors at 120 degrees in one max-weight slot",
+        "raw_component_G_frobenius_cap": 0.006202691063039891,
+        "raw_component_H_frobenius_cap": 0.0021929824561403508,
+        "joint_coordinate_count": 47488
+      }
+    },
+    "holdout_training": {
+      "fixed_public_slot_summary": {
+        "slots": 5667,
+        "rooms": 147,
+        "class_room_pairs": 189,
+        "classes": 57,
+        "min_max_rooms_per_class": [
+          2,
+          5
+        ],
+        "min_max_slots_per_present_class_room": [
+          16,
+          64
+        ],
+        "min_public_weight_denominator": 1824,
+        "max_public_slot_weight": 0.0005482456140350877,
+        "universal_weight_cap_if_at_least_two_rooms_per_class": 0.008771929824561403
+      },
+      "sensitivity": {
+        "normalized_joint_L2_exact": 0.0011630045743199794,
+        "normalized_witness_L2": 0.0011630045743199794,
+        "normalized_witness_exercise": "unit vectors at 120 degrees in one max-weight slot",
+        "raw_component_G_frobenius_cap": 0.012405382126079782,
+        "raw_component_H_frobenius_cap": 0.0043859649122807015,
+        "joint_coordinate_count": 47488
+      }
+    }
+  },
+  "infinity_controls": {
+    "full": {
+      "epsilon": "inf",
+      "no_noise_not_DP": true,
+      "sigma_G": 0.0,
+      "sigma_H": 0.0,
+      "clipped_ridge_system": {
+        "raw_Gram_min_eigenvalue": 4.951778102667673e-05,
+        "raw_Gram_negative_eigenvalues": 0,
+        "condition_number_psd_plus_ridge": 14959.410507399745,
+        "system_min_eigenvalue": 0.0006745177810266767,
+        "system_max_eigenvalue": 10.090388380918428,
+        "relative_residual": 9.582411001682296e-15
+      },
+      "second_order": {
+        "anchor_condition_number": 14959.410507399745,
+        "anchor_min_eigenvalue": 0.0006745177810266767,
+        "public_anchor_spectral_floor": 0.000625,
+        "conditional_true_neumann_radius": 2.9083356861950738e-12,
+        "neumann_convergence_condition_holds": true,
+        "conditional_quadratic_target_relative_error_from_clean_W": 5.124093468962128e-13
+      },
+      "both_methods_W_relative_difference": 5.124093468962128e-13,
+      "unclipped_controls": {
+        "original_trace_scaled_ridge": 0.04584167239862362,
+        "raw_Gram_min_eigenvalue": 0.003076108697060044,
+        "raw_Gram_negative_eigenvalues": 0,
+        "condition_number_psd_plus_ridge": 15807.813700337265,
+        "system_min_eigenvalue": 0.04891778109568366,
+        "system_max_eigenvalue": 773.2831701944475,
+        "relative_residual": 1.090340795619036e-14,
+        "reference_clipped_W_relative_shift": 7.49520191317573,
+        "no_clip_fixed_ridge_condition_number": 208920.6280637654
+      }
+    },
+    "holdout_training": {
+      "epsilon": "inf",
+      "no_noise_not_DP": true,
+      "sigma_G": 0.0,
+      "sigma_H": 0.0,
+      "clipped_ridge_system": {
+        "raw_Gram_min_eigenvalue": 4.4385114198236604e-05,
+        "raw_Gram_negative_eigenvalues": 0,
+        "condition_number_psd_plus_ridge": 15103.844087671223,
+        "system_min_eigenvalue": 0.0006693851141982366,
+        "system_max_eigenvalue": 10.110288399458161,
+        "relative_residual": 1.0759469954845539e-14
+      },
+      "second_order": {
+        "anchor_condition_number": 15103.844087671223,
+        "anchor_min_eigenvalue": 0.0006693851141982366,
+        "public_anchor_spectral_floor": 0.000625,
+        "conditional_true_neumann_radius": 7.907634226646636e-12,
+        "neumann_convergence_condition_holds": true,
+        "conditional_quadratic_target_relative_error_from_clean_W": 1.0698254037340448e-12
+      },
+      "both_methods_W_relative_difference": 1.0698254037340448e-12,
+      "unclipped_controls": {
+        "original_trace_scaled_ridge": 0.046518769629974435,
+        "raw_Gram_min_eigenvalue": 0.002809183460316555,
+        "raw_Gram_negative_eigenvalues": 0,
+        "condition_number_psd_plus_ridge": 15955.665262625384,
+        "system_min_eigenvalue": 0.04932795309029099,
+        "system_max_eigenvalue": 787.0603075991704,
+        "relative_residual": 1.086591342466844e-14,
+        "reference_clipped_W_relative_shift": 7.54246262549645,
+        "no_clip_fixed_ridge_condition_number": 229170.7542488121,
+        "held_out_support": {
+          "top1": 0.7233009708737864,
+          "macro_top1_observed_classes": 0.7181930467552169
+        },
+        "no_clip_fixed_ridge_held_out_support": {
+          "top1": 0.7073509015256588,
+          "macro_top1_observed_classes": 0.7104692776224932
+        },
+        "held_out_clipped_support": {
+          "top1": 0.7288488210818308,
+          "macro_top1_observed_classes": 0.7224403014292903
+        },
+        "held_out_test_inference_clip_argmax_agrees": true
+      }
+    }
+  },
+  "finite_epsilon_sweep": [
+    {
+      "epsilon": 0.5,
+      "full_calibration": {
+        "epsilon": 0.5,
+        "delta_target": 1e-05,
+        "delta_logcdf": 9.999984967892587e-06,
+        "delta_erfc_crosscheck": 9.99998496789236e-06,
+        "delta_if_sigma_times_0p999": 1.015138991953892e-05,
+        "sigma_normalized": 0.004089023703666184,
+        "sigma_over_joint_sensitivity": 7.031827378765175,
+        "sigma_G_in_orthonormal_basis": 0.06542437925865895,
+        "sigma_G_off_diagonal": 0.046262022228718246,
+        "sigma_H_per_entry": 0.016356094814664737
+      },
+      "holdout_training_calibration": {
+        "epsilon": 0.5,
+        "delta_target": 1e-05,
+        "delta_logcdf": 9.999984967892587e-06,
+        "delta_erfc_crosscheck": 9.99998496789236e-06,
+        "delta_if_sigma_times_0p999": 1.015138991953892e-05,
+        "sigma_normalized": 0.008178047407332368,
+        "sigma_over_joint_sensitivity": 7.031827378765175,
+        "sigma_G_in_orthonormal_basis": 0.1308487585173179,
+        "sigma_G_off_diagonal": 0.09252404445743649,
+        "sigma_H_per_entry": 0.03271218962932947
+      },
+      "full_candidate_draw": {
+        "naive": {
+          "raw_Gram_min_eigenvalue": -1.427551119478888,
+          "raw_Gram_negative_eigenvalues": 125,
+          "condition_number_psd_plus_ridge": 16384.587445566587,
+          "system_min_eigenvalue": 0.000625,
+          "system_max_eigenvalue": 10.240367153479118,
+          "relative_residual": 1.0649340324334835e-12,
+          "relative_W_error_from_clip_only": 245.8545206599242
+        },
+        "second_order": {
+          "anchor_condition_number": 4.965175837056535,
+          "anchor_min_eigenvalue": 2.094205136277086,
+          "public_anchor_spectral_floor": 2.094205136277086,
+          "conditional_true_neumann_radius": 0.9996779326320779,
+          "neumann_convergence_condition_holds": true,
+          "conditional_quadratic_target_relative_error_from_clean_W": 0.9912243294320807,
+          "relative_W_error_from_clip_only": 1.0516159776778238
+        },
+        "realized_noise_coordinate_sanity": {
+          "unit_G_coordinate_sd": 1.0007558796136067,
+          "unit_H_coordinate_sd": 0.9989921135716777
+        }
+      },
+      "holdout": {
+        "naive": {
+          "relative_W_error_by_draw": {
+            "mean": 482.4206663175331,
+            "std": 3.895716577632391,
+            "min": 477.7304685025692,
+            "max": 490.57253318020935
+          },
+          "relative_W_rmse": 482.4354126304656,
+          "relative_error_of_finite_draw_mean_W_vs_clean": 122.34190922321494,
+          "relative_rms_MC_SE_of_mean_W": 120.49242980578939,
+          "held_out_support": {
+            "top1": {
+              "mean": 0.03584431345353675,
+              "std": 0.019085597117350313,
+              "min": 0.0048543689320388345,
+              "max": 0.07212205270457697
+            },
+            "macro_top1_observed_classes": {
+              "mean": 0.04321704889338418,
+              "std": 0.02669760437265317,
+              "min": 0.005871212121212121,
+              "max": 0.09536848991052553
+            }
+          }
+        },
+        "second_order": {
+          "relative_W_error_by_draw": {
+            "mean": 1.05226413198687,
+            "std": 0.00312939428148614,
+            "min": 1.0459175962581804,
+            "max": 1.0590424645513545
+          },
+          "relative_W_rmse": 1.0522684944943304,
+          "relative_error_of_finite_draw_mean_W_vs_clean": 0.9989476281314792,
+          "relative_rms_MC_SE_of_mean_W": 0.08539032761613242,
+          "held_out_support": {
+            "top1": {
+              "mean": 0.053874826629680996,
+              "std": 0.01785310270334983,
+              "min": 0.021497919556171984,
+              "max": 0.07766990291262135
+            },
+            "macro_top1_observed_classes": {
+              "mean": 0.061369742956188814,
+              "std": 0.026057008957711684,
+              "min": 0.016714766714766714,
+              "max": 0.10220599036371115
+            }
+          }
+        },
+        "paired_second_order_minus_naive": {
+          "top1": {
+            "mean": 0.018030513176144243,
+            "std": 0.02619732033793415,
+            "min": -0.018030513176144247,
+            "max": 0.0624133148404993
+          },
+          "macro_top1_observed_classes": {
+            "mean": 0.018152694062804623,
+            "std": 0.032467513610801295,
+            "min": -0.025164020778663636,
+            "max": 0.07916513889874545
+          }
+        },
+        "naive_system_condition_number": {
+          "mean": 16581.598793871624,
+          "std": 221.621319496749,
+          "min": 16266.442968626805,
+          "max": 17008.08606479014
+        },
+        "second_order_anchor_condition_number": {
+          "mean": 2.5355193858753537,
+          "std": 0.050194393455044777,
+          "min": 2.4586017210902855,
+          "max": 2.6296335287732413
+        },
+        "conditional_true_neumann_radius": {
+          "mean": 0.9998402583856684,
+          "std": 1.3348292076497494e-07,
+          "min": 0.9998401578392453,
+          "max": 0.9998405704637597
+        },
+        "conditional_neumann_radius_lt_one_draws": 16,
+        "conditional_quadratic_target_relative_error_from_clean_W": {
+          "mean": 0.9954890032494319,
+          "std": 7.778592187387776e-07,
+          "min": 0.9954876171655653,
+          "max": 0.9954907999527253
+        },
+        "draw_count": 16,
+        "draws": [
+          {
+            "draw_index": 0,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -2.8900260731890417,
+              "raw_Gram_negative_eigenvalues": 126,
+              "condition_number_psd_plus_ridge": 16615.54297405604,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.384714358785025,
+              "relative_residual": 2.020216089501249e-12
+            },
+            "second_order": {
+              "anchor_condition_number": 2.5425554864765436,
+              "anchor_min_eigenvalue": 4.187785272554173,
+              "public_anchor_spectral_floor": 4.187785272554173,
+              "conditional_true_neumann_radius": 0.9998402986878552,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9954885026014805
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 1.001558622532551,
+              "unit_H_coordinate_sd": 0.9945102623796207
+            },
+            "naive_held_out_support": {
+              "top1": 0.0048543689320388345,
+              "macro_top1_observed_classes": 0.005871212121212121
+            },
+            "second_order_held_out_support": {
+              "top1": 0.06310679611650485,
+              "macro_top1_observed_classes": 0.08503635101995757
+            }
+          },
+          {
+            "draw_index": 1,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -2.829171243271339,
+              "raw_Gram_negative_eigenvalues": 126,
+              "condition_number_psd_plus_ridge": 16530.889505609986,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.331805941006241,
+              "relative_residual": 1.893747337305941e-12
+            },
+            "second_order": {
+              "anchor_condition_number": 2.614062909197311,
+              "anchor_min_eigenvalue": 4.187785272554173,
+              "public_anchor_spectral_floor": 4.187785272554173,
+              "conditional_true_neumann_radius": 0.9998401662967514,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9954876171655653
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 1.003413408543513,
+              "unit_H_coordinate_sd": 0.9924829387433489
+            },
+            "naive_held_out_support": {
+              "top1": 0.07212205270457697,
+              "macro_top1_observed_classes": 0.09536848991052553
+            },
+            "second_order_held_out_support": {
+              "top1": 0.06310679611650485,
+              "macro_top1_observed_classes": 0.07904924044954649
+            }
+          },
+          {
+            "draw_index": 2,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -2.9806702179385245,
+              "raw_Gram_negative_eigenvalues": 125,
+              "condition_number_psd_plus_ridge": 16664.297379018215,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.415185861886384,
+              "relative_residual": 1.9033206346562605e-12
+            },
+            "second_order": {
+              "anchor_condition_number": 2.5111493445176216,
+              "anchor_min_eigenvalue": 4.187785272554173,
+              "public_anchor_spectral_floor": 4.187785272554173,
+              "conditional_true_neumann_radius": 0.999840260690223,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9954890850390763
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 1.0077672105542947,
+              "unit_H_coordinate_sd": 1.0081820277468834
+            },
+            "naive_held_out_support": {
+              "top1": 0.04230235783633842,
+              "macro_top1_observed_classes": 0.03339263850627487
+            },
+            "second_order_held_out_support": {
+              "top1": 0.07142857142857142,
+              "macro_top1_observed_classes": 0.082726112693195
+            }
+          },
+          {
+            "draw_index": 3,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -2.853014749820574,
+              "raw_Gram_negative_eigenvalues": 127,
+              "condition_number_psd_plus_ridge": 16695.67967132818,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.434799794580114,
+              "relative_residual": 2.021422449787999e-12
+            },
+            "second_order": {
+              "anchor_condition_number": 2.512763290545799,
+              "anchor_min_eigenvalue": 4.187785272554173,
+              "public_anchor_spectral_floor": 4.187785272554173,
+              "conditional_true_neumann_radius": 0.9998401913282919,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.995488404870412
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 0.9982990464133081,
+              "unit_H_coordinate_sd": 1.0092620750544044
+            },
+            "naive_held_out_support": {
+              "top1": 0.029819694868238558,
+              "macro_top1_observed_classes": 0.033673122315837786
+            },
+            "second_order_held_out_support": {
+              "top1": 0.07142857142857142,
+              "macro_top1_observed_classes": 0.08708847535733813
+            }
+          },
+          {
+            "draw_index": 4,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -2.9008690647929365,
+              "raw_Gram_negative_eigenvalues": 125,
+              "condition_number_psd_plus_ridge": 17008.08606479014,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.630053790493838,
+              "relative_residual": 1.9805989363526456e-12
+            },
+            "second_order": {
+              "anchor_condition_number": 2.5903548255974442,
+              "anchor_min_eigenvalue": 4.187785272554173,
+              "public_anchor_spectral_floor": 4.187785272554173,
+              "conditional_true_neumann_radius": 0.9998403572362939,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9954896468106319
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 0.999963300088451,
+              "unit_H_coordinate_sd": 0.9959459355595529
+            },
+            "naive_held_out_support": {
+              "top1": 0.049930651872399444,
+              "macro_top1_observed_classes": 0.06664862914862915
+            },
+            "second_order_held_out_support": {
+              "top1": 0.049930651872399444,
+              "macro_top1_observed_classes": 0.07290436835891381
+            }
+          },
+          {
+            "draw_index": 5,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -2.8044942521061627,
+              "raw_Gram_negative_eigenvalues": 126,
+              "condition_number_psd_plus_ridge": 16565.446615405748,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.353404134628592,
+              "relative_residual": 1.9885847423815574e-12
+            },
+            "second_order": {
+              "anchor_condition_number": 2.5116663107823602,
+              "anchor_min_eigenvalue": 4.187785272554173,
+              "public_anchor_spectral_floor": 4.187785272554173,
+              "conditional_true_neumann_radius": 0.9998401578392453,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9954891370149911
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 1.0018721415003384,
+              "unit_H_coordinate_sd": 1.0133853085538902
+            },
+            "naive_held_out_support": {
+              "top1": 0.008321775312066574,
+              "macro_top1_observed_classes": 0.0133812677275131
+            },
+            "second_order_held_out_support": {
+              "top1": 0.03744798890429958,
+              "macro_top1_observed_classes": 0.03258389777066764
+            }
+          },
+          {
+            "draw_index": 6,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -2.8882097291166247,
+              "raw_Gram_negative_eigenvalues": 127,
+              "condition_number_psd_plus_ridge": 16970.699708758562,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.606687317974101,
+              "relative_residual": 2.0697628825855183e-12
+            },
+            "second_order": {
+              "anchor_condition_number": 2.6296335287732413,
+              "anchor_min_eigenvalue": 4.187785272554173,
+              "public_anchor_spectral_floor": 4.187785272554173,
+              "conditional_true_neumann_radius": 0.9998401906028572,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9954898472705109
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 1.0030214109936353,
+              "unit_H_coordinate_sd": 1.0051317105245863
+            },
+            "naive_held_out_support": {
+              "top1": 0.026352288488210817,
+              "macro_top1_observed_classes": 0.01879012583461736
+            },
+            "second_order_held_out_support": {
+              "top1": 0.054785020804438284,
+              "macro_top1_observed_classes": 0.05251626258416339
+            }
+          },
+          {
+            "draw_index": 7,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -2.8507531843498226,
+              "raw_Gram_negative_eigenvalues": 125,
+              "condition_number_psd_plus_ridge": 16301.336183862208,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.18833511491388,
+              "relative_residual": 1.995743309277021e-12
+            },
+            "second_order": {
+              "anchor_condition_number": 2.502587483395711,
+              "anchor_min_eigenvalue": 4.187785272554173,
+              "public_anchor_spectral_floor": 4.187785272554173,
+              "conditional_true_neumann_radius": 0.9998401636367474,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9954890252907129
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 1.002112576903401,
+              "unit_H_coordinate_sd": 0.9980801547311862
+            },
+            "naive_held_out_support": {
+              "top1": 0.049930651872399444,
+              "macro_top1_observed_classes": 0.05230917142270051
+            },
+            "second_order_held_out_support": {
+              "top1": 0.033287101248266296,
+              "macro_top1_observed_classes": 0.027145150644036872
+            }
+          },
+          {
+            "draw_index": 8,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -2.8525698456696396,
+              "raw_Gram_negative_eigenvalues": 126,
+              "condition_number_psd_plus_ridge": 16572.460223267863,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.357787639542414,
+              "relative_residual": 2.0100008643352494e-12
+            },
+            "second_order": {
+              "anchor_condition_number": 2.494068659995676,
+              "anchor_min_eigenvalue": 4.187785272554173,
+              "public_anchor_spectral_floor": 4.187785272554173,
+              "conditional_true_neumann_radius": 0.9998403712451529,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9954881055194078
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 0.9969428904502408,
+              "unit_H_coordinate_sd": 0.9965391924086788
+            },
+            "naive_held_out_support": {
+              "top1": 0.03952843273231623,
+              "macro_top1_observed_classes": 0.03894009629253281
+            },
+            "second_order_held_out_support": {
+              "top1": 0.021497919556171984,
+              "macro_top1_observed_classes": 0.016714766714766714
+            }
+          },
+          {
+            "draw_index": 9,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -3.0021516091315035,
+              "raw_Gram_negative_eigenvalues": 126,
+              "condition_number_psd_plus_ridge": 16470.526336519626,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.294078960324766,
+              "relative_residual": 2.0301732363926312e-12
+            },
+            "second_order": {
+              "anchor_condition_number": 2.5077454466540883,
+              "anchor_min_eigenvalue": 4.187785272554173,
+              "public_anchor_spectral_floor": 4.187785272554173,
+              "conditional_true_neumann_radius": 0.9998401727335526,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9954892394163795
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 1.006172940422143,
+              "unit_H_coordinate_sd": 1.0004610117218649
+            },
+            "naive_held_out_support": {
+              "top1": 0.015256588072122053,
+              "macro_top1_observed_classes": 0.02535963616951949
+            },
+            "second_order_held_out_support": {
+              "top1": 0.07766990291262135,
+              "macro_top1_observed_classes": 0.06706304851796654
+            }
+          },
+          {
+            "draw_index": 10,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -2.8787597281455293,
+              "raw_Gram_negative_eigenvalues": 126,
+              "condition_number_psd_plus_ridge": 16308.558158183649,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.19284884886478,
+              "relative_residual": 1.9774553681289545e-12
+            },
+            "second_order": {
+              "anchor_condition_number": 2.501945132187162,
+              "anchor_min_eigenvalue": 4.187785272554173,
+              "public_anchor_spectral_floor": 4.187785272554173,
+              "conditional_true_neumann_radius": 0.9998401580099429,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9954884383049529
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 0.9941258995080607,
+              "unit_H_coordinate_sd": 1.002173836817349
+            },
+            "naive_held_out_support": {
+              "top1": 0.03467406380027739,
+              "macro_top1_observed_classes": 0.05603608147362437
+            },
+            "second_order_held_out_support": {
+              "top1": 0.05547850208044383,
+              "macro_top1_observed_classes": 0.05770158690543042
+            }
+          },
+          {
+            "draw_index": 11,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -2.942055391173144,
+              "raw_Gram_negative_eigenvalues": 127,
+              "condition_number_psd_plus_ridge": 16353.219664623339,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.220762290389587,
+              "relative_residual": 1.9316254632950394e-12
+            },
+            "second_order": {
+              "anchor_condition_number": 2.492718340460413,
+              "anchor_min_eigenvalue": 4.187785272554173,
+              "public_anchor_spectral_floor": 4.187785272554173,
+              "conditional_true_neumann_radius": 0.9998405704637597,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9954898899574475
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 1.006471371272086,
+              "unit_H_coordinate_sd": 1.0064659816219395
+            },
+            "naive_held_out_support": {
+              "top1": 0.06102635228848821,
+              "macro_top1_observed_classes": 0.09476071327322011
+            },
+            "second_order_held_out_support": {
+              "top1": 0.059639389736477116,
+              "macro_top1_observed_classes": 0.08581874068554396
+            }
+          },
+          {
+            "draw_index": 12,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -2.9034554916350412,
+              "raw_Gram_negative_eigenvalues": 127,
+              "condition_number_psd_plus_ridge": 16519.058506514048,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.32441156657128,
+              "relative_residual": 2.04056238450254e-12
+            },
+            "second_order": {
+              "anchor_condition_number": 2.602363752074807,
+              "anchor_min_eigenvalue": 4.187785272554173,
+              "public_anchor_spectral_floor": 4.187785272554173,
+              "conditional_true_neumann_radius": 0.9998402334096931,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9954886177918177
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 0.9999643647734331,
+              "unit_H_coordinate_sd": 0.9991452268641958
+            },
+            "naive_held_out_support": {
+              "top1": 0.0159500693481276,
+              "macro_top1_observed_classes": 0.01670342878733407
+            },
+            "second_order_held_out_support": {
+              "top1": 0.023578363384188627,
+              "macro_top1_observed_classes": 0.021618019988981083
+            }
+          },
+          {
+            "draw_index": 13,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -2.8963579917102975,
+              "raw_Gram_negative_eigenvalues": 127,
+              "condition_number_psd_plus_ridge": 16266.442968626805,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.166526855391753,
+              "relative_residual": 2.0093100423560705e-12
+            },
+            "second_order": {
+              "anchor_condition_number": 2.4586017210902855,
+              "anchor_min_eigenvalue": 4.187785272554173,
+              "public_anchor_spectral_floor": 4.187785272554173,
+              "conditional_true_neumann_radius": 0.9998401583151938,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9954888797474004
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 1.002602312400617,
+              "unit_H_coordinate_sd": 0.9942838597464846
+            },
+            "naive_held_out_support": {
+              "top1": 0.028432732316227463,
+              "macro_top1_observed_classes": 0.03692096800901666
+            },
+            "second_order_held_out_support": {
+              "top1": 0.07350901525658807,
+              "macro_top1_observed_classes": 0.10220599036371115
+            }
+          },
+          {
+            "draw_index": 14,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -2.848906036251582,
+              "raw_Gram_negative_eigenvalues": 126,
+              "condition_number_psd_plus_ridge": 16814.309166099523,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.508943228812202,
+              "relative_residual": 1.9848592679660895e-12
+            },
+            "second_order": {
+              "anchor_condition_number": 2.528086283348154,
+              "anchor_min_eigenvalue": 4.187785272554173,
+              "public_anchor_spectral_floor": 4.187785272554173,
+              "conditional_true_neumann_radius": 0.9998405250013053,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9954907999527253
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 0.9961235427798542,
+              "unit_H_coordinate_sd": 1.0004312329562166
+            },
+            "naive_held_out_support": {
+              "top1": 0.04160887656033287,
+              "macro_top1_observed_classes": 0.04099561531655183
+            },
+            "second_order_held_out_support": {
+              "top1": 0.06588072122052704,
+              "macro_top1_observed_classes": 0.060171701898435195
+            }
+          },
+          {
+            "draw_index": 15,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -2.8785565415474954,
+              "raw_Gram_negative_eigenvalues": 127,
+              "condition_number_psd_plus_ridge": 16649.027575282045,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.405642234551278,
+              "relative_residual": 2.035234129575689e-12
+            },
+            "second_order": {
+              "anchor_condition_number": 2.5680076589090426,
+              "anchor_min_eigenvalue": 4.187785272554173,
+              "public_anchor_spectral_floor": 4.187785272554173,
+              "conditional_true_neumann_radius": 0.9998401586738288,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9954888152373977
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 0.9934558966601449,
+              "unit_H_coordinate_sd": 1.0002557178672644
+            },
+            "naive_held_out_support": {
+              "top1": 0.05339805825242718,
+              "macro_top1_observed_classes": 0.06232158598503712
+            },
+            "second_order_held_out_support": {
+              "top1": 0.04022191400832178,
+              "macro_top1_observed_classes": 0.05157217334636689
+            }
+          }
+        ]
+      }
+    },
+    {
+      "epsilon": 1,
+      "full_calibration": {
+        "epsilon": 1,
+        "delta_target": 1e-05,
+        "delta_logcdf": 9.99998339637663e-06,
+        "delta_erfc_crosscheck": 9.999983396376792e-06,
+        "delta_if_sigma_times_0p999": 1.0167346162690766e-05,
+        "sigma_normalized": 0.0021693710451339623,
+        "sigma_over_joint_sensitivity": 3.7306320078791018,
+        "sigma_G_in_orthonormal_basis": 0.0347099367221434,
+        "sigma_G_off_diagonal": 0.02454363163078356,
+        "sigma_H_per_entry": 0.00867748418053585
+      },
+      "holdout_training_calibration": {
+        "epsilon": 1,
+        "delta_target": 1e-05,
+        "delta_logcdf": 9.99998339637663e-06,
+        "delta_erfc_crosscheck": 9.999983396376792e-06,
+        "delta_if_sigma_times_0p999": 1.0167346162690766e-05,
+        "sigma_normalized": 0.004338742090267925,
+        "sigma_over_joint_sensitivity": 3.7306320078791018,
+        "sigma_G_in_orthonormal_basis": 0.0694198734442868,
+        "sigma_G_off_diagonal": 0.04908726326156712,
+        "sigma_H_per_entry": 0.0173549683610717
+      },
+      "full_candidate_draw": {
+        "naive": {
+          "raw_Gram_min_eigenvalue": -0.7775328157215299,
+          "raw_Gram_negative_eigenvalues": 123,
+          "condition_number_psd_plus_ridge": 16151.430435039185,
+          "system_min_eigenvalue": 0.000625,
+          "system_max_eigenvalue": 10.09464402189949,
+          "relative_residual": 9.216448447161365e-13,
+          "relative_W_error_from_clip_only": 131.7114123415726
+        },
+        "second_order": {
+          "anchor_condition_number": 9.149337306172802,
+          "anchor_min_eigenvalue": 1.1113429751085888,
+          "public_anchor_spectral_floor": 1.1113429751085888,
+          "conditional_true_neumann_radius": 0.9993931662385228,
+          "neumann_convergence_condition_holds": true,
+          "conditional_quadratic_target_relative_error_from_clean_W": 0.984452013412969,
+          "relative_W_error_from_clip_only": 1.0458671024194164
+        },
+        "realized_noise_coordinate_sanity": {
+          "unit_G_coordinate_sd": 1.0037662150282163,
+          "unit_H_coordinate_sd": 1.004251126779692
+        }
+      },
+      "holdout": {
+        "naive": {
+          "relative_W_error_by_draw": {
+            "mean": 254.81345760740453,
+            "std": 2.5307040187085503,
+            "min": 247.59032931520017,
+            "max": 259.2381610041316
+          },
+          "relative_W_rmse": 254.82523886331188,
+          "relative_error_of_finite_draw_mean_W_vs_clean": 65.04236209746354,
+          "relative_rms_MC_SE_of_mean_W": 63.61624189598461,
+          "held_out_support": {
+            "top1": {
+              "mean": 0.06839459084604715,
+              "std": 0.02657505545998722,
+              "min": 0.02565880721220527,
+              "max": 0.13314840499306518
+            },
+            "macro_top1_observed_classes": {
+              "mean": 0.07218963462531983,
+              "std": 0.03465681171444713,
+              "min": 0.0202739731428256,
+              "max": 0.15721913281753708
+            }
+          }
+        },
+        "second_order": {
+          "relative_W_error_by_draw": {
+            "mean": 1.047702876355676,
+            "std": 0.0030099077728775814,
+            "min": 1.042714228564031,
+            "max": 1.052989375613847
+          },
+          "relative_W_rmse": 1.047706929655048,
+          "relative_error_of_finite_draw_mean_W_vs_clean": 0.9946206149030783,
+          "relative_rms_MC_SE_of_mean_W": 0.08501750520021559,
+          "held_out_support": {
+            "top1": {
+              "mean": 0.11022018030513177,
+              "std": 0.034062539742670254,
+              "min": 0.05547850208044383,
+              "max": 0.17059639389736478
+            },
+            "macro_top1_observed_classes": {
+              "mean": 0.10941503406272757,
+              "std": 0.032968546952819276,
+              "min": 0.06415002004943977,
+              "max": 0.16093707504969698
+            }
+          }
+        },
+        "paired_second_order_minus_naive": {
+          "top1": {
+            "mean": 0.0418255894590846,
+            "std": 0.041244139363766794,
+            "min": -0.01664355062413314,
+            "max": 0.130374479889043
+          },
+          "macro_top1_observed_classes": {
+            "mean": 0.03722539943740775,
+            "std": 0.038470939285655974,
+            "min": -0.024623892839053196,
+            "max": 0.11081938446046477
+          }
+        },
+        "naive_system_condition_number": {
+          "mean": 16264.622660121564,
+          "std": 81.97668312026809,
+          "min": 16135.693697565493,
+          "max": 16443.51054419097
+        },
+        "second_order_anchor_condition_number": {
+          "mean": 4.612614201019844,
+          "std": 0.04269003520798081,
+          "min": 4.556883136931276,
+          "max": 4.7073346549077
+        },
+        "conditional_true_neumann_radius": {
+          "mean": 0.9996988375677189,
+          "std": 8.497131805586799e-08,
+          "min": 0.9996987550833465,
+          "max": 0.999699065905187
+        },
+        "conditional_neumann_radius_lt_one_draws": 16,
+        "conditional_quadratic_target_relative_error_from_clean_W": {
+          "mean": 0.991832584076038,
+          "std": 1.7315177350219883e-06,
+          "min": 0.9918296556615835,
+          "max": 0.9918361277451804
+        },
+        "draw_count": 16,
+        "draws": [
+          {
+            "draw_index": 0,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -1.473070531918753,
+              "raw_Gram_negative_eigenvalues": 127,
+              "condition_number_psd_plus_ridge": 16157.839714809552,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.09864982175597,
+              "relative_residual": 1.275891928020648e-12
+            },
+            "second_order": {
+              "anchor_condition_number": 4.559526112036376,
+              "anchor_min_eigenvalue": 2.2220609502171773,
+              "public_anchor_spectral_floor": 2.2220609502171773,
+              "conditional_true_neumann_radius": 0.9996987615170184,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9918296556615835
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 1.0007296611487049,
+              "unit_H_coordinate_sd": 1.0056925368870624
+            },
+            "naive_held_out_support": {
+              "top1": 0.05339805825242718,
+              "macro_top1_observed_classes": 0.05040024260509454
+            },
+            "second_order_held_out_support": {
+              "top1": 0.07558945908460471,
+              "macro_top1_observed_classes": 0.06912126962484479
+            }
+          },
+          {
+            "draw_index": 1,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -1.5339710553427883,
+              "raw_Gram_negative_eigenvalues": 124,
+              "condition_number_psd_plus_ridge": 16270.880380207907,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.169300237629942,
+              "relative_residual": 1.2814480270325066e-12
+            },
+            "second_order": {
+              "anchor_condition_number": 4.612883698046508,
+              "anchor_min_eigenvalue": 2.2220609502171773,
+              "public_anchor_spectral_floor": 2.2220609502171773,
+              "conditional_true_neumann_radius": 0.999698858863915,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9918301716163822
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 1.005703680489609,
+              "unit_H_coordinate_sd": 0.995037503652912
+            },
+            "naive_held_out_support": {
+              "top1": 0.06657420249653259,
+              "macro_top1_observed_classes": 0.058016537172821625
+            },
+            "second_order_held_out_support": {
+              "top1": 0.12829403606102635,
+              "macro_top1_observed_classes": 0.111880441916395
+            }
+          },
+          {
+            "draw_index": 2,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -1.526207854607745,
+              "raw_Gram_negative_eigenvalues": 126,
+              "condition_number_psd_plus_ridge": 16256.63133712076,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.160394585700475,
+              "relative_residual": 1.1709962121999632e-12
+            },
+            "second_order": {
+              "anchor_condition_number": 4.64886213673284,
+              "anchor_min_eigenvalue": 2.2220609502171773,
+              "public_anchor_spectral_floor": 2.2220609502171773,
+              "conditional_true_neumann_radius": 0.9996988560169646,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9918324453175357
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 1.0013182628697643,
+              "unit_H_coordinate_sd": 1.0100341311622567
+            },
+            "naive_held_out_support": {
+              "top1": 0.05825242718446602,
+              "macro_top1_observed_classes": 0.05441663858120027
+            },
+            "second_order_held_out_support": {
+              "top1": 0.1130374479889043,
+              "macro_top1_observed_classes": 0.1104754000194117
+            }
+          },
+          {
+            "draw_index": 3,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -1.4920473394519036,
+              "raw_Gram_negative_eigenvalues": 124,
+              "condition_number_psd_plus_ridge": 16261.669990814038,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.163543744258774,
+              "relative_residual": 1.1250114054695085e-12
+            },
+            "second_order": {
+              "anchor_condition_number": 4.663984243928482,
+              "anchor_min_eigenvalue": 2.2220609502171773,
+              "public_anchor_spectral_floor": 2.2220609502171773,
+              "conditional_true_neumann_radius": 0.9996987550833465,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9918319732984967
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 1.0031768836617194,
+              "unit_H_coordinate_sd": 1.0058803436724775
+            },
+            "naive_held_out_support": {
+              "top1": 0.06102635228848821,
+              "macro_top1_observed_classes": 0.06179271289647594
+            },
+            "second_order_held_out_support": {
+              "top1": 0.10540915395284327,
+              "macro_top1_observed_classes": 0.1160790514410833
+            }
+          },
+          {
+            "draw_index": 4,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -1.5195201498414699,
+              "raw_Gram_negative_eigenvalues": 127,
+              "condition_number_psd_plus_ridge": 16266.371236688949,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.166482022930593,
+              "relative_residual": 1.1603723717747303e-12
+            },
+            "second_order": {
+              "anchor_condition_number": 4.597204650758965,
+              "anchor_min_eigenvalue": 2.2220609502171773,
+              "public_anchor_spectral_floor": 2.2220609502171773,
+              "conditional_true_neumann_radius": 0.9996987700731201,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9918315454390051
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 0.9995089100799617,
+              "unit_H_coordinate_sd": 1.0008819486196567
+            },
+            "naive_held_out_support": {
+              "top1": 0.04022191400832178,
+              "macro_top1_observed_classes": 0.033798903958228516
+            },
+            "second_order_held_out_support": {
+              "top1": 0.17059639389736478,
+              "macro_top1_observed_classes": 0.14461828841869329
+            }
+          },
+          {
+            "draw_index": 5,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -1.5133062471688348,
+              "raw_Gram_negative_eigenvalues": 126,
+              "condition_number_psd_plus_ridge": 16345.665172349836,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.216040732718648,
+              "relative_residual": 1.1015356840344464e-12
+            },
+            "second_order": {
+              "anchor_condition_number": 4.570857557476203,
+              "anchor_min_eigenvalue": 2.2220609502171773,
+              "public_anchor_spectral_floor": 2.2220609502171773,
+              "conditional_true_neumann_radius": 0.9996990085132823,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9918361277451804
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 0.9921992874674446,
+              "unit_H_coordinate_sd": 0.9902499349578434
+            },
+            "naive_held_out_support": {
+              "top1": 0.10055478502080444,
+              "macro_top1_observed_classes": 0.1006439156691753
+            },
+            "second_order_held_out_support": {
+              "top1": 0.0839112343966713,
+              "macro_top1_observed_classes": 0.09281519634785243
+            }
+          },
+          {
+            "draw_index": 6,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -1.5300330558233821,
+              "raw_Gram_negative_eigenvalues": 123,
+              "condition_number_psd_plus_ridge": 16243.549131398066,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.152218207123791,
+              "relative_residual": 1.111392558045745e-12
+            },
+            "second_order": {
+              "anchor_condition_number": 4.579815699777474,
+              "anchor_min_eigenvalue": 2.2220609502171773,
+              "public_anchor_spectral_floor": 2.2220609502171773,
+              "conditional_true_neumann_radius": 0.9996988338244371,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9918333468451241
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 1.00435873797715,
+              "unit_H_coordinate_sd": 0.9872921858097627
+            },
+            "naive_held_out_support": {
+              "top1": 0.03952843273231623,
+              "macro_top1_observed_classes": 0.04397232753821501
+            },
+            "second_order_held_out_support": {
+              "top1": 0.12482662968099861,
+              "macro_top1_observed_classes": 0.12726850075408747
+            }
+          },
+          {
+            "draw_index": 7,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -1.5245404471936417,
+              "raw_Gram_negative_eigenvalues": 125,
+              "condition_number_psd_plus_ridge": 16347.57899305364,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.217236870658525,
+              "relative_residual": 1.1339659544235207e-12
+            },
+            "second_order": {
+              "anchor_condition_number": 4.603104861379334,
+              "anchor_min_eigenvalue": 2.2220609502171773,
+              "public_anchor_spectral_floor": 2.2220609502171773,
+              "conditional_true_neumann_radius": 0.9996987892696277,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9918334347898948
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 0.9966369450519917,
+              "unit_H_coordinate_sd": 1.0065842920488572
+            },
+            "naive_held_out_support": {
+              "top1": 0.05825242718446602,
+              "macro_top1_observed_classes": 0.05599728285898498
+            },
+            "second_order_held_out_support": {
+              "top1": 0.10540915395284327,
+              "macro_top1_observed_classes": 0.08423243603556001
+            }
+          },
+          {
+            "draw_index": 8,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -1.52442471155794,
+              "raw_Gram_negative_eigenvalues": 125,
+              "condition_number_psd_plus_ridge": 16249.449311163258,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.155905819477036,
+              "relative_residual": 1.1686436917063956e-12
+            },
+            "second_order": {
+              "anchor_condition_number": 4.641587814497886,
+              "anchor_min_eigenvalue": 2.2220609502171773,
+              "public_anchor_spectral_floor": 2.2220609502171773,
+              "conditional_true_neumann_radius": 0.9996988075587866,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9918311609201476
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 0.9971360531679461,
+              "unit_H_coordinate_sd": 1.005006551917793
+            },
+            "naive_held_out_support": {
+              "top1": 0.06934812760055478,
+              "macro_top1_observed_classes": 0.06688702438288242
+            },
+            "second_order_held_out_support": {
+              "top1": 0.09639389736477115,
+              "macro_top1_observed_classes": 0.08031991701441474
+            }
+          },
+          {
+            "draw_index": 9,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -1.5379371339883527,
+              "raw_Gram_negative_eigenvalues": 125,
+              "condition_number_psd_plus_ridge": 16135.693697565493,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.084808560978434,
+              "relative_residual": 1.1690109638518347e-12
+            },
+            "second_order": {
+              "anchor_condition_number": 4.5854922183393585,
+              "anchor_min_eigenvalue": 2.2220609502171773,
+              "public_anchor_spectral_floor": 2.2220609502171773,
+              "conditional_true_neumann_radius": 0.9996988284047514,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9918339924488843
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 0.9980124856238285,
+              "unit_H_coordinate_sd": 1.0047520663679368
+            },
+            "naive_held_out_support": {
+              "top1": 0.09500693481276005,
+              "macro_top1_observed_classes": 0.09658411942467436
+            },
+            "second_order_held_out_support": {
+              "top1": 0.16296809986130376,
+              "macro_top1_observed_classes": 0.1458903428999582
+            }
+          },
+          {
+            "draw_index": 10,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -1.5294369414179734,
+              "raw_Gram_negative_eigenvalues": 126,
+              "condition_number_psd_plus_ridge": 16205.104905655551,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.12819056603472,
+              "relative_residual": 1.1339061380749925e-12
+            },
+            "second_order": {
+              "anchor_condition_number": 4.581670089169357,
+              "anchor_min_eigenvalue": 2.2220609502171773,
+              "public_anchor_spectral_floor": 2.2220609502171773,
+              "conditional_true_neumann_radius": 0.9996988342275133,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9918337481643383
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 1.0015167946211299,
+              "unit_H_coordinate_sd": 1.0008405629747092
+            },
+            "naive_held_out_support": {
+              "top1": 0.07628294036061026,
+              "macro_top1_observed_classes": 0.05929856546681626
+            },
+            "second_order_held_out_support": {
+              "top1": 0.07142857142857142,
+              "macro_top1_observed_classes": 0.06956824540733916
+            }
+          },
+          {
+            "draw_index": 11,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -1.5201701667230294,
+              "raw_Gram_negative_eigenvalues": 126,
+              "condition_number_psd_plus_ridge": 16234.650109681575,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.146656318550985,
+              "relative_residual": 1.3615606144364787e-12
+            },
+            "second_order": {
+              "anchor_condition_number": 4.604157893052968,
+              "anchor_min_eigenvalue": 2.2220609502171773,
+              "public_anchor_spectral_floor": 2.2220609502171773,
+              "conditional_true_neumann_radius": 0.999699065905187,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9918349956245673
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 0.9993766006483004,
+              "unit_H_coordinate_sd": 0.9985537991762571
+            },
+            "naive_held_out_support": {
+              "top1": 0.09153952843273232,
+              "macro_top1_observed_classes": 0.11278982478273351
+            },
+            "second_order_held_out_support": {
+              "top1": 0.13106796116504854,
+              "macro_top1_observed_classes": 0.16093707504969698
+            }
+          },
+          {
+            "draw_index": 12,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -1.5409920455004222,
+              "raw_Gram_negative_eigenvalues": 126,
+              "condition_number_psd_plus_ridge": 16165.644761533193,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.103527975958245,
+              "relative_residual": 1.3406891056246504e-12
+            },
+            "second_order": {
+              "anchor_condition_number": 4.556883136931276,
+              "anchor_min_eigenvalue": 2.2220609502171773,
+              "public_anchor_spectral_floor": 2.2220609502171773,
+              "conditional_true_neumann_radius": 0.999698774422686,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.991831496093552
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 1.0054730009594381,
+              "unit_H_coordinate_sd": 0.9966397788630298
+            },
+            "naive_held_out_support": {
+              "top1": 0.057558945908460474,
+              "macro_top1_observed_classes": 0.07616964081445894
+            },
+            "second_order_held_out_support": {
+              "top1": 0.14909847434119278,
+              "macro_top1_observed_classes": 0.1585164095633717
+            }
+          },
+          {
+            "draw_index": 13,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -1.5222223346714887,
+              "raw_Gram_negative_eigenvalues": 125,
+              "condition_number_psd_plus_ridge": 16375.075811318631,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.234422382074145,
+              "relative_residual": 1.3679030441113975e-12
+            },
+            "second_order": {
+              "anchor_condition_number": 4.625037134465875,
+              "anchor_min_eigenvalue": 2.2220609502171773,
+              "public_anchor_spectral_floor": 2.2220609502171773,
+              "conditional_true_neumann_radius": 0.9996988225321575,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9918336421134318
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 1.0004399812993316,
+              "unit_H_coordinate_sd": 1.0002754571232757
+            },
+            "naive_held_out_support": {
+              "top1": 0.06796116504854369,
+              "macro_top1_observed_classes": 0.10677331189299274
+            },
+            "second_order_held_out_support": {
+              "top1": 0.05547850208044383,
+              "macro_top1_observed_classes": 0.08214941905393955
+            }
+          },
+          {
+            "draw_index": 14,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -1.536543224342824,
+              "raw_Gram_negative_eigenvalues": 124,
+              "condition_number_psd_plus_ridge": 16443.51054419097,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.277194090119357,
+              "relative_residual": 1.1588850242229027e-12
+            },
+            "second_order": {
+              "anchor_condition_number": 4.7073346549077,
+              "anchor_min_eigenvalue": 2.2220609502171773,
+              "public_anchor_spectral_floor": 2.2220609502171773,
+              "conditional_true_neumann_radius": 0.9996987995702215,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.991831282757449
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 1.0067203456692413,
+              "unit_H_coordinate_sd": 0.9957463596003718
+            },
+            "naive_held_out_support": {
+              "top1": 0.02565880721220527,
+              "macro_top1_observed_classes": 0.0202739731428256
+            },
+            "second_order_held_out_support": {
+              "top1": 0.06865464632454923,
+              "macro_top1_observed_classes": 0.06415002004943977
+            }
+          },
+          {
+            "draw_index": 15,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -1.5162579014811812,
+              "raw_Gram_negative_eigenvalues": 125,
+              "condition_number_psd_plus_ridge": 16274.647464393629,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.171654665246018,
+              "relative_residual": 1.0664841149888102e-12
+            },
+            "second_order": {
+              "anchor_condition_number": 4.663425314816902,
+              "anchor_min_eigenvalue": 2.2220609502171773,
+              "public_anchor_spectral_floor": 2.2220609502171773,
+              "conditional_true_neumann_radius": 0.9996988353004881,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9918323263810352
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 0.9967657596153316,
+              "unit_H_coordinate_sd": 1.0034241319936708
+            },
+            "naive_held_out_support": {
+              "top1": 0.13314840499306518,
+              "macro_top1_observed_classes": 0.15721913281753708
+            },
+            "second_order_held_out_support": {
+              "top1": 0.12135922330097088,
+              "macro_top1_observed_classes": 0.132618531407553
+            }
+          }
+        ]
+      }
+    },
+    {
+      "epsilon": 2,
+      "full_calibration": {
+        "epsilon": 2,
+        "delta_target": 1e-05,
+        "delta_logcdf": 9.999981423134593e-06,
+        "delta_erfc_crosscheck": 9.99998142313457e-06,
+        "delta_if_sigma_times_0p999": 1.0187416282351207e-05,
+        "sigma_normalized": 0.0011594066132504174,
+        "sigma_over_joint_sensitivity": 1.9938126450247786,
+        "sigma_G_in_orthonormal_basis": 0.01855050581200668,
+        "sigma_G_off_diagonal": 0.013117188454110385,
+        "sigma_H_per_entry": 0.00463762645300167
+      },
+      "holdout_training_calibration": {
+        "epsilon": 2,
+        "delta_target": 1e-05,
+        "delta_logcdf": 9.999981423134593e-06,
+        "delta_erfc_crosscheck": 9.99998142313457e-06,
+        "delta_if_sigma_times_0p999": 1.0187416282351207e-05,
+        "sigma_normalized": 0.002318813226500835,
+        "sigma_over_joint_sensitivity": 1.9938126450247786,
+        "sigma_G_in_orthonormal_basis": 0.03710101162401336,
+        "sigma_G_off_diagonal": 0.02623437690822077,
+        "sigma_H_per_entry": 0.00927525290600334
+      },
+      "full_candidate_draw": {
+        "naive": {
+          "raw_Gram_min_eigenvalue": -0.39845122205099415,
+          "raw_Gram_negative_eigenvalues": 122,
+          "condition_number_psd_plus_ridge": 16173.645403600009,
+          "system_min_eigenvalue": 0.000625,
+          "system_max_eigenvalue": 10.108528377250005,
+          "relative_residual": 4.108359160436987e-13,
+          "relative_W_error_from_clip_only": 70.59547724068514
+        },
+        "second_order": {
+          "anchor_condition_number": 17.010445637046825,
+          "anchor_min_eigenvalue": 0.5942411859842137,
+          "public_anchor_spectral_floor": 0.5942411859842137,
+          "conditional_true_neumann_radius": 0.9988651466437655,
+          "neumann_convergence_condition_holds": true,
+          "conditional_quadratic_target_relative_error_from_clean_W": 0.9732184794860556,
+          "relative_W_error_from_clip_only": 1.0369207694637608
+        },
+        "realized_noise_coordinate_sanity": {
+          "unit_G_coordinate_sd": 0.9992820378684124,
+          "unit_H_coordinate_sd": 0.9963178326742265
+        }
+      },
+      "holdout": {
+        "naive": {
+          "relative_W_error_by_draw": {
+            "mean": 136.75452442731577,
+            "std": 1.3507619198481506,
+            "min": 134.12876220332635,
+            "max": 138.95384207124667
+          },
+          "relative_W_rmse": 136.76077827449345,
+          "relative_error_of_finite_draw_mean_W_vs_clean": 35.648640172964754,
+          "relative_rms_MC_SE_of_mean_W": 34.09074647472893,
+          "held_out_support": {
+            "top1": {
+              "mean": 0.09713072122052704,
+              "std": 0.0346384178772116,
+              "min": 0.03744798890429958,
+              "max": 0.1608876560332871
+            },
+            "macro_top1_observed_classes": {
+              "mean": 0.09549764546091796,
+              "std": 0.029434454780490133,
+              "min": 0.05380335884129047,
+              "max": 0.1609082838440141
+            }
+          }
+        },
+        "second_order": {
+          "relative_W_error_by_draw": {
+            "mean": 1.0439454246527151,
+            "std": 0.0034484715845381902,
+            "min": 1.0378761127698575,
+            "max": 1.0498258844256065
+          },
+          "relative_W_rmse": 1.0439507643382133,
+          "relative_error_of_finite_draw_mean_W_vs_clean": 0.9906972630987783,
+          "relative_rms_MC_SE_of_mean_W": 0.08499103138995699,
+          "held_out_support": {
+            "top1": {
+              "mean": 0.19573509015256588,
+              "std": 0.047206671764201465,
+              "min": 0.13106796116504854,
+              "max": 0.30721220527045767
+            },
+            "macro_top1_observed_classes": {
+              "mean": 0.19699886875855577,
+              "std": 0.0436837179170559,
+              "min": 0.1421326476552283,
+              "max": 0.29977371927235913
+            }
+          }
+        },
+        "paired_second_order_minus_naive": {
+          "top1": {
+            "mean": 0.09860436893203883,
+            "std": 0.04046209693980107,
+            "min": 0.009708737864077666,
+            "max": 0.167128987517337
+          },
+          "macro_top1_observed_classes": {
+            "mean": 0.10150122329763778,
+            "std": 0.03441658976823527,
+            "min": 0.03549880933430416,
+            "max": 0.17876818890199025
+          }
+        },
+        "naive_system_condition_number": {
+          "mean": 16189.020547432963,
+          "std": 71.91420085347248,
+          "min": 16065.02052086568,
+          "max": 16327.717112582206
+        },
+        "second_order_anchor_condition_number": {
+          "mean": 8.522646310889721,
+          "std": 0.05688730566236446,
+          "min": 8.413616032603434,
+          "max": 8.642682533326564
+        },
+        "conditional_true_neumann_radius": {
+          "mean": 0.9994368838519422,
+          "std": 2.5454427123677904e-07,
+          "min": 0.9994365280717972,
+          "max": 0.9994374839968986
+        },
+        "conditional_neumann_radius_lt_one_draws": 16,
+        "conditional_quadratic_target_relative_error_from_clean_W": {
+          "mean": 0.9855710291108326,
+          "std": 6.09138189005185e-06,
+          "min": 0.9855587041103957,
+          "max": 0.9855813933139537
+        },
+        "draw_count": 16,
+        "draws": [
+          {
+            "draw_index": 0,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.8018016104380344,
+              "raw_Gram_negative_eigenvalues": 124,
+              "condition_number_psd_plus_ridge": 16137.966262427057,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.08622891401691,
+              "relative_residual": 8.152169759482267e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 8.470378195879004,
+              "anchor_min_eigenvalue": 1.1878573719684276,
+              "public_anchor_spectral_floor": 1.1878573719684276,
+              "conditional_true_neumann_radius": 0.9994374839968986,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9855659204011158
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 0.9984675205074263,
+              "unit_H_coordinate_sd": 0.9980331471881679
+            },
+            "naive_held_out_support": {
+              "top1": 0.14840499306518723,
+              "macro_top1_observed_classes": 0.12100553037036886
+            },
+            "second_order_held_out_support": {
+              "top1": 0.30721220527045767,
+              "macro_top1_observed_classes": 0.29977371927235913
+            }
+          },
+          {
+            "draw_index": 1,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.8231388863550206,
+              "raw_Gram_negative_eigenvalues": 123,
+              "condition_number_psd_plus_ridge": 16265.670652902874,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.166044158064297,
+              "relative_residual": 8.701579687431336e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 8.538373342700234,
+              "anchor_min_eigenvalue": 1.1878573719684276,
+              "public_anchor_spectral_floor": 1.1878573719684276,
+              "conditional_true_neumann_radius": 0.9994366159936059,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9855677485739336
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 1.0107908307356268,
+              "unit_H_coordinate_sd": 0.9999050764229335
+            },
+            "naive_held_out_support": {
+              "top1": 0.08044382801664356,
+              "macro_top1_observed_classes": 0.08922383784452481
+            },
+            "second_order_held_out_support": {
+              "top1": 0.17059639389736478,
+              "macro_top1_observed_classes": 0.2141705216501052
+            }
+          },
+          {
+            "draw_index": 2,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.8041185375200822,
+              "raw_Gram_negative_eigenvalues": 124,
+              "condition_number_psd_plus_ridge": 16135.608483035472,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.08475530189717,
+              "relative_residual": 8.058718265899172e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 8.51378691806995,
+              "anchor_min_eigenvalue": 1.1878573719684276,
+              "public_anchor_spectral_floor": 1.1878573719684276,
+              "conditional_true_neumann_radius": 0.9994369116070384,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9855666685797049
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 0.9957065260110666,
+              "unit_H_coordinate_sd": 1.004757772857238
+            },
+            "naive_held_out_support": {
+              "top1": 0.06588072122052704,
+              "macro_top1_observed_classes": 0.08499368253572095
+            },
+            "second_order_held_out_support": {
+              "top1": 0.17198335644937587,
+              "macro_top1_observed_classes": 0.1619539286305736
+            }
+          },
+          {
+            "draw_index": 3,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.8011067650002192,
+              "raw_Gram_negative_eigenvalues": 123,
+              "condition_number_psd_plus_ridge": 16296.693488065259,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.185433430040787,
+              "relative_residual": 8.986865984129544e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 8.597092949202496,
+              "anchor_min_eigenvalue": 1.1878573719684276,
+              "public_anchor_spectral_floor": 1.1878573719684276,
+              "conditional_true_neumann_radius": 0.9994371696030906,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9855782745000607
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 0.9971038171911256,
+              "unit_H_coordinate_sd": 1.010919885064172
+            },
+            "naive_held_out_support": {
+              "top1": 0.1608876560332871,
+              "macro_top1_observed_classes": 0.13582621991859017
+            },
+            "second_order_held_out_support": {
+              "top1": 0.24133148404993066,
+              "macro_top1_observed_classes": 0.22744386969916486
+            }
+          },
+          {
+            "draw_index": 4,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.8261058921541347,
+              "raw_Gram_negative_eigenvalues": 125,
+              "condition_number_psd_plus_ridge": 16327.717112582206,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.204823195363879,
+              "relative_residual": 7.373854208463569e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 8.642682533326564,
+              "anchor_min_eigenvalue": 1.1878573719684276,
+              "public_anchor_spectral_floor": 1.1878573719684276,
+              "conditional_true_neumann_radius": 0.9994368702063757,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9855688905592496
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 1.0016518065431605,
+              "unit_H_coordinate_sd": 0.9943306485546373
+            },
+            "naive_held_out_support": {
+              "top1": 0.11997226074895978,
+              "macro_top1_observed_classes": 0.09884700879182849
+            },
+            "second_order_held_out_support": {
+              "top1": 0.17475728155339806,
+              "macro_top1_observed_classes": 0.17461581517176136
+            }
+          },
+          {
+            "draw_index": 5,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.7933390769063818,
+              "raw_Gram_negative_eigenvalues": 123,
+              "condition_number_psd_plus_ridge": 16164.008614712648,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.102505384195405,
+              "relative_residual": 7.570024419966081e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 8.550604756143743,
+              "anchor_min_eigenvalue": 1.1878573719684276,
+              "public_anchor_spectral_floor": 1.1878573719684276,
+              "conditional_true_neumann_radius": 0.999436778944888,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9855762787543245
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 1.0025822743941686,
+              "unit_H_coordinate_sd": 1.0075440664531576
+            },
+            "naive_held_out_support": {
+              "top1": 0.10124826629680998,
+              "macro_top1_observed_classes": 0.12214980486594627
+            },
+            "second_order_held_out_support": {
+              "top1": 0.20527045769764216,
+              "macro_top1_observed_classes": 0.23125827558562498
+            }
+          },
+          {
+            "draw_index": 6,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.8145658671573783,
+              "raw_Gram_negative_eigenvalues": 123,
+              "condition_number_psd_plus_ridge": 16178.975078555759,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.11185942409735,
+              "relative_residual": 8.219715808645439e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 8.505665035381767,
+              "anchor_min_eigenvalue": 1.1878573719684276,
+              "public_anchor_spectral_floor": 1.1878573719684276,
+              "conditional_true_neumann_radius": 0.9994365280717972,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9855730102805816
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 1.0049192335045771,
+              "unit_H_coordinate_sd": 0.9906407784692517
+            },
+            "naive_held_out_support": {
+              "top1": 0.03744798890429958,
+              "macro_top1_observed_classes": 0.05380335884129047
+            },
+            "second_order_held_out_support": {
+              "top1": 0.17614424410540916,
+              "macro_top1_observed_classes": 0.1839846466800137
+            }
+          },
+          {
+            "draw_index": 7,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.8053884431967919,
+              "raw_Gram_negative_eigenvalues": 124,
+              "condition_number_psd_plus_ridge": 16065.02052086568,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.04063782554105,
+              "relative_residual": 8.873218897088265e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 8.44749829396971,
+              "anchor_min_eigenvalue": 1.1878573719684276,
+              "public_anchor_spectral_floor": 1.1878573719684276,
+              "conditional_true_neumann_radius": 0.9994368108428953,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9855685326218339
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 1.0005426397272368,
+              "unit_H_coordinate_sd": 1.0047391298507642
+            },
+            "naive_held_out_support": {
+              "top1": 0.08321775312066575,
+              "macro_top1_observed_classes": 0.076094499126455
+            },
+            "second_order_held_out_support": {
+              "top1": 0.1900138696255201,
+              "macro_top1_observed_classes": 0.1764737039931636
+            }
+          },
+          {
+            "draw_index": 8,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.8048873525903693,
+              "raw_Gram_negative_eigenvalues": 124,
+              "condition_number_psd_plus_ridge": 16183.664129660106,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.114790081037567,
+              "relative_residual": 7.598753795055105e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 8.508669522715808,
+              "anchor_min_eigenvalue": 1.1878573719684276,
+              "public_anchor_spectral_floor": 1.1878573719684276,
+              "conditional_true_neumann_radius": 0.9994367778804261,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9855702541454731
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 1.0031629700522289,
+              "unit_H_coordinate_sd": 1.0078667654273248
+            },
+            "naive_held_out_support": {
+              "top1": 0.12968099861303745,
+              "macro_top1_observed_classes": 0.1609082838440141
+            },
+            "second_order_held_out_support": {
+              "top1": 0.23994452149791956,
+              "macro_top1_observed_classes": 0.2679793231194837
+            }
+          },
+          {
+            "draw_index": 9,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.8097117739571653,
+              "raw_Gram_negative_eigenvalues": 123,
+              "condition_number_psd_plus_ridge": 16068.27232608872,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.04267020380545,
+              "relative_residual": 7.569658216170099e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 8.413616032603434,
+              "anchor_min_eigenvalue": 1.1878573719684276,
+              "public_anchor_spectral_floor": 1.1878573719684276,
+              "conditional_true_neumann_radius": 0.999436916807625,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9855745161139923
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 0.9958562287199264,
+              "unit_H_coordinate_sd": 0.9986107726042586
+            },
+            "naive_held_out_support": {
+              "top1": 0.11095700416088766,
+              "macro_top1_observed_classes": 0.1003931223990731
+            },
+            "second_order_held_out_support": {
+              "top1": 0.21428571428571427,
+              "macro_top1_observed_classes": 0.19511419718979625
+            }
+          },
+          {
+            "draw_index": 10,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.8060949208259496,
+              "raw_Gram_negative_eigenvalues": 124,
+              "condition_number_psd_plus_ridge": 16191.762781121433,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.119851738200897,
+              "relative_residual": 8.364053533540099e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 8.557867625735565,
+              "anchor_min_eigenvalue": 1.1878573719684276,
+              "public_anchor_spectral_floor": 1.1878573719684276,
+              "conditional_true_neumann_radius": 0.999436867333493,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9855725165114906
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 1.0021454775595773,
+              "unit_H_coordinate_sd": 1.0082059788688602
+            },
+            "naive_held_out_support": {
+              "top1": 0.09361997226074896,
+              "macro_top1_observed_classes": 0.07531102660048422
+            },
+            "second_order_held_out_support": {
+              "top1": 0.260748959778086,
+              "macro_top1_observed_classes": 0.220397663240043
+            }
+          },
+          {
+            "draw_index": 11,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.8301199156272325,
+              "raw_Gram_negative_eigenvalues": 124,
+              "condition_number_psd_plus_ridge": 16214.57907788635,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.134111923678969,
+              "relative_residual": 8.840565633257344e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 8.55807849104706,
+              "anchor_min_eigenvalue": 1.1878573719684276,
+              "public_anchor_spectral_floor": 1.1878573719684276,
+              "conditional_true_neumann_radius": 0.9994365299856716,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9855783925042008
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 1.0052678948107234,
+              "unit_H_coordinate_sd": 1.002898026690832
+            },
+            "naive_held_out_support": {
+              "top1": 0.08945908460471567,
+              "macro_top1_observed_classes": 0.10592492434107109
+            },
+            "second_order_held_out_support": {
+              "top1": 0.14563106796116504,
+              "macro_top1_observed_classes": 0.16437292411266147
+            }
+          },
+          {
+            "draw_index": 12,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.8096242908863468,
+              "raw_Gram_negative_eigenvalues": 123,
+              "condition_number_psd_plus_ridge": 16204.799212877873,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.12799950804867,
+              "relative_residual": 9.382039342694922e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 8.463100129590773,
+              "anchor_min_eigenvalue": 1.1878573719684276,
+              "public_anchor_spectral_floor": 1.1878573719684276,
+              "conditional_true_neumann_radius": 0.9994371542220855,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9855587041103957
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 0.9975065899647085,
+              "unit_H_coordinate_sd": 0.9989422435232624
+            },
+            "naive_held_out_support": {
+              "top1": 0.07558945908460471,
+              "macro_top1_observed_classes": 0.07161835168181016
+            },
+            "second_order_held_out_support": {
+              "top1": 0.16574202496532595,
+              "macro_top1_observed_classes": 0.16770599279195325
+            }
+          },
+          {
+            "draw_index": 13,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.7873639444155973,
+              "raw_Gram_negative_eigenvalues": 125,
+              "condition_number_psd_plus_ridge": 16197.206503751539,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.123254064844712,
+              "relative_residual": 7.589536654288988e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 8.54869156903899,
+              "anchor_min_eigenvalue": 1.1878573719684276,
+              "public_anchor_spectral_floor": 1.1878573719684276,
+              "conditional_true_neumann_radius": 0.9994370485232514,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9855624384210712
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 0.9901406968595652,
+              "unit_H_coordinate_sd": 1.0034348533043735
+            },
+            "naive_held_out_support": {
+              "top1": 0.0638002773925104,
+              "macro_top1_observed_classes": 0.06795397815058413
+            },
+            "second_order_held_out_support": {
+              "top1": 0.13106796116504854,
+              "macro_top1_observed_classes": 0.14787562550512742
+            }
+          },
+          {
+            "draw_index": 14,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.8004981553398325,
+              "raw_Gram_negative_eigenvalues": 123,
+              "condition_number_psd_plus_ridge": 16153.65393731751,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.096033710823443,
+              "relative_residual": 7.878007031379163e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 8.520572291220674,
+              "anchor_min_eigenvalue": 1.1878573719684276,
+              "public_anchor_spectral_floor": 1.1878573719684276,
+              "conditional_true_neumann_radius": 0.9994366485969037,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9855813933139537
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 1.0024022579516527,
+              "unit_H_coordinate_sd": 0.9962825434175923
+            },
+            "naive_held_out_support": {
+              "top1": 0.05894590846047157,
+              "macro_top1_observed_classes": 0.05727485974200152
+            },
+            "second_order_held_out_support": {
+              "top1": 0.1927877947295423,
+              "macro_top1_observed_classes": 0.17672904583983237
+            }
+          },
+          {
+            "draw_index": 15,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.7971249223854137,
+              "raw_Gram_negative_eigenvalues": 124,
+              "condition_number_psd_plus_ridge": 16238.730577076936,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.149206610673085,
+              "relative_residual": 8.012322321338256e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 8.525663287609756,
+              "anchor_min_eigenvalue": 1.1878573719684276,
+              "public_anchor_spectral_floor": 1.1878573719684276,
+              "conditional_true_neumann_radius": 0.9994370290150284,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.985572926381941
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 0.9924570926687651,
+              "unit_H_coordinate_sd": 1.0068144509257173
+            },
+            "naive_held_out_support": {
+              "top1": 0.13453536754507628,
+              "macro_top1_observed_classes": 0.10663383832092413
+            },
+            "second_order_held_out_support": {
+              "top1": 0.14424410540915394,
+              "macro_top1_observed_classes": 0.1421326476552283
+            }
+          }
+        ]
+      }
+    },
+    {
+      "epsilon": 5,
+      "full_calibration": {
+        "epsilon": 5,
+        "delta_target": 1e-05,
+        "delta_logcdf": 9.99997761452605e-06,
+        "delta_erfc_crosscheck": 9.999977614525842e-06,
+        "delta_if_sigma_times_0p999": 1.0226263307996485e-05,
+        "sigma_normalized": 0.0005186234877770632,
+        "sigma_over_joint_sensitivity": 0.8918683541383448,
+        "sigma_G_in_orthonormal_basis": 0.00829797580443301,
+        "sigma_G_off_diagonal": 0.005867554961436478,
+        "sigma_H_per_entry": 0.0020744939511082527
+      },
+      "holdout_training_calibration": {
+        "epsilon": 5,
+        "delta_target": 1e-05,
+        "delta_logcdf": 9.99997761452605e-06,
+        "delta_erfc_crosscheck": 9.999977614525842e-06,
+        "delta_if_sigma_times_0p999": 1.0226263307996485e-05,
+        "sigma_normalized": 0.0010372469755541263,
+        "sigma_over_joint_sensitivity": 0.8918683541383448,
+        "sigma_G_in_orthonormal_basis": 0.01659595160886602,
+        "sigma_G_off_diagonal": 0.011735109922872956,
+        "sigma_H_per_entry": 0.004148987902216505
+      },
+      "full_candidate_draw": {
+        "naive": {
+          "raw_Gram_min_eigenvalue": -0.17405663042377123,
+          "raw_Gram_negative_eigenvalues": 119,
+          "condition_number_psd_plus_ridge": 16168.700767330822,
+          "system_min_eigenvalue": 0.000625,
+          "system_max_eigenvalue": 10.105437979581763,
+          "relative_residual": 2.895892333094435e-13,
+          "relative_W_error_from_clip_only": 32.65744868534935
+        },
+        "second_order": {
+          "anchor_condition_number": 37.95174749125126,
+          "anchor_min_eigenvalue": 0.2661602257418563,
+          "public_anchor_spectral_floor": 0.2661602257418563,
+          "conditional_true_neumann_radius": 0.9974752106291717,
+          "neumann_convergence_condition_holds": true,
+          "conditional_quadratic_target_relative_error_from_clean_W": 0.9478926369130791,
+          "relative_W_error_from_clip_only": 1.0094967674043007
+        },
+        "realized_noise_coordinate_sanity": {
+          "unit_G_coordinate_sd": 0.9979772457952807,
+          "unit_H_coordinate_sd": 0.9861017731859489
+        }
+      },
+      "holdout": {
+        "naive": {
+          "relative_W_error_by_draw": {
+            "mean": 61.9529927546007,
+            "std": 0.41477275042967243,
+            "min": 61.14023351713084,
+            "max": 62.787261309207
+          },
+          "relative_W_rmse": 61.9542944065135,
+          "relative_error_of_finite_draw_mean_W_vs_clean": 17.164899190712557,
+          "relative_rms_MC_SE_of_mean_W": 15.370319517784104,
+          "held_out_support": {
+            "top1": {
+              "mean": 0.19036061026352288,
+              "std": 0.05409450304244829,
+              "min": 0.10748959778085991,
+              "max": 0.2988904299583911
+            },
+            "macro_top1_observed_classes": {
+              "mean": 0.19075303120406348,
+              "std": 0.051162804453782774,
+              "min": 0.10889906211255108,
+              "max": 0.280289920973285
+            }
+          }
+        },
+        "second_order": {
+          "relative_W_error_by_draw": {
+            "mean": 1.0286552184880364,
+            "std": 0.0025754807180613406,
+            "min": 1.0240190064856445,
+            "max": 1.0328727942267548
+          },
+          "relative_W_rmse": 1.0286582411349219,
+          "relative_error_of_finite_draw_mean_W_vs_clean": 0.9751475110301371,
+          "relative_rms_MC_SE_of_mean_W": 0.08454785973499244,
+          "held_out_support": {
+            "top1": {
+              "mean": 0.44317787794729546,
+              "std": 0.04928791427758262,
+              "min": 0.3509015256588072,
+              "max": 0.5374479889042996
+            },
+            "macro_top1_observed_classes": {
+              "mean": 0.426745756949894,
+              "std": 0.042292686711947844,
+              "min": 0.36489927632799246,
+              "max": 0.5204331338536455
+            }
+          }
+        },
+        "paired_second_order_minus_naive": {
+          "top1": {
+            "mean": 0.25281726768377255,
+            "std": 0.04262736291606088,
+            "min": 0.1761442441054092,
+            "max": 0.3502080443828017
+          },
+          "macro_top1_observed_classes": {
+            "mean": 0.23599272574583058,
+            "std": 0.04462804988722003,
+            "min": 0.16235312761849185,
+            "max": 0.33891956047402383
+          }
+        },
+        "naive_system_condition_number": {
+          "mean": 16188.927599459075,
+          "std": 27.08630813272969,
+          "min": 16150.384829305991,
+          "max": 16245.673199388239
+        },
+        "second_order_anchor_condition_number": {
+          "mean": 19.03640505017509,
+          "std": 0.04608192694172491,
+          "min": 18.950736304433526,
+          "max": 19.126148712047804
+        },
+        "conditional_true_neumann_radius": {
+          "mean": 0.9987432483930108,
+          "std": 1.3803082594984638e-06,
+          "min": 0.9987414371103548,
+          "max": 0.9987469120701633
+        },
+        "conditional_neumann_radius_lt_one_draws": 16,
+        "conditional_quadratic_target_relative_error_from_clean_W": {
+          "mean": 0.9709791603193503,
+          "std": 2.0142657791428614e-05,
+          "min": 0.9709511644723785,
+          "max": 0.9710168932628677
+        },
+        "draw_count": 16,
+        "draws": [
+          {
+            "draw_index": 0,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.34987511272686145,
+              "raw_Gram_negative_eigenvalues": 121,
+              "condition_number_psd_plus_ridge": 16190.322399980374,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.118951499987734,
+              "relative_residual": 5.680334759414397e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 18.997135190886524,
+              "anchor_min_eigenvalue": 0.5316954514837127,
+              "public_anchor_spectral_floor": 0.5316954514837127,
+              "conditional_true_neumann_radius": 0.9987447983392388,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9710020515262209
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 1.0043209508582553,
+              "unit_H_coordinate_sd": 0.9927040013830299
+            },
+            "naive_held_out_support": {
+              "top1": 0.260748959778086,
+              "macro_top1_observed_classes": 0.2507848387891523
+            },
+            "second_order_held_out_support": {
+              "top1": 0.48196948682385576,
+              "macro_top1_observed_classes": 0.46149802465515094
+            }
+          },
+          {
+            "draw_index": 1,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.36372939322033143,
+              "raw_Gram_negative_eigenvalues": 121,
+              "condition_number_psd_plus_ridge": 16211.408610273424,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.13213038142089,
+              "relative_residual": 4.1346662800087603e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 19.041786595931036,
+              "anchor_min_eigenvalue": 0.5316954514837127,
+              "public_anchor_spectral_floor": 0.5316954514837127,
+              "conditional_true_neumann_radius": 0.9987432727978807,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9709867065664874
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 0.999609001420521,
+              "unit_H_coordinate_sd": 0.9975872626387716
+            },
+            "naive_held_out_support": {
+              "top1": 0.15256588072122051,
+              "macro_top1_observed_classes": 0.1685749354477978
+            },
+            "second_order_held_out_support": {
+              "top1": 0.43619972260748957,
+              "macro_top1_observed_classes": 0.40925283231060844
+            }
+          },
+          {
+            "draw_index": 2,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.35863591226868874,
+              "raw_Gram_negative_eigenvalues": 121,
+              "condition_number_psd_plus_ridge": 16172.57200273309,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.107857501708182,
+              "relative_residual": 4.4282845257788026e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 19.032253764884462,
+              "anchor_min_eigenvalue": 0.5316954514837127,
+              "public_anchor_spectral_floor": 0.5316954514837127,
+              "conditional_true_neumann_radius": 0.9987422349542115,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9709531488390271
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 0.9990930331429624,
+              "unit_H_coordinate_sd": 1.0008109747423612
+            },
+            "naive_held_out_support": {
+              "top1": 0.15187239944521497,
+              "macro_top1_observed_classes": 0.18151357337962168
+            },
+            "second_order_held_out_support": {
+              "top1": 0.5020804438280166,
+              "macro_top1_observed_classes": 0.5204331338536455
+            }
+          },
+          {
+            "draw_index": 3,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.3729382691577775,
+              "raw_Gram_negative_eigenvalues": 123,
+              "condition_number_psd_plus_ridge": 16150.384829305991,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.093990518316245,
+              "relative_residual": 4.3954969942242837e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 18.950736304433526,
+              "anchor_min_eigenvalue": 0.5316954514837127,
+              "public_anchor_spectral_floor": 0.5316954514837127,
+              "conditional_true_neumann_radius": 0.9987417907319285,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9709758305385385
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 0.9942117976083065,
+              "unit_H_coordinate_sd": 1.0039034331762562
+            },
+            "naive_held_out_support": {
+              "top1": 0.27184466019417475,
+              "macro_top1_observed_classes": 0.2646564014455612
+            },
+            "second_order_held_out_support": {
+              "top1": 0.5374479889042996,
+              "macro_top1_observed_classes": 0.5038849629705277
+            }
+          },
+          {
+            "draw_index": 4,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.34809823129107254,
+              "raw_Gram_negative_eigenvalues": 122,
+              "condition_number_psd_plus_ridge": 16175.363929427573,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.109602455892233,
+              "relative_residual": 5.607655535700844e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 19.126148712047804,
+              "anchor_min_eigenvalue": 0.5316954514837127,
+              "public_anchor_spectral_floor": 0.5316954514837127,
+              "conditional_true_neumann_radius": 0.9987445663704888,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.970967290530678
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 1.0028097186659972,
+              "unit_H_coordinate_sd": 1.0036271641957804
+            },
+            "naive_held_out_support": {
+              "top1": 0.1664355062413315,
+              "macro_top1_observed_classes": 0.15136039281260105
+            },
+            "second_order_held_out_support": {
+              "top1": 0.4375866851595007,
+              "macro_top1_observed_classes": 0.37360490379349376
+            }
+          },
+          {
+            "draw_index": 5,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.358017147673685,
+              "raw_Gram_negative_eigenvalues": 122,
+              "condition_number_psd_plus_ridge": 16213.23882204176,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.1332742637761,
+              "relative_residual": 6.362390214576206e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 19.085363843475477,
+              "anchor_min_eigenvalue": 0.5316954514837127,
+              "public_anchor_spectral_floor": 0.5316954514837127,
+              "conditional_true_neumann_radius": 0.9987435807980583,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9709511644723785
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 1.0061170715742713,
+              "unit_H_coordinate_sd": 1.0039353860964522
+            },
+            "naive_held_out_support": {
+              "top1": 0.22815533980582525,
+              "macro_top1_observed_classes": 0.2159378477283532
+            },
+            "second_order_held_out_support": {
+              "top1": 0.5090152565880721,
+              "macro_top1_observed_classes": 0.4567218341005012
+            }
+          },
+          {
+            "draw_index": 6,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.3531986664328806,
+              "raw_Gram_negative_eigenvalues": 123,
+              "condition_number_psd_plus_ridge": 16152.547751581207,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.095342344738254,
+              "relative_residual": 4.745377106341324e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 19.0117031864644,
+              "anchor_min_eigenvalue": 0.5316954514837127,
+              "public_anchor_spectral_floor": 0.5316954514837127,
+              "conditional_true_neumann_radius": 0.9987431137654827,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9709699189952352
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 1.0069001887852256,
+              "unit_H_coordinate_sd": 1.0054919755336926
+            },
+            "naive_held_out_support": {
+              "top1": 0.14008321775312066,
+              "macro_top1_observed_classes": 0.1350445269589476
+            },
+            "second_order_held_out_support": {
+              "top1": 0.39042995839112343,
+              "macro_top1_observed_classes": 0.3885351553839623
+            }
+          },
+          {
+            "draw_index": 7,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.35923613843101176,
+              "raw_Gram_negative_eigenvalues": 122,
+              "condition_number_psd_plus_ridge": 16210.479041631132,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.131549401019457,
+              "relative_residual": 4.876136843461188e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 19.023959832218264,
+              "anchor_min_eigenvalue": 0.5316954514837127,
+              "public_anchor_spectral_floor": 0.5316954514837127,
+              "conditional_true_neumann_radius": 0.9987414371103548,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9709890759398
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 1.0018436722848452,
+              "unit_H_coordinate_sd": 0.9973056959153029
+            },
+            "naive_held_out_support": {
+              "top1": 0.1796116504854369,
+              "macro_top1_observed_classes": 0.1692864820872307
+            },
+            "second_order_held_out_support": {
+              "top1": 0.44244105409153955,
+              "macro_top1_observed_classes": 0.419233217044302
+            }
+          },
+          {
+            "draw_index": 8,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.3578058761978799,
+              "raw_Gram_negative_eigenvalues": 122,
+              "condition_number_psd_plus_ridge": 16172.607307659226,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.107879567287016,
+              "relative_residual": 5.344846357829153e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 19.043261262804958,
+              "anchor_min_eigenvalue": 0.5316954514837127,
+              "public_anchor_spectral_floor": 0.5316954514837127,
+              "conditional_true_neumann_radius": 0.9987469120701633,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9709966507789481
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 1.0013995566542115,
+              "unit_H_coordinate_sd": 1.0015926248745477
+            },
+            "naive_held_out_support": {
+              "top1": 0.2260748959778086,
+              "macro_top1_observed_classes": 0.23496385457972743
+            },
+            "second_order_held_out_support": {
+              "top1": 0.4237170596393897,
+              "macro_top1_observed_classes": 0.4063053245517282
+            }
+          },
+          {
+            "draw_index": 9,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.35815070783521,
+              "raw_Gram_negative_eigenvalues": 121,
+              "condition_number_psd_plus_ridge": 16207.94007212489,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.129962545078056,
+              "relative_residual": 4.893003512304323e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 19.046659222710293,
+              "anchor_min_eigenvalue": 0.5316954514837127,
+              "public_anchor_spectral_floor": 0.5316954514837127,
+              "conditional_true_neumann_radius": 0.998743405536785,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9709560918044396
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 1.0001765987512286,
+              "unit_H_coordinate_sd": 1.0042401904870188
+            },
+            "naive_held_out_support": {
+              "top1": 0.17337031900138697,
+              "macro_top1_observed_classes": 0.1773639141987233
+            },
+            "second_order_held_out_support": {
+              "top1": 0.4070735090152566,
+              "macro_top1_observed_classes": 0.42347367297967464
+            }
+          },
+          {
+            "draw_index": 10,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.3626282444071875,
+              "raw_Gram_negative_eigenvalues": 123,
+              "condition_number_psd_plus_ridge": 16245.673199388239,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.153545749617649,
+              "relative_residual": 5.445114710636926e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 19.108648650109128,
+              "anchor_min_eigenvalue": 0.5316954514837127,
+              "public_anchor_spectral_floor": 0.5316954514837127,
+              "conditional_true_neumann_radius": 0.9987429986666168,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9709673088713934
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 0.9994516364733103,
+              "unit_H_coordinate_sd": 1.003420272819375
+            },
+            "naive_held_out_support": {
+              "top1": 0.18169209431345354,
+              "macro_top1_observed_classes": 0.20024588734157156
+            },
+            "second_order_held_out_support": {
+              "top1": 0.391123439667129,
+              "macro_top1_observed_classes": 0.40341746197224015
+            }
+          },
+          {
+            "draw_index": 11,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.3591820102111324,
+              "raw_Gram_negative_eigenvalues": 122,
+              "condition_number_psd_plus_ridge": 16182.458489959685,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.114036556224804,
+              "relative_residual": 5.117642924059184e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 19.021062638594373,
+              "anchor_min_eigenvalue": 0.5316954514837127,
+              "public_anchor_spectral_floor": 0.5316954514837127,
+              "conditional_true_neumann_radius": 0.9987432053901303,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9710127485954375
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 0.9923635633773557,
+              "unit_H_coordinate_sd": 0.9988422144920973
+            },
+            "naive_held_out_support": {
+              "top1": 0.14840499306518723,
+              "macro_top1_observed_classes": 0.10889906211255108
+            },
+            "second_order_held_out_support": {
+              "top1": 0.45284327323162277,
+              "macro_top1_observed_classes": 0.4160518536961712
+            }
+          },
+          {
+            "draw_index": 12,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.3618364244315419,
+              "raw_Gram_negative_eigenvalues": 121,
+              "condition_number_psd_plus_ridge": 16181.46944093489,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.113418400584306,
+              "relative_residual": 4.830980150620804e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 19.02224709707401,
+              "anchor_min_eigenvalue": 0.5316954514837127,
+              "public_anchor_spectral_floor": 0.5316954514837127,
+              "conditional_true_neumann_radius": 0.9987422401689089,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9709679265868236
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 1.006645301218486,
+              "unit_H_coordinate_sd": 0.9987618558638823
+            },
+            "naive_held_out_support": {
+              "top1": 0.14424410540915394,
+              "macro_top1_observed_classes": 0.15884389565534848
+            },
+            "second_order_held_out_support": {
+              "top1": 0.406380027739251,
+              "macro_top1_observed_classes": 0.4133132873030078
+            }
+          },
+          {
+            "draw_index": 13,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.3555531147499284,
+              "raw_Gram_negative_eigenvalues": 121,
+              "condition_number_psd_plus_ridge": 16151.226166883813,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.094516354302383,
+              "relative_residual": 4.961284743795777e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 18.99783354075773,
+              "anchor_min_eigenvalue": 0.5316954514837127,
+              "public_anchor_spectral_floor": 0.5316954514837127,
+              "conditional_true_neumann_radius": 0.998744162697949,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9709723073536602
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 0.9993330586917375,
+              "unit_H_coordinate_sd": 0.9985338783027353
+            },
+            "naive_held_out_support": {
+              "top1": 0.10748959778085991,
+              "macro_top1_observed_classes": 0.1245022687910049
+            },
+            "second_order_held_out_support": {
+              "top1": 0.3509015256588072,
+              "macro_top1_observed_classes": 0.36489927632799246
+            }
+          },
+          {
+            "draw_index": 14,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.3574608970715948,
+              "raw_Gram_negative_eigenvalues": 121,
+              "condition_number_psd_plus_ridge": 16187.701771542335,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.11731360721396,
+              "relative_residual": 4.058241664080936e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 18.989859181809905,
+              "anchor_min_eigenvalue": 0.5316954514837127,
+              "public_anchor_spectral_floor": 0.5316954514837127,
+              "conditional_true_neumann_radius": 0.9987421450232392,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9710168932628677
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 1.008360554622281,
+              "unit_H_coordinate_sd": 0.9990070359421525
+            },
+            "naive_held_out_support": {
+              "top1": 0.21428571428571427,
+              "macro_top1_observed_classes": 0.22978069696353812
+            },
+            "second_order_held_out_support": {
+              "top1": 0.44660194174757284,
+              "macro_top1_observed_classes": 0.4246641216635213
+            }
+          },
+          {
+            "draw_index": 15,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.35394056509356936,
+              "raw_Gram_negative_eigenvalues": 122,
+              "condition_number_psd_plus_ridge": 16217.447755877558,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.135904847423474,
+              "relative_residual": 5.438940534794356e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 19.083821778599564,
+              "anchor_min_eigenvalue": 0.5316954514837127,
+              "public_anchor_spectral_floor": 0.5316954514837127,
+              "conditional_true_neumann_radius": 0.9987421098667373,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9709814504476671
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 1.006209967941865,
+              "unit_H_coordinate_sd": 1.0028444180118703
+            },
+            "naive_held_out_support": {
+              "top1": 0.2988904299583911,
+              "macro_top1_observed_classes": 0.280289920973285
+            },
+            "second_order_held_out_support": {
+              "top1": 0.4750346740638003,
+              "macro_top1_observed_classes": 0.44264304859177683
+            }
+          }
+        ]
+      }
+    },
+    {
+      "epsilon": 10,
+      "full_calibration": {
+        "epsilon": 10,
+        "delta_target": 1e-05,
+        "delta_logcdf": 9.99997308453162e-06,
+        "delta_erfc_crosscheck": 9.999973084531728e-06,
+        "delta_if_sigma_times_0p999": 1.0272654201762718e-05,
+        "sigma_normalized": 0.00029068640475467624,
+        "sigma_over_joint_sensitivity": 0.4998886696978703,
+        "sigma_G_in_orthonormal_basis": 0.00465098247607482,
+        "sigma_G_off_diagonal": 0.0032887412480123042,
+        "sigma_H_per_entry": 0.001162745619018705
+      },
+      "holdout_training_calibration": {
+        "epsilon": 10,
+        "delta_target": 1e-05,
+        "delta_logcdf": 9.99997308453162e-06,
+        "delta_erfc_crosscheck": 9.999973084531728e-06,
+        "delta_if_sigma_times_0p999": 1.0272654201762718e-05,
+        "sigma_normalized": 0.0005813728095093525,
+        "sigma_over_joint_sensitivity": 0.4998886696978703,
+        "sigma_G_in_orthonormal_basis": 0.00930196495214964,
+        "sigma_G_off_diagonal": 0.0065774824960246085,
+        "sigma_H_per_entry": 0.00232549123803741
+      },
+      "full_candidate_draw": {
+        "naive": {
+          "raw_Gram_min_eigenvalue": -0.09710212766680641,
+          "raw_Gram_negative_eigenvalues": 116,
+          "condition_number_psd_plus_ridge": 16143.237303324182,
+          "system_min_eigenvalue": 0.000625,
+          "system_max_eigenvalue": 10.089523314577614,
+          "relative_residual": 2.396657550146661e-13,
+          "relative_W_error_from_clip_only": 19.03571113155628
+        },
+        "second_order": {
+          "anchor_condition_number": 67.47076474060805,
+          "anchor_min_eigenvalue": 0.14945643923439422,
+          "public_anchor_spectral_floor": 0.14945643923439422,
+          "conditional_true_neumann_radius": 0.9955250405980117,
+          "neumann_convergence_condition_holds": true,
+          "conditional_quadratic_target_relative_error_from_clean_W": 0.918068443103038,
+          "relative_W_error_from_clip_only": 0.9868913053013763
+        },
+        "realized_noise_coordinate_sanity": {
+          "unit_G_coordinate_sd": 0.9969918732096321,
+          "unit_H_coordinate_sd": 0.9892468635298799
+        }
+      },
+      "holdout": {
+        "naive": {
+          "relative_W_error_by_draw": {
+            "mean": 35.33641642117574,
+            "std": 0.34186425584604097,
+            "min": 34.64848347062955,
+            "max": 36.11263848164977
+          },
+          "relative_W_rmse": 35.337966724361415,
+          "relative_error_of_finite_draw_mean_W_vs_clean": 10.456747116780695,
+          "relative_rms_MC_SE_of_mean_W": 8.715611785555746,
+          "held_out_support": {
+            "top1": {
+              "mean": 0.3496012482662968,
+              "std": 0.03664213581102231,
+              "min": 0.28779472954230234,
+              "max": 0.4237170596393897
+            },
+            "macro_top1_observed_classes": {
+              "mean": 0.3430562316719158,
+              "std": 0.03863413039707295,
+              "min": 0.26002836261438794,
+              "max": 0.41332929584138034
+            }
+          }
+        },
+        "second_order": {
+          "relative_W_error_by_draw": {
+            "mean": 1.0109443102810673,
+            "std": 0.0032637512464883775,
+            "min": 1.0033951466823272,
+            "max": 1.0153607366045632
+          },
+          "relative_W_rmse": 1.0109492493727612,
+          "relative_error_of_finite_draw_mean_W_vs_clean": 0.9561332035314244,
+          "relative_rms_MC_SE_of_mean_W": 0.08478509378111425,
+          "held_out_support": {
+            "top1": {
+              "mean": 0.569001386962552,
+              "std": 0.023299319669385518,
+              "min": 0.5332871012482663,
+              "max": 0.616504854368932
+            },
+            "macro_top1_observed_classes": {
+              "mean": 0.5586192851095761,
+              "std": 0.01908648792958927,
+              "min": 0.5254748283735357,
+              "max": 0.5965451658275017
+            }
+          }
+        },
+        "paired_second_order_minus_naive": {
+          "top1": {
+            "mean": 0.21940013869625516,
+            "std": 0.03984299893940492,
+            "min": 0.1435506241331484,
+            "max": 0.2669902912621359
+          },
+          "macro_top1_observed_classes": {
+            "mean": 0.2155630534376603,
+            "std": 0.03958796302930778,
+            "min": 0.1489540291325171,
+            "max": 0.2878658972124189
+          }
+        },
+        "naive_system_condition_number": {
+          "mean": 16170.726482297441,
+          "std": 18.261488172759808,
+          "min": 16135.24001609445,
+          "max": 16206.626066829984
+        },
+        "second_order_anchor_condition_number": {
+          "mean": 33.89750933152736,
+          "std": 0.04731921021780076,
+          "min": 33.80988874831263,
+          "max": 33.99681048533676
+        },
+        "conditional_true_neumann_radius": {
+          "mean": 0.997761963516882,
+          "std": 3.2009421026052455e-06,
+          "min": 0.9977570920747642,
+          "max": 0.9977670925790267
+        },
+        "conditional_neumann_radius_lt_one_draws": 16,
+        "conditional_quadratic_target_relative_error_from_clean_W": {
+          "mean": 0.9531013328558907,
+          "std": 3.336220630894048e-05,
+          "min": 0.953042571485527,
+          "max": 0.9531699807620899
+        },
+        "draw_count": 16,
+        "draws": [
+          {
+            "draw_index": 0,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.2132941048811909,
+              "raw_Gram_negative_eigenvalues": 120,
+              "condition_number_psd_plus_ridge": 16170.674053605691,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.106671283503557,
+              "relative_residual": 2.6604446572049407e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 33.88091189820746,
+              "anchor_min_eigenvalue": 0.29828787846878846,
+              "public_anchor_spectral_floor": 0.29828787846878846,
+              "conditional_true_neumann_radius": 0.9977579019790022,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9530962881688686
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 0.9986932475789038,
+              "unit_H_coordinate_sd": 1.002504654861305
+            },
+            "naive_held_out_support": {
+              "top1": 0.3550624133148405,
+              "macro_top1_observed_classes": 0.327043774353015
+            },
+            "second_order_held_out_support": {
+              "top1": 0.5554785020804438,
+              "macro_top1_observed_classes": 0.5434376353475532
+            }
+          },
+          {
+            "draw_index": 1,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.19970855989966152,
+              "raw_Gram_negative_eigenvalues": 120,
+              "condition_number_psd_plus_ridge": 16197.076079996059,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.123172549997538,
+              "relative_residual": 2.7065151568969637e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 33.94218817624464,
+              "anchor_min_eigenvalue": 0.29828787846878846,
+              "public_anchor_spectral_floor": 0.29828787846878846,
+              "conditional_true_neumann_radius": 0.9977659338179017,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9531167750314283
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 1.0041110697571425,
+              "unit_H_coordinate_sd": 0.993683672028589
+            },
+            "naive_held_out_support": {
+              "top1": 0.37031900138696255,
+              "macro_top1_observed_classes": 0.3892854718732918
+            },
+            "second_order_held_out_support": {
+              "top1": 0.5651872399445215,
+              "macro_top1_observed_classes": 0.5547855165690451
+            }
+          },
+          {
+            "draw_index": 2,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.19747962880688624,
+              "raw_Gram_negative_eigenvalues": 119,
+              "condition_number_psd_plus_ridge": 16182.876406180596,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.114297753862873,
+              "relative_residual": 3.113172337676536e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 33.92631240226579,
+              "anchor_min_eigenvalue": 0.29828787846878846,
+              "public_anchor_spectral_floor": 0.29828787846878846,
+              "conditional_true_neumann_radius": 0.9977586368615976,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9531415676921131
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 0.9988736683405274,
+              "unit_H_coordinate_sd": 1.0059449803772453
+            },
+            "naive_held_out_support": {
+              "top1": 0.37586685159500693,
+              "macro_top1_observed_classes": 0.3780397523540191
+            },
+            "second_order_held_out_support": {
+              "top1": 0.536754507628294,
+              "macro_top1_observed_classes": 0.5318086597927016
+            }
+          },
+          {
+            "draw_index": 3,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.19787319393905425,
+              "raw_Gram_negative_eigenvalues": 120,
+              "condition_number_psd_plus_ridge": 16170.571984931024,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.10660749058189,
+              "relative_residual": 3.663771563938407e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 33.94025405457751,
+              "anchor_min_eigenvalue": 0.29828787846878846,
+              "public_anchor_spectral_floor": 0.29828787846878846,
+              "conditional_true_neumann_radius": 0.9977640945916677,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9530817698634461
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 1.0018995739443157,
+              "unit_H_coordinate_sd": 1.0056489960070933
+            },
+            "naive_held_out_support": {
+              "top1": 0.28779472954230234,
+              "macro_top1_observed_classes": 0.3007545906217123
+            },
+            "second_order_held_out_support": {
+              "top1": 0.5547850208044383,
+              "macro_top1_observed_classes": 0.5472967781479028
+            }
+          },
+          {
+            "draw_index": 4,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.20398119140232865,
+              "raw_Gram_negative_eigenvalues": 118,
+              "condition_number_psd_plus_ridge": 16166.40662321468,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.104004139509176,
+              "relative_residual": 3.7175104585878787e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 33.884353775084605,
+              "anchor_min_eigenvalue": 0.29828787846878846,
+              "public_anchor_spectral_floor": 0.29828787846878846,
+              "conditional_true_neumann_radius": 0.9977651007545895,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.953042571485527
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 0.9978256276434698,
+              "unit_H_coordinate_sd": 1.000786974567965
+            },
+            "naive_held_out_support": {
+              "top1": 0.4237170596393897,
+              "macro_top1_observed_classes": 0.41332929584138034
+            },
+            "second_order_held_out_support": {
+              "top1": 0.5672676837725381,
+              "macro_top1_observed_classes": 0.5622833249738974
+            }
+          },
+          {
+            "draw_index": 5,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.19931846233024794,
+              "raw_Gram_negative_eigenvalues": 121,
+              "condition_number_psd_plus_ridge": 16135.24001609445,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.084525010059032,
+              "relative_residual": 3.1729890737221297e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 33.80988874831263,
+              "anchor_min_eigenvalue": 0.29828787846878846,
+              "public_anchor_spectral_floor": 0.29828787846878846,
+              "conditional_true_neumann_radius": 0.9977614495667392,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9531178048667969
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 1.0019191184057736,
+              "unit_H_coordinate_sd": 1.001242064171739
+            },
+            "naive_held_out_support": {
+              "top1": 0.3640776699029126,
+              "macro_top1_observed_classes": 0.35145805749306314
+            },
+            "second_order_held_out_support": {
+              "top1": 0.550624133148405,
+              "macro_top1_observed_classes": 0.5430525932038173
+            }
+          },
+          {
+            "draw_index": 6,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.19883475266516068,
+              "raw_Gram_negative_eigenvalues": 118,
+              "condition_number_psd_plus_ridge": 16155.243470149233,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.09702716884327,
+              "relative_residual": 3.41202281889426e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 33.87445814854167,
+              "anchor_min_eigenvalue": 0.29828787846878846,
+              "public_anchor_spectral_floor": 0.29828787846878846,
+              "conditional_true_neumann_radius": 0.9977623350891348,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9530908069298988
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 1.0019373050459472,
+              "unit_H_coordinate_sd": 0.9920583664860322
+            },
+            "naive_held_out_support": {
+              "top1": 0.31900138696255204,
+              "macro_top1_observed_classes": 0.32174682091808043
+            },
+            "second_order_held_out_support": {
+              "top1": 0.5332871012482663,
+              "macro_top1_observed_classes": 0.5585920230306352
+            }
+          },
+          {
+            "draw_index": 7,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.19910408710459848,
+              "raw_Gram_negative_eigenvalues": 117,
+              "condition_number_psd_plus_ridge": 16159.73892399212,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.099836827495075,
+              "relative_residual": 3.9941409019622666e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 33.87391624798494,
+              "anchor_min_eigenvalue": 0.29828787846878846,
+              "public_anchor_spectral_floor": 0.29828787846878846,
+              "conditional_true_neumann_radius": 0.9977570920747642,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9530690808247992
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 1.0020285324099119,
+              "unit_H_coordinate_sd": 0.9940107747230096
+            },
+            "naive_held_out_support": {
+              "top1": 0.32038834951456313,
+              "macro_top1_observed_classes": 0.34171321057934956
+            },
+            "second_order_held_out_support": {
+              "top1": 0.5714285714285714,
+              "macro_top1_observed_classes": 0.5636391133535265
+            }
+          },
+          {
+            "draw_index": 8,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.19823386057352696,
+              "raw_Gram_negative_eigenvalues": 120,
+              "condition_number_psd_plus_ridge": 16160.851480431245,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.100532175269528,
+              "relative_residual": 3.045547774240502e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 33.87775544628036,
+              "anchor_min_eigenvalue": 0.29828787846878846,
+              "public_anchor_spectral_floor": 0.29828787846878846,
+              "conditional_true_neumann_radius": 0.9977635455402399,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9530504481398541
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 0.9988567954593458,
+              "unit_H_coordinate_sd": 1.008237794104687
+            },
+            "naive_held_out_support": {
+              "top1": 0.3550624133148405,
+              "macro_top1_observed_classes": 0.3398913390726368
+            },
+            "second_order_held_out_support": {
+              "top1": 0.6081830790568654,
+              "macro_top1_observed_classes": 0.5872063694137458
+            }
+          },
+          {
+            "draw_index": 9,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.19928118691652857,
+              "raw_Gram_negative_eigenvalues": 119,
+              "condition_number_psd_plus_ridge": 16180.73292288988,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.112958076806175,
+              "relative_residual": 3.4806045254203133e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 33.93153456607695,
+              "anchor_min_eigenvalue": 0.29828787846878846,
+              "public_anchor_spectral_floor": 0.29828787846878846,
+              "conditional_true_neumann_radius": 0.9977582161015593,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9530785908330195
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 1.0029774646189533,
+              "unit_H_coordinate_sd": 0.9932019860761028
+            },
+            "naive_held_out_support": {
+              "top1": 0.3925104022191401,
+              "macro_top1_observed_classes": 0.3729817722970652
+            },
+            "second_order_held_out_support": {
+              "top1": 0.5811373092926491,
+              "macro_top1_observed_classes": 0.5681716392537193
+            }
+          },
+          {
+            "draw_index": 10,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.19456922570194374,
+              "raw_Gram_negative_eigenvalues": 120,
+              "condition_number_psd_plus_ridge": 16174.672874835855,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.10917054677241,
+              "relative_residual": 2.5876061684443785e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 33.84975389881106,
+              "anchor_min_eigenvalue": 0.29828787846878846,
+              "public_anchor_spectral_floor": 0.29828787846878846,
+              "conditional_true_neumann_radius": 0.9977612077363954,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9531096451330492
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 0.9952207317987641,
+              "unit_H_coordinate_sd": 1.0002147253690647
+            },
+            "naive_held_out_support": {
+              "top1": 0.31761442441054094,
+              "macro_top1_observed_classes": 0.2955562017034135
+            },
+            "second_order_held_out_support": {
+              "top1": 0.5742024965325936,
+              "macro_top1_observed_classes": 0.5606883430238864
+            }
+          },
+          {
+            "draw_index": 11,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.2005382759185664,
+              "raw_Gram_negative_eigenvalues": 118,
+              "condition_number_psd_plus_ridge": 16206.626066829984,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.12914129176874,
+              "relative_residual": 3.202110111287591e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 33.99681048533676,
+              "anchor_min_eigenvalue": 0.29828787846878846,
+              "public_anchor_spectral_floor": 0.29828787846878846,
+              "conditional_true_neumann_radius": 0.9977643575762573,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9531398586702563
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 0.9983894207289997,
+              "unit_H_coordinate_sd": 1.0046556633752954
+            },
+            "naive_held_out_support": {
+              "top1": 0.3044382801664355,
+              "macro_top1_observed_classes": 0.26002836261438794
+            },
+            "second_order_held_out_support": {
+              "top1": 0.5651872399445215,
+              "macro_top1_observed_classes": 0.5478942598268068
+            }
+          },
+          {
+            "draw_index": 12,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.19835291491326376,
+              "raw_Gram_negative_eigenvalues": 119,
+              "condition_number_psd_plus_ridge": 16162.333944370564,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.101458715231603,
+              "relative_residual": 3.1000158966981864e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 33.89878232214647,
+              "anchor_min_eigenvalue": 0.29828787846878846,
+              "public_anchor_spectral_floor": 0.29828787846878846,
+              "conditional_true_neumann_radius": 0.9977670925790267,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9531137048395188
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 1.0086863846599248,
+              "unit_H_coordinate_sd": 0.995150211586121
+            },
+            "naive_held_out_support": {
+              "top1": 0.39042995839112343,
+              "macro_top1_observed_classes": 0.3485748636516387
+            },
+            "second_order_held_out_support": {
+              "top1": 0.5832177531206657,
+              "macro_top1_observed_classes": 0.5670842908544982
+            }
+          },
+          {
+            "draw_index": 13,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.19469887210395578,
+              "raw_Gram_negative_eigenvalues": 118,
+              "condition_number_psd_plus_ridge": 16184.426701514312,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.115266688446445,
+              "relative_residual": 3.1418326454831523e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 33.925180078559904,
+              "anchor_min_eigenvalue": 0.29828787846878846,
+              "public_anchor_spectral_floor": 0.29828787846878846,
+              "conditional_true_neumann_radius": 0.9977618846250165,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9531699807620899
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 0.9932299639437845,
+              "unit_H_coordinate_sd": 0.9961086424991815
+            },
+            "naive_held_out_support": {
+              "top1": 0.3300970873786408,
+              "macro_top1_observed_classes": 0.32570264049805303
+            },
+            "second_order_held_out_support": {
+              "top1": 0.5492371705963939,
+              "macro_top1_observed_classes": 0.5254748283735357
+            }
+          },
+          {
+            "draw_index": 14,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.19864853201948945,
+              "raw_Gram_negative_eigenvalues": 119,
+              "condition_number_psd_plus_ridge": 16179.570253369544,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.112231408355965,
+              "relative_residual": 3.7858478118241693e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 33.91963259164211,
+              "anchor_min_eigenvalue": 0.29828787846878846,
+              "public_anchor_spectral_floor": 0.29828787846878846,
+              "conditional_true_neumann_radius": 0.997764582252934,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9530973782003573
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 0.9979991013354029,
+              "unit_H_coordinate_sd": 0.99681568569576
+            },
+            "naive_held_out_support": {
+              "top1": 0.3259361997226075,
+              "macro_top1_observed_classes": 0.34627152342423795
+            },
+            "second_order_held_out_support": {
+              "top1": 0.5915395284327323,
+              "macro_top1_observed_classes": 0.5965451658275017
+            }
+          },
+          {
+            "draw_index": 15,
+            "naive": {
+              "raw_Gram_min_eigenvalue": -0.19330319749518615,
+              "raw_Gram_negative_eigenvalues": 119,
+              "condition_number_psd_plus_ridge": 16144.581914353812,
+              "system_min_eigenvalue": 0.000625,
+              "system_max_eigenvalue": 10.090363696471133,
+              "relative_residual": 3.21095600436758e-13
+            },
+            "second_order": {
+              "anchor_condition_number": 33.82841646436499,
+              "anchor_min_eigenvalue": 0.29828787846878846,
+              "public_anchor_spectral_floor": 0.29828787846878846,
+              "conditional_true_neumann_radius": 0.9977579851232851,
+              "neumann_convergence_condition_holds": true,
+              "conditional_quadratic_target_relative_error_from_clean_W": 0.9531050542532278
+            },
+            "realized_noise_coordinate_sanity": {
+              "unit_G_coordinate_sd": 1.0025963113836605,
+              "unit_H_coordinate_sd": 1.001454185732713
+            },
+            "naive_held_out_support": {
+              "top1": 0.36130374479889044,
+              "macro_top1_observed_classes": 0.3765220294553076
+            },
+            "second_order_held_out_support": {
+              "top1": 0.616504854368932,
+              "macro_top1_observed_classes": 0.5799480207604447
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "schema": "hcis_fedfold_e4_multi_support_v1",
+  "status": "completed",
+  "privacy_scope": {
+    "privacy_model": "Conditional central feature DP for one replacement in one public fixed slot only. Keep slot order, local label, room, class, counts, extractor and split fixed. Raw features are clipped to radius C=4; arbitrary add/remove, label or room changes, replacing a room or a whole person, and upstream changes affecting multiple features are not covered.",
+    "counts": "n_cr and R_c are treated as fixed public conditioning information (not inferred release safety). w_i=1/(K * R_c * n_cr). At least two rooms per training class and nonempty cells; use max fixed slot weight for each fit. The held-out split uses only fixed room-and-class metadata.",
+    "trust_and_outbound": "The trusted aggregator can see exact inputs and statistics. Only one globally noised joint aggregate and its post-processing are in the ideal guarantee. Exact upstream or per-room statistics and class/room counts, presence, metadata and transport are not protected. Not local/room-level DP or secure aggregation; room sites are simulated.",
+    "release": "Once per epsilon, publish only svec(G)/C^2, vec(H)/C plus joint iid Gaussian noise in theory. svec uses sqrt(2) times the off-diagonals in the upper triangle. G=sum(w x x^T); H=sum(w x e_c^T). G/H noises are independent in whitened coordinates. Joint sensitivity is sqrt(9/2)*max(w_i); not two each-epsilon calibrations. delta(eps)=Phi(mu/2-eps/mu)-exp(eps)*Phi(-mu/2-eps/mu), mu=joint sensitivity/sigma. The root multiplier has a fixed 1e-7 relative numerical margin.",
+    "releases_and_composition": "Both solvers post-process the SAME noisy joint statistic per draw. Their paired release would not add budget. New draws require composition, including across eps, registrations or overlapping splits. Examples are only for ideal fresh Gaussian draws; neither fixed-seed artifacts, infinity nor raw diagnostics are DP releases.",
+    "example_basic_composition_finite_ideal_full_sweep": {
+      "epsilon": 18.5,
+      "delta": 5e-05
+    },
+    "example_basic_composition_finite_ideal_holdout_training_sweep_all_draws": {
+      "epsilon": 296.0,
+      "delta": 0.0008
+    },
+    "example_basic_composition_finite_ideal_combined_if_same_slots_overlap": {
+      "epsilon": 314.5,
+      "delta": 0.0008500000000000001
+    },
+    "fixed_rng_not_deployment_DP": true,
+    "privacy_applies_to_artifacts_as_written": false,
+    "numeric_and_release_caveat": "Continuous-noise central model only. Fixed public RNG seeds, finite precision, unperturbed controls and held-out/internal diagnostics are not safe DP outputs; neither the complete JSON nor the candidate bundle is a DP release.",
+    "noise_plan": {
+      "seed": 43001130,
+      "generator": "NumPy default_rng PCG64 via SeedSequence",
+      "spawn_coordinates": [
+        "seed",
+        "purpose: full=0, holdout_training=1",
+        "epsilon_index",
+        "draw_index"
+      ],
+      "held_out_draws_per_epsilon": 16,
+      "full_candidate_draw_index_predeclared": 0
+    },
+    "methods": {
+      "naive": "Eigen-project noisy G onto PSD and solve with the same public ridge lambda=0.01*C^2/d.",
+      "second_order": "From raw G_tilde=G+N, add independent Gaussian J of the same variance. Fix SPD anchor A0 from G_tilde+J+lambda I by eigenvalue floor lambda+2*sqrt(d)*sigma_G (public noise-scale stabilizer, not a target ridge). Evaluate with raw G_tilde-J and H_tilde. Given the dataset the two Gram views are Gaussian and independent: Cov(N+J,N-J)=0, so conditioning on A0 leaves evaluation variance 2*sigma_G^2. H_tilde noise is independent. B=A0^-1, E=(G_tilde-J)+lambda I-A0; estimate (B-B E B+B(E B E-M)B) H_tilde with M=(2*sigma_G^2)/2*(B+tr(B) I), the exact covariance contraction for symmetric noise. Only the conditional mean of a quadratic Taylor polynomial at the fixed SPD anchor is exact, not of the clean ridge inverse. Valid Neumann expansion requires true whitened radius <1 and the truncation can still be poor near 1. Anchor projection does not transform evaluation noise. No approximation/improvement claimed at any radius a priori. No private clean anchor or convergence gate is used to produce W. Extra randomness is post-processing only."
+    },
+    "bias_scope": "Monte Carlo mean W error with finite-draw SE versus the clean clipped ridge W is not true bias. The conditional quadratic target gap is a separate trusted diagnosis of truncation error. Anchor condition number is for the expansion system, not the noisy PSD solve.",
+    "evaluation": "Held-out support raw x@W, argmax (no intercept or fusion), row top1 and macro over classes observed in held-out rooms, not HM, not query. Full-support candidates are fit independently with no holdout-driven selection or refit. Infinity denotes no added noise, not finite DP.",
+    "DP_FedAvg": {
+      "status": "not_run",
+      "reason": "No matched implementation of training support, clip and accountant."
+    },
+    "INT8": false,
+    "query_accessed": false,
+    "checkpoint_loaded": false,
+    "raw_stats_or_per_row_outputs_written": false,
+    "gpu_used": false
+  },
+  "key": "sc200_k5_r4",
+  "no_query_data": true,
+  "no_gpu": true,
+  "loader_sha256": "32311d7306c7e979f17eb64b84e397eddbd394f930385c30e9da9809b1fc4dc4",
+  "mechanism_sha256": "8b76354124ddf3fb431d7790fdcf9b6507df1740b687607091e73db5d4b1d46a",
+  "readout_npz_sha256": "95c8fcb004580008f08628e65393691cf397a248042ee7ef20305ee0c9145d9a",
+  "wall_seconds": 2.454945100005716
+}

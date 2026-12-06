@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "note": "Stage 2: does support-perturbation stability identify unreliable readout revisions? The base lambda/T/alpha are inherited from the sealed stage-1 raw22 selection and are never re-selected. Every perturbed head keeps each class's total fitting weight and changes only the relative influence of the declared perturbation unit, so the gate cannot be explained by class rebalancing. All controls act on the same source/adapted conflict set.",
+  "base_variant": "raw22",
+  "draws": 16,
+  "salt": "work2-decision-repair-20261111-v2",
+  "modes": ["parent", "point", "pseudo"],
+  "constant_mode": "parent",
+  "mode_meaning": {
+    "parent": "real physical parent scene/room; the proposed mechanism",
+    "point": "independent per-point weights inside a class; control for generic estimation noise",
+    "pseudo": "real per-class slot sizes but hash-shuffled membership; control for physical identity"
+  },
+  "branches": {
+    "gate": "alpha_eff = alpha * r on conflict points, r = fraction of perturbed heads that keep the adapted class",
+    "ensemble": "plain mean of the perturbed distributions at unchanged alpha; control for ordinary ensembling",
+    "half": "alpha/2 at unchanged temperature; control for uniform shrinkage",
+    "const": "constant alpha_const from the support out-of-fold average stability; control for a support-estimated smaller alpha",
+    "src": "alpha * (1 - p0 at the source class); fixed source-confidence control with no new threshold"
+  }
+}

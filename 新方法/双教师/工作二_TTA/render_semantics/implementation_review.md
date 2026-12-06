@@ -1,0 +1,37 @@
+# N6 外部语义探针实现验收记录
+
+2026-11-07。当前真实完成的是固定几何渲染，语义模型尚未运行。所有模型/源码在独立资产目录，执行脚本在render_semantics/code目录，解释器-I。
+
+## N6-A已完成
+
+核心render_preflight SHA1399266aaabfe14dcfca28718ea6fc137c4645f1e50dec84c12729d71ce70063，test6a171d6dbd6c47ae3aa066784f16389b1702369876e895839a46fc7ea462360c。本地9项0.878秒、服务器9项0.361秒通过；独立静态审查无阻塞。真实CPU4渲染0.869907秒，映射全部通过；主线程只观察一次固定图可读性，不换视角。
+
+独立savedoutput65项0.839255秒通过，无GT/p0或模型。详见实验记录/20261107_render_semantics_n6/N6_A执行记录.md。
+
+## 外部资产核验
+
+YOLOE官方固定代码commit40cd606cabdbe2b566d6f14a6b162c89206e9a1b，主权重SHA8e439445c87338b79d9ce21dec109f4621e26df67e94d26ea1a98c1e64dce3e3；MobileCLIP SHA670844f7a886dd6eff7a9285adfc53f3d3c889c03bfc8354010cb5c6bf27441a；源码zipSHA bec9d01917b2b96764b84c1338a4e72604e3890acecf9005ebc22c485d9951db，均两端完整哈希一致。
+
+独立静态扫描主checkpoint35GLOBAL/18官方自定义模型类、无STACK_GLOBAL，已映射到固定源码且未发现类自定义pickle钩子；Apple仅4个张量重建相关GLOBAL，313tensor rebuild。没有反序列化，静态扫描不是任意pickle安全许可。后续主模型仅exactpath/size/SHA专用加载，Apple weights_onlyTrue，无非受限回退。
+
+源文本894份17,741,184B，4个SAM2 symlink只记录跳过；首安全拒绝历史保留。asset_review.json SHA b6382134842be1e08e3d1d73d01db53952284b50266bb9cb6a43ab480ba57d97，asset_audit.json SHA7f77c2668464ed9d2284caec25fbb86be91298bfdc08bad4e542b165e095cc35。
+
+BPE.gz从同固定zip唯一成员提取，1356917B，SHA924691ac288e54409236115652ad4aa250f48203de50a9e4722a6ecd48d6804a；不是额外模型下载。
+
+新runtime只四处改动：移除utils全局torch.load/save替换；tasks主checkpoint专用本地加载；text_model强制Apple路径+SHA；vendored MobileCLIP weights_onlyTrue/CPU/strict。模型数学、构造和重参数化不改。原下载文件不覆盖。
+
+## 环境
+
+系统Python3.10.12、Torch2.4 NVIDIA/cu125、torchvision0.19、cv2/PIL已存在。首次vision import因ONNX/protobuf descriptor冲突失败；仅进程PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python后，CPU NMS实际[0,2]通过2.05秒。环境元数据与原失败保留，未改系统/pointcept。
+
+私有target已实际安装7固定包：timm0.9.5、open-clip-torch2.20.0、ftfy6.1.1、huggingface-hub0.26.5、sentencepiece0.2.0、safetensors0.5.3、protobuf3.20.3。初次download/install14.53秒，所有包安装成功、CPU NMS/tokenizer通过，但guard将urllib3本机IPv6能力bind探测算作出网而failed；原失败与代码保留。一次诊断确认::1:0本地探测、无connect/DNS，修正事件分类后仅重验收3.50秒，包字节未改。最终statuscompleted，586文件全SHA，依赖manifest `7efee61cdff66858a56d384d955789cbff7d935ebfb624a19f7c7038017f0922`；系统35项包与pointcept元数据前后不变。
+
+四patch运行副本已服务器真实准备成功895文件，未import外仓/加载checkpoint。runtime_manifest SHA `6fb151920bfbcc81e9513400a27e17916996ad32a94b040e75bcf17be62d02d2`；原source逐member与固定zip相等且准备后hash不变。
+
+## N6-B固定边界
+
+科学协议已方法学预审通过。全57词表SHA12b76d0006198d74ce7ad52e5eec0c021a287173a25144d6b34ba0a8c297e92f，词表原ID为连续200类index不是稀疏semanticID。singleview/单次推理，二值实例mask＋classconfidence，uniqueowner回投maxconfidence/tieidx；外部未知-1，不融合source。9完整产物封存后评价C/V同域，base/novel组内固定循环负控。没有GT或source选类/view/实例。
+
+runner/prepare/test已冻结：run_semantic_probe SHA `a2defe8edc99348b0bac9d8e99de723c1919526d1b828c471628c5f8ba28e84f`，prepare SHA `cb735a0b9198a3f8d2d4f373be6ce1f834a7d6b02e56f5227c189720d719f320`。test仅新增N6_TEST_SOURCE_DIR环境路径覆盖以支持服务器，原版保留；最终test SHA `bd01ae9d3c37f9d7563098f57f6c16510dbbe1403c362df26ea1dc05f60f5ac6`。本地9/9 0.707秒、服务器9/9 0.288秒通过。模型主程序限定静态审查中，未真实模型运行。初始化set_classes/fuse/setup/warmup后再记录statebefore，与实际predict后比较，原checkpoint身份另存；不把初始重参数化误报训练或数值不变。
+
+launcher固定GPU7/CPU4/内部300外330，私有YOLO配置、离线/禁autoinstall/protobuf兼容、两个manifestSHA强绑定，缺asset直接失败。后台监督与多attempt输出独立，未经真实结果不自动下一阶段。

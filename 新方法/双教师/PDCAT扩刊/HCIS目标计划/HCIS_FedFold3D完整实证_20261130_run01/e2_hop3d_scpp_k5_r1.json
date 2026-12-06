@@ -1,0 +1,5314 @@
+{
+  "schema": "e2_room_topology_v1",
+  "input": {
+    "kind": "real_authorized_sealed_hop3d_support",
+    "dataset": "ScanNet++",
+    "dataset_key": "scpp",
+    "shot": 5,
+    "registration": 1,
+    "source_model": "HOP3D_same_protocol_reproduction",
+    "encoder_sha256": "7fbca30c3c79d341ad03e58c3d91153bd1b5074dac4663bd043decb4b0d56ac1",
+    "model_state_sha256": "13ead1ddbbd92c0f2bfef02e07ed5c5afc7c0c0b952f3492aa7ae303e4eb32ff",
+    "native_base_classes": 12,
+    "class_order": "base_first_native_local_indices",
+    "row_alignment_and_whitelist_verified": true,
+    "role": "train_support",
+    "room_definition": "sealed physical parent, not individual scan",
+    "scans": 95,
+    "input_feature_bytes": 3770368,
+    "support_npz": {
+      "file": "/chencen005/users/duqifei/work2_hop3d_readout_20261123_v3/runs/scpp_k5_r1_support_s20261106_a1/bank.npz",
+      "sha256": "031f39e99e26288730d07a981d3e9cae3a6970b827e98dc9c0b9af5b4e155c86",
+      "arrays_read": [
+        "scene",
+        "point_id",
+        "feat",
+        "label",
+        "room",
+        "p0"
+      ]
+    },
+    "seal_sha256": "4a548028f1512c182f14082d8e37acb1c6d8ab54ff93904d3f749b90c90fb27f",
+    "verified_report_sha256": "9ab2bd0e0776ca3d4c6942eba38386b8cb2395d3a1890e8804cab858091d0d67",
+    "identity_sha256": "e263850de002b669bfcd5361d499986b04a37efc2e894f329b3b71d197223951",
+    "support_manifest_sha256": "1735feb5fd3226a7955ead0d31d78cca90be424085f727380ecc4ddfd59e2617",
+    "plan_sha256": "dfdda947531162fad453bcb8828f8436813083de5d044917f55c3df19bba512e"
+  },
+  "software": {
+    "python": "3.10.12",
+    "numpy": "1.24.4",
+    "blas_threads_requested": 2,
+    "script_sha256": "1c79a2afe5dbd4929ec635fd9fb7b891767c777c098a333ce79c2c669d1ab861"
+  },
+  "boundaries": {
+    "query_or_query_labels_read": false,
+    "formal_query_HM": null,
+    "checkpoint_read": false,
+    "cpu_only": true,
+    "transport_network_exercised": false,
+    "private_or_secure_aggregation_claim": false,
+    "only_aggregates_and_candidate_heads_persisted": true
+  },
+  "shape": {
+    "rows": 3682,
+    "features": 256,
+    "classes": 30
+  },
+  "partitions": {
+    "name": "simulated site layouts made from intact physical rooms; not real clients",
+    "iid": "uniform randomized room assignment, balanced room count; not point-IID",
+    "dirichlet": "per-dominant-class Dirichlet over sites; each room one draw; modes tie by class index; reject empty client draws",
+    "one_room": "one complete physical room per simulated site",
+    "seed": 20261130,
+    "requested_cluster_sites": 10,
+    "separate_train_only_draw_for_each_fit_role": true
+  },
+  "support_scoring": {
+    "role": "diagnostic authorized-support held-out top1, NOT query HM or mIoU",
+    "seed_outer": 20001130,
+    "seed_dev": 20001131,
+    "room_overlap": 0,
+    "held_out_not_used_for_selection": true,
+    "full_refit_after_selection": true,
+    "selection": "max dev class-macro pure head top1; tie fewer rounds then grid order",
+    "temperature": "dev only, min class-macro NLL",
+    "source_mix_alpha_grid": [
+      0.0,
+      0.1,
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1.0
+    ],
+    "support_encoder_training_exposure_not_controlled": true,
+    "dev_grid": {
+      "rounds": [
+        8,
+        24,
+        48
+      ],
+      "prox_relative": [
+        0.01,
+        0.1
+      ],
+      "local_ridge_relative": [
+        0.001,
+        0.01,
+        0.1
+      ]
+    },
+    "selection_fit": {
+      "rows": 2345,
+      "observed_classes": 30,
+      "physical_rooms": 40,
+      "row_positions_sha256": "044815272603eb56f147261bd35f93b68a4917c8b636c9ac077f07d8168caad4"
+    },
+    "selection_dev": {
+      "rows": 600,
+      "observed_classes": 13,
+      "physical_rooms": 19,
+      "row_positions_sha256": "1af6c7efa59b2181b069644186f4afb7fd7d9bebae4923b70ebf41e5f1b587cb"
+    },
+    "outer_fit": {
+      "rows": 2945,
+      "observed_classes": 30,
+      "physical_rooms": 59,
+      "row_positions_sha256": "2d6a26a614883ad110ed3e1750eefb4acbb21caae3baeeeaa3e153ebf732f742"
+    },
+    "outer_evaluation": {
+      "rows": 737,
+      "observed_classes": 17,
+      "physical_rooms": 24,
+      "row_positions_sha256": "d41f95bc55550d4ec6dcaa4f5da5955c16767f8d46f4dc5015767d427738b4d1"
+    },
+    "source_only_outer": {
+      "row_top1": 0.46132971506105835,
+      "class_macro_top1": 0.4470009374717629
+    }
+  },
+  "method_contracts": {
+    "sgca": "raw features, no intercept, 1/(K * distinct physical rooms for class * class count in physical room), trace-relative ridge .01; topology does not redefine weights",
+    "local_only": "fixed greatest-row client (ties by site index), sample-uniform ridge; absent classes masked; no collection or ensemble; this single client scores outside rooms",
+    "fedavg": "sample-weighted average of client FP32 serialized models; zero init; 8 full-batch local GD steps on raw features and squared one-hot ridge loss; not full-network FedAvg",
+    "fedprox": "same as FedAvg plus mu/2 times squared Frobenius distance to round-start W; no backbone update",
+    "fedproto": "one count-weighted class-sum exchange (FP32 sums); frozen nearest centroid (- squared L2); no representation/prototype regularization training",
+    "central_uniform_ridge": "same sample-uniform squared loss and trace-relative ridge as iterative baselines, centralized diagnostic"
+  },
+  "wire_scope": {
+    "measure": "len(serialized little-endian application messages); serialize and decode in process",
+    "fit_only": "full refit; dev selection/search, query feature traffic and topology placement excluded",
+    "optimizer_rounds_include_setup": true,
+    "final_readout_delivery_in_fit_totals": false,
+    "logical_broadcast": "one payload; unicast alternative replicates to all clients",
+    "excluded": [
+      "protocol/TLS/IP headers",
+      "out-of-band site/round identity",
+      "checkpoint/initial setup deployment",
+      "support-dev score gathering/calibration",
+      "retries",
+      "transport measurements"
+    ],
+    "caution": "SGCA compact Gram uses FP64; iterative updates and prototype sums use FP32. Byte rankings depend on precision, rounds, occupancy and encoding. Payloads are not private; small support groups can expose information."
+  },
+  "central_sgca": {
+    "full_fit": {
+      "lambda_actual": 0.04650897423117639,
+      "solver_rel_residual": 4.523867891607401e-15
+    },
+    "outer_support": {
+      "pure_head": {
+        "row_top1": 0.5698778833107191,
+        "class_macro_top1": 0.6153581716697899
+      },
+      "supported_classes": 30,
+      "heldout_rows_with_supported_class": 737,
+      "temperature": 0.08040894210092227,
+      "alpha": 0.4,
+      "source_mixed": {
+        "row_top1": 0.5237449118046132,
+        "class_macro_top1": 0.5247582904129393
+      }
+    },
+    "temperature_selection": {
+      "dev_temperature_nll": 1.6835019256483357,
+      "dev_temperature_candidates": [
+        0.010051117762615283,
+        0.020102235525230567,
+        0.040204471050461134,
+        0.08040894210092227,
+        0.16081788420184454,
+        0.32163576840368907,
+        0.6432715368073781,
+        1.2865430736147563,
+        2.5730861472295126
+      ],
+      "dev_temperature_grid_macro_nll": [
+        1.7929407944271718,
+        1.784258602137667,
+        1.752776222072377,
+        1.6835019256483357,
+        1.700211672584607,
+        1.7989196971194,
+        1.8730442233131672,
+        1.904801098306195,
+        1.9190159730650609
+      ],
+      "observed_dev_true_labels_seen": 600,
+      "dev_alpha_grid_best_macro_nll": [
+        {
+          "alpha": 0.0,
+          "temperature": 0.010051117762615283,
+          "macro_nll": 1.924393858949976
+        },
+        {
+          "alpha": 0.1,
+          "temperature": 0.08040894210092227,
+          "macro_nll": 1.7735067470515777
+        },
+        {
+          "alpha": 0.2,
+          "temperature": 0.08040894210092227,
+          "macro_nll": 1.7160926834586894
+        },
+        {
+          "alpha": 0.4,
+          "temperature": 0.08040894210092227,
+          "macro_nll": 1.6835019256483357
+        },
+        {
+          "alpha": 0.6,
+          "temperature": 0.08040894210092227,
+          "macro_nll": 1.7183408485110983
+        },
+        {
+          "alpha": 0.8,
+          "temperature": 0.16081788420184454,
+          "macro_nll": 1.8043640603007698
+        },
+        {
+          "alpha": 1.0,
+          "temperature": 0.16081788420184454,
+          "macro_nll": 2.017699808727837
+        }
+      ]
+    }
+  },
+  "topologies": {
+    "iid": {
+      "assignments": {
+        "selection_fit": {
+          "simulated_sites": 10,
+          "dirichlet_beta": null,
+          "empty_draws_rejected": 0,
+          "room_splits": 0,
+          "room_to_site_sha256_sorted_physical_room_order": "bad851172653de147c6ba4299b35321c29d57c9a61017a2d861d5256db6a2d3e",
+          "rooms_min_median_max": [
+            4,
+            4.0,
+            4
+          ],
+          "rows_min_median_max": [
+            79,
+            158.5,
+            545
+          ],
+          "classes_min_median_max": [
+            4,
+            5.0,
+            11
+          ],
+          "mean_client_total_variation_from_global": 0.7844920784805778,
+          "point_weighted_client_total_variation_from_global": 0.6907817294884092,
+          "client_counts": [
+            {
+              "site_index": 0,
+              "rows": 160,
+              "rooms": 4,
+              "classes": 4
+            },
+            {
+              "site_index": 1,
+              "rows": 206,
+              "rooms": 4,
+              "classes": 5
+            },
+            {
+              "site_index": 2,
+              "rows": 157,
+              "rooms": 4,
+              "classes": 5
+            },
+            {
+              "site_index": 3,
+              "rows": 446,
+              "rooms": 4,
+              "classes": 10
+            },
+            {
+              "site_index": 4,
+              "rows": 545,
+              "rooms": 4,
+              "classes": 11
+            },
+            {
+              "site_index": 5,
+              "rows": 90,
+              "rooms": 4,
+              "classes": 5
+            },
+            {
+              "site_index": 6,
+              "rows": 79,
+              "rooms": 4,
+              "classes": 4
+            },
+            {
+              "site_index": 7,
+              "rows": 123,
+              "rooms": 4,
+              "classes": 4
+            },
+            {
+              "site_index": 8,
+              "rows": 415,
+              "rooms": 4,
+              "classes": 9
+            },
+            {
+              "site_index": 9,
+              "rows": 124,
+              "rooms": 4,
+              "classes": 4
+            }
+          ]
+        },
+        "outer_fit": {
+          "simulated_sites": 10,
+          "dirichlet_beta": null,
+          "empty_draws_rejected": 0,
+          "room_splits": 0,
+          "room_to_site_sha256_sorted_physical_room_order": "ac3e5cedf2be41eb65ce20121e1fdfbb1fe009d607a587b81486104640670028",
+          "rooms_min_median_max": [
+            5,
+            6.0,
+            6
+          ],
+          "rows_min_median_max": [
+            112,
+            221.5,
+            626
+          ],
+          "classes_min_median_max": [
+            4,
+            7.0,
+            14
+          ],
+          "mean_client_total_variation_from_global": 0.7416794646951128,
+          "point_weighted_client_total_variation_from_global": 0.6822970070995992,
+          "client_counts": [
+            {
+              "site_index": 0,
+              "rows": 626,
+              "rooms": 6,
+              "classes": 14
+            },
+            {
+              "site_index": 1,
+              "rows": 169,
+              "rooms": 6,
+              "classes": 6
+            },
+            {
+              "site_index": 2,
+              "rows": 203,
+              "rooms": 6,
+              "classes": 6
+            },
+            {
+              "site_index": 3,
+              "rows": 199,
+              "rooms": 6,
+              "classes": 8
+            },
+            {
+              "site_index": 4,
+              "rows": 522,
+              "rooms": 6,
+              "classes": 11
+            },
+            {
+              "site_index": 5,
+              "rows": 240,
+              "rooms": 6,
+              "classes": 7
+            },
+            {
+              "site_index": 6,
+              "rows": 447,
+              "rooms": 6,
+              "classes": 10
+            },
+            {
+              "site_index": 7,
+              "rows": 112,
+              "rooms": 6,
+              "classes": 4
+            },
+            {
+              "site_index": 8,
+              "rows": 275,
+              "rooms": 6,
+              "classes": 7
+            },
+            {
+              "site_index": 9,
+              "rows": 152,
+              "rooms": 5,
+              "classes": 5
+            }
+          ]
+        },
+        "full_fit": {
+          "simulated_sites": 10,
+          "dirichlet_beta": null,
+          "empty_draws_rejected": 0,
+          "room_splits": 0,
+          "room_to_site_sha256_sorted_physical_room_order": "1a1c8cb52c0f45f08fc97f5b047945593b2ae4f630546b3a91f02c7ca938e914",
+          "rooms_min_median_max": [
+            8,
+            8.0,
+            9
+          ],
+          "rows_min_median_max": [
+            206,
+            315.0,
+            642
+          ],
+          "classes_min_median_max": [
+            6,
+            9.0,
+            15
+          ],
+          "mean_client_total_variation_from_global": 0.6769743203036672,
+          "point_weighted_client_total_variation_from_global": 0.6469458419057021,
+          "client_counts": [
+            {
+              "site_index": 0,
+              "rows": 357,
+              "rooms": 9,
+              "classes": 12
+            },
+            {
+              "site_index": 1,
+              "rows": 266,
+              "rooms": 9,
+              "classes": 8
+            },
+            {
+              "site_index": 2,
+              "rows": 268,
+              "rooms": 9,
+              "classes": 9
+            },
+            {
+              "site_index": 3,
+              "rows": 273,
+              "rooms": 8,
+              "classes": 7
+            },
+            {
+              "site_index": 4,
+              "rows": 211,
+              "rooms": 8,
+              "classes": 6
+            },
+            {
+              "site_index": 5,
+              "rows": 206,
+              "rooms": 8,
+              "classes": 7
+            },
+            {
+              "site_index": 6,
+              "rows": 642,
+              "rooms": 8,
+              "classes": 15
+            },
+            {
+              "site_index": 7,
+              "rows": 415,
+              "rooms": 8,
+              "classes": 9
+            },
+            {
+              "site_index": 8,
+              "rows": 536,
+              "rooms": 8,
+              "classes": 13
+            },
+            {
+              "site_index": 9,
+              "rows": 508,
+              "rooms": 8,
+              "classes": 12
+            }
+          ]
+        }
+      },
+      "methods": {
+        "sgca": {
+          "wire": {
+            "fit_rounds": 2,
+            "stages": {
+              "room_count_preflight": {
+                "uplink": {
+                  "messages": 10,
+                  "bytes_logical": 1240,
+                  "bytes_if_unicast": 1240,
+                  "min_message_bytes": 124,
+                  "max_message_bytes": 124,
+                  "sha256_of_length_framed_messages": "de5ef41b089968de556b8ee6512bd38c7e04dd55584fd28b678acaa8852191cf"
+                },
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 124,
+                  "bytes_if_unicast": 1240,
+                  "min_message_bytes": 124,
+                  "max_message_bytes": 124,
+                  "sha256_of_length_framed_messages": "e56484cf0a24e8d10d064916bb51e461197fce73ac9a00c8001f8ca5605b938b"
+                }
+              },
+              "compact_sufficient_statistics": {
+                "uplink": {
+                  "messages": 10,
+                  "bytes_logical": 3246120,
+                  "bytes_if_unicast": 3246120,
+                  "min_message_bytes": 324612,
+                  "max_message_bytes": 324612,
+                  "sha256_of_length_framed_messages": "dbf04c1fccf40d436d02fb670f819567ff6d7be72d7add85df00b417ce452692"
+                }
+              },
+              "final_readout_delivery": {
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 61708,
+                  "bytes_if_unicast": 617080,
+                  "min_message_bytes": 61708,
+                  "max_message_bytes": 61708,
+                  "sha256_of_length_framed_messages": "2fff6926164576e80504dc8b0dea723d45d8df8fa5f91e9573f88460679da701"
+                }
+              }
+            },
+            "fit_uplink_bytes": 3247360,
+            "fit_downlink_logical_bytes": 124,
+            "fit_downlink_unicast_bytes": 1240,
+            "fit_total_logical_bytes": 3247484,
+            "fit_total_unicast_bytes": 3248600,
+            "optional_final_delivery_downlink_logical_bytes": 61708,
+            "optional_final_delivery_downlink_unicast_bytes": 617080
+          },
+          "outer_support": {
+            "pure_head": {
+              "row_top1": 0.5698778833107191,
+              "class_macro_top1": 0.6153581716697899
+            },
+            "supported_classes": 30,
+            "heldout_rows_with_supported_class": 737,
+            "temperature": 0.08040894210092227,
+            "alpha": 0.4,
+            "source_mixed": {
+              "row_top1": 0.5237449118046132,
+              "class_macro_top1": 0.5247582904129393
+            }
+          },
+          "parity": {
+            "outer_fit": {
+              "central_delta": {
+                "G": {
+                  "max_abs": 4.263256414560601e-14,
+                  "fro_relative": 2.6797360175879895e-16
+                },
+                "H": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "fro_relative": 1.190723440964363e-16
+                },
+                "W": {
+                  "max_abs": 2.9309671009669636e-14,
+                  "fro_relative": 1.8250327308970577e-13
+                }
+              },
+              "count_format": "dense_uint32",
+              "lambda_actual": 0.04602360048244291,
+              "solver_rel_residual": 4.23034731515798e-15,
+              "same_class_physical_room_weights": true,
+              "heldout_pure_head_argmax_disagreement": 0,
+              "heldout_score_delta": {
+                "max_abs": 3.635286516256997e-14,
+                "fro_relative": 5.173428721678531e-14
+              }
+            },
+            "full_fit": {
+              "central_delta": {
+                "G": {
+                  "max_abs": 4.973799150320701e-14,
+                  "fro_relative": 2.544031499264722e-16
+                },
+                "H": {
+                  "max_abs": 1.6653345369377348e-16,
+                  "fro_relative": 1.3372453887087474e-16
+                },
+                "W": {
+                  "max_abs": 3.583591756672888e-14,
+                  "fro_relative": 2.047819333726166e-13
+                }
+              },
+              "count_format": "dense_uint32",
+              "lambda_actual": 0.04650897423117639,
+              "solver_rel_residual": 4.760986785793511e-15,
+              "same_class_physical_room_weights": true
+            }
+          }
+        },
+        "local_only": {
+          "selected": {
+            "ridge_rel": 0.001
+          },
+          "dev_grid": [
+            {
+              "config": {
+                "ridge_rel": 0.001
+              },
+              "row_top1": 0.023333333333333334,
+              "class_macro_top1": 0.04487179487179487
+            },
+            {
+              "config": {
+                "ridge_rel": 0.01
+              },
+              "row_top1": 0.023333333333333334,
+              "class_macro_top1": 0.04487179487179487
+            },
+            {
+              "config": {
+                "ridge_rel": 0.1
+              },
+              "row_top1": 0.021666666666666667,
+              "class_macro_top1": 0.041666666666666664
+            }
+          ],
+          "temperature_selection": {
+            "dev_temperature_nll": 1.924393858949976,
+            "dev_temperature_candidates": [
+              0.012267028031547524,
+              0.02453405606309505,
+              0.0490681121261901,
+              0.0981362242523802,
+              0.1962724485047604,
+              0.3925448970095208,
+              0.7850897940190416,
+              1.570179588038083,
+              3.140359176076166
+            ],
+            "dev_temperature_grid_macro_nll": [
+              1.924393858949976,
+              1.924393858949976,
+              1.924393858949976,
+              1.924393858949976,
+              1.924393858949976,
+              1.924393858949976,
+              1.924393858949976,
+              1.924393858949976,
+              1.924393858949976
+            ],
+            "observed_dev_true_labels_seen": 24,
+            "dev_alpha_grid_best_macro_nll": [
+              {
+                "alpha": 0.0,
+                "temperature": 0.012267028031547524,
+                "macro_nll": 1.924393858949976
+              },
+              {
+                "alpha": 0.1,
+                "temperature": 0.012267028031547524,
+                "macro_nll": 2.01440181267656
+              },
+              {
+                "alpha": 0.2,
+                "temperature": 0.0981362242523802,
+                "macro_nll": 2.1215206976116514
+              },
+              {
+                "alpha": 0.4,
+                "temperature": 0.0981362242523802,
+                "macro_nll": 2.385016142653531
+              },
+              {
+                "alpha": 0.6,
+                "temperature": 0.1962724485047604,
+                "macro_nll": 2.759024300321182
+              },
+              {
+                "alpha": 0.8,
+                "temperature": 0.1962724485047604,
+                "macro_nll": 3.3984050657469873
+              },
+              {
+                "alpha": 1.0,
+                "temperature": 0.1962724485047604,
+                "macro_nll": 31.96821004855942
+              }
+            ]
+          },
+          "outer_fit": {
+            "site_index": 0,
+            "site_rows": 626,
+            "lambda_actual": 0.00418622273004875,
+            "solver_rel_residual": 2.658353058583359e-15
+          },
+          "outer_support": {
+            "pure_head": {
+              "row_top1": 0.22523744911804613,
+              "class_macro_top1": 0.17692615089514066
+            },
+            "supported_classes": 14,
+            "heldout_rows_with_supported_class": 284,
+            "temperature": 0.012267028031547524,
+            "alpha": 0.0,
+            "source_mixed": {
+              "row_top1": 0.46132971506105835,
+              "class_macro_top1": 0.4470009374717629
+            }
+          },
+          "full_fit": {
+            "site_index": 6,
+            "site_rows": 642,
+            "lambda_actual": 0.004072100383024777,
+            "solver_rel_residual": 3.2624436836204128e-15
+          },
+          "wire": {
+            "fit_rounds": 0,
+            "stages": {},
+            "fit_uplink_bytes": 0,
+            "fit_downlink_logical_bytes": 0,
+            "fit_downlink_unicast_bytes": 0,
+            "fit_total_logical_bytes": 0,
+            "fit_total_unicast_bytes": 0,
+            "optional_final_delivery_downlink_logical_bytes": 0,
+            "optional_final_delivery_downlink_unicast_bytes": 0
+          }
+        },
+        "fedavg": {
+          "selected": {
+            "rounds": 48,
+            "mu_rel_to_local_max_eigenvalue": 0.0
+          },
+          "dev_grid": [
+            {
+              "config": {
+                "rounds": 8,
+                "mu_rel_to_local_max_eigenvalue": 0.0
+              },
+              "row_top1": 0.09166666666666666,
+              "class_macro_top1": 0.09415064102564104
+            },
+            {
+              "config": {
+                "rounds": 24,
+                "mu_rel_to_local_max_eigenvalue": 0.0
+              },
+              "row_top1": 0.31,
+              "class_macro_top1": 0.29070652308684225
+            },
+            {
+              "config": {
+                "rounds": 48,
+                "mu_rel_to_local_max_eigenvalue": 0.0
+              },
+              "row_top1": 0.35,
+              "class_macro_top1": 0.33189505529931057
+            }
+          ],
+          "temperature_selection": {
+            "dev_temperature_nll": 1.7271312054878618,
+            "dev_temperature_candidates": [
+              0.006575365364277498,
+              0.013150730728554995,
+              0.02630146145710999,
+              0.05260292291421998,
+              0.10520584582843996,
+              0.21041169165687992,
+              0.42082338331375985,
+              0.8416467666275197,
+              1.6832935332550394
+            ],
+            "dev_temperature_grid_macro_nll": [
+              2.0874674537862967,
+              2.069565110517895,
+              2.013272929374141,
+              1.8028100370423186,
+              1.7271312054878618,
+              1.8144133554055548,
+              1.8749345990809538,
+              1.9042655969342683,
+              1.9184217610809786
+            ],
+            "observed_dev_true_labels_seen": 600,
+            "dev_alpha_grid_best_macro_nll": [
+              {
+                "alpha": 0.0,
+                "temperature": 0.006575365364277498,
+                "macro_nll": 1.924393858949976
+              },
+              {
+                "alpha": 0.1,
+                "temperature": 0.10520584582843996,
+                "macro_nll": 1.783202846263018
+              },
+              {
+                "alpha": 0.2,
+                "temperature": 0.10520584582843996,
+                "macro_nll": 1.7370296054375436
+              },
+              {
+                "alpha": 0.4,
+                "temperature": 0.10520584582843996,
+                "macro_nll": 1.7271312054878618
+              },
+              {
+                "alpha": 0.6,
+                "temperature": 0.10520584582843996,
+                "macro_nll": 1.7893997511244135
+              },
+              {
+                "alpha": 0.8,
+                "temperature": 0.10520584582843996,
+                "macro_nll": 1.9405278773917813
+              },
+              {
+                "alpha": 1.0,
+                "temperature": 0.10520584582843996,
+                "macro_nll": 2.377455294215834
+              }
+            ]
+          },
+          "outer_fit": {
+            "lambda_actual": 0.04526244900041148,
+            "mu_actual": 0.0,
+            "learning_rate": 0.0012788510420630168
+          },
+          "outer_support": {
+            "pure_head": {
+              "row_top1": 0.45861601085481685,
+              "class_macro_top1": 0.49891391514530076
+            },
+            "supported_classes": 30,
+            "heldout_rows_with_supported_class": 737,
+            "temperature": 0.10520584582843996,
+            "alpha": 0.4,
+            "source_mixed": {
+              "row_top1": 0.4681139755766621,
+              "class_macro_top1": 0.4611465957350682
+            }
+          },
+          "full_fit": {
+            "lambda_actual": 0.04646561057448498,
+            "mu_actual": 0.0,
+            "learning_rate": 0.0013332833238821808
+          },
+          "wire": {
+            "fit_rounds": 49,
+            "stages": {
+              "optimizer_setup": {
+                "uplink": {
+                  "messages": 10,
+                  "bytes_logical": 280,
+                  "bytes_if_unicast": 280,
+                  "min_message_bytes": 28,
+                  "max_message_bytes": 28,
+                  "sha256_of_length_framed_messages": "f94129a91db653b3c9a42e772ba53bbbc3cd4bcbeaa26dfba940a37d48d5a779"
+                },
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 28,
+                  "bytes_if_unicast": 280,
+                  "min_message_bytes": 28,
+                  "max_message_bytes": 28,
+                  "sha256_of_length_framed_messages": "91fd05c6f019c202e2f8f6ac28666347b50ef70999b5b41a01c95eff953cb5ae"
+                }
+              },
+              "optimization": {
+                "downlink": {
+                  "messages": 48,
+                  "bytes_logical": 1474752,
+                  "bytes_if_unicast": 14747520,
+                  "min_message_bytes": 30724,
+                  "max_message_bytes": 30724,
+                  "sha256_of_length_framed_messages": "da51bdcf12d0fad986dd3b00673c60fec5f17c5607c4579745641eaab4d9b9a2"
+                },
+                "uplink": {
+                  "messages": 480,
+                  "bytes_logical": 14751360,
+                  "bytes_if_unicast": 14751360,
+                  "min_message_bytes": 30732,
+                  "max_message_bytes": 30732,
+                  "sha256_of_length_framed_messages": "2ba9d870145108ffe5f0574c524453f2d520bcc6f7989a97ab12c4e04e45ef89"
+                }
+              },
+              "final_readout_delivery": {
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 30868,
+                  "bytes_if_unicast": 308680,
+                  "min_message_bytes": 30868,
+                  "max_message_bytes": 30868,
+                  "sha256_of_length_framed_messages": "168a9d72b0e5d79e430228fede6f2fb5dd592e5beada3925411a8c5bdb68cf61"
+                }
+              }
+            },
+            "fit_uplink_bytes": 14751640,
+            "fit_downlink_logical_bytes": 1474780,
+            "fit_downlink_unicast_bytes": 14747800,
+            "fit_total_logical_bytes": 16226420,
+            "fit_total_unicast_bytes": 29499440,
+            "optional_final_delivery_downlink_logical_bytes": 30868,
+            "optional_final_delivery_downlink_unicast_bytes": 308680
+          }
+        },
+        "fedprox": {
+          "selected": {
+            "rounds": 48,
+            "mu_rel_to_local_max_eigenvalue": 0.01
+          },
+          "dev_grid": [
+            {
+              "config": {
+                "rounds": 8,
+                "mu_rel_to_local_max_eigenvalue": 0.01
+              },
+              "row_top1": 0.08833333333333333,
+              "class_macro_top1": 0.08774038461538461
+            },
+            {
+              "config": {
+                "rounds": 24,
+                "mu_rel_to_local_max_eigenvalue": 0.01
+              },
+              "row_top1": 0.30833333333333335,
+              "class_macro_top1": 0.2895046000099192
+            },
+            {
+              "config": {
+                "rounds": 48,
+                "mu_rel_to_local_max_eigenvalue": 0.01
+              },
+              "row_top1": 0.3466666666666667,
+              "class_macro_top1": 0.3283985518028071
+            },
+            {
+              "config": {
+                "rounds": 8,
+                "mu_rel_to_local_max_eigenvalue": 0.1
+              },
+              "row_top1": 0.07,
+              "class_macro_top1": 0.07451923076923077
+            },
+            {
+              "config": {
+                "rounds": 24,
+                "mu_rel_to_local_max_eigenvalue": 0.1
+              },
+              "row_top1": 0.25,
+              "class_macro_top1": 0.23914007092198583
+            },
+            {
+              "config": {
+                "rounds": 48,
+                "mu_rel_to_local_max_eigenvalue": 0.1
+              },
+              "row_top1": 0.325,
+              "class_macro_top1": 0.30774732802658333
+            }
+          ],
+          "temperature_selection": {
+            "dev_temperature_nll": 1.729891243960943,
+            "dev_temperature_candidates": [
+              0.006518582557721381,
+              0.013037165115442763,
+              0.026074330230885526,
+              0.05214866046177105,
+              0.1042973209235421,
+              0.2085946418470842,
+              0.4171892836941684,
+              0.8343785673883368,
+              1.6687571347766736
+            ],
+            "dev_temperature_grid_macro_nll": [
+              2.09243583677895,
+              2.0738895728627846,
+              2.0163351662376012,
+              1.8042483281124457,
+              1.729891243960943,
+              1.8157240419244138,
+              1.8754489691212346,
+              1.9044881546424521,
+              1.9185251130851915
+            ],
+            "observed_dev_true_labels_seen": 600,
+            "dev_alpha_grid_best_macro_nll": [
+              {
+                "alpha": 0.0,
+                "temperature": 0.006518582557721381,
+                "macro_nll": 1.924393858949976
+              },
+              {
+                "alpha": 0.1,
+                "temperature": 0.1042973209235421,
+                "macro_nll": 1.7837786983588837
+              },
+              {
+                "alpha": 0.2,
+                "temperature": 0.1042973209235421,
+                "macro_nll": 1.738311727579525
+              },
+              {
+                "alpha": 0.4,
+                "temperature": 0.1042973209235421,
+                "macro_nll": 1.729891243960943
+              },
+              {
+                "alpha": 0.6,
+                "temperature": 0.1042973209235421,
+                "macro_nll": 1.7939263004476003
+              },
+              {
+                "alpha": 0.8,
+                "temperature": 0.1042973209235421,
+                "macro_nll": 1.947617334984414
+              },
+              {
+                "alpha": 1.0,
+                "temperature": 0.1042973209235421,
+                "macro_nll": 2.391493615217016
+              }
+            ]
+          },
+          "outer_fit": {
+            "lambda_actual": 0.04526244900041148,
+            "mu_actual": 11.728825850196385,
+            "learning_rate": 0.0012661896343332327
+          },
+          "outer_support": {
+            "pure_head": {
+              "row_top1": 0.451831750339213,
+              "class_macro_top1": 0.4941424957079606
+            },
+            "supported_classes": 30,
+            "heldout_rows_with_supported_class": 737,
+            "temperature": 0.1042973209235421,
+            "alpha": 0.4,
+            "source_mixed": {
+              "row_top1": 0.46675712347354137,
+              "class_macro_top1": 0.46019782913165264
+            }
+          },
+          "full_fit": {
+            "lambda_actual": 0.04646561057448498,
+            "mu_actual": 11.249957314465243,
+            "learning_rate": 0.0013200830387054706
+          },
+          "wire": {
+            "fit_rounds": 49,
+            "stages": {
+              "optimizer_setup": {
+                "uplink": {
+                  "messages": 10,
+                  "bytes_logical": 280,
+                  "bytes_if_unicast": 280,
+                  "min_message_bytes": 28,
+                  "max_message_bytes": 28,
+                  "sha256_of_length_framed_messages": "f94129a91db653b3c9a42e772ba53bbbc3cd4bcbeaa26dfba940a37d48d5a779"
+                },
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 28,
+                  "bytes_if_unicast": 280,
+                  "min_message_bytes": 28,
+                  "max_message_bytes": 28,
+                  "sha256_of_length_framed_messages": "8068290083cbd751ead50e86ef43d7c1396f2a9d32f6743b3a5d71086f03ddad"
+                }
+              },
+              "optimization": {
+                "downlink": {
+                  "messages": 48,
+                  "bytes_logical": 1474752,
+                  "bytes_if_unicast": 14747520,
+                  "min_message_bytes": 30724,
+                  "max_message_bytes": 30724,
+                  "sha256_of_length_framed_messages": "d49a9ed7552267a1faed654c96a6eccd8e9f37e7d28798a3e5d20ca5542261ed"
+                },
+                "uplink": {
+                  "messages": 480,
+                  "bytes_logical": 14751360,
+                  "bytes_if_unicast": 14751360,
+                  "min_message_bytes": 30732,
+                  "max_message_bytes": 30732,
+                  "sha256_of_length_framed_messages": "9cacf7a73147259e1123316006ddf3955986f3d2b4a85dc119276f9793784102"
+                }
+              },
+              "final_readout_delivery": {
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 30868,
+                  "bytes_if_unicast": 308680,
+                  "min_message_bytes": 30868,
+                  "max_message_bytes": 30868,
+                  "sha256_of_length_framed_messages": "2e8d4066c64d2da665f154a47ae37fb8e5bc8d0e1a4c19514ba18cdb4fb87158"
+                }
+              }
+            },
+            "fit_uplink_bytes": 14751640,
+            "fit_downlink_logical_bytes": 1474780,
+            "fit_downlink_unicast_bytes": 14747800,
+            "fit_total_logical_bytes": 16226420,
+            "fit_total_unicast_bytes": 29499440,
+            "optional_final_delivery_downlink_logical_bytes": 30868,
+            "optional_final_delivery_downlink_unicast_bytes": 308680
+          }
+        },
+        "fedproto": {
+          "selected": {},
+          "dev_grid": [],
+          "temperature_selection": {
+            "dev_temperature_nll": 1.650780055769496,
+            "dev_temperature_candidates": [
+              23.87402697977987,
+              47.74805395955974,
+              95.49610791911948,
+              190.99221583823896,
+              381.9844316764779,
+              763.9688633529559,
+              1527.9377267059117,
+              3055.8754534118234,
+              6111.750906823647
+            ],
+            "dev_temperature_grid_macro_nll": [
+              1.7179794833850095,
+              1.6852261395454744,
+              1.650780055769496,
+              1.7705828268853514,
+              1.909386093612881,
+              2.0030878985272094,
+              2.0576099084930375,
+              2.0871401686493813,
+              2.1025220997280663
+            ],
+            "observed_dev_true_labels_seen": 600,
+            "dev_alpha_grid_best_macro_nll": [
+              {
+                "alpha": 0.0,
+                "temperature": 23.87402697977987,
+                "macro_nll": 1.924393858949976
+              },
+              {
+                "alpha": 0.1,
+                "temperature": 23.87402697977987,
+                "macro_nll": 1.7655562561416493
+              },
+              {
+                "alpha": 0.2,
+                "temperature": 95.49610791911948,
+                "macro_nll": 1.7073668877783499
+              },
+              {
+                "alpha": 0.4,
+                "temperature": 95.49610791911948,
+                "macro_nll": 1.6529677878274978
+              },
+              {
+                "alpha": 0.6,
+                "temperature": 95.49610791911948,
+                "macro_nll": 1.650780055769496
+              },
+              {
+                "alpha": 0.8,
+                "temperature": 95.49610791911948,
+                "macro_nll": 1.6918890409971021
+              },
+              {
+                "alpha": 1.0,
+                "temperature": 95.49610791911948,
+                "macro_nll": 1.7998380258989506
+              }
+            ]
+          },
+          "outer_fit": {
+            "fp32_sum_vs_central_centroids": {
+              "max_abs": 6.012294591073442e-07,
+              "fro_relative": 1.743177273948771e-08
+            }
+          },
+          "outer_support": {
+            "pure_head": {
+              "row_top1": 0.5671641791044776,
+              "class_macro_top1": 0.6219723238757869
+            },
+            "supported_classes": 30,
+            "heldout_rows_with_supported_class": 737,
+            "temperature": 95.49610791911948,
+            "alpha": 0.6,
+            "source_mixed": {
+              "row_top1": 0.5251017639077341,
+              "class_macro_top1": 0.5310486694677872
+            }
+          },
+          "full_fit": {
+            "fp32_sum_vs_central_centroids": {
+              "max_abs": 4.3213367462158203e-07,
+              "fro_relative": 1.6029930882231642e-08
+            }
+          },
+          "wire": {
+            "fit_rounds": 1,
+            "stages": {
+              "class_prototype_statistics": {
+                "uplink": {
+                  "messages": 10,
+                  "bytes_logical": 101000,
+                  "bytes_if_unicast": 101000,
+                  "min_message_bytes": 6186,
+                  "max_message_bytes": 15456,
+                  "sha256_of_length_framed_messages": "d29985dedefb01d6547da104be1421aee6db62a0bca8726546b0270da239d1f1"
+                }
+              },
+              "final_readout_delivery": {
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 30868,
+                  "bytes_if_unicast": 308680,
+                  "min_message_bytes": 30868,
+                  "max_message_bytes": 30868,
+                  "sha256_of_length_framed_messages": "687a6419c67be9838639bc5be1bf110d43fa7a1db9d323b0cadb500736ef7c83"
+                }
+              }
+            },
+            "fit_uplink_bytes": 101000,
+            "fit_downlink_logical_bytes": 0,
+            "fit_downlink_unicast_bytes": 0,
+            "fit_total_logical_bytes": 101000,
+            "fit_total_unicast_bytes": 101000,
+            "optional_final_delivery_downlink_logical_bytes": 30868,
+            "optional_final_delivery_downlink_unicast_bytes": 308680
+          }
+        }
+      },
+      "wall_seconds": 1.4326106198132038
+    },
+    "dirichlet_b01": {
+      "assignments": {
+        "selection_fit": {
+          "simulated_sites": 10,
+          "dirichlet_beta": 0.1,
+          "empty_draws_rejected": 0,
+          "room_splits": 0,
+          "room_to_site_sha256_sorted_physical_room_order": "e275edd0019133bef80662f0f0db51106fd6f60d092fdf7fdbe642b727b8aad2",
+          "rooms_min_median_max": [
+            1,
+            3.5,
+            10
+          ],
+          "rows_min_median_max": [
+            62,
+            94.0,
+            933
+          ],
+          "classes_min_median_max": [
+            1,
+            3.5,
+            12
+          ],
+          "mean_client_total_variation_from_global": 0.8329637526652454,
+          "point_weighted_client_total_variation_from_global": 0.6708940221221036,
+          "client_counts": [
+            {
+              "site_index": 0,
+              "rows": 411,
+              "rooms": 2,
+              "classes": 7
+            },
+            {
+              "site_index": 1,
+              "rows": 139,
+              "rooms": 5,
+              "classes": 4
+            },
+            {
+              "site_index": 2,
+              "rows": 92,
+              "rooms": 4,
+              "classes": 2
+            },
+            {
+              "site_index": 3,
+              "rows": 407,
+              "rooms": 10,
+              "classes": 9
+            },
+            {
+              "site_index": 4,
+              "rows": 62,
+              "rooms": 2,
+              "classes": 1
+            },
+            {
+              "site_index": 5,
+              "rows": 933,
+              "rooms": 7,
+              "classes": 12
+            },
+            {
+              "site_index": 6,
+              "rows": 96,
+              "rooms": 4,
+              "classes": 4
+            },
+            {
+              "site_index": 7,
+              "rows": 63,
+              "rooms": 2,
+              "classes": 2
+            },
+            {
+              "site_index": 8,
+              "rows": 64,
+              "rooms": 1,
+              "classes": 3
+            },
+            {
+              "site_index": 9,
+              "rows": 78,
+              "rooms": 3,
+              "classes": 3
+            }
+          ]
+        },
+        "outer_fit": {
+          "simulated_sites": 10,
+          "dirichlet_beta": 0.1,
+          "empty_draws_rejected": 0,
+          "room_splits": 0,
+          "room_to_site_sha256_sorted_physical_room_order": "89abe8444f6e994d5d76848221c5b679eabb9c9726326716e5c7c91a35fbde4a",
+          "rooms_min_median_max": [
+            2,
+            5.0,
+            15
+          ],
+          "rows_min_median_max": [
+            62,
+            180.0,
+            795
+          ],
+          "classes_min_median_max": [
+            1,
+            5.0,
+            13
+          ],
+          "mean_client_total_variation_from_global": 0.8026148431281758,
+          "point_weighted_client_total_variation_from_global": 0.6853152158560595,
+          "client_counts": [
+            {
+              "site_index": 0,
+              "rows": 457,
+              "rooms": 4,
+              "classes": 7
+            },
+            {
+              "site_index": 1,
+              "rows": 143,
+              "rooms": 5,
+              "classes": 5
+            },
+            {
+              "site_index": 2,
+              "rows": 71,
+              "rooms": 3,
+              "classes": 2
+            },
+            {
+              "site_index": 3,
+              "rows": 561,
+              "rooms": 15,
+              "classes": 10
+            },
+            {
+              "site_index": 4,
+              "rows": 62,
+              "rooms": 2,
+              "classes": 1
+            },
+            {
+              "site_index": 5,
+              "rows": 795,
+              "rooms": 9,
+              "classes": 13
+            },
+            {
+              "site_index": 6,
+              "rows": 62,
+              "rooms": 2,
+              "classes": 2
+            },
+            {
+              "site_index": 7,
+              "rows": 465,
+              "rooms": 6,
+              "classes": 9
+            },
+            {
+              "site_index": 8,
+              "rows": 112,
+              "rooms": 5,
+              "classes": 5
+            },
+            {
+              "site_index": 9,
+              "rows": 217,
+              "rooms": 8,
+              "classes": 5
+            }
+          ]
+        },
+        "full_fit": {
+          "simulated_sites": 10,
+          "dirichlet_beta": 0.1,
+          "empty_draws_rejected": 0,
+          "room_splits": 0,
+          "room_to_site_sha256_sorted_physical_room_order": "b60eea612966751341dc21771fcd31b00835bb57ae6b3fa9d33ccb28bc5e9a97",
+          "rooms_min_median_max": [
+            1,
+            7.0,
+            19
+          ],
+          "rows_min_median_max": [
+            32,
+            304.5,
+            878
+          ],
+          "classes_min_median_max": [
+            1,
+            6.5,
+            16
+          ],
+          "mean_client_total_variation_from_global": 0.7831622292809514,
+          "point_weighted_client_total_variation_from_global": 0.7001186239795402,
+          "client_counts": [
+            {
+              "site_index": 0,
+              "rows": 549,
+              "rooms": 7,
+              "classes": 8
+            },
+            {
+              "site_index": 1,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 2,
+              "rows": 180,
+              "rooms": 7,
+              "classes": 4
+            },
+            {
+              "site_index": 3,
+              "rows": 645,
+              "rooms": 19,
+              "classes": 10
+            },
+            {
+              "site_index": 4,
+              "rows": 380,
+              "rooms": 3,
+              "classes": 7
+            },
+            {
+              "site_index": 5,
+              "rows": 878,
+              "rooms": 11,
+              "classes": 16
+            },
+            {
+              "site_index": 6,
+              "rows": 175,
+              "rooms": 6,
+              "classes": 3
+            },
+            {
+              "site_index": 7,
+              "rows": 157,
+              "rooms": 6,
+              "classes": 3
+            },
+            {
+              "site_index": 8,
+              "rows": 457,
+              "rooms": 15,
+              "classes": 9
+            },
+            {
+              "site_index": 9,
+              "rows": 229,
+              "rooms": 8,
+              "classes": 6
+            }
+          ]
+        }
+      },
+      "methods": {
+        "sgca": {
+          "wire": {
+            "fit_rounds": 2,
+            "stages": {
+              "room_count_preflight": {
+                "uplink": {
+                  "messages": 10,
+                  "bytes_logical": 1240,
+                  "bytes_if_unicast": 1240,
+                  "min_message_bytes": 124,
+                  "max_message_bytes": 124,
+                  "sha256_of_length_framed_messages": "5bb73b453c061d9c183abe922a7df30d86adfed393aba11a08592217a6b564fe"
+                },
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 124,
+                  "bytes_if_unicast": 1240,
+                  "min_message_bytes": 124,
+                  "max_message_bytes": 124,
+                  "sha256_of_length_framed_messages": "e56484cf0a24e8d10d064916bb51e461197fce73ac9a00c8001f8ca5605b938b"
+                }
+              },
+              "compact_sufficient_statistics": {
+                "uplink": {
+                  "messages": 10,
+                  "bytes_logical": 3246120,
+                  "bytes_if_unicast": 3246120,
+                  "min_message_bytes": 324612,
+                  "max_message_bytes": 324612,
+                  "sha256_of_length_framed_messages": "22981d4aeb5d377ab7d8c4c6ad9df23888be0e19f172e7e8ca0c79405bc0bd25"
+                }
+              },
+              "final_readout_delivery": {
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 61708,
+                  "bytes_if_unicast": 617080,
+                  "min_message_bytes": 61708,
+                  "max_message_bytes": 61708,
+                  "sha256_of_length_framed_messages": "c12251d29c9c2331945d5fbc7b8de6ffc9d81935367b1ae618e0de3fc8e929f6"
+                }
+              }
+            },
+            "fit_uplink_bytes": 3247360,
+            "fit_downlink_logical_bytes": 124,
+            "fit_downlink_unicast_bytes": 1240,
+            "fit_total_logical_bytes": 3247484,
+            "fit_total_unicast_bytes": 3248600,
+            "optional_final_delivery_downlink_logical_bytes": 61708,
+            "optional_final_delivery_downlink_unicast_bytes": 617080
+          },
+          "outer_support": {
+            "pure_head": {
+              "row_top1": 0.5698778833107191,
+              "class_macro_top1": 0.6153581716697899
+            },
+            "supported_classes": 30,
+            "heldout_rows_with_supported_class": 737,
+            "temperature": 0.08040894210092227,
+            "alpha": 0.4,
+            "source_mixed": {
+              "row_top1": 0.5237449118046132,
+              "class_macro_top1": 0.5247582904129393
+            }
+          },
+          "parity": {
+            "outer_fit": {
+              "central_delta": {
+                "G": {
+                  "max_abs": 6.394884621840902e-14,
+                  "fro_relative": 2.712063785942949e-16
+                },
+                "H": {
+                  "max_abs": 1.6653345369377348e-16,
+                  "fro_relative": 1.3605075945655439e-16
+                },
+                "W": {
+                  "max_abs": 4.0314973581701e-14,
+                  "fro_relative": 2.014917433472448e-13
+                }
+              },
+              "count_format": "dense_uint32",
+              "lambda_actual": 0.046023600482442896,
+              "solver_rel_residual": 4.310447943913588e-15,
+              "same_class_physical_room_weights": true,
+              "heldout_pure_head_argmax_disagreement": 0,
+              "heldout_score_delta": {
+                "max_abs": 6.319944567678704e-14,
+                "fro_relative": 6.122031078010075e-14
+              }
+            },
+            "full_fit": {
+              "central_delta": {
+                "G": {
+                  "max_abs": 4.263256414560601e-14,
+                  "fro_relative": 2.3087531503530056e-16
+                },
+                "H": {
+                  "max_abs": 2.220446049250313e-16,
+                  "fro_relative": 1.5223973006280613e-16
+                },
+                "W": {
+                  "max_abs": 4.960962196598473e-14,
+                  "fro_relative": 2.1069287787878268e-13
+                }
+              },
+              "count_format": "dense_uint32",
+              "lambda_actual": 0.04650897423117639,
+              "solver_rel_residual": 4.05587851088497e-15,
+              "same_class_physical_room_weights": true
+            }
+          }
+        },
+        "local_only": {
+          "selected": {
+            "ridge_rel": 0.01
+          },
+          "dev_grid": [
+            {
+              "config": {
+                "ridge_rel": 0.001
+              },
+              "row_top1": 0.18666666666666668,
+              "class_macro_top1": 0.14464597902097903
+            },
+            {
+              "config": {
+                "ridge_rel": 0.01
+              },
+              "row_top1": 0.21833333333333332,
+              "class_macro_top1": 0.16807255244755245
+            },
+            {
+              "config": {
+                "ridge_rel": 0.1
+              },
+              "row_top1": 0.21166666666666667,
+              "class_macro_top1": 0.16326486013986014
+            }
+          ],
+          "temperature_selection": {
+            "dev_temperature_nll": 1.88469085256783,
+            "dev_temperature_candidates": [
+              0.010505753476156138,
+              0.021011506952312277,
+              0.042023013904624554,
+              0.08404602780924911,
+              0.16809205561849822,
+              0.33618411123699643,
+              0.6723682224739929,
+              1.3447364449479857,
+              2.6894728898959714
+            ],
+            "dev_temperature_grid_macro_nll": [
+              1.891368973512629,
+              1.8896306121419204,
+              1.8887417957372823,
+              1.88469085256783,
+              1.8863711364640399,
+              1.9124668516692152,
+              1.9339758857866456,
+              1.9439863105875896,
+              1.9484622300232546
+            ],
+            "observed_dev_true_labels_seen": 183,
+            "dev_alpha_grid_best_macro_nll": [
+              {
+                "alpha": 0.0,
+                "temperature": 0.010505753476156138,
+                "macro_nll": 1.924393858949976
+              },
+              {
+                "alpha": 0.1,
+                "temperature": 0.08404602780924911,
+                "macro_nll": 1.88469085256783
+              },
+              {
+                "alpha": 0.2,
+                "temperature": 0.08404602780924911,
+                "macro_nll": 1.9219743589101073
+              },
+              {
+                "alpha": 0.4,
+                "temperature": 0.08404602780924911,
+                "macro_nll": 2.0784700085067396
+              },
+              {
+                "alpha": 0.6,
+                "temperature": 0.08404602780924911,
+                "macro_nll": 2.349792820134007
+              },
+              {
+                "alpha": 0.8,
+                "temperature": 0.08404602780924911,
+                "macro_nll": 2.8568594402004783
+              },
+              {
+                "alpha": 1.0,
+                "temperature": 0.16809205561849822,
+                "macro_nll": 26.816106153787057
+              }
+            ]
+          },
+          "outer_fit": {
+            "site_index": 5,
+            "site_rows": 795,
+            "lambda_actual": 0.041103173903852125,
+            "solver_rel_residual": 2.208892926433912e-15
+          },
+          "outer_support": {
+            "pure_head": {
+              "row_top1": 0.1451831750339213,
+              "class_macro_top1": 0.17647058823529413
+            },
+            "supported_classes": 13,
+            "heldout_rows_with_supported_class": 107,
+            "temperature": 0.08404602780924911,
+            "alpha": 0.1,
+            "source_mixed": {
+              "row_top1": 0.4626865671641791,
+              "class_macro_top1": 0.4499625387789524
+            }
+          },
+          "full_fit": {
+            "site_index": 5,
+            "site_rows": 878,
+            "lambda_actual": 0.040980969770718065,
+            "solver_rel_residual": 2.3700274759054313e-15
+          },
+          "wire": {
+            "fit_rounds": 0,
+            "stages": {},
+            "fit_uplink_bytes": 0,
+            "fit_downlink_logical_bytes": 0,
+            "fit_downlink_unicast_bytes": 0,
+            "fit_total_logical_bytes": 0,
+            "fit_total_unicast_bytes": 0,
+            "optional_final_delivery_downlink_logical_bytes": 0,
+            "optional_final_delivery_downlink_unicast_bytes": 0
+          }
+        },
+        "fedavg": {
+          "selected": {
+            "rounds": 48,
+            "mu_rel_to_local_max_eigenvalue": 0.0
+          },
+          "dev_grid": [
+            {
+              "config": {
+                "rounds": 8,
+                "mu_rel_to_local_max_eigenvalue": 0.0
+              },
+              "row_top1": 0.08,
+              "class_macro_top1": 0.057692307692307696
+            },
+            {
+              "config": {
+                "rounds": 24,
+                "mu_rel_to_local_max_eigenvalue": 0.0
+              },
+              "row_top1": 0.20666666666666667,
+              "class_macro_top1": 0.1764207645191688
+            },
+            {
+              "config": {
+                "rounds": 48,
+                "mu_rel_to_local_max_eigenvalue": 0.0
+              },
+              "row_top1": 0.335,
+              "class_macro_top1": 0.30397107325298817
+            }
+          ],
+          "temperature_selection": {
+            "dev_temperature_nll": 1.7380716228399227,
+            "dev_temperature_candidates": [
+              0.006497089331381189,
+              0.012994178662762378,
+              0.025988357325524757,
+              0.05197671465104951,
+              0.10395342930209903,
+              0.20790685860419805,
+              0.4158137172083961,
+              0.8316274344167922,
+              1.6632548688335844
+            ],
+            "dev_temperature_grid_macro_nll": [
+              1.961028576755239,
+              1.9555652369919816,
+              1.9141584220983157,
+              1.7930491374102409,
+              1.7380716228399227,
+              1.773837645413356,
+              1.8050508900717466,
+              1.8213140128337977,
+              1.8293787706939428
+            ],
+            "observed_dev_true_labels_seen": 600,
+            "dev_alpha_grid_best_macro_nll": [
+              {
+                "alpha": 0.0,
+                "temperature": 0.006497089331381189,
+                "macro_nll": 1.924393858949976
+              },
+              {
+                "alpha": 0.1,
+                "temperature": 0.10395342930209903,
+                "macro_nll": 1.7812633905352337
+              },
+              {
+                "alpha": 0.2,
+                "temperature": 0.10395342930209903,
+                "macro_nll": 1.7380716228399227
+              },
+              {
+                "alpha": 0.4,
+                "temperature": 0.10395342930209903,
+                "macro_nll": 1.7394545372683112
+              },
+              {
+                "alpha": 0.6,
+                "temperature": 0.10395342930209903,
+                "macro_nll": 1.8206288133627884
+              },
+              {
+                "alpha": 0.8,
+                "temperature": 0.10395342930209903,
+                "macro_nll": 2.0056400989679375
+              },
+              {
+                "alpha": 1.0,
+                "temperature": 0.10395342930209903,
+                "macro_nll": 2.5474940140073308
+              }
+            ]
+          },
+          "outer_fit": {
+            "lambda_actual": 0.045262449000411466,
+            "mu_actual": 0.0,
+            "learning_rate": 0.0011027975165918177
+          },
+          "outer_support": {
+            "pure_head": {
+              "row_top1": 0.3758480325644505,
+              "class_macro_top1": 0.46719244149272615
+            },
+            "supported_classes": 30,
+            "heldout_rows_with_supported_class": 737,
+            "temperature": 0.10395342930209903,
+            "alpha": 0.2,
+            "source_mixed": {
+              "row_top1": 0.4681139755766621,
+              "class_macro_top1": 0.45692740805999815
+            }
+          },
+          "full_fit": {
+            "lambda_actual": 0.046465610574484964,
+            "mu_actual": 0.0,
+            "learning_rate": 0.001085576918940881
+          },
+          "wire": {
+            "fit_rounds": 49,
+            "stages": {
+              "optimizer_setup": {
+                "uplink": {
+                  "messages": 10,
+                  "bytes_logical": 280,
+                  "bytes_if_unicast": 280,
+                  "min_message_bytes": 28,
+                  "max_message_bytes": 28,
+                  "sha256_of_length_framed_messages": "6093b9c0f83a8979b183908a47fcaf73ee95beaa8545102b216067ed95db43b0"
+                },
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 28,
+                  "bytes_if_unicast": 280,
+                  "min_message_bytes": 28,
+                  "max_message_bytes": 28,
+                  "sha256_of_length_framed_messages": "7c7857c044013f6ec6c0d084b2b052316db4b99aea01e6d215c017b1706308e9"
+                }
+              },
+              "optimization": {
+                "downlink": {
+                  "messages": 48,
+                  "bytes_logical": 1474752,
+                  "bytes_if_unicast": 14747520,
+                  "min_message_bytes": 30724,
+                  "max_message_bytes": 30724,
+                  "sha256_of_length_framed_messages": "f679a5d9848a0a8e8196b7d5ae11c03dad8f40ff34ac2b4feda7587ae3fcd5b0"
+                },
+                "uplink": {
+                  "messages": 480,
+                  "bytes_logical": 14751360,
+                  "bytes_if_unicast": 14751360,
+                  "min_message_bytes": 30732,
+                  "max_message_bytes": 30732,
+                  "sha256_of_length_framed_messages": "eae9fef76d77f5a0ac8fdc09d1b3b6342de8db870a5f81d1661b5eb0f737f562"
+                }
+              },
+              "final_readout_delivery": {
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 30868,
+                  "bytes_if_unicast": 308680,
+                  "min_message_bytes": 30868,
+                  "max_message_bytes": 30868,
+                  "sha256_of_length_framed_messages": "b4c51c06f5593d320ba654d1bd1bee50ed155a6499f12f2ae9ce570a781680b3"
+                }
+              }
+            },
+            "fit_uplink_bytes": 14751640,
+            "fit_downlink_logical_bytes": 1474780,
+            "fit_downlink_unicast_bytes": 14747800,
+            "fit_total_logical_bytes": 16226420,
+            "fit_total_unicast_bytes": 29499440,
+            "optional_final_delivery_downlink_logical_bytes": 30868,
+            "optional_final_delivery_downlink_unicast_bytes": 308680
+          }
+        },
+        "fedprox": {
+          "selected": {
+            "rounds": 48,
+            "mu_rel_to_local_max_eigenvalue": 0.01
+          },
+          "dev_grid": [
+            {
+              "config": {
+                "rounds": 8,
+                "mu_rel_to_local_max_eigenvalue": 0.01
+              },
+              "row_top1": 0.07666666666666666,
+              "class_macro_top1": 0.055288461538461536
+            },
+            {
+              "config": {
+                "rounds": 24,
+                "mu_rel_to_local_max_eigenvalue": 0.01
+              },
+              "row_top1": 0.19166666666666668,
+              "class_macro_top1": 0.1621069533303576
+            },
+            {
+              "config": {
+                "rounds": 48,
+                "mu_rel_to_local_max_eigenvalue": 0.01
+              },
+              "row_top1": 0.3333333333333333,
+              "class_macro_top1": 0.3022228215047364
+            },
+            {
+              "config": {
+                "rounds": 8,
+                "mu_rel_to_local_max_eigenvalue": 0.1
+              },
+              "row_top1": 0.05333333333333334,
+              "class_macro_top1": 0.038461538461538464
+            },
+            {
+              "config": {
+                "rounds": 24,
+                "mu_rel_to_local_max_eigenvalue": 0.1
+              },
+              "row_top1": 0.14666666666666667,
+              "class_macro_top1": 0.12252331002331002
+            },
+            {
+              "config": {
+                "rounds": 48,
+                "mu_rel_to_local_max_eigenvalue": 0.1
+              },
+              "row_top1": 0.29833333333333334,
+              "class_macro_top1": 0.26898124039081484
+            }
+          ],
+          "temperature_selection": {
+            "dev_temperature_nll": 1.7391398903204178,
+            "dev_temperature_candidates": [
+              0.006464337630511255,
+              0.01292867526102251,
+              0.02585735052204502,
+              0.05171470104409004,
+              0.10342940208818008,
+              0.20685880417636016,
+              0.4137176083527203,
+              0.8274352167054406,
+              1.6548704334108812
+            ],
+            "dev_temperature_grid_macro_nll": [
+              1.963196690877516,
+              1.9583963658013694,
+              1.9161133220248185,
+              1.794412150633251,
+              1.7391398903204178,
+              1.7744430273008749,
+              1.8053198806162267,
+              1.8214363657932473,
+              1.8294367361145725
+            ],
+            "observed_dev_true_labels_seen": 600,
+            "dev_alpha_grid_best_macro_nll": [
+              {
+                "alpha": 0.0,
+                "temperature": 0.006464337630511255,
+                "macro_nll": 1.924393858949976
+              },
+              {
+                "alpha": 0.1,
+                "temperature": 0.10342940208818008,
+                "macro_nll": 1.7817151063569556
+              },
+              {
+                "alpha": 0.2,
+                "temperature": 0.10342940208818008,
+                "macro_nll": 1.7391398903204178
+              },
+              {
+                "alpha": 0.4,
+                "temperature": 0.10342940208818008,
+                "macro_nll": 1.7417542380503583
+              },
+              {
+                "alpha": 0.6,
+                "temperature": 0.10342940208818008,
+                "macro_nll": 1.8243710162783777
+              },
+              {
+                "alpha": 0.8,
+                "temperature": 0.10342940208818008,
+                "macro_nll": 2.011590991723191
+              },
+              {
+                "alpha": 1.0,
+                "temperature": 0.10342940208818008,
+                "macro_nll": 2.56080000656543
+              }
+            ]
+          },
+          "outer_fit": {
+            "lambda_actual": 0.045262449000411466,
+            "mu_actual": 13.601319028349149,
+            "learning_rate": 0.001091879089044639
+          },
+          "outer_support": {
+            "pure_head": {
+              "row_top1": 0.3677069199457259,
+              "class_macro_top1": 0.4599936748893106
+            },
+            "supported_classes": 30,
+            "heldout_rows_with_supported_class": 737,
+            "temperature": 0.10342940208818008,
+            "alpha": 0.2,
+            "source_mixed": {
+              "row_top1": 0.4681139755766621,
+              "class_macro_top1": 0.45692740805999815
+            }
+          },
+          "full_fit": {
+            "lambda_actual": 0.046465610574484964,
+            "mu_actual": 13.81707304047168,
+            "learning_rate": 0.0010748289904795383
+          },
+          "wire": {
+            "fit_rounds": 49,
+            "stages": {
+              "optimizer_setup": {
+                "uplink": {
+                  "messages": 10,
+                  "bytes_logical": 280,
+                  "bytes_if_unicast": 280,
+                  "min_message_bytes": 28,
+                  "max_message_bytes": 28,
+                  "sha256_of_length_framed_messages": "6093b9c0f83a8979b183908a47fcaf73ee95beaa8545102b216067ed95db43b0"
+                },
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 28,
+                  "bytes_if_unicast": 280,
+                  "min_message_bytes": 28,
+                  "max_message_bytes": 28,
+                  "sha256_of_length_framed_messages": "2187eeec6453a71f241b670e75fcd5d9a7327fe16fde89b2541bd753f30df814"
+                }
+              },
+              "optimization": {
+                "downlink": {
+                  "messages": 48,
+                  "bytes_logical": 1474752,
+                  "bytes_if_unicast": 14747520,
+                  "min_message_bytes": 30724,
+                  "max_message_bytes": 30724,
+                  "sha256_of_length_framed_messages": "6da6d985db542ac3e23e3b8451103ba5bc5ef1f30cbcb392eaf7735370092675"
+                },
+                "uplink": {
+                  "messages": 480,
+                  "bytes_logical": 14751360,
+                  "bytes_if_unicast": 14751360,
+                  "min_message_bytes": 30732,
+                  "max_message_bytes": 30732,
+                  "sha256_of_length_framed_messages": "16a59db8e03b4ab6e4b3d808b080d0671a803c29a169f5418c015593627f85b5"
+                }
+              },
+              "final_readout_delivery": {
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 30868,
+                  "bytes_if_unicast": 308680,
+                  "min_message_bytes": 30868,
+                  "max_message_bytes": 30868,
+                  "sha256_of_length_framed_messages": "02f8ac257a447ccb9ef53fb5f2672e14aa17584e589f43a6363c1d2e5d3fa337"
+                }
+              }
+            },
+            "fit_uplink_bytes": 14751640,
+            "fit_downlink_logical_bytes": 1474780,
+            "fit_downlink_unicast_bytes": 14747800,
+            "fit_total_logical_bytes": 16226420,
+            "fit_total_unicast_bytes": 29499440,
+            "optional_final_delivery_downlink_logical_bytes": 30868,
+            "optional_final_delivery_downlink_unicast_bytes": 308680
+          }
+        },
+        "fedproto": {
+          "selected": {},
+          "dev_grid": [],
+          "temperature_selection": {
+            "dev_temperature_nll": 1.650780056728085,
+            "dev_temperature_candidates": [
+              23.87402701565085,
+              47.7480540313017,
+              95.4961080626034,
+              190.9922161252068,
+              381.9844322504136,
+              763.9688645008272,
+              1527.9377290016544,
+              3055.8754580033087,
+              6111.750916006617
+            ],
+            "dev_temperature_grid_macro_nll": [
+              1.7179794813388798,
+              1.6852261388214358,
+              1.650780056728085,
+              1.7705828282298939,
+              1.909386094468515,
+              2.003087898967595,
+              2.057609908707113,
+              2.0871401687531104,
+              2.1025220997788328
+            ],
+            "observed_dev_true_labels_seen": 600,
+            "dev_alpha_grid_best_macro_nll": [
+              {
+                "alpha": 0.0,
+                "temperature": 23.87402701565085,
+                "macro_nll": 1.924393858949976
+              },
+              {
+                "alpha": 0.1,
+                "temperature": 23.87402701565085,
+                "macro_nll": 1.7655562562500768
+              },
+              {
+                "alpha": 0.2,
+                "temperature": 95.4961080626034,
+                "macro_nll": 1.7073668889280187
+              },
+              {
+                "alpha": 0.4,
+                "temperature": 95.4961080626034,
+                "macro_nll": 1.6529677889307672
+              },
+              {
+                "alpha": 0.6,
+                "temperature": 95.4961080626034,
+                "macro_nll": 1.650780056728085
+              },
+              {
+                "alpha": 0.8,
+                "temperature": 95.4961080626034,
+                "macro_nll": 1.6918890418270318
+              },
+              {
+                "alpha": 1.0,
+                "temperature": 95.4961080626034,
+                "macro_nll": 1.7998380268204262
+              }
+            ]
+          },
+          "outer_fit": {
+            "fp32_sum_vs_central_centroids": {
+              "max_abs": 5.279268542324189e-07,
+              "fro_relative": 1.9788408446127544e-08
+            }
+          },
+          "outer_support": {
+            "pure_head": {
+              "row_top1": 0.5671641791044776,
+              "class_macro_top1": 0.6219723238757869
+            },
+            "supported_classes": 30,
+            "heldout_rows_with_supported_class": 737,
+            "temperature": 95.4961080626034,
+            "alpha": 0.6,
+            "source_mixed": {
+              "row_top1": 0.5251017639077341,
+              "class_macro_top1": 0.5310486694677872
+            }
+          },
+          "full_fit": {
+            "fp32_sum_vs_central_centroids": {
+              "max_abs": 4.5791504987846565e-07,
+              "fro_relative": 1.982253996697947e-08
+            }
+          },
+          "wire": {
+            "fit_rounds": 1,
+            "stages": {
+              "class_prototype_statistics": {
+                "uplink": {
+                  "messages": 10,
+                  "bytes_logical": 69070,
+                  "bytes_if_unicast": 69070,
+                  "min_message_bytes": 1036,
+                  "max_message_bytes": 16486,
+                  "sha256_of_length_framed_messages": "1e2855b63c752ae26fb57da57305d742e0fc6168ee26b6d7733c0cce364e9b4f"
+                }
+              },
+              "final_readout_delivery": {
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 30868,
+                  "bytes_if_unicast": 308680,
+                  "min_message_bytes": 30868,
+                  "max_message_bytes": 30868,
+                  "sha256_of_length_framed_messages": "7f2fed99f1231b897c1d256ede36d63d9e97ad2a1fd886de4f9db25f926a8fa1"
+                }
+              }
+            },
+            "fit_uplink_bytes": 69070,
+            "fit_downlink_logical_bytes": 0,
+            "fit_downlink_unicast_bytes": 0,
+            "fit_total_logical_bytes": 69070,
+            "fit_total_unicast_bytes": 69070,
+            "optional_final_delivery_downlink_logical_bytes": 30868,
+            "optional_final_delivery_downlink_unicast_bytes": 308680
+          }
+        }
+      },
+      "wall_seconds": 1.2908558249473572
+    },
+    "dirichlet_b05": {
+      "assignments": {
+        "selection_fit": {
+          "simulated_sites": 10,
+          "dirichlet_beta": 0.5,
+          "empty_draws_rejected": 0,
+          "room_splits": 0,
+          "room_to_site_sha256_sorted_physical_room_order": "01a9884418c2cc226e4e57cace9f4a0af23405371b9ef774e7604e94ac1985e8",
+          "rooms_min_median_max": [
+            1,
+            4.0,
+            7
+          ],
+          "rows_min_median_max": [
+            16,
+            173.0,
+            580
+          ],
+          "classes_min_median_max": [
+            1,
+            5.5,
+            13
+          ],
+          "mean_client_total_variation_from_global": 0.794981251378575,
+          "point_weighted_client_total_variation_from_global": 0.6835964557353349,
+          "client_counts": [
+            {
+              "site_index": 0,
+              "rows": 338,
+              "rooms": 1,
+              "classes": 6
+            },
+            {
+              "site_index": 1,
+              "rows": 327,
+              "rooms": 7,
+              "classes": 9
+            },
+            {
+              "site_index": 2,
+              "rows": 173,
+              "rooms": 7,
+              "classes": 7
+            },
+            {
+              "site_index": 3,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 4,
+              "rows": 96,
+              "rooms": 4,
+              "classes": 3
+            },
+            {
+              "site_index": 5,
+              "rows": 173,
+              "rooms": 6,
+              "classes": 5
+            },
+            {
+              "site_index": 6,
+              "rows": 580,
+              "rooms": 5,
+              "classes": 13
+            },
+            {
+              "site_index": 7,
+              "rows": 60,
+              "rooms": 2,
+              "classes": 1
+            },
+            {
+              "site_index": 8,
+              "rows": 460,
+              "rooms": 4,
+              "classes": 9
+            },
+            {
+              "site_index": 9,
+              "rows": 122,
+              "rooms": 3,
+              "classes": 3
+            }
+          ]
+        },
+        "outer_fit": {
+          "simulated_sites": 10,
+          "dirichlet_beta": 0.5,
+          "empty_draws_rejected": 0,
+          "room_splits": 0,
+          "room_to_site_sha256_sorted_physical_room_order": "2b70f0b8be5b16916b5d034c66e0daf57d41f2569782853f2f08d2c6734f99dd",
+          "rooms_min_median_max": [
+            1,
+            6.0,
+            11
+          ],
+          "rows_min_median_max": [
+            32,
+            220.5,
+            642
+          ],
+          "classes_min_median_max": [
+            1,
+            5.5,
+            13
+          ],
+          "mean_client_total_variation_from_global": 0.776679658163465,
+          "point_weighted_client_total_variation_from_global": 0.6863551067822358,
+          "client_counts": [
+            {
+              "site_index": 0,
+              "rows": 133,
+              "rooms": 6,
+              "classes": 4
+            },
+            {
+              "site_index": 1,
+              "rows": 437,
+              "rooms": 10,
+              "classes": 10
+            },
+            {
+              "site_index": 2,
+              "rows": 155,
+              "rooms": 6,
+              "classes": 5
+            },
+            {
+              "site_index": 3,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 4,
+              "rows": 286,
+              "rooms": 11,
+              "classes": 6
+            },
+            {
+              "site_index": 5,
+              "rows": 477,
+              "rooms": 7,
+              "classes": 12
+            },
+            {
+              "site_index": 6,
+              "rows": 642,
+              "rooms": 7,
+              "classes": 13
+            },
+            {
+              "site_index": 7,
+              "rows": 132,
+              "rooms": 5,
+              "classes": 5
+            },
+            {
+              "site_index": 8,
+              "rows": 526,
+              "rooms": 3,
+              "classes": 8
+            },
+            {
+              "site_index": 9,
+              "rows": 125,
+              "rooms": 3,
+              "classes": 3
+            }
+          ]
+        },
+        "full_fit": {
+          "simulated_sites": 10,
+          "dirichlet_beta": 0.5,
+          "empty_draws_rejected": 0,
+          "room_splits": 0,
+          "room_to_site_sha256_sorted_physical_room_order": "3b3bf938ad609b363d6bfc8aa64a2b50fa0ae2852d24c7a06027f86704367396",
+          "rooms_min_median_max": [
+            3,
+            7.5,
+            18
+          ],
+          "rows_min_median_max": [
+            48,
+            303.5,
+            954
+          ],
+          "classes_min_median_max": [
+            2,
+            8.5,
+            17
+          ],
+          "mean_client_total_variation_from_global": 0.7310359118310352,
+          "point_weighted_client_total_variation_from_global": 0.648324452885435,
+          "client_counts": [
+            {
+              "site_index": 0,
+              "rows": 153,
+              "rooms": 6,
+              "classes": 4
+            },
+            {
+              "site_index": 1,
+              "rows": 422,
+              "rooms": 11,
+              "classes": 10
+            },
+            {
+              "site_index": 2,
+              "rows": 128,
+              "rooms": 5,
+              "classes": 5
+            },
+            {
+              "site_index": 3,
+              "rows": 293,
+              "rooms": 9,
+              "classes": 9
+            },
+            {
+              "site_index": 4,
+              "rows": 954,
+              "rooms": 18,
+              "classes": 17
+            },
+            {
+              "site_index": 5,
+              "rows": 426,
+              "rooms": 5,
+              "classes": 10
+            },
+            {
+              "site_index": 6,
+              "rows": 307,
+              "rooms": 8,
+              "classes": 8
+            },
+            {
+              "site_index": 7,
+              "rows": 300,
+              "rooms": 11,
+              "classes": 5
+            },
+            {
+              "site_index": 8,
+              "rows": 651,
+              "rooms": 7,
+              "classes": 12
+            },
+            {
+              "site_index": 9,
+              "rows": 48,
+              "rooms": 3,
+              "classes": 2
+            }
+          ]
+        }
+      },
+      "methods": {
+        "sgca": {
+          "wire": {
+            "fit_rounds": 2,
+            "stages": {
+              "room_count_preflight": {
+                "uplink": {
+                  "messages": 10,
+                  "bytes_logical": 1240,
+                  "bytes_if_unicast": 1240,
+                  "min_message_bytes": 124,
+                  "max_message_bytes": 124,
+                  "sha256_of_length_framed_messages": "23c8ec33917aa98ecabbdb27334e3f063352cdd10b0c94ef3e03550a6f4bb729"
+                },
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 124,
+                  "bytes_if_unicast": 1240,
+                  "min_message_bytes": 124,
+                  "max_message_bytes": 124,
+                  "sha256_of_length_framed_messages": "e56484cf0a24e8d10d064916bb51e461197fce73ac9a00c8001f8ca5605b938b"
+                }
+              },
+              "compact_sufficient_statistics": {
+                "uplink": {
+                  "messages": 10,
+                  "bytes_logical": 3246120,
+                  "bytes_if_unicast": 3246120,
+                  "min_message_bytes": 324612,
+                  "max_message_bytes": 324612,
+                  "sha256_of_length_framed_messages": "9d739d074dde07508ab05c8373c1b9e14d95fda232b826997f88a2df29ff1c85"
+                }
+              },
+              "final_readout_delivery": {
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 61708,
+                  "bytes_if_unicast": 617080,
+                  "min_message_bytes": 61708,
+                  "max_message_bytes": 61708,
+                  "sha256_of_length_framed_messages": "e41f1594d78198d02626d325b0c9d36b7421e378020a4b94ceb7e8328b09303e"
+                }
+              }
+            },
+            "fit_uplink_bytes": 3247360,
+            "fit_downlink_logical_bytes": 124,
+            "fit_downlink_unicast_bytes": 1240,
+            "fit_total_logical_bytes": 3247484,
+            "fit_total_unicast_bytes": 3248600,
+            "optional_final_delivery_downlink_logical_bytes": 61708,
+            "optional_final_delivery_downlink_unicast_bytes": 617080
+          },
+          "outer_support": {
+            "pure_head": {
+              "row_top1": 0.5698778833107191,
+              "class_macro_top1": 0.6153581716697899
+            },
+            "supported_classes": 30,
+            "heldout_rows_with_supported_class": 737,
+            "temperature": 0.08040894210092227,
+            "alpha": 0.4,
+            "source_mixed": {
+              "row_top1": 0.5237449118046132,
+              "class_macro_top1": 0.5247582904129393
+            }
+          },
+          "parity": {
+            "outer_fit": {
+              "central_delta": {
+                "G": {
+                  "max_abs": 4.263256414560601e-14,
+                  "fro_relative": 2.681425748430975e-16
+                },
+                "H": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "fro_relative": 1.1334856622269454e-16
+                },
+                "W": {
+                  "max_abs": 2.843455722614796e-14,
+                  "fro_relative": 1.9204830569950167e-13
+                }
+              },
+              "count_format": "dense_uint32",
+              "lambda_actual": 0.046023600482442896,
+              "solver_rel_residual": 4.058942314825576e-15,
+              "same_class_physical_room_weights": true,
+              "heldout_pure_head_argmax_disagreement": 0,
+              "heldout_score_delta": {
+                "max_abs": 4.785061236134425e-14,
+                "fro_relative": 5.900272367511174e-14
+              }
+            },
+            "full_fit": {
+              "central_delta": {
+                "G": {
+                  "max_abs": 3.552713678800501e-14,
+                  "fro_relative": 2.531520654169635e-16
+                },
+                "H": {
+                  "max_abs": 1.6653345369377348e-16,
+                  "fro_relative": 1.4809526425276807e-16
+                },
+                "W": {
+                  "max_abs": 2.8466812240779404e-14,
+                  "fro_relative": 1.9199291277829924e-13
+                }
+              },
+              "count_format": "dense_uint32",
+              "lambda_actual": 0.04650897423117639,
+              "solver_rel_residual": 4.662970482166179e-15,
+              "same_class_physical_room_weights": true
+            }
+          }
+        },
+        "local_only": {
+          "selected": {
+            "ridge_rel": 0.01
+          },
+          "dev_grid": [
+            {
+              "config": {
+                "ridge_rel": 0.001
+              },
+              "row_top1": 0.18333333333333332,
+              "class_macro_top1": 0.18076923076923077
+            },
+            {
+              "config": {
+                "ridge_rel": 0.01
+              },
+              "row_top1": 0.19333333333333333,
+              "class_macro_top1": 0.1939102564102564
+            },
+            {
+              "config": {
+                "ridge_rel": 0.1
+              },
+              "row_top1": 0.19,
+              "class_macro_top1": 0.1903846153846154
+            }
+          ],
+          "temperature_selection": {
+            "dev_temperature_nll": 1.924393858949976,
+            "dev_temperature_candidates": [
+              0.011152316023506824,
+              0.022304632047013648,
+              0.044609264094027296,
+              0.08921852818805459,
+              0.17843705637610918,
+              0.35687411275221836,
+              0.7137482255044367,
+              1.4274964510088735,
+              2.854992902017747
+            ],
+            "dev_temperature_grid_macro_nll": [
+              1.924393858949976,
+              1.924393858949976,
+              1.924393858949976,
+              1.924393858949976,
+              1.924393858949976,
+              1.924393858949976,
+              1.924393858949976,
+              1.924393858949976,
+              1.924393858949976
+            ],
+            "observed_dev_true_labels_seen": 134,
+            "dev_alpha_grid_best_macro_nll": [
+              {
+                "alpha": 0.0,
+                "temperature": 0.011152316023506824,
+                "macro_nll": 1.924393858949976
+              },
+              {
+                "alpha": 0.1,
+                "temperature": 0.044609264094027296,
+                "macro_nll": 1.9984394131850463
+              },
+              {
+                "alpha": 0.2,
+                "temperature": 0.08921852818805459,
+                "macro_nll": 2.0837169673557177
+              },
+              {
+                "alpha": 0.4,
+                "temperature": 0.08921852818805459,
+                "macro_nll": 2.2970379037514475
+              },
+              {
+                "alpha": 0.6,
+                "temperature": 0.08921852818805459,
+                "macro_nll": 2.604019887368297
+              },
+              {
+                "alpha": 0.8,
+                "temperature": 0.08921852818805459,
+                "macro_nll": 3.1357192800761076
+              },
+              {
+                "alpha": 1.0,
+                "temperature": 0.08921852818805459,
+                "macro_nll": 26.69483516729628
+              }
+            ]
+          },
+          "outer_fit": {
+            "site_index": 6,
+            "site_rows": 642,
+            "lambda_actual": 0.04300753874455066,
+            "solver_rel_residual": 2.149442468441946e-15
+          },
+          "outer_support": {
+            "pure_head": {
+              "row_top1": 0.2225237449118046,
+              "class_macro_top1": 0.26176470588235295
+            },
+            "supported_classes": 13,
+            "heldout_rows_with_supported_class": 208,
+            "temperature": 0.011152316023506824,
+            "alpha": 0.0,
+            "source_mixed": {
+              "row_top1": 0.46132971506105835,
+              "class_macro_top1": 0.4470009374717629
+            }
+          },
+          "full_fit": {
+            "site_index": 4,
+            "site_rows": 954,
+            "lambda_actual": 0.04326709632279268,
+            "solver_rel_residual": 2.219133226911364e-15
+          },
+          "wire": {
+            "fit_rounds": 0,
+            "stages": {},
+            "fit_uplink_bytes": 0,
+            "fit_downlink_logical_bytes": 0,
+            "fit_downlink_unicast_bytes": 0,
+            "fit_total_logical_bytes": 0,
+            "fit_total_unicast_bytes": 0,
+            "optional_final_delivery_downlink_logical_bytes": 0,
+            "optional_final_delivery_downlink_unicast_bytes": 0
+          }
+        },
+        "fedavg": {
+          "selected": {
+            "rounds": 48,
+            "mu_rel_to_local_max_eigenvalue": 0.0
+          },
+          "dev_grid": [
+            {
+              "config": {
+                "rounds": 8,
+                "mu_rel_to_local_max_eigenvalue": 0.0
+              },
+              "row_top1": 0.13166666666666665,
+              "class_macro_top1": 0.11381614839061648
+            },
+            {
+              "config": {
+                "rounds": 24,
+                "mu_rel_to_local_max_eigenvalue": 0.0
+              },
+              "row_top1": 0.3233333333333333,
+              "class_macro_top1": 0.2932173101720974
+            },
+            {
+              "config": {
+                "rounds": 48,
+                "mu_rel_to_local_max_eigenvalue": 0.0
+              },
+              "row_top1": 0.3616666666666667,
+              "class_macro_top1": 0.3326963373505926
+            }
+          ],
+          "temperature_selection": {
+            "dev_temperature_nll": 1.7606721368225327,
+            "dev_temperature_candidates": [
+              0.006729319706572239,
+              0.013458639413144478,
+              0.026917278826288957,
+              0.053834557652577913,
+              0.10766911530515583,
+              0.21533823061031165,
+              0.4306764612206233,
+              0.8613529224412466,
+              1.7227058448824932
+            ],
+            "dev_temperature_grid_macro_nll": [
+              2.077249552874535,
+              2.0624565669083617,
+              2.024865505982328,
+              1.8608512197682021,
+              1.7606721368225327,
+              1.8296040029066174,
+              1.8813895665224192,
+              1.9072116683443154,
+              1.9198303627787932
+            ],
+            "observed_dev_true_labels_seen": 600,
+            "dev_alpha_grid_best_macro_nll": [
+              {
+                "alpha": 0.0,
+                "temperature": 0.006729319706572239,
+                "macro_nll": 1.924393858949976
+              },
+              {
+                "alpha": 0.1,
+                "temperature": 0.10766911530515583,
+                "macro_nll": 1.798872294156969
+              },
+              {
+                "alpha": 0.2,
+                "temperature": 0.10766911530515583,
+                "macro_nll": 1.7607426193435491
+              },
+              {
+                "alpha": 0.4,
+                "temperature": 0.10766911530515583,
+                "macro_nll": 1.7606721368225327
+              },
+              {
+                "alpha": 0.6,
+                "temperature": 0.10766911530515583,
+                "macro_nll": 1.8284780795601379
+              },
+              {
+                "alpha": 0.8,
+                "temperature": 0.10766911530515583,
+                "macro_nll": 1.9808933166342255
+              },
+              {
+                "alpha": 1.0,
+                "temperature": 0.10766911530515583,
+                "macro_nll": 2.397666696606508
+              }
+            ]
+          },
+          "outer_fit": {
+            "lambda_actual": 0.04526244900041148,
+            "mu_actual": 0.0,
+            "learning_rate": 0.001292595912595332
+          },
+          "outer_support": {
+            "pure_head": {
+              "row_top1": 0.41926729986431477,
+              "class_macro_top1": 0.46263817354898945
+            },
+            "supported_classes": 30,
+            "heldout_rows_with_supported_class": 737,
+            "temperature": 0.10766911530515583,
+            "alpha": 0.4,
+            "source_mixed": {
+              "row_top1": 0.4654002713704206,
+              "class_macro_top1": 0.4574701251468329
+            }
+          },
+          "full_fit": {
+            "lambda_actual": 0.04646561057448499,
+            "mu_actual": 0.0,
+            "learning_rate": 0.0012264253186690735
+          },
+          "wire": {
+            "fit_rounds": 49,
+            "stages": {
+              "optimizer_setup": {
+                "uplink": {
+                  "messages": 10,
+                  "bytes_logical": 280,
+                  "bytes_if_unicast": 280,
+                  "min_message_bytes": 28,
+                  "max_message_bytes": 28,
+                  "sha256_of_length_framed_messages": "96e998bc7aee2faa28ab30f4e72cbbf1c60b246a51ec4ad8c4b4076fb5ecbf86"
+                },
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 28,
+                  "bytes_if_unicast": 280,
+                  "min_message_bytes": 28,
+                  "max_message_bytes": 28,
+                  "sha256_of_length_framed_messages": "763746c76efcf9056a6da82515accc52e351cbf782bddf7656c665b018a85dc7"
+                }
+              },
+              "optimization": {
+                "downlink": {
+                  "messages": 48,
+                  "bytes_logical": 1474752,
+                  "bytes_if_unicast": 14747520,
+                  "min_message_bytes": 30724,
+                  "max_message_bytes": 30724,
+                  "sha256_of_length_framed_messages": "efb72077549bef4d37e22c10f54ff92500bc134e197c7b8d1b55ec6d118afa0a"
+                },
+                "uplink": {
+                  "messages": 480,
+                  "bytes_logical": 14751360,
+                  "bytes_if_unicast": 14751360,
+                  "min_message_bytes": 30732,
+                  "max_message_bytes": 30732,
+                  "sha256_of_length_framed_messages": "054bdbbe3e4b32e381a892745c01fc57bb30e0fdc0be05cf0e668195ee3fb299"
+                }
+              },
+              "final_readout_delivery": {
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 30868,
+                  "bytes_if_unicast": 308680,
+                  "min_message_bytes": 30868,
+                  "max_message_bytes": 30868,
+                  "sha256_of_length_framed_messages": "4fc3cc486bb369bf25614f4f1944cccf936a50a8fd5b7d50ec3bb91951d5b5ee"
+                }
+              }
+            },
+            "fit_uplink_bytes": 14751640,
+            "fit_downlink_logical_bytes": 1474780,
+            "fit_downlink_unicast_bytes": 14747800,
+            "fit_total_logical_bytes": 16226420,
+            "fit_total_unicast_bytes": 29499440,
+            "optional_final_delivery_downlink_logical_bytes": 30868,
+            "optional_final_delivery_downlink_unicast_bytes": 308680
+          }
+        },
+        "fedprox": {
+          "selected": {
+            "rounds": 48,
+            "mu_rel_to_local_max_eigenvalue": 0.01
+          },
+          "dev_grid": [
+            {
+              "config": {
+                "rounds": 8,
+                "mu_rel_to_local_max_eigenvalue": 0.01
+              },
+              "row_top1": 0.11833333333333333,
+              "class_macro_top1": 0.10336538461538461
+            },
+            {
+              "config": {
+                "rounds": 24,
+                "mu_rel_to_local_max_eigenvalue": 0.01
+              },
+              "row_top1": 0.31833333333333336,
+              "class_macro_top1": 0.28822983311015227
+            },
+            {
+              "config": {
+                "rounds": 48,
+                "mu_rel_to_local_max_eigenvalue": 0.01
+              },
+              "row_top1": 0.36,
+              "class_macro_top1": 0.3310937732480286
+            },
+            {
+              "config": {
+                "rounds": 8,
+                "mu_rel_to_local_max_eigenvalue": 0.1
+              },
+              "row_top1": 0.08,
+              "class_macro_top1": 0.0717147435897436
+            },
+            {
+              "config": {
+                "rounds": 24,
+                "mu_rel_to_local_max_eigenvalue": 0.1
+              },
+              "row_top1": 0.29333333333333333,
+              "class_macro_top1": 0.26591017581709075
+            },
+            {
+              "config": {
+                "rounds": 48,
+                "mu_rel_to_local_max_eigenvalue": 0.1
+              },
+              "row_top1": 0.3383333333333333,
+              "class_macro_top1": 0.30869429772355306
+            }
+          ],
+          "temperature_selection": {
+            "dev_temperature_nll": 1.7609714436774684,
+            "dev_temperature_candidates": [
+              0.006671726782711477,
+              0.013343453565422953,
+              0.026686907130845906,
+              0.05337381426169181,
+              0.10674762852338363,
+              0.21349525704676725,
+              0.4269905140935345,
+              0.853981028187069,
+              1.707962056374138
+            ],
+            "dev_temperature_grid_macro_nll": [
+              1.9502438234390713,
+              1.9438963002664493,
+              1.9295644227771651,
+              1.8439457562923087,
+              1.7609714436774684,
+              1.7844560073716407,
+              1.8099138955724436,
+              1.8235951633630676,
+              1.8304794583171218
+            ],
+            "observed_dev_true_labels_seen": 600,
+            "dev_alpha_grid_best_macro_nll": [
+              {
+                "alpha": 0.0,
+                "temperature": 0.006671726782711477,
+                "macro_nll": 1.924393858949976
+              },
+              {
+                "alpha": 0.1,
+                "temperature": 0.10674762852338363,
+                "macro_nll": 1.7987572666751233
+              },
+              {
+                "alpha": 0.2,
+                "temperature": 0.10674762852338363,
+                "macro_nll": 1.7609714436774684
+              },
+              {
+                "alpha": 0.4,
+                "temperature": 0.10674762852338363,
+                "macro_nll": 1.761916140588068
+              },
+              {
+                "alpha": 0.6,
+                "temperature": 0.10674762852338363,
+                "macro_nll": 1.8311664436546722
+              },
+              {
+                "alpha": 0.8,
+                "temperature": 0.10674762852338363,
+                "macro_nll": 1.9858840129419122
+              },
+              {
+                "alpha": 1.0,
+                "temperature": 0.10674762852338363,
+                "macro_nll": 2.409150493352084
+              }
+            ]
+          },
+          "outer_fit": {
+            "lambda_actual": 0.04526244900041148,
+            "mu_actual": 11.604102096623363,
+            "learning_rate": 0.0012797984274934588
+          },
+          "outer_support": {
+            "pure_head": {
+              "row_top1": 0.417910447761194,
+              "class_macro_top1": 0.4616894069455739
+            },
+            "supported_classes": 30,
+            "heldout_rows_with_supported_class": 737,
+            "temperature": 0.10674762852338363,
+            "alpha": 0.2,
+            "source_mixed": {
+              "row_top1": 0.4654002713704206,
+              "class_macro_top1": 0.45518254344748654
+            }
+          },
+          "full_fit": {
+            "lambda_actual": 0.04646561057448499,
+            "mu_actual": 12.230202610514386,
+            "learning_rate": 0.001214282950483296
+          },
+          "wire": {
+            "fit_rounds": 49,
+            "stages": {
+              "optimizer_setup": {
+                "uplink": {
+                  "messages": 10,
+                  "bytes_logical": 280,
+                  "bytes_if_unicast": 280,
+                  "min_message_bytes": 28,
+                  "max_message_bytes": 28,
+                  "sha256_of_length_framed_messages": "96e998bc7aee2faa28ab30f4e72cbbf1c60b246a51ec4ad8c4b4076fb5ecbf86"
+                },
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 28,
+                  "bytes_if_unicast": 280,
+                  "min_message_bytes": 28,
+                  "max_message_bytes": 28,
+                  "sha256_of_length_framed_messages": "18dcb879a91c1e610bfd5344b30ae6a2e84e6b654c5948b40ad771b9e10d3339"
+                }
+              },
+              "optimization": {
+                "downlink": {
+                  "messages": 48,
+                  "bytes_logical": 1474752,
+                  "bytes_if_unicast": 14747520,
+                  "min_message_bytes": 30724,
+                  "max_message_bytes": 30724,
+                  "sha256_of_length_framed_messages": "3a5fdcc8d170fcdc795b919550f78feae078053ebdaf0137c03a5f081642422c"
+                },
+                "uplink": {
+                  "messages": 480,
+                  "bytes_logical": 14751360,
+                  "bytes_if_unicast": 14751360,
+                  "min_message_bytes": 30732,
+                  "max_message_bytes": 30732,
+                  "sha256_of_length_framed_messages": "f2a5643c2dc2682d2c5b298c0640c86cf34cc96359a7d6847159ac19bb650458"
+                }
+              },
+              "final_readout_delivery": {
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 30868,
+                  "bytes_if_unicast": 308680,
+                  "min_message_bytes": 30868,
+                  "max_message_bytes": 30868,
+                  "sha256_of_length_framed_messages": "0eb9d969842aacbd93f4c5c7affeb280159bfab78cc4dbf6a652110e098ac196"
+                }
+              }
+            },
+            "fit_uplink_bytes": 14751640,
+            "fit_downlink_logical_bytes": 1474780,
+            "fit_downlink_unicast_bytes": 14747800,
+            "fit_total_logical_bytes": 16226420,
+            "fit_total_unicast_bytes": 29499440,
+            "optional_final_delivery_downlink_logical_bytes": 30868,
+            "optional_final_delivery_downlink_unicast_bytes": 308680
+          }
+        },
+        "fedproto": {
+          "selected": {},
+          "dev_grid": [],
+          "temperature_selection": {
+            "dev_temperature_nll": 1.6507800526977676,
+            "dev_temperature_candidates": [
+              23.87402698167606,
+              47.74805396335212,
+              95.49610792670424,
+              190.99221585340848,
+              381.98443170681696,
+              763.9688634136339,
+              1527.9377268272679,
+              3055.8754536545357,
+              6111.750907309071
+            ],
+            "dev_temperature_grid_macro_nll": [
+              1.717979481349232,
+              1.6852261370121735,
+              1.6507800526977676,
+              1.7705828249262483,
+              1.9093860926020565,
+              2.003087898017229,
+              2.057609908239563,
+              2.0871401685237916,
+              2.1025220996656913
+            ],
+            "observed_dev_true_labels_seen": 600,
+            "dev_alpha_grid_best_macro_nll": [
+              {
+                "alpha": 0.0,
+                "temperature": 23.87402698167606,
+                "macro_nll": 1.924393858949976
+              },
+              {
+                "alpha": 0.1,
+                "temperature": 23.87402698167606,
+                "macro_nll": 1.7655562554319144
+              },
+              {
+                "alpha": 0.2,
+                "temperature": 95.49610792670424,
+                "macro_nll": 1.7073668864552218
+              },
+              {
+                "alpha": 0.4,
+                "temperature": 95.49610792670424,
+                "macro_nll": 1.6529677855696772
+              },
+              {
+                "alpha": 0.6,
+                "temperature": 95.49610792670424,
+                "macro_nll": 1.6507800526977676
+              },
+              {
+                "alpha": 0.8,
+                "temperature": 95.49610792670424,
+                "macro_nll": 1.6918890371123638
+              },
+              {
+                "alpha": 1.0,
+                "temperature": 95.49610792670424,
+                "macro_nll": 1.7998380210828906
+              }
+            ]
+          },
+          "outer_fit": {
+            "fp32_sum_vs_central_centroids": {
+              "max_abs": 4.353730567174807e-07,
+              "fro_relative": 1.70638332860642e-08
+            }
+          },
+          "outer_support": {
+            "pure_head": {
+              "row_top1": 0.5671641791044776,
+              "class_macro_top1": 0.6219723238757869
+            },
+            "supported_classes": 30,
+            "heldout_rows_with_supported_class": 737,
+            "temperature": 95.49610792670424,
+            "alpha": 0.6,
+            "source_mixed": {
+              "row_top1": 0.5251017639077341,
+              "class_macro_top1": 0.5310486694677872
+            }
+          },
+          "full_fit": {
+            "fp32_sum_vs_central_centroids": {
+              "max_abs": 4.6461056513180665e-07,
+              "fro_relative": 1.7567648278560022e-08
+            }
+          },
+          "wire": {
+            "fit_rounds": 1,
+            "stages": {
+              "class_prototype_statistics": {
+                "uplink": {
+                  "messages": 10,
+                  "bytes_logical": 84520,
+                  "bytes_if_unicast": 84520,
+                  "min_message_bytes": 2066,
+                  "max_message_bytes": 17516,
+                  "sha256_of_length_framed_messages": "d21ec21e8df6fa7e6d457005a53e43895ab4e1f7014d390531b78df67d5e483a"
+                }
+              },
+              "final_readout_delivery": {
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 30868,
+                  "bytes_if_unicast": 308680,
+                  "min_message_bytes": 30868,
+                  "max_message_bytes": 30868,
+                  "sha256_of_length_framed_messages": "b20dabf71ca9e54c0240a9b1e382ae40a0a753a0457cc7ae266824638db75f51"
+                }
+              }
+            },
+            "fit_uplink_bytes": 84520,
+            "fit_downlink_logical_bytes": 0,
+            "fit_downlink_unicast_bytes": 0,
+            "fit_total_logical_bytes": 84520,
+            "fit_total_unicast_bytes": 84520,
+            "optional_final_delivery_downlink_logical_bytes": 30868,
+            "optional_final_delivery_downlink_unicast_bytes": 308680
+          }
+        }
+      },
+      "wall_seconds": 1.3723731823265553
+    },
+    "one_room": {
+      "assignments": {
+        "selection_fit": {
+          "simulated_sites": 40,
+          "dirichlet_beta": null,
+          "empty_draws_rejected": 0,
+          "room_splits": 0,
+          "room_to_site_sha256_sorted_physical_room_order": "eedc539e16fc0e9575f1fa403728001991d61b964b66f69d534ec9c36e4be3ba",
+          "rooms_min_median_max": [
+            1,
+            1.0,
+            1
+          ],
+          "rows_min_median_max": [
+            16,
+            31.0,
+            470
+          ],
+          "classes_min_median_max": [
+            1,
+            1.0,
+            8
+          ],
+          "mean_client_total_variation_from_global": 0.9436886993603413,
+          "point_weighted_client_total_variation_from_global": 0.8115765976695869,
+          "client_counts": [
+            {
+              "site_index": 0,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 1,
+              "rows": 42,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 2,
+              "rows": 128,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 3,
+              "rows": 30,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 4,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 5,
+              "rows": 470,
+              "rooms": 1,
+              "classes": 8
+            },
+            {
+              "site_index": 6,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 7,
+              "rows": 31,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 8,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 9,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 10,
+              "rows": 61,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 11,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 12,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 13,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 14,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 15,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 16,
+              "rows": 382,
+              "rooms": 1,
+              "classes": 6
+            },
+            {
+              "site_index": 17,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 18,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 19,
+              "rows": 338,
+              "rooms": 1,
+              "classes": 6
+            },
+            {
+              "site_index": 20,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 21,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 22,
+              "rows": 30,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 23,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 24,
+              "rows": 30,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 25,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 26,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 27,
+              "rows": 64,
+              "rooms": 1,
+              "classes": 3
+            },
+            {
+              "site_index": 28,
+              "rows": 30,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 29,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 30,
+              "rows": 31,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 31,
+              "rows": 29,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 32,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 33,
+              "rows": 31,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 34,
+              "rows": 48,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 35,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 36,
+              "rows": 30,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 37,
+              "rows": 29,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 38,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 39,
+              "rows": 31,
+              "rooms": 1,
+              "classes": 1
+            }
+          ]
+        },
+        "outer_fit": {
+          "simulated_sites": 59,
+          "dirichlet_beta": null,
+          "empty_draws_rejected": 0,
+          "room_splits": 0,
+          "room_to_site_sha256_sorted_physical_room_order": "7bb223f0d178fb754a368175d6b10e925b7d9965d2a710df754d88b61b5642a6",
+          "rooms_min_median_max": [
+            1,
+            1.0,
+            1
+          ],
+          "rows_min_median_max": [
+            16,
+            31.0,
+            470
+          ],
+          "classes_min_median_max": [
+            1,
+            1.0,
+            8
+          ],
+          "mean_client_total_variation_from_global": 0.9535955799833099,
+          "point_weighted_client_total_variation_from_global": 0.8639414737072703,
+          "client_counts": [
+            {
+              "site_index": 0,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 1,
+              "rows": 42,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 2,
+              "rows": 128,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 3,
+              "rows": 30,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 4,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 5,
+              "rows": 470,
+              "rooms": 1,
+              "classes": 8
+            },
+            {
+              "site_index": 6,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 7,
+              "rows": 31,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 8,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 9,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 10,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 11,
+              "rows": 61,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 12,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 13,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 14,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 15,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 16,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 17,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 18,
+              "rows": 24,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 19,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 20,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 21,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 22,
+              "rows": 382,
+              "rooms": 1,
+              "classes": 6
+            },
+            {
+              "site_index": 23,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 24,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 25,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 26,
+              "rows": 338,
+              "rooms": 1,
+              "classes": 6
+            },
+            {
+              "site_index": 27,
+              "rows": 31,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 28,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 29,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 30,
+              "rows": 30,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 31,
+              "rows": 24,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 32,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 33,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 34,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 35,
+              "rows": 30,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 36,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 37,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 38,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 39,
+              "rows": 31,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 40,
+              "rows": 64,
+              "rooms": 1,
+              "classes": 3
+            },
+            {
+              "site_index": 41,
+              "rows": 30,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 42,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 43,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 44,
+              "rows": 31,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 45,
+              "rows": 29,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 46,
+              "rows": 30,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 47,
+              "rows": 128,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 48,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 49,
+              "rows": 31,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 50,
+              "rows": 48,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 51,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 52,
+              "rows": 44,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 53,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 54,
+              "rows": 30,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 55,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 56,
+              "rows": 29,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 57,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 58,
+              "rows": 31,
+              "rooms": 1,
+              "classes": 1
+            }
+          ]
+        },
+        "full_fit": {
+          "simulated_sites": 83,
+          "dirichlet_beta": null,
+          "empty_draws_rejected": 0,
+          "room_splits": 0,
+          "room_to_site_sha256_sorted_physical_room_order": "46dcdd0fd4a6c98d5e49ec05a41487b7d38bd67c1aff3efa400ed7ce1917231a",
+          "rooms_min_median_max": [
+            1,
+            1.0,
+            1
+          ],
+          "rows_min_median_max": [
+            16,
+            31.0,
+            470
+          ],
+          "classes_min_median_max": [
+            1,
+            1.0,
+            8
+          ],
+          "mean_client_total_variation_from_global": 0.9551448597213408,
+          "point_weighted_client_total_variation_from_global": 0.8995092174416934,
+          "client_counts": [
+            {
+              "site_index": 0,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 1,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 2,
+              "rows": 42,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 3,
+              "rows": 128,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 4,
+              "rows": 30,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 5,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 6,
+              "rows": 470,
+              "rooms": 1,
+              "classes": 8
+            },
+            {
+              "site_index": 7,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 8,
+              "rows": 62,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 9,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 10,
+              "rows": 31,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 11,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 12,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 13,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 14,
+              "rows": 61,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 15,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 16,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 17,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 18,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 19,
+              "rows": 30,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 20,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 21,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 22,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 23,
+              "rows": 24,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 24,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 25,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 26,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 27,
+              "rows": 382,
+              "rooms": 1,
+              "classes": 6
+            },
+            {
+              "site_index": 28,
+              "rows": 48,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 29,
+              "rows": 30,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 30,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 31,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 32,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 33,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 34,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 35,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 36,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 37,
+              "rows": 338,
+              "rooms": 1,
+              "classes": 6
+            },
+            {
+              "site_index": 38,
+              "rows": 31,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 39,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 40,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 41,
+              "rows": 30,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 42,
+              "rows": 24,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 43,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 44,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 45,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 46,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 47,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 48,
+              "rows": 64,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 49,
+              "rows": 30,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 50,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 51,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 52,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 53,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 54,
+              "rows": 31,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 55,
+              "rows": 64,
+              "rooms": 1,
+              "classes": 3
+            },
+            {
+              "site_index": 56,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 57,
+              "rows": 30,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 58,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 59,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 60,
+              "rows": 31,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 61,
+              "rows": 29,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 62,
+              "rows": 30,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 63,
+              "rows": 128,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 64,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 65,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 66,
+              "rows": 48,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 67,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 68,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 69,
+              "rows": 31,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 70,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 71,
+              "rows": 45,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 72,
+              "rows": 48,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 73,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 74,
+              "rows": 26,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 75,
+              "rows": 44,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 76,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 77,
+              "rows": 30,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 78,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 79,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 80,
+              "rows": 29,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 81,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 82,
+              "rows": 31,
+              "rooms": 1,
+              "classes": 1
+            }
+          ]
+        }
+      },
+      "methods": {
+        "sgca": {
+          "wire": {
+            "fit_rounds": 2,
+            "stages": {
+              "room_count_preflight": {
+                "uplink": {
+                  "messages": 83,
+                  "bytes_logical": 664,
+                  "bytes_if_unicast": 664,
+                  "min_message_bytes": 8,
+                  "max_message_bytes": 8,
+                  "sha256_of_length_framed_messages": "5ea311345797f33f83d50d1f160eb76fd889732a83c4fe33c15d1be51922bbb8"
+                },
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 124,
+                  "bytes_if_unicast": 10292,
+                  "min_message_bytes": 124,
+                  "max_message_bytes": 124,
+                  "sha256_of_length_framed_messages": "e56484cf0a24e8d10d064916bb51e461197fce73ac9a00c8001f8ca5605b938b"
+                }
+              },
+              "compact_sufficient_statistics": {
+                "uplink": {
+                  "messages": 83,
+                  "bytes_logical": 26942796,
+                  "bytes_if_unicast": 26942796,
+                  "min_message_bytes": 324612,
+                  "max_message_bytes": 324612,
+                  "sha256_of_length_framed_messages": "ad6d3522b1aeb6fcf225e282ba54d22427fafbbe0425cd9efb5ea2bb33dbdaa7"
+                }
+              },
+              "final_readout_delivery": {
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 61708,
+                  "bytes_if_unicast": 5121764,
+                  "min_message_bytes": 61708,
+                  "max_message_bytes": 61708,
+                  "sha256_of_length_framed_messages": "97633e12d023666db0b6129ef21f1ad95c0408a6d42bf0511cdc07e763b0a88d"
+                }
+              }
+            },
+            "fit_uplink_bytes": 26943460,
+            "fit_downlink_logical_bytes": 124,
+            "fit_downlink_unicast_bytes": 10292,
+            "fit_total_logical_bytes": 26943584,
+            "fit_total_unicast_bytes": 26953752,
+            "optional_final_delivery_downlink_logical_bytes": 61708,
+            "optional_final_delivery_downlink_unicast_bytes": 5121764
+          },
+          "outer_support": {
+            "pure_head": {
+              "row_top1": 0.5698778833107191,
+              "class_macro_top1": 0.6153581716697899
+            },
+            "supported_classes": 30,
+            "heldout_rows_with_supported_class": 737,
+            "temperature": 0.08040894210092227,
+            "alpha": 0.4,
+            "source_mixed": {
+              "row_top1": 0.5237449118046132,
+              "class_macro_top1": 0.5247582904129393
+            }
+          },
+          "parity": {
+            "outer_fit": {
+              "central_delta": {
+                "G": {
+                  "max_abs": 4.973799150320701e-14,
+                  "fro_relative": 3.0105094185240363e-16
+                },
+                "H": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "fro_relative": 1.220859285894281e-16
+                },
+                "W": {
+                  "max_abs": 2.3436114160446664e-14,
+                  "fro_relative": 1.8311665517032664e-13
+                }
+              },
+              "count_format": "bitmask",
+              "lambda_actual": 0.046023600482442896,
+              "solver_rel_residual": 4.286626315688693e-15,
+              "same_class_physical_room_weights": true,
+              "heldout_pure_head_argmax_disagreement": 0,
+              "heldout_score_delta": {
+                "max_abs": 4.773959005888173e-14,
+                "fro_relative": 5.570064303858612e-14
+              }
+            },
+            "full_fit": {
+              "central_delta": {
+                "G": {
+                  "max_abs": 4.973799150320701e-14,
+                  "fro_relative": 3.3605484330904566e-16
+                },
+                "H": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "fro_relative": 1.3781565540354839e-16
+                },
+                "W": {
+                  "max_abs": 6.483702463810914e-14,
+                  "fro_relative": 2.2616576717064119e-13
+                }
+              },
+              "count_format": "bitmask",
+              "lambda_actual": 0.046508974231176385,
+              "solver_rel_residual": 4.227372153003162e-15,
+              "same_class_physical_room_weights": true
+            }
+          }
+        },
+        "local_only": {
+          "selected": {
+            "ridge_rel": 0.001
+          },
+          "dev_grid": [
+            {
+              "config": {
+                "ridge_rel": 0.001
+              },
+              "row_top1": 0.0,
+              "class_macro_top1": 0.0
+            },
+            {
+              "config": {
+                "ridge_rel": 0.01
+              },
+              "row_top1": 0.0,
+              "class_macro_top1": 0.0
+            },
+            {
+              "config": {
+                "ridge_rel": 0.1
+              },
+              "row_top1": 0.0,
+              "class_macro_top1": 0.0
+            }
+          ],
+          "temperature_selection": {
+            "dev_temperature_nll": 1.924393858949976,
+            "dev_temperature_candidates": [
+              0.01284946707963849,
+              0.02569893415927698,
+              0.05139786831855396,
+              0.10279573663710792,
+              0.20559147327421584,
+              0.4111829465484317,
+              0.8223658930968634,
+              1.6447317861937267,
+              3.2894635723874535
+            ],
+            "dev_temperature_grid_macro_nll": [
+              1.924393858949976,
+              1.924393858949976,
+              1.924393858949976,
+              1.924393858949976,
+              1.924393858949976,
+              1.924393858949976,
+              1.924393858949976,
+              1.924393858949976,
+              1.924393858949976
+            ],
+            "observed_dev_true_labels_seen": 0,
+            "dev_alpha_grid_best_macro_nll": [
+              {
+                "alpha": 0.0,
+                "temperature": 0.01284946707963849,
+                "macro_nll": 1.924393858949976
+              },
+              {
+                "alpha": 0.1,
+                "temperature": 0.01284946707963849,
+                "macro_nll": 2.029754374607802
+              },
+              {
+                "alpha": 0.2,
+                "temperature": 0.01284946707963849,
+                "macro_nll": 2.1475374102641855
+              },
+              {
+                "alpha": 0.4,
+                "temperature": 0.01284946707963849,
+                "macro_nll": 2.4352194827159668
+              },
+              {
+                "alpha": 0.6,
+                "temperature": 0.01284946707963849,
+                "macro_nll": 2.8406845908241305
+              },
+              {
+                "alpha": 0.8,
+                "temperature": 0.01284946707963849,
+                "macro_nll": 3.5338317713840772
+              },
+              {
+                "alpha": 1.0,
+                "temperature": 0.01284946707963849,
+                "macro_nll": 34.53877639491068
+              }
+            ]
+          },
+          "outer_fit": {
+            "site_index": 5,
+            "site_rows": 470,
+            "lambda_actual": 0.003801088797042973,
+            "solver_rel_residual": 1.876031369770814e-15
+          },
+          "outer_support": {
+            "pure_head": {
+              "row_top1": 0.0,
+              "class_macro_top1": 0.0
+            },
+            "supported_classes": 8,
+            "heldout_rows_with_supported_class": 0,
+            "temperature": 0.01284946707963849,
+            "alpha": 0.0,
+            "source_mixed": {
+              "row_top1": 0.46132971506105835,
+              "class_macro_top1": 0.4470009374717629
+            }
+          },
+          "full_fit": {
+            "site_index": 6,
+            "site_rows": 470,
+            "lambda_actual": 0.003801088797042973,
+            "solver_rel_residual": 1.876031369770814e-15
+          },
+          "wire": {
+            "fit_rounds": 0,
+            "stages": {},
+            "fit_uplink_bytes": 0,
+            "fit_downlink_logical_bytes": 0,
+            "fit_downlink_unicast_bytes": 0,
+            "fit_total_logical_bytes": 0,
+            "fit_total_unicast_bytes": 0,
+            "optional_final_delivery_downlink_logical_bytes": 0,
+            "optional_final_delivery_downlink_unicast_bytes": 0
+          }
+        },
+        "fedavg": {
+          "selected": {
+            "rounds": 48,
+            "mu_rel_to_local_max_eigenvalue": 0.0
+          },
+          "dev_grid": [
+            {
+              "config": {
+                "rounds": 8,
+                "mu_rel_to_local_max_eigenvalue": 0.0
+              },
+              "row_top1": 0.04833333333333333,
+              "class_macro_top1": 0.03485576923076923
+            },
+            {
+              "config": {
+                "rounds": 24,
+                "mu_rel_to_local_max_eigenvalue": 0.0
+              },
+              "row_top1": 0.10833333333333334,
+              "class_macro_top1": 0.078125
+            },
+            {
+              "config": {
+                "rounds": 48,
+                "mu_rel_to_local_max_eigenvalue": 0.0
+              },
+              "row_top1": 0.14833333333333334,
+              "class_macro_top1": 0.1077724358974359
+            }
+          ],
+          "temperature_selection": {
+            "dev_temperature_nll": 1.8272459442344136,
+            "dev_temperature_candidates": [
+              0.007931312060586341,
+              0.015862624121172682,
+              0.031725248242345364,
+              0.06345049648469073,
+              0.12690099296938145,
+              0.2538019859387629,
+              0.5076039718775258,
+              1.0152079437550516,
+              2.0304158875101033
+            ],
+            "dev_temperature_grid_macro_nll": [
+              2.082278013305208,
+              2.0785063155537533,
+              2.047448641100984,
+              1.9549200075256612,
+              1.852571207561455,
+              1.8272459442344136,
+              1.8296753966992383,
+              1.833070530861286,
+              1.8351184947990995
+            ],
+            "observed_dev_true_labels_seen": 600,
+            "dev_alpha_grid_best_macro_nll": [
+              {
+                "alpha": 0.0,
+                "temperature": 0.007931312060586341,
+                "macro_nll": 1.924393858949976
+              },
+              {
+                "alpha": 0.1,
+                "temperature": 0.5076039718775258,
+                "macro_nll": 1.8278824465524068
+              },
+              {
+                "alpha": 0.2,
+                "temperature": 0.2538019859387629,
+                "macro_nll": 1.8272459442344136
+              },
+              {
+                "alpha": 0.4,
+                "temperature": 0.2538019859387629,
+                "macro_nll": 1.9059693221747942
+              },
+              {
+                "alpha": 0.6,
+                "temperature": 0.2538019859387629,
+                "macro_nll": 2.0693292517526656
+              },
+              {
+                "alpha": 0.8,
+                "temperature": 0.2538019859387629,
+                "macro_nll": 2.363792437646981
+              },
+              {
+                "alpha": 1.0,
+                "temperature": 0.2538019859387629,
+                "macro_nll": 3.1645420081000166
+              }
+            ]
+          },
+          "outer_fit": {
+            "lambda_actual": 0.04526244900041149,
+            "mu_actual": 0.0,
+            "learning_rate": 0.0007578307477978466
+          },
+          "outer_support": {
+            "pure_head": {
+              "row_top1": 0.0067842605156037995,
+              "class_macro_top1": 0.008660130718954249
+            },
+            "supported_classes": 30,
+            "heldout_rows_with_supported_class": 737,
+            "temperature": 0.2538019859387629,
+            "alpha": 0.2,
+            "source_mixed": {
+              "row_top1": 0.45725915875169604,
+              "class_macro_top1": 0.4431635154061625
+            }
+          },
+          "full_fit": {
+            "lambda_actual": 0.04646561057448497,
+            "mu_actual": 0.0,
+            "learning_rate": 0.0007578302871416958
+          },
+          "wire": {
+            "fit_rounds": 49,
+            "stages": {
+              "optimizer_setup": {
+                "uplink": {
+                  "messages": 83,
+                  "bytes_logical": 2324,
+                  "bytes_if_unicast": 2324,
+                  "min_message_bytes": 28,
+                  "max_message_bytes": 28,
+                  "sha256_of_length_framed_messages": "8dd3c0770ca0312baf92ae47ba93e07a44f4f2ce86e4268ee48b6bafb793e1d5"
+                },
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 28,
+                  "bytes_if_unicast": 2324,
+                  "min_message_bytes": 28,
+                  "max_message_bytes": 28,
+                  "sha256_of_length_framed_messages": "e39ede2c1a935d958c170ba3f669d5392345b07843f3ad37df596a5d51b8a249"
+                }
+              },
+              "optimization": {
+                "downlink": {
+                  "messages": 48,
+                  "bytes_logical": 1474752,
+                  "bytes_if_unicast": 122404416,
+                  "min_message_bytes": 30724,
+                  "max_message_bytes": 30724,
+                  "sha256_of_length_framed_messages": "43e1635e062c1ae843963fb52561fce1556e6754d8fab2577ad6a0fc107b0b71"
+                },
+                "uplink": {
+                  "messages": 3984,
+                  "bytes_logical": 122436288,
+                  "bytes_if_unicast": 122436288,
+                  "min_message_bytes": 30732,
+                  "max_message_bytes": 30732,
+                  "sha256_of_length_framed_messages": "f94e35184b69675cb15a8e6d09d8888aeec489797ac2b7c2acd2eb1ec2b60ec3"
+                }
+              },
+              "final_readout_delivery": {
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 30868,
+                  "bytes_if_unicast": 2562044,
+                  "min_message_bytes": 30868,
+                  "max_message_bytes": 30868,
+                  "sha256_of_length_framed_messages": "521406b2cc2e6a59ea4201d493bcb7a9abbaa4c68f6a542b6d753b095a229524"
+                }
+              }
+            },
+            "fit_uplink_bytes": 122438612,
+            "fit_downlink_logical_bytes": 1474780,
+            "fit_downlink_unicast_bytes": 122406740,
+            "fit_total_logical_bytes": 123913392,
+            "fit_total_unicast_bytes": 244845352,
+            "optional_final_delivery_downlink_logical_bytes": 30868,
+            "optional_final_delivery_downlink_unicast_bytes": 2562044
+          }
+        },
+        "fedprox": {
+          "selected": {
+            "rounds": 48,
+            "mu_rel_to_local_max_eigenvalue": 0.01
+          },
+          "dev_grid": [
+            {
+              "config": {
+                "rounds": 8,
+                "mu_rel_to_local_max_eigenvalue": 0.01
+              },
+              "row_top1": 0.04833333333333333,
+              "class_macro_top1": 0.03485576923076923
+            },
+            {
+              "config": {
+                "rounds": 24,
+                "mu_rel_to_local_max_eigenvalue": 0.01
+              },
+              "row_top1": 0.10833333333333334,
+              "class_macro_top1": 0.078125
+            },
+            {
+              "config": {
+                "rounds": 48,
+                "mu_rel_to_local_max_eigenvalue": 0.01
+              },
+              "row_top1": 0.14666666666666667,
+              "class_macro_top1": 0.10616987179487179
+            },
+            {
+              "config": {
+                "rounds": 8,
+                "mu_rel_to_local_max_eigenvalue": 0.1
+              },
+              "row_top1": 0.043333333333333335,
+              "class_macro_top1": 0.03125
+            },
+            {
+              "config": {
+                "rounds": 24,
+                "mu_rel_to_local_max_eigenvalue": 0.1
+              },
+              "row_top1": 0.08166666666666667,
+              "class_macro_top1": 0.05889423076923077
+            },
+            {
+              "config": {
+                "rounds": 48,
+                "mu_rel_to_local_max_eigenvalue": 0.1
+              },
+              "row_top1": 0.135,
+              "class_macro_top1": 0.09735576923076923
+            }
+          ],
+          "temperature_selection": {
+            "dev_temperature_nll": 1.8271561642159142,
+            "dev_temperature_candidates": [
+              0.007856495710865462,
+              0.015712991421730924,
+              0.03142598284346185,
+              0.0628519656869237,
+              0.1257039313738474,
+              0.2514078627476948,
+              0.5028157254953896,
+              1.005631450990779,
+              2.011262901981558
+            ],
+            "dev_temperature_grid_macro_nll": [
+              2.0838286526739767,
+              2.0799466301895873,
+              2.048847062464482,
+              1.9550303594755902,
+              1.8522309038069527,
+              1.8271561642159142,
+              1.82963413068317,
+              1.8330475978871459,
+              1.835106220433091
+            ],
+            "observed_dev_true_labels_seen": 600,
+            "dev_alpha_grid_best_macro_nll": [
+              {
+                "alpha": 0.0,
+                "temperature": 0.007856495710865462,
+                "macro_nll": 1.924393858949976
+              },
+              {
+                "alpha": 0.1,
+                "temperature": 0.5028157254953896,
+                "macro_nll": 1.8278405671371902
+              },
+              {
+                "alpha": 0.2,
+                "temperature": 0.2514078627476948,
+                "macro_nll": 1.8271561642159142
+              },
+              {
+                "alpha": 0.4,
+                "temperature": 0.2514078627476948,
+                "macro_nll": 1.9059517478017747
+              },
+              {
+                "alpha": 0.6,
+                "temperature": 0.2514078627476948,
+                "macro_nll": 2.069447111046064
+              },
+              {
+                "alpha": 0.8,
+                "temperature": 0.2514078627476948,
+                "macro_nll": 2.364179689830027
+              },
+              {
+                "alpha": 1.0,
+                "temperature": 0.2514078627476948,
+                "macro_nll": 3.16606568588963
+              }
+            ]
+          },
+          "outer_fit": {
+            "lambda_actual": 0.04526244900041149,
+            "mu_actual": 19.792885193469967,
+            "learning_rate": 0.0007503276429496517
+          },
+          "outer_support": {
+            "pure_head": {
+              "row_top1": 0.0067842605156037995,
+              "class_macro_top1": 0.008660130718954249
+            },
+            "supported_classes": 30,
+            "heldout_rows_with_supported_class": 737,
+            "temperature": 0.2514078627476948,
+            "alpha": 0.2,
+            "source_mixed": {
+              "row_top1": 0.45725915875169604,
+              "class_macro_top1": 0.4431635154061625
+            }
+          },
+          "full_fit": {
+            "lambda_actual": 0.04646561057448497,
+            "mu_actual": 19.792885193469967,
+            "learning_rate": 0.0007503271913700397
+          },
+          "wire": {
+            "fit_rounds": 49,
+            "stages": {
+              "optimizer_setup": {
+                "uplink": {
+                  "messages": 83,
+                  "bytes_logical": 2324,
+                  "bytes_if_unicast": 2324,
+                  "min_message_bytes": 28,
+                  "max_message_bytes": 28,
+                  "sha256_of_length_framed_messages": "8dd3c0770ca0312baf92ae47ba93e07a44f4f2ce86e4268ee48b6bafb793e1d5"
+                },
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 28,
+                  "bytes_if_unicast": 2324,
+                  "min_message_bytes": 28,
+                  "max_message_bytes": 28,
+                  "sha256_of_length_framed_messages": "130a84ccdbeeefaef7204ee1e327035a5c1e06f6cb3c69620708fbcff6edf65a"
+                }
+              },
+              "optimization": {
+                "downlink": {
+                  "messages": 48,
+                  "bytes_logical": 1474752,
+                  "bytes_if_unicast": 122404416,
+                  "min_message_bytes": 30724,
+                  "max_message_bytes": 30724,
+                  "sha256_of_length_framed_messages": "4b152cd380f0922d482aff95cf896531b6162d86b0ecdceb6f70a25a4925d5d3"
+                },
+                "uplink": {
+                  "messages": 3984,
+                  "bytes_logical": 122436288,
+                  "bytes_if_unicast": 122436288,
+                  "min_message_bytes": 30732,
+                  "max_message_bytes": 30732,
+                  "sha256_of_length_framed_messages": "cc6d6b974ad10f42c66367d3ba34c4d6adc3d039d99893a58296b42e27ca63d0"
+                }
+              },
+              "final_readout_delivery": {
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 30868,
+                  "bytes_if_unicast": 2562044,
+                  "min_message_bytes": 30868,
+                  "max_message_bytes": 30868,
+                  "sha256_of_length_framed_messages": "45687d69bc56404489812c8060fc31ed5a5b4d018f27953cd22bbba3c91d29e7"
+                }
+              }
+            },
+            "fit_uplink_bytes": 122438612,
+            "fit_downlink_logical_bytes": 1474780,
+            "fit_downlink_unicast_bytes": 122406740,
+            "fit_total_logical_bytes": 123913392,
+            "fit_total_unicast_bytes": 244845352,
+            "optional_final_delivery_downlink_logical_bytes": 30868,
+            "optional_final_delivery_downlink_unicast_bytes": 2562044
+          }
+        },
+        "fedproto": {
+          "selected": {},
+          "dev_grid": [],
+          "temperature_selection": {
+            "dev_temperature_nll": 1.650780054856214,
+            "dev_temperature_candidates": [
+              23.87402698167606,
+              47.74805396335212,
+              95.49610792670424,
+              190.99221585340848,
+              381.98443170681696,
+              763.9688634136339,
+              1527.9377268272679,
+              3055.8754536545357,
+              6111.750907309071
+            ],
+            "dev_temperature_grid_macro_nll": [
+              1.7179794832011532,
+              1.685226138787333,
+              1.650780054856214,
+              1.7705828263499366,
+              1.9093860933460431,
+              2.0030878983932063,
+              2.057609908427076,
+              2.087140168617036,
+              2.1025220997121163
+            ],
+            "observed_dev_true_labels_seen": 600,
+            "dev_alpha_grid_best_macro_nll": [
+              {
+                "alpha": 0.0,
+                "temperature": 23.87402698167606,
+                "macro_nll": 1.924393858949976
+              },
+              {
+                "alpha": 0.1,
+                "temperature": 23.87402698167606,
+                "macro_nll": 1.7655562561463054
+              },
+              {
+                "alpha": 0.2,
+                "temperature": 95.49610792670424,
+                "macro_nll": 1.7073668874513002
+              },
+              {
+                "alpha": 0.4,
+                "temperature": 95.49610792670424,
+                "macro_nll": 1.6529677872141022
+              },
+              {
+                "alpha": 0.6,
+                "temperature": 95.49610792670424,
+                "macro_nll": 1.650780054856214
+              },
+              {
+                "alpha": 0.8,
+                "temperature": 95.49610792670424,
+                "macro_nll": 1.6918890397362034
+              },
+              {
+                "alpha": 1.0,
+                "temperature": 95.49610792670424,
+                "macro_nll": 1.7998380241708227
+              }
+            ]
+          },
+          "outer_fit": {
+            "fp32_sum_vs_central_centroids": {
+              "max_abs": 4.353730567174807e-07,
+              "fro_relative": 1.668994802256836e-08
+            }
+          },
+          "outer_support": {
+            "pure_head": {
+              "row_top1": 0.5671641791044776,
+              "class_macro_top1": 0.6219723238757869
+            },
+            "supported_classes": 30,
+            "heldout_rows_with_supported_class": 737,
+            "temperature": 95.49610792670424,
+            "alpha": 0.6,
+            "source_mixed": {
+              "row_top1": 0.5251017639077341,
+              "class_macro_top1": 0.5310486694677872
+            }
+          },
+          "full_fit": {
+            "fp32_sum_vs_central_centroids": {
+              "max_abs": 4.3213367462158203e-07,
+              "fro_relative": 1.5424808208649718e-08
+            }
+          },
+          "wire": {
+            "fit_rounds": 1,
+            "stages": {
+              "class_prototype_statistics": {
+                "uplink": {
+                  "messages": 83,
+                  "bytes_logical": 114828,
+                  "bytes_if_unicast": 114828,
+                  "min_message_bytes": 1036,
+                  "max_message_bytes": 8246,
+                  "sha256_of_length_framed_messages": "e7e5fc38e5a0dc091539254cd89d4251072af75a98880f496f97c9742895fc49"
+                }
+              },
+              "final_readout_delivery": {
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 30868,
+                  "bytes_if_unicast": 2562044,
+                  "min_message_bytes": 30868,
+                  "max_message_bytes": 30868,
+                  "sha256_of_length_framed_messages": "a53d52df009e44cb2353f52c4ec8dd0785699231c4c31b5d2754c7c04208e308"
+                }
+              }
+            },
+            "fit_uplink_bytes": 114828,
+            "fit_downlink_logical_bytes": 0,
+            "fit_downlink_unicast_bytes": 0,
+            "fit_total_logical_bytes": 114828,
+            "fit_total_unicast_bytes": 114828,
+            "optional_final_delivery_downlink_logical_bytes": 30868,
+            "optional_final_delivery_downlink_unicast_bytes": 2562044
+          }
+        }
+      },
+      "wall_seconds": 2.3150469698011875
+    }
+  },
+  "central_uniform_ridge": {
+    "full_fit": {
+      "lambda_actual": 0.046465610574484985,
+      "solver_rel_residual": 4.3309325651229754e-15
+    },
+    "temperature_selection": {
+      "dev_temperature_nll": 1.7204366094190178,
+      "dev_temperature_candidates": [
+        0.009144234486034615,
+        0.01828846897206923,
+        0.03657693794413846,
+        0.07315387588827692,
+        0.14630775177655383,
+        0.29261550355310767,
+        0.5852310071062153,
+        1.1704620142124307,
+        2.3409240284248614
+      ],
+      "dev_temperature_grid_macro_nll": [
+        1.814044685761385,
+        1.8067835896862277,
+        1.7927241968582894,
+        1.7465307197835562,
+        1.7204366094190178,
+        1.8020117602297707,
+        1.873679895791175,
+        1.904934930869402,
+        1.9190388155621356
+      ],
+      "observed_dev_true_labels_seen": 600,
+      "dev_alpha_grid_best_macro_nll": [
+        {
+          "alpha": 0.0,
+          "temperature": 0.009144234486034615,
+          "macro_nll": 1.924393858949976
+        },
+        {
+          "alpha": 0.1,
+          "temperature": 0.14630775177655383,
+          "macro_nll": 1.796854783168418
+        },
+        {
+          "alpha": 0.2,
+          "temperature": 0.14630775177655383,
+          "macro_nll": 1.7473635331017219
+        },
+        {
+          "alpha": 0.4,
+          "temperature": 0.14630775177655383,
+          "macro_nll": 1.7204366094190178
+        },
+        {
+          "alpha": 0.6,
+          "temperature": 0.14630775177655383,
+          "macro_nll": 1.7543615783687212
+        },
+        {
+          "alpha": 0.8,
+          "temperature": 0.14630775177655383,
+          "macro_nll": 1.8572783491939366
+        },
+        {
+          "alpha": 1.0,
+          "temperature": 0.14630775177655383,
+          "macro_nll": 2.161074548346067
+        }
+      ]
+    },
+    "outer_support": {
+      "pure_head": {
+        "row_top1": 0.5291723202170964,
+        "class_macro_top1": 0.5858371784899093
+      },
+      "supported_classes": 30,
+      "heldout_rows_with_supported_class": 737,
+      "temperature": 0.14630775177655383,
+      "alpha": 0.4,
+      "source_mixed": {
+        "row_top1": 0.4966078697421981,
+        "class_macro_top1": 0.4947250271076173
+      }
+    }
+  },
+  "wall_fit_seconds": 6.496075317263603,
+  "readouts": {
+    "file": "e2_hop3d_scpp_k5_r1_readouts.npz",
+    "sha256": "513ce9be6b10eb8c32e1d466b3b6aed3f740b744dc87fed7729c0ecc216d313b",
+    "bytes_on_disk_not_wire": 885990,
+    "heads": [
+      "sgca_central",
+      "central_uniform_ridge",
+      "iid__sgca",
+      "iid__local_only",
+      "iid__fedavg",
+      "iid__fedprox",
+      "iid__fedproto",
+      "dirichlet_b01__sgca",
+      "dirichlet_b01__local_only",
+      "dirichlet_b01__fedavg",
+      "dirichlet_b01__fedprox",
+      "dirichlet_b01__fedproto",
+      "dirichlet_b05__sgca",
+      "dirichlet_b05__local_only",
+      "dirichlet_b05__fedavg",
+      "dirichlet_b05__fedprox",
+      "dirichlet_b05__fedproto",
+      "one_room__sgca",
+      "one_room__local_only",
+      "one_room__fedavg",
+      "one_room__fedprox",
+      "one_room__fedproto"
+    ],
+    "contract": {
+      "dataset": "ScanNet++",
+      "shot": 5,
+      "registration": 1,
+      "encoder_sha256": "7fbca30c3c79d341ad03e58c3d91153bd1b5074dac4663bd043decb4b0d56ac1",
+      "class_order": "frozen checkpoint native local indices [0,K)",
+      "raw_features": "mean by original point over test fragment visits; no extra normalization",
+      "scores": "raw @ W + bias, mask invalid class (Local-Only) before softmax",
+      "mix": "alpha * softmax(scores / temperature) + (1 - alpha) * source_prob; invalid raw falls back to source",
+      "local_only": "single fixed largest support client; see evidence for actual site",
+      "archived_mix": "archived calibration; not used in E2 support holdout comparison",
+      "source_model": "HOP3D_same_protocol_reproduction",
+      "native_base_classes": 12
+    }
+  }
+}

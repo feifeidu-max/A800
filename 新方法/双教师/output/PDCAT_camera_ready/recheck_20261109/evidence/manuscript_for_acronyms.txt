@@ -1,0 +1,330 @@
+\documentclass[runningheads]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage[table]{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext}
+\usepackage[varvw]{newtxmath}
+\usepackage{graphicx,booktabs}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{hyperref}
+\usepackage{orcidlink}
+\hypersetup{hidelinks}
+\renewcommand{\orcidID}[1]{\unskip\textsuperscript{\orcidlink{#1}}}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{2}
+\setcounter{bottomnumber}{2}
+
+\begin{document}
+\title{Efficient Dual-Teacher Consensus Distillation with Reliability-Aware Re-Weighting for Generalized Few-Shot 3D Semantic Segmentation}
+\titlerunning{Efficient Dual-Teacher Consensus Distillation for 3D Segmentation}
+\author{Qifei~Du\orcidID{0009-0006-4441-1110}\thanks{Qifei Du and Yaofo Chen contributed equally.} \and
+Yaofo~Chen\orcidID{0000-0001-8916-8368} \and Cen~Chen\orcidID{0000-0003-1389-0148}\thanks{Corresponding author: chencen@scut.edu.cn.}}
+\authorrunning{Q. Du et al.}
+\institute{South China University of Technology, Guangzhou, China}
+\maketitle
+
+\begin{abstract}
+Generalized few-shot 3D point cloud segmentation (GFS-PCS) learns novel classes from few labeled examples while preserving base-class performance. Recent methods use pseudo-labels from a single vision-language model (VLM), but their reliability varies across classes. Imbalanced label quality and quantity allow noise to dominate training, while uniform weighting dilutes scarce reliable signals and can disrupt base representations. We propose dual-teacher collaborative distillation pairing a VLM semantic teacher with a geometric instance teacher. On the teacher side, cross-teacher agreement and class-adaptive calibration exploit complementary errors to form reliable consensus supervision and identify high-noise classes for suppression. On the student side, weighting by reliability and class scarcity strengthens trusted signals, while novel-region injection protects base supervision from noisy labels. The student architecture is unchanged. Offline calibration uses full-scene training annotations, and noise-class selection uses a training-set ground-truth audit; the reported results therefore exceed a strict K-shot annotation budget. On ScanNet200, our method achieves 45.98 HM IoU under five-fold 5-shot evaluation, versus 44.56 for the reproduced baseline, with small positive mean differences on ScanNet++ that vary across support splits.
+\keywords{few-shot learning \and 3D point cloud segmentation \and pseudo-labels \and knowledge distillation \and vision-language models}
+\end{abstract}
+
+\section{Introduction}
+
+\begingroup
+\setlength{\parskip}{0pt}
+3D point cloud semantic segmentation  underpins robotic perception, supporting indoor navigation and grasp planning . As robots operate in open, dynamic environments, their perception systems must recognize classes unseen during training. Yet annotating 3D point clouds requires point-wise labeling and understanding complex spatial structures, making it far more costly than 2D image annotation and impractical to scale to emerging classes . Generalized few-shot 3D point cloud segmentation (GFS-PCS)  addresses this challenge by learning novel classes from a few annotated examples while preserving base-class performance.
+
+GFS-PCS presents three challenges. First, sparse novel-class annotations make stable, discriminative representations difficult to learn . Second, adapting to novel classes can disrupt the learned semantic space, creating a base--novel performance trade-off . Third, similarities in geometry and appearance, compounded by class imbalance, hinder fine-grained discrimination among novel classes.
+
+Prototype learning  underlies early few-shot 3D methods such as AttMPTI  and COSeg . Related developments include generalized segmentation with GW , incremental segmentation with PIFS , and few- and zero-shot prototype adaptation . These approaches emphasize geometric or prototype-based transfer rather than external vision-language supervision from pretrained multimodal models.
+
+Related visual-learning research also explores feature fusion and data expansion. MixSSC  combines forward and backward projection for vision-based 3D semantic scene completion. In medical imaging, MobileUNet-FPN  uses multi-scale feature fusion for fetal ultrasound segmentation. Human-guided image generation has also been explored to expand small-scale training image datasets in low-data settings .
+
+Vision-language models (VLMs) enable open-vocabulary perception . GFS-VL  and HOP3D  distill VLM pseudo-labels. RegionPLC  maps 2D VLM semantics into 3D, while Open3DIS  fuses 2D masks from Grounded-SAM  and SAM , CLIP  features, and class-agnostic 3D instances . OpenScene  and PLA  align scene features with language, while OpenMask3D  represents object instances. These advances support multimodal transfer , but single-teacher pipelines provide limited control over class-dependent pseudo-label reliability and its influence on the subsequent learning of the student model itself.
+
+Despite this progress, two limitations remain insufficiently addressed. On the teacher side, a single VLM faces an accuracy--coverage trade-off, and its confidence is unevenly calibrated across classes. Low-quality predictions can consequently dominate supervision, while uniform thresholds fail to account for class-dependent reliability. On the student side, uniform pseudo-label weighting disregards point-wise confidence and class imbalance, allowing abundant noise to overwhelm trustworthy signals and interfere with representations learned from reliable base-class annotations.
+The bottleneck involves both teacher capability and reliable supervision delivery without disrupting base classes. We exploit complementary teachers to strengthen reliable novel-class signals while protecting base representations from unreliable pseudo-label supervision.
+
+To address these limitations, we propose a dual-teacher collaborative distillation framework for GFS-PCS (Fig.~). Predictions from complementary vision-language and instance teachers are cross-verified and calibrated class-wise to construct reliable consensus supervision and identify high-noise classes. Student-side supervision is weighted by reliability and class scarcity to emphasize trustworthy signals, then restricted to novel-class regions to preserve base supervision. On ScanNet200 , our method achieves 45.98 HM IoU under five-fold 5-shot evaluation, versus 44.56 for the reproduced baseline, with positive mean differences in both ScanNet++  settings. The student architecture and inference procedure remain unchanged. However, the offline stage uses full-scene labels from the registered support scenes for calibration and training-set ground truth to select high-noise classes. These annotations exceed the K-shot support-patch budget and must be considered when interpreting the comparisons. The contributions are as follows:
+
+\emergencystretch=1em
+\begin{itemize}[topsep=5pt,partopsep=0pt,itemsep=3pt,parsep=0pt]
+\item We reveal a quality--quantity imbalance: unreliable pseudo-labels, rather than scarcity, dominate novel-class supervision. In the full-annotation diagnostic audit, cross-teacher agreement has $1.7\times$ and $2.2\times$ the precision of the semantic and instance teachers, respectively.
+\item We pair a VLM teacher with an instance teacher, using complementary errors, cross-teacher agreement, and class-wise calibration to construct calibrated novel-class supervision from cached teacher predictions.
+\item We re-weight supervision according to reliability and class scarcity, restricting teacher supervision to novel-class regions, preventing reliable signals from being overwhelmed while reducing interference with base-class representations.
+\end{itemize}
+\par\endgroup
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{fig1_final.pdf}
+\Description{Framework overview. Offline, semantic and instance teachers provide cross-verified consensus anchors and identify high-noise classes. Online, the student combines base annotations, pseudo-labels, and anchors, with reliability and scarcity weighting. Anchors are injected only into unlabeled novel-class regions to preserve base supervision.}
+\caption{The dual-teacher collaborative distillation framework consists of an offline teacher-side stage that builds consensus anchors and the high-noise class set and an online student-side stage that re-weights the supervision field while preserving native base-class labels.}
+
+\end{figure}
+
+\section{Problem Definition}
+
+
+Generalized few-shot 3D point cloud segmentation (GFS-PCS) adapts a pretrained model $f_{\theta_0}$ from base classes $\mathcal{C}_b$ to novel classes $\mathcal{C}_n$, where $\mathcal{C}_b\cap\mathcal{C}_n=\emptyset$. Given $K$ support examples per novel class, $f_\theta$ must segment $\mathcal{C}_b\cup\mathcal{C}_n$ without forgetting the knowledge already acquired on the base classes before adaptation.
+
+We follow GFS-PCS  on ScanNet200  and ScanNet++ , treating unselected classes as background. Student-side inputs are the pretrained student, support patches, and teacher predictions. The reported implementation also uses full-scene training labels during offline calibration and high-noise class selection (Sec.~). At point $p$, $y(p)$ is the native base annotation or $-1$ if unlabeled. Let $T_{\mathrm{sem}}(p)$ and $T_{\mathrm{ins}}(p)$ denote class labels predicted by the semantic and instance teachers at $p$, respectively. Their consensus anchors merge with native annotations and online pseudo-labels under novel-only injection (Sec.~), yielding $\tilde y(p)$. The PTv3  student in HOP3D  minimizes cross-entropy over the supervised set $\mathcal{B}=\{p\mid\tilde y(p)\neq-1\}$ of points with valid merged training labels across all supervision sources,
+\begin{equation}
+\theta^{*}=\arg\min_{\theta}\;|\mathcal{B}|^{-1}\sum_{p\in\mathcal{B}}\mathrm{CE}\big(f_\theta(p),\tilde y(p)\big),
+
+\end{equation}
+Performance is averaged over five support-set splits using the harmonic mean of the base and novel IoU values, denoted by $B$ and $N$, respectively,
+\begin{equation}
+\mathrm{HM}=\frac{2BN}{B+N},
+
+\end{equation}
+thus balancing novel adaptation against retained base accuracy.
+
+Uniform weighting in Eq.~ ignores reliability and class frequency, allowing noisy pseudo-labels to dominate. We therefore re-weight supervision while preserving the native annotations of the base classes during the entire adaptation stage.
+
+\section{Methodology}
+
+
+\subsection{Overview}
+
+
+Our generalized few-shot 3D point cloud segmentation (GFS-PCS) framework (Fig.~) constructs consensus anchors and a high-noise class set offline, then adaptively re-weights supervision online, preserving base annotations. For clarity, we describe the formulation using the ScanNet200 5-shot setting as the running example. The same framework applies to the 1-shot setting as well as to ScanNet++.
+
+\begin{table}[t]
+\centering
+\caption{Comparison of five-fold mean per-class IoU (\%) under Normal (5-shot) and Extremely Hard (1-shot) annotation budgets. Fully supervised results are unranked references. Results for PIFS~, attMPTI~, COSeg~, GW~, and GFS-VL~ are published values, whereas HOP3D~ is reproduced using the same evaluation splits. Our method additionally uses training ground truth offline (Sec.~); the annotation budgets are therefore not matched. Boldface denotes the highest mean.}
+
+\renewcommand{\arraystretch}{1.0}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{l|rrrr|rrrr}
+\hline
+\multicolumn{9}{c}{\textbf{(a) Normal (5-Shot)}} \\
+\hline
+\multirow{2}{*}{\textbf{Method}} & \multicolumn{4}{c|}{\textbf{ScanNet200}} & \multicolumn{4}{c}{\textbf{ScanNet++}} \\
+ & \textbf{B} & \textbf{N} & \textbf{A} & \textbf{HM} & \textbf{B} & \textbf{N} & \textbf{A} & \textbf{HM} \\
+\hline
+\textit{Fully Supervised} & \textit{68.70} & \textit{39.32} & \textit{45.51} & \textit{50.02} & \textit{65.45} & \textit{37.24} & \textit{48.53} & \textit{47.47} \\
+\textbf{PIFS}~ & 28.78 & 3.82 & 9.07 & 6.71 & 39.98 & 5.74 & 19.44 & 10.03 \\
+\textbf{attMPTI}~ & 37.13 & 4.99 & 11.76 & 8.79 & 55.89 & 4.19 & 24.87 & 7.78 \\
+\textbf{COSeg}~ & 57.67 & 5.21 & 16.25 & 9.54 & 59.34 & 6.96 & 27.91 & 12.45 \\
+\textbf{GW}~ & 59.28 & 8.30 & 19.03 & 14.55 & 51.35 & 11.03 & 27.16 & 18.15 \\
+\textbf{GFS-VL}~ & 67.57 & 31.67 & 39.23 & 43.12 & 60.05 & 21.66 & 37.02 & 31.82 \\
+\textbf{HOP3D}~ & 67.04 & 33.37 & 40.46 & 44.56 & 61.70 & 23.74 & 38.92 & 34.28 \\
+\rowcolor{gray!15} \textbf{Ours} & \textbf{68.84} & \textbf{34.51} & \textbf{41.74} & \textbf{45.98} & \textbf{61.83} & \textbf{23.84} & \textbf{39.04} & \textbf{34.41} \\
+\hline
+\end{tabular}
+
+\medskip
+\begin{tabular}{l|rrrr|rrrr}
+\hline
+\multicolumn{9}{c}{\textbf{(b) Extremely Hard (1-Shot)}} \\
+\hline
+\multirow{2}{*}{\textbf{Method}} & \multicolumn{4}{c|}{\textbf{ScanNet200}} & \multicolumn{4}{c}{\textbf{ScanNet++}} \\
+ & \textbf{B} & \textbf{N} & \textbf{A} & \textbf{HM} & \textbf{B} & \textbf{N} & \textbf{A} & \textbf{HM} \\
+\hline
+\textit{Fully Supervised} & \textit{68.70} & \textit{39.32} & \textit{45.51} & \textit{50.02} & \textit{65.45} & \textit{37.24} & \textit{48.53} & \textit{47.47} \\
+\textbf{PIFS}~ & 17.84 & 2.87 & 6.02 & 4.88 & 36.66 & 4.95 & 17.63 & 8.71 \\
+\textbf{attMPTI}~ & 54.84 & 3.28 & 14.14 & 6.17 & 53.16 & 3.55 & 23.40 & 6.66 \\
+\textbf{COSeg}~ & 47.03 & 4.03 & 13.09 & 7.42 & 58.49 & 6.24 & 27.14 & 11.26 \\
+\textbf{GW}~ & 55.23 & 6.47 & 16.74 & 11.56 & 46.71 & 6.63 & 22.66 & 11.59 \\
+\textbf{GFS-VL}~ & 68.48 & 29.18 & 37.45 & 40.92 & 61.39 & 19.42 & 36.21 & 29.47 \\
+\textbf{HOP3D}~ & 69.52 & \textbf{31.25} & 39.30 & 43.12 & 61.87 & 20.70 & 37.17 & 31.01 \\
+\rowcolor{gray!15} \textbf{Ours} & \textbf{69.97} & \textbf{31.25} & \textbf{39.40} & \textbf{43.20} & \textbf{62.38} & \textbf{21.08} & \textbf{37.60} & \textbf{31.50} \\
+\hline
+\end{tabular}
+
+\medskip
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrc}
+\hline
+\multicolumn{7}{c}{\textbf{(c) Paired HM Differences (Ours $-$ HOP3D, pt)}} \\
+\hline
+\textbf{Setting} & \textbf{Split 1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{Mean $\pm$ SD} \\
+\hline
+ScanNet200 5-shot & $+2.42$ & $+0.30$ & $+0.82$ & $+3.02$ & $+0.53$ & $+1.42\pm1.22$ \\
+ScanNet200 1-shot & $-0.64$ & $+0.43$ & $-0.31$ & $+1.03$ & $-0.09$ & $+0.08\pm0.66$ \\
+ScanNet++ 5-shot & $+1.59$ & $+0.69$ & $-0.42$ & $-1.27$ & $+0.05$ & $+0.13\pm1.09$ \\
+ScanNet++ 1-shot & $+1.55$ & $+0.26$ & $+2.05$ & $-0.49$ & $-0.91$ & $+0.49\pm1.28$ \\
+\hline
+\end{tabular*}
+\end{table}
+
+
+
+\subsection{Teacher-Side: Class-Adaptive Supervision Refinement}
+
+
+Distillation from one frozen vision-language model (VLM) trades reliability for coverage and overlooks class-dependent calibration. Our semantic teacher $T_{\mathrm{sem}}$ is selective, whereas instance teacher $T_{\mathrm{ins}}$ is broader but noisier. Their agreement yields \emph{consensus anchors}. Class-adaptive supervision refinement (CSR) applies class-wise gating together with audit-driven suppression of noisy classes across novel categories.
+
+\noindent\textbf{Reliable Consensus Anchor Construction.} For class $c$, let $D_c$ contain support-scene points where both teachers predict $c$. Let $\widehat P_c(t)$ and $n_c(t)$ be leave-one-scene-out precision and count above calibrated-score threshold $t$. We select the class-wise threshold as follows, scanning the grid in increasing order:
+\begin{equation}
+\theta_c=\min\{t\in\mathcal{G}\mid\widehat P_c(t)\ge0.55,\ n_c(t)\ge20\}.
+
+\end{equation}
+Here $\mathcal{G}=\{0.05,0.10,\ldots,0.95\}$. We use $\theta_c=0.8$ if $|D_c|<50$ or no grid value qualifies. This value gates raw instance confidence $\mathrm{conf}_{\mathrm{ins}}(p)$. Point $p$ is a \emph{consensus anchor}, $g(p)=1$, only if all of the following conditions hold simultaneously:
+\begin{equation}
+\begin{aligned}
+g(p)=1 \iff\ & T_{\mathrm{sem}}(p){=}T_{\mathrm{ins}}(p)\ \wedge\ s_{(1)}(p)\ge\theta^{\mathrm{p}}\ \wedge\\ &s_{(1)}(p)-s_{(2)}(p)\ge\theta^{\mathrm{m}}\ \wedge\ \mathrm{conf}_{\mathrm{ins}}(p)\ge\theta_{T_{\mathrm{ins}}(p)},
+\end{aligned}
+
+\end{equation}
+where $\mathbf{s}(p)$ is the semantic probability vector and $s_{(1)}\ge s_{(2)}$ are its two largest entries. Thresholds $\theta^{\mathrm{p}}$ and $\theta^{\mathrm{m}}$ constrain the top-1 probability and margin, respectively, using their 10th percentiles on correctly predicted calibration points. Anchors inherit the agreed class and calibrated instance confidence. Class-wise thresholds are fitted by leave-one-scene-out isotonic regression on the scenes identified by each support list. The implementation reads their complete scene-level ground truth, including labels outside the registered support class and patch, to identify correct predictions and calibration negatives. This annotation access exceeds the permitted K-shot patch labels. Once calibration is fixed, anchor generation uses teacher predictions and the fitted thresholds; it does not query ground truth for each candidate anchor.
+
+\noindent\textbf{High-Noise Class Identification and Suppression.} Novel classes with both low precision and high prediction mass form the high-noise class set defined below:
+\begin{equation}
+\mathcal{H}=\{\,c\in\mathcal{C}_n\mid \mathrm{prec}_{\mathrm{ins}}(c)<0.5\ \wedge\ \mathrm{mass}_{\mathrm{ins}}(c)\ge 2\times10^{5}\,\},
+
+\end{equation}
+where $\mathcal{C}_n$ is the novel-class set, $\mathrm{prec}_{\mathrm{ins}}(c)$ is instance-teacher precision for class $c$, and $\mathrm{mass}_{\mathrm{ins}}(c)$ is its predicted point count. In the reported ScanNet200 runs, precision was estimated against full training-set ground truth in a 1{,}200-scene audit, and Eq.~ selected the 22 classes used for suppression. Prediction counts themselves require no labels. The precision estimate, however, uses novel-class annotations beyond the support budget; this audit therefore contributes to the deployed training configuration and is not solely diagnostic.
+
+Corresponding semantic-teacher pseudo-labels receive suppression factor $\omega<1$ during student training. Retrospective agreement between the deployed set and estimates from fully annotated support scenes does not establish selection using only K-shot patch labels. The present results therefore assess the framework with additional offline annotation access. Establishing performance under a strict support-only budget requires restricting every calibration and class-selection operation to the permitted labels and repeating the affected experiments.
+
+\subsection{Student-Side: Reliability-Aware Re-Weighting}
+
+
+Sparse anchors can have limited influence when supervision is averaged uniformly over abundant online pseudo-labels. Reliability-aware re-weighting (RAR) strengthens reliable signals through confidence and scarcity weights, while novel-only injection preserves native base annotations during the student adaptation stage.
+
+\noindent\textbf{Weighted Supervision Delivery.} Retaining the hard-label formulation, we replace the uniform point-wise average in Eq.~ with the following weighted objective:
+\begin{equation}
+\mathcal{L}(\theta)=\frac{1}{W}\sum_{p\in\mathcal{B}} w_p\,\mathrm{CE}\big(f_\theta(p),\tilde y(p)\big),\quad W={\textstyle\sum_{p\in\mathcal{B}}}w_p,
+
+\end{equation}
+where $\mathcal{L}$ is the loss, $w_p$ weights point $p$, and $W$ is the normalizer. Let $m_p=1$ for online VLM-filled pseudo-labels whose classes lie in $\mathcal H$, and $m_p=0$ otherwise. With $\omega=0.4$, the raw weight assigned to each point is then defined as follows:
+\begin{equation}
+u_p=\begin{cases}\omega,&m_p=1,\\w^{\mathrm{conf}}_p w^{\mathrm{sc}}(\tilde y(p)),&m_p=0.
+\end{cases}
+
+\end{equation}
+We set $w_p=u_p/\bar u$, where $\bar u=|\mathcal B|^{-1}\sum_{q\in\mathcal B}u_q$. The confidence factor is
+\begin{equation}
+w^{\mathrm{conf}}_p = \mathrm{clip}\!\left(1+\alpha(c_p-\tau),\,0.3,\,3.0\right),\qquad \alpha=3.0,\ \ \tau=0.6,
+
+\end{equation}
+where $c_p$ is calibrated anchor confidence, $\alpha$ the slope, and $\tau$ neutral confidence. Clipping bounds the weight to $[0.3,3]$, with $w^{\mathrm{conf}}_p=1$ for non-anchors. Scarcity weight $w^{\mathrm{sc}}=\mathrm{clip}(\zeta\,\mathrm{exposure}_c^{-1/2},\allowbreak 0.5,3)$ uses the per-epoch class-$c$ supervised point count, estimated from anchors, a uniform patch prior, and teacher predictions. Constant $\zeta$ normalizes novel weights to mean one, with base weights fixed at one. Mean normalization gives $|\mathcal B|^{-1}\sum_{p\in\mathcal B}w_p=1$; it does not imply that the weighted cross-entropy equals the unweighted loss.
+
+\noindent\textbf{Base Isolation.} Anchor packing discards base-class predictions, loading rejects invalid class IDs, and merging enforces
+\begin{equation}
+\mathrm{use}(p) = \big(\mathrm{orig}(p)<0\big)\wedge\big(a(p)\ge 12\big),
+
+\end{equation}
+where $\mathrm{orig}(p)=y(p)$ is the native annotation and $a(p)$ is the anchor label, with $-1$ denoting a missing label. The condition $a(p)\ge12$ represents novel IDs 12--56 in ScanNet200, independently of shot count. Anchors are injected only where the native label is missing, so existing base annotations are preserved. Base points retain raw weight $u_p=1$, but their normalized weight is $w_p=1/\bar u$. Their gradients can therefore change through both shared student parameters and the batch-dependent normalization in Eq.~. The guarantee concerns label preservation, not gradient isolation.
+
+Re-weighting preserves pseudo-label coverage while attenuating unreliable supervision. Isolation protects native base annotations without requiring an auxiliary loss term or any additional tunable regularization penalty during training.
+
+\section{Experiments}
+
+
+
+\subsection{Experimental Setup}
+
+\textbf{Datasets.} Under generalized few-shot 3D point cloud segmentation (GFS-PCS) , we use 12 base/45 novel classes and 312 validation scenes from ScanNet200 , and 12 base/18 novel classes from ScanNet++ . We follow the official dataset splits and use 0.02\,m voxelization, with all unselected categories assigned to background.
+
+\noindent\textbf{Evaluation Metrics.} We report base ($B$), novel ($N$), and all-class ($A$) mIoU and $\mathrm{HM}=2BN/(B{+}N)$. We compute HM separately for each of the five support-set splits and average each metric across splits. Differences are reported in percentage points (pt).
+
+\noindent\textbf{Implementation Details.} Following GFS-VL  and HOP3D , we use Point Transformer V3 (PTv3) . Phase 1 pretrains base classes with AdamW at a learning rate of $6\times10^{-3}$. Phase 2 adapts to the reported support sets for 80 epochs with Adam at $1\times10^{-3}$ on both datasets. We retain HOP3D's HOP-Rep in both phases and enable HOP-Grad and HOP-Ent only in Phase 2, with $T=500$ gradient samples for HOP-Grad. Phase 2 for both our method and the reproduced HOP3D baseline runs on a single NVIDIA A800 GPU, using micro-batches of 2 and four-step gradient accumulation for an effective batch size of 8. Both methods share support-set splits and evaluation protocols. Our offline annotation access differs from the baseline, as detailed in Sec.~.
+
+\noindent\textbf{Offline Cost and Reproducibility.} Semantic-teacher predictions from RegionPLC  and instance-teacher predictions from Open3DIS  are cached before student adaptation. Calibration is implemented in NumPy on CPU. The existing storage record is approximately 872\,MB for one anchor bank, corresponding to about 4.4\,GB for five banks; this excludes teacher checkpoints and cached teacher predictions. Teacher inference, projection, calibration, and anchor-generation wall-clock times were not separately recorded, so end-to-end offline efficiency remains unquantified. Phase~2 retains the 80-epoch schedule on one A800 GPU. The student architecture and inference operations are unchanged; no separate latency benchmark is reported. Full reproduction requires the teacher checkpoint identifiers, projection and rescoring settings, support lists, calibration outputs, anchor-generation configurations, and annotation-access records. A complete verified release of these artifacts is not yet available.
+
+\subsection{Main Results}
+
+
+Table~ compares our method with baseline methods under Normal (5-shot) and Extremely Hard (1-shot) evaluation settings. Published and reproduced results are distinguished, and the fully supervised model serves as a reference rather than a ranked competitor in the comparison reported in this section of the paper.
+
+\noindent\textbf{Quantitative Results.} Table~(a) reports 45.98 HM IoU for 5-shot evaluation on ScanNet200, exceeding the reproduced HOP3D baseline (44.56) by $1.42$pt and its published result (45.52). In 5-shot evaluation, mean base and novel IoU increase by $1.80$ and $1.14$pt, showing concurrent gains in both class groups. For ScanNet200 1-shot, our method obtains 43.20 HM IoU versus 43.12 for the reproduced HOP3D; the 0.08pt difference is small. The published HOP3D result is 43.42, 0.22pt higher than ours. On ScanNet++, our method achieves 34.41 versus 34.28 HM IoU for 5-shot and 31.50 versus 31.01 for 1-shot on identical folds, as shown in Table~(a) and (b). The latter gain is driven mainly by novel classes (21.08 versus 20.70). Both ScanNet++ results also exceed HOP3D's published 34.34/29.32. All four mean differences are positive on shared evaluation splits, but the additional offline annotation access prevents interpreting them as comparisons under matched annotation budgets.
+
+\noindent\textbf{Paired Analysis.} Table~(c) lists the five paired HM differences and their sample SD (divisor $5-1$). ScanNet200 5-shot improves on all five splits ($+1.42\pm1.22$pt). ScanNet200 1-shot improves on two of five splits ($+0.08\pm0.66$pt), while ScanNet++ improves on three of five splits in each setting ($+0.13\pm1.09$pt for 5-shot; $+0.49\pm1.28$pt for 1-shot). The small mean differences are below the corresponding between-split SDs and do not establish a reliable gain. All splits use the same validation set, so these statistics describe sensitivity to support-set selection and do not constitute independent replications or establish statistical significance.
+
+\noindent\textbf{Qualitative Results.} Figure~ shows recovered novel \emph{armchair} regions misclassified as \emph{couch} and 11{,}240 base \emph{chair} points corrected from erroneous baseline \emph{office chair} predictions. These examples illustrate reduced confusion among related furniture categories while retaining correct base-class assignments. Figure~ contrasts the full framework with a variant without auditing, anchors, or re-weighting, presenting all-class predictions alongside base and novel subsets. In this example, local \emph{armchair}-to-\emph{chair} confusion falls from 30.9\% to 5.1\%, with 6{,}425 corrected points and a 0.154 increase in novel-class IoU. These local measurements describe the illustrated example rather than a dataset-wide average computed over all validation scenes of the benchmark.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_final.pdf}
+\Description{Qualitative point cloud segmentation comparison. Columns show the input query, ground truth, HOP3D prediction, and the proposed method. The examples illustrate reduced confusion between related furniture classes and preservation of base-class assignments.}
+\caption{Qualitative comparison with HOP3D  on ScanNet200. Columns show the query, ground truth, HOP3D, and our method.}
+
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{fig3_final.pdf}
+\Description{Qualitative comparison of all-class, base-class, and novel-class predictions. Circled regions mark corrections by the full framework relative to a variant without auditing, anchors, or re-weighting.}
+\caption{Qualitative comparison on all, base, and novel classes. Circles highlight regions corrected by our method in each scene.}
+
+\end{figure}
+
+\subsection{Ablation Studies}
+
+
+\begin{table}[t]
+\centering
+\caption{Component ablation on ScanNet200 5-shot evaluation. A check mark denotes an enabled component and $\Delta$ the HM IoU increase over the preceding row on five shared support-set splits.}
+
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccccc}
+\hline
+\textbf{Anchors} & \textbf{CSR (Sec.~)} & \textbf{RAR (Sec.~)} & \textbf{HM IoU} & $\boldsymbol{\Delta}$ \\
+\hline
+ &  &  & 44.56 & --- \\
+$\checkmark$ &  &  & 45.29 & $+0.73$ \\
+$\checkmark$ & $\checkmark$ &  & 45.61 & $+0.32$ \\
+$\checkmark$ & $\checkmark$ & $\checkmark$ & \textbf{45.98} & $+0.37$ \\
+\hline
+\end{tabular*}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Anchor-bank point counts for ScanNet200 5-shot. Each bank contains 174{,}350{,}109 cached training points, including points without an anchor. Coverage is the anchor count divided by this population. High-noise counts refer to anchors in the 22 deployed suppression classes; anchor-poor counts refer to the 17 novel classes with stored scarcity weight at least 1.5. These are point counts, not loss shares.}
+
+\setlength{\tabcolsep}{2pt}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}crrcr}
+\hline
+\textbf{Split} & \textbf{All anchors} & \textbf{High-noise} & \textbf{Coverage} & \textbf{Anchor-poor} \\
+\hline
+1 & 4{,}117{,}620 & 2{,}231{,}172 & 2.36\% & 325{,}342 \\
+2 & 3{,}853{,}998 & 2{,}057{,}604 & 2.21\% & 3{,}996 \\
+3 & 4{,}184{,}994 & 2{,}020{,}815 & 2.40\% & 23{,}986 \\
+4 & 4{,}246{,}295 & 2{,}241{,}744 & 2.44\% & 18{,}181 \\
+5 & 3{,}938{,}116 & 1{,}878{,}274 & 2.26\% & 78{,}952 \\
+\hline
+Mean & 4{,}068{,}205 & 2{,}085{,}922 & 2.33\% & 90{,}091 \\
+\hline
+\end{tabular*}
+\end{table}
+
+\noindent\textbf{Stage-Wise Component Contributions.} On the same folds as Table~, Table~ shows that consensus anchors add $0.73$pt to the 44.56 baseline. Class-adaptive supervision refinement (CSR), combining class-wise gating and noise suppression, adds $0.32$pt. Reliability-aware re-weighting (RAR) adds $0.37$pt, yielding 45.98 HM IoU and a cumulative gain of $1.42$pt over the reproduced baseline across the five folds.
+
+\noindent\textbf{Anchor Population and Re-Weighting Interpretation.} Table~ reports the absolute point counts underlying the sparse-anchor analysis. Across five splits, the 17 anchor-poor classes contain 90{,}091 anchors on average, or 0.052\% of the 174{,}350{,}109 cached training points; their counts range from 3{,}996 to 325{,}342. The denominator includes non-anchor and potentially unsupervised points, so these percentages do not represent the training loss or the supervised set $\mathcal B$. Quantifying a change in loss allocation additionally requires per-point cross-entropy values from a fixed student under identical sampling. The original per-point records could not be recovered; consequently, no quantitative loss-amplification factor is asserted here. The sequential ablation in Table~ measures the performance change associated with re-weighting, but does not identify its point-wise loss contribution.
+
+\subsection{Diagnostic Analysis}
+
+
+\noindent\textbf{Teacher and Anchor Audit.} An audit of annotated training points gives the semantic teacher 52.6\% precision at 23.1\% coverage and the instance teacher 39.6\% precision at 52.6\% coverage. Agreement reaches 88.9\% precision, $1.7\times$ and $2.2\times$ that of the individual teachers. The instance teacher's ECE of 0.204 motivates calibration. The leave-one-scene-out calibrated pipeline yields 3.85M--4.25M anchors per support split (4.07M on average), covering 2.2--2.4\% of cached training points at 76.7\% precision. The 88.9\% agreement precision and 76.7\% deployed-anchor precision refer to different point populations; neither the two precision values nor their associated coverage values should be treated as interchangeable. These are full-annotation diagnostics and do not validate a support-only annotation budget.
+
+\noindent\textbf{Noise Concentration.} The instance-teacher audit finds that 28 of 45 novel classes have precision below 0.5. Among them, the 22 classes meeting the mass threshold in Eq.~ account for 73.9\% of novel-class predictions. The \emph{office chair} class alone produces 4.44M predictions, including 3.91M errors, revealing a quality--quantity imbalance rather than insufficient coverage. These confusions motivate class-level suppression of semantic pseudo-label noise, while the joint precision--mass criterion protects merely rare classes from being suppressed by the precision criterion.
+
+\noindent\textbf{Delivery Sensitivity.} Consensus anchors cover approximately 2.2--2.4\% of cached training points, which describes their frequency rather than their loss contribution. A controlled $\pm25\%$ perturbation of anchor mass changes HM IoU by at most 0.002. Within this tested range, the small response suggests limited sensitivity to anchor quantity. It does not quantify the redistribution of point-wise loss under re-weighting.
+
+\noindent\textbf{Per-Class Attribution.} Five-fold analysis gives a 2.20pt gain for anchor-rich clean classes despite scarcity-based down-weighting and a positive trend of 0.93pt for anchor-rich high-noise classes, with a standard error of 0.83pt. The latter estimate remains uncertain. Base \emph{chair} gains 5.9pt on average and improves in every fold without direct intervention, consistent with reduced \emph{office chair} overprediction in base-class regions rather than a base--novel trade-off. These class-level comparisons describe the configuration selected using training-set annotations and should be interpreted within that annotation scope.
+
+\section{Conclusion}
+
+This work identifies unreliable pseudo-labels and ineffective supervision delivery as coupled limitations of generalized few-shot 3D point cloud segmentation (GFS-PCS). Our framework constructs calibrated consensus anchors, re-weights their influence, and restricts them to novel-class regions. It achieves 45.98 HM IoU on ScanNet200 5-shot, with small positive mean differences on ScanNet++. The reported implementation uses full-scene training annotations for offline calibration and noise-class selection, so it does not establish performance under a strict K-shot annotation budget. Future work will restrict these operations to the permitted support labels, repeat the affected comparisons, and measure complete offline processing costs.
+
+\begin{credits}
+\subsubsection{Acknowledgment}
+
+This work was supported in part by the GuangDong Basic and Applied Basic Research Foundation under Grant No.2026A1515010388, and the Postdoctoral Fellowship Program of CPSF under Grant GZC20251043.
+\subsubsection{Disclosure of Interests} The authors have no competing interests to declare that are relevant to the content of this article. \end{credits}
+
+\input{references}
+
+\end{document}
+
+

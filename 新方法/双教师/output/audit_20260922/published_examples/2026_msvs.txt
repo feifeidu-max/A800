@@ -1,0 +1,350 @@
+PAGE 1
+MSVS: MULTI-SHELL VIEWPOINT SAMPLING FOR COMPREHENSIVE EVALUATION OF
+                          3D WATERMARKING
+
+          Tomoya Matsubara1, Lingfeng Yao2, Chenpei Huang2, Miao Pan2, Hideo Saito1
+
+                                    1 Keio University, 2 University of Houston
+                               tomoya.matsubara@hvrl.ics.keio.ac.jp
+
+
+
+                ABSTRACT
+
+Reliable copyright protection for 3D assets requires watermark ver-
+ification across arbitrary viewpoints. However, existing evaluations
+rely on dataset splits or ad-hoc camera samplings that overlook fail-
+ure cases. We introduce Multi-Shell Viewpoint Sampling (MSVS),
+which ensures uniform, distance-aware coverage via concentric,
+                                                                                        (a) Blender [1]                   (b) GuardSplat [7]visibility-bounded shells and spherical sampling. MSVS reveals
+substantially lower bit accuracy even on high-quality renderings that     Fig. 1.  Camera viewpoints in the training set (blue) and  test
+an adversary would prefer. Motivated by the failure cases exposed     set (orange).  GuardSplat cameras are generated using the offi-
+by MSVS, we further propose a greedy subsampling strategy that     cial implementation’s default parameters: r = 4.031128874, θ ∈
+selects training views guided by a locality-aware kernel. For 3D-    [−180◦, 180◦], ϕ = −30◦(spherical coordinates; r radius, θ az-
+GSW, greedy subsampling improves MSVS bit accuracy by +0.020    imuth, ϕ elevation).
+on the Blender dataset and +0.056 on the Stanford-ORB dataset
+over random selection, and the gains persist under common image       Multi-Shell
+attacks. MSVS establishes a comprehensive benchmark for 3D wa-
+termark evaluation, while greedy subsampling                                            provides an efficient           ＝                                                   1
+strategy to enhance watermark protection.
+
+   Index        Terms—                    Gaussian                                  Splatting,                                             Digital                                              Watermarking,
+Copyright           Protection,                  Novel                      View                                  Synthesis,                                           Spherical                                              Sampling                          Rmin                            Rmax                                                                                           pi                         Radius            Farthest acceptance                                                                                 max ∥p −c∥                                                                                                 pj       p∈P                                         distance by visibility
+                        1. INTRODUCTION
+                                                                       c
+Creating high-quality 3D assets is essential across applications and
+industries, including games,  film, autonomous driving, and the
+                                                                       Point Cloud P                     VisibilityMetaverse.  However, the process has historically required sub-
+stantial time and specialized expertise.  Recent advances in novel     Fig. 2. Overview of the Multi-Shell Viewpoint Sampling (MSVS).
+view synthesis, such as Neural Radiance Fields (NeRF) [1], 3D
+                                                            form the test set by subsampling every eighth image. Both proto-Gaussian Splatting (3DGS) [2], and their extensions [3, 4, 5], have
+                                                                        cols stem from dataset conventions intended to assess novel-viewbegun to lower this barrier. As these techniques mature, sharing
+                                                                    rendering quality rather than to comprehensively cover the view-user-generated 3D assets online may soon be as effortless as shar-
+                                                                       point space. By contrast, GuardSplat [7] places cameras at sphericaling videos, images, or audio. As sharing scales, mechanisms are
+                                                                     coordinates where radius and elevation are drawn at random fromneeded to ensure attribution and preserve creators’ incentives, since
+                                                                          specified ranges, and azimuth is evenly spaced.  Neither strategy3D assets can be re-rendered and repurposed across scenes, making
+                                                                    covers the viewpoint space comprehensively, as shown in Figure 1.uncredited reuse easy and obscuring provenance.
+                                                             However, this is not a valid evaluation of 3D watermarking meth-   To detect unauthorized use of 3D assets, recent work combines
+                                                                       ods, which in principle requires high bit accuracy across all view-neural-rendering-based generation with digital watermarking [6, 7,
+                                                                            points. Since attackers can render from arbitrary viewpoints, such8, 9, 10, 11, 12, 13]. These methods embed a payload with mini-
+                                                                       blind spots directly undermine copyright protection.mal impact on rendering quality while enabling robust recovery un-
+der common attacks (compression, noise, cropping, etc.). Payloads       To reduce such blind spots in performance evaluation, we in-
+range from images [11] and bit strings [6, 7, 9, 10] to videos [12];    troduce Multi-Shell Viewpoint Sampling (MSVS), a protocol for
+performance for bit strings is typically reported as bit accuracy with     bit accuracy evaluation that addresses the lack of comprehensive
+task-specific decoders such as HiDDeN [14] and MBRS [15].          viewpoint coverage. MSVS implements this by placing concentric,
+   However, there is no standardized protocol for selecting camera     visibility-bounded shells around the object and sampling viewpoints
+viewpoints when evaluating bit accuracy.  For example, 3D-GSW    on each shell via spherical sampling [17], as shown in Figure 2. By
+[6], WateRF [8], and GaussianMarker [9] use the official train/test     construction, MSVS provides near-uniform, distance-aware cover-
+split on the Blender dataset [1], whereas on mip-NeRF360 [16] they    age and avoids overlooking viewpoint-dependent failures.  In our
+                                                                    experiments, bit accuracy on MSVS-sampled viewpoints is consis-
+   1Project page: https://tomoya-matsubara.github.io/we3/                     tently and substantially lower than on the dataset-provided test views
+
+PAGE 2
+common in prior work, underscoring the importance of comprehen-
+sive viewpoint coverage. Motivated by this finding, we also propose                    Sampled
+a simple yet effective greedy subsampling strategy that augments                𝑟𝑠 Viewpoint
+                                                                                                                                               Spherical                                                                                                                       Cap      𝑅𝑖                                                                                                                                                            𝜋𝑟2𝑠the training set to improve watermark coverage. We model the gain                                                                                                                             𝑟𝑠   𝑟𝑠
+from adding a training viewpoint with a nondecreasing kernel over
+evaluation views, and greedily select viewpoints that maximize an
+objective defined based on the sum of bit accuracies across evalua-                                               𝑅   𝑐                                      𝑅𝑖+1
+tion cameras. Empirically, this method yields higher bit accuracy on                                             Shell 𝑖
+MSVS generated test sets than a random subsampling baseline. Our                    Shell                            Shell 𝑖 + 1
+main contributions are summarized as follows:
+                                                                                       (a) Spherical cap                    (b) Radial step
+     • MSVS: a comprehensive evaluation protocol. We intro-
+                                                                        Fig. 3. Illustration of (a) the spherical cap created by a single view-
+      duce Multi-Shell Viewpoint Sampling (MSVS), which uses
+                                                                       point and (b) the radial step between two shells.
+       concentric spherical shells with visibility-bounded radii and
+        stratified spherical sampling to ensure uniform, distance-     2.2. Extension to Multi-Shell
+      aware coverage of viewpoints for evaluating 3D watermark-
+                                                  By repeating single shell viewpoint sampling over multiple radii, the
+       ing on 3D assets.
+                                                3D viewing domain can be covered more comprehensively. How-
+     • Greedy training-view selection.  We propose a simple     ever, if the admissible radius range is left unbounded, the number
+      greedy subsampling strategy that models the benefit of adding     of sampled viewpoints can become prohibitively large. We there-
+      a training viewpoint with a nondecreasing kernel over evalu-     fore constrain the radius range using the target object’s visibility in
+       ation cameras, efficiently selecting views that maximize the    rendered images.
+     summed bit accuracy.                                                        First, we define the lower bound on the radius (the radius of the
+     • Comprehensive empirical analysis.   Across diverse as-    innermost shell) as Rmin = maxp∈P ∥p −c∥, where P denotes
+       sets and watermarking methods, MSVS reveals substantially     the point cloud of the object and c is its center. This is the radius
+      lower bit accuracy than dataset-provided test viewpoints, sur-     of the smallest sphere centered at c that contains the entire point
+       facing failure modes that standard protocols miss; our greedy     cloud. Since NeRF and 3DGS can render estimated depth maps once
+      subsampling consistently improves MSVS test accuracy over     trained, 3D watermarking methods built on them can construct P by
+      a random baseline.                                             unprojecting depth pixels into 3D using known camera parameters.
+                                                                   Second, we define the upper bound on the radius by a dataset
+                                                                            specific visibility criterion. We first examine all dataset cameras and         2. MULTI-SHELL VIEWPOINT SAMPLING
+                                                                           identify the one whose rendering yields the largest projected object
+In this section we present an evaluation protocol for measuring bit     area, measured by the object mask. We then keep this camera’s in-
+accuracy in watermarked scenes that contain a single 3D object cen-     trinsics and orientation fixed and translate the camera along its view-
+tered at the origin. Ideally, bit accuracy would be evaluated over the    ing ray away from the object center. For a placement at distance d,
+entire space of viewpoints. This is infeasible because the space of      let vis(d) be the fraction of pixels that belong to the object mask.
+viewpoints is continuous. A sampling strategy is therefore required    Given a threshold τ, we set Rmax = max{d ∈R+ | vis(d) ≥τ}.
+to provide sufficient spatial coverage with a practical number of eval-     In practice, a binary search over d yields Rmax, since vis(d) is non-
+uations. We introduce Multi-Shell Viewpoint Sampling (MSVS),     increasing in d for fixed intrinsics and orientation.
+which respects object visibility constraints and samples viewpoints     We then sample shell radii uniformly over [Rmin, Rmax]. Given
+on a set of concentric spheres centered at the object.                   a separation radius rs, we set the radial step to ∆R =  2rs
+                                                                      as  illustrated in Figure 3  (b), which provides  radial coverage
+                                                            commensurate with the assumed spatial smoothness at scale rs.2.1. Single Shell Viewpoint Sampling
+                                                                 Thus, Rk = Rmin + k∆R for k =  0, . . . , K, where K =
+We begin with sampling on the surface of a single shell, that is, a    ⌊(Rmax −Rmin)/∆R⌋, which yields K + 1 radii.
+sphere with fixed radius R. Intuitively, viewpoints that are very close
+to each other should yield similar bit accuracy. Accordingly, we as-
+                                                                                                3. GREEDY SUBSAMPLING
+sume bit accuracy is approximately constant within distance rs of
+a viewpoint. We use rs as the minimum pairwise separation during                                                        Our goal is to increase the number of protected viewpoints, where
+sampling and refer to rs as the separation radius. This hyperparame-                                                                       the embedded watermark can be reliably recovered. To this end,
+ter controls sampling density: a smaller rs produces denser coverage                                                  we start from an objective that maximizes the average bit accuracy
+and stricter evaluation, at the cost of increased computation.                                                                      across the evaluation viewpoints (equivalently the sum, since the set
+   Given the separation radius rs, each sampled viewpoint induces                                                                                       is fixed) and then use it to guide a greedy subsampling strategy.
+a spherical cap consisting of points on the sphere that lie within Eu-
+clidean distance rs, as illustrated in Figure 3 (a). Since the surface
+area of this spherical cap equals πr2s and the sphere has area 4πR2,     3.1. Problem Formulation
+the minimum number of points N required to cover the sphere with                                                                      In standard machine learning, a strict separation between training
+               ⌉= ⌈4(radius R satisfies N ≥⌈4πR2                           R )2⌉. Equality would re-    and test data is used to estimate performance on unseen samples. In                                           rs                                  πr2s
+quire a partition with no overlap or gaps, which is not achievable in   3D watermarking, the goal is different; the system must guarantee
+general. In practice, we therefore set N = ⌈α · 4(R/rs)2⌉, where    high bit accuracy for every possible camera viewpoint in a contin-
+α ≥1 is an efficiency factor that accounts for overlap and boundary    uous set V .  Practical evaluation uses a finite discretization V ′ of
+effects. After fixing N, we distribute the viewpoints on the sphere   V , which is, in our case, the viewpoints sampled by MSVS. Train-
+using the spherical Fibonacci lattice [17].                             ing on V ′ is justified because V ′ is a concrete approximation of the
+
+PAGE 3
+          Table 1. Per-method results, averaged over scenes: bit accuracy on Test (dataset-provided) and MSVS (multi-shell).
+
+  Dataset                                Blender [1]                                    Stanford-ORB [18]
+
+                 PSNR ↑   SSIM ↑   LPIPS ↓    Bit Accuracy ↑     PSNR ↑   SSIM ↑   LPIPS ↓    Bit Accuracy ↑
+  Methods                                                  Test   MSVS                                           Test   MSVS
+
+  3D-GSW [6]           34.77     0.981      0.023     0.951    0.764        35.75     0.976      0.027     0.996    0.828
+  + Random             32.59     0.971      0.032     0.975    0.832        35.51     0.974      0.026     1.000    0.851
+  + Greedy (Ours)        32.37     0.970      0.033     0.975    0.852        34.99     0.972      0.029     1.000    0.907
+
+  GuardSplat [7]         27.15     0.931      0.054     0.653    0.557        36.19     0.978      0.024     0.665    0.578
+  + Random             26.91     0.927      0.058     0.706    0.599        35.31     0.976      0.027     0.711    0.647
+  + Greedy (Ours)        26.92     0.927      0.058     0.705    0.601        35.34     0.976      0.027     0.711    0.650
+
+  GaussianMarker [9]    27.43     0.922      0.070     0.845    0.652        35.68     0.970      0.038     0.803    0.623
+  + Random             27.19     0.917      0.077     0.884    0.686        35.02     0.965      0.043     0.848    0.668
+  + Greedy (Ours)        27.20     0.918      0.077     0.882    0.691        35.11     0.966      0.042     0.844    0.669
+
+full viewpoint domain, and evaluation verifies compliance with the    where wS(x) is a nonnegative weight. With wS(x) = bS(x), the
+requirement on that domain. This does not constitute data leakage,     objective favors viewpoints that already exhibit high bit accuracy.
+since the aim is not to infer behavior on an unknown distribution but    To emphasize poorly protected viewpoints, we instead set wS(x) =
+to certify that the requirement holds across the intended operating    max{0, 1 −bS(x)}, which downweights already protected views
+domain. That said, training on V ′ is typically impractical because    and shifts the budget toward weak regions.
+|V ′| is large. Gradient based optimization makes training cost grow
+with |V ′|, whereas evaluation on V ′ only requires forward compu-
+                                                                              3.3. Greedy Algorithm for Submodular Optimization
+tation, which is often affordable. We therefore seek a subset of m
+viewpoints from V ′ with which to extend the training set, maximiz-    Let f(S) = Px∈V ′ w(x)k (mins∈S d(x, s)) with fixed nonnega-
+ing overall bit accuracy on V ′. Formally, we pose                         tive weights w(x) = wS0(x). Then f(S) is nonnegative, mono-
+                                                                          tone, and submodular. Maximizing a monotone submodular func-       X          Maximize                         bS0∪S′(x) s.t. |S′| ≤m,          (1)                                                                           tion under a cardinality constraint is NP-hard [20], so we employ a            S′⊆V ′
+                                               ′                   x∈V
+                                                                greedy algorithm, which in each step is equivalent to Equation 3 with
+where S0 is the original training set, and bS0∪S′(x) denotes the bit   wS(x) replaced by the fixed w(x). By caching mins∈S d(x, s) for
+accuracy at viewpoint x after training on S := S0 ∪S′.                    all x ∈V ′ and updating it incrementally when testing a candidate
+                                                                                s, the greedy algorithm runs in O(m|V ′|2) time. The objective is a
+3.2. Approximation of Fine-Tuning                         sum over viewpoints, so its evaluation is readily vectorized and can
+                                                                                                              ′     benefit from GPU acceleration.
+A na¨ıve approach would be to repeatedly select the viewpoint in V
+with the lowest bit accuracy, add it to the training set, and fine-tune
+the model, iterating until the update budget m is exhausted. How-                              4. EXPERIMENTS
+ever, this requires m separate fine-tuning runs, each already highly
+expensive (e.g., 84 hours per CopyRNeRF [19] run [7]). Given a     4.1. Experimental Setting
+model pre-trained (i.e., watermarked) on the original set, fine-tuning
+                                           MSVS and the greedy subsampling strategy are method-agnostic.
+on the set augmented by a viewpoint s∗primarily increases bS0(x)                                            We apply them to 3D-GSW [6], GuardSplat [7], and Gaussian-for viewpoints x in a neighborhood of s∗. To avoid fine-tuning at
+                                                           Marker [9], selected for their relatively short training times [7]. The
+each subsampling step, we approximate the effect of adding a view-
+                                                                  experiments have two stages: (1) embed a 32-bit message into cleanpoint s∗by an improvement factor k that depends only on the dis-
+                                                            models pre-trained with 3DGS [2] and evaluate bit accuracy ontance to the nearest training viewpoint. Concretely, for any x ∈V ′,
+                                                MSVS; (2) extend the training set with m = 10 MSVS viewpoints
+we model this effect as
+                                                            and fine-tune once (baseline: random m = 10). For 3D-GSW and
+                                                              GaussianMarker we use the official default training configurations;         bS0∪{s∗}(x) := bS0(x)k    min   d(x, s)          (2)                         2
+                                 s∈S0∪{s∗}                         for GuardSplat  we enable a distortion layer with Gaussian blur,
+                                                                       brightness jitter, JPEG compression, cropping, rotation, resizing,where d(x, s) is the distance between viewpoints x and s, and
+                                                            and additive zero-mean Gaussian noise. During fine-tuning, groundk: R+ →[1, ∞) is nonincreasing in distance. This surrogate states
+                                                                             truth for the new viewpoints is rendered by the stage-1 watermarkedthat adding s∗provides a locality based gain that depends only on
+the distance to the nearest training viewpoint. Viewpoints near s∗    models. Unless otherwise noted, we set rs = 0.5, α = 1.1, and
+receive a larger multiplicative improvement, distant views receive    τ = 0.1. We use k(d) = 1+e−(d/d′)2, where d′, set to 1.5, controls
+little change, and views already well covered by S0 see negligible     the decay rate. This kernel is designed so that when a viewpoint is
+additional gain. This lets us estimate the benefit of adding s∗without    added to the training set (d = 0), a random baseline of 0.5 becomes
+performing an actual fine-tuning run.                                     1.0, consistent with the assumption that training drives bit accuracy
+    Following Equation 2, each subsampling step selects the next     at those viewpoints to near 1.0.
+viewpoint by maximizing                                               Datasets: Blender [1], commonly used for object-centric 3D
+                                                               watermarking [8, 19, 6, 7, 9]; and real-world Stanford-ORB [18],
+     s∗= arg max X wS(x)k   min  d(x, s′)       (3)
+               s∈V ′\S                                     s′∈S∪{s}                          2Unlike other methods, GuardSplat has explicit distortion layers.                    x∈V ′
+
+PAGE 4
+      Table 2. Per-method bit accuracy on MSVS viewpoints under common image attacks, averaged over all scenes in each dataset.
+
+  Dataset                                  Blender [1]                                       Stanford-ORB [18]
+
+                                Noise    JPEG    Scaling      Blur                   Noise    JPEG    Scaling      Blur
+                   None                                          None
+  Methods                     (σ = 0.1)   (50%)   (75%)    (σ = 0.1)              (σ = 0.1)   (50%)   (75%)    (σ = 0.1)
+
+  3D-GSW [6]          0.764     0.631      0.726     0.727      0.764         0.828     0.634      0.810     0.842      0.828
+  + Random            0.832     0.678      0.789     0.794      0.832         0.851     0.665      0.831     0.861      0.851
+  + Greedy (Ours)      0.852     0.685      0.806     0.816      0.852         0.907     0.688      0.888     0.914      0.907
+
+  GuardSplat [7]        0.557     0.574      0.562     0.558      0.557         0.578     0.585      0.583     0.578      0.578
+  + Random            0.599     0.598      0.599     0.601      0.599         0.647     0.616      0.636     0.648      0.647
+  + Greedy (Ours)      0.601     0.597      0.600     0.602      0.601         0.650     0.616      0.639     0.651      0.650
+
+  GaussianMarker [9]   0.652     0.509      0.555     0.616      0.652         0.623     0.499      0.541     0.625      0.623
+  + Random            0.686     0.511      0.573     0.644      0.686         0.668     0.501      0.568     0.663      0.668
+  + Greedy (Ours)      0.691     0.511      0.575     0.649      0.691         0.669     0.501      0.567     0.666      0.669
+
+
+
+
+                                                                                                                                                                                                                                                1.000    3D-GSW [6]         GuardSplat [7]     GaussianMarker [9]              1.0    0.999   1.000      0.993   0.972                           1.0    0.975
+                                                                                                                                                                                                       0.924                                                                                                                                                                                                                                                                                                                                                                                          accuracy 0.9                                                  0.868                        accuracy 0.9                                          0.882   0.843
+                                                                                                                                              bit                                                                bit
+                                                                                                                                 0.8                                                         0.8
+
+                                                                                                                                                                                                                                           Dataset                                                                                            Dataset        0.705   0.710
+                                                                                                                                 0.7         Blender                                           0.7         Blender                                                                                                                                                                                                                                                                                                                                           Average            Stanford-ORB                                                                                            Average            Stanford-ORB
+ Lego [1]    Salt [18]   Materials [1] Cup [18]    Mic [1]    Ball [18]               0.6   3D-GSW     GuardSplat  GaussianMarker        0.6   3D-GSW     GuardSplat  GaussianMarker
+   0.375     0.531      0.406     0.469      0.500     0.500
+                                                                                        (a) Training set                      (b) Test set
+Fig. 4. Example of low bit accuracy despite moderate-to-high visual
+                                                                           Fig. 5. Bit accuracy after training with the greedy algorithm.quality, sampled by MSVS; numbers indicate bit accuracy.
+
+where we use baking, ball, chips, cup, curry, gnome, grogu, pepsi,    GuardSplat on Blender and for GaussianMarker on Stanford-ORB.
+pitcher, and salt because other scenes lack an original image with   Two factors likely explain this result.   First, as Figure 5 shows,
+vis(·) ≥τ.  For Stanford-ORB, we apply the object mask to re-    GuardSplat attains very high training set bit accuracy but much
+move background and downsample by 2. For robustness, following    lower test set accuracy. This gap indicates limited generalization in
+[6, 7, 9], we add zero-mean Gaussian noise with standard deviation     spatial watermark coverage: adding a new training viewpoint mainly
+0.1, JPEG at 50% quality, scaling to 75% of the original size, and    boosts accuracy at that viewpoint, with little benefit transferring to
+Gaussian blur with a 3 × 3 kernel and 0.1-pixel standard deviation,    nearby views. Consequently, most MSVS viewpoints yield similar
+then evaluate on the MSVS viewpoints.                              marginal gains, so the choice of subsampling strategy matters little.
+                                                                Second, GaussianMarker exhibits substantially lower training-set
+                                                                                   bit accuracy than the other methods, indicating that it sometimes
+4.2. Experimental Results                                                    fails to embed a watermark even at training viewpoints.  In such
+                                                                          cases, adding a viewpoint does not reliably improve its bit accu-
+Table 1 reports per method results, including rendering quality eval-
+                                                                             racy, which violates the monotonic-improvement assumption of our
+uation using Structural Similarity Index (SSIM) [21], Peak Signal-
+                                                                      kernel model that multiplies bS(x) by k(d) ≥1. This mismatch re-to-Noise Ratio (PSNR), and Learned Perceptual Image Patch Sim-
+                                                                duces the advantage of the greedy algorithm. By contrast, 3D-GSW
+ilarity (LPIPS) [22]. Embedding a watermark in additional views
+                                                                               trains reliably and generalizes better across neighboring views, so
+slightly degrades rendering quality because it introduces noise that
+                                                                greedy subsampling yields large improvements on MSVS.
+is ideally invisible to human observers but measurable in quantitative
+evaluations.
+  MSVS broadens evaluation coverage. For all methods, bit ac-
+curacy on MSVS generated test sets is consistently lower than on the
+test sets provided by the dataset. This discrepancy is also observed                                                                                                       5. CONCLUSION
+in bit accuracy for attacked images as shown in Table 2. This indi-
+cates that MSVS samples viewpoints with low bit accuracy that are
+not covered by the original splits and therefore evaluates watermark   We introduced Multi-Shell Viewpoint Sampling (MSVS), a visibility-
+coverage more strictly.  Figure 4 presents examples of renderings    bounded, object-centric protocol that evaluates 3D watermark bit
+with low bit accuracy. The rendering quality of low-texture objects    accuracy over a broad, well-covered set of viewpoints. MSVS con-
+(salt and cup) is only moderate, which suggests optimization diffi-     sistently reveals failures that dataset-provided test views miss, and
+culty and may partly explain the low bit accuracy. However, even    our greedy subsampling strategy further improves protection, espe-
+well-textured objects with high rendering quality can exhibit low bit     cially for 3D-GSW, with gains that persist under common image
+accuracy. This suggests that existing methods, when trained on splits     attacks. MSVS provides a method-agnostic, reproducible proto-
+curated for novel view synthesis, generalize well in terms of image     col that we recommend as a standard for future 3D watermarking
+quality for unseen views but do not achieve equally broad watermark    benchmarks. As future work, we will explore data-driven kernels
+coverage.                                                     k(d) that replace the current handcrafted heuristic by learning or
+   Greedy subsampling improves MSVS accuracy. The greedy     calibrating parameters from pre-trained, watermarked models, with
+algorithm substantially improves bit accuracy on the MSVS view-     the goal of reducing manual tuning and further improving accuracy
+points, especially for 3D-GSW, whereas gains are marginal for    and efficiency.
+
+PAGE 5
+                         6. REFERENCES                            [13] Yifeng Yang, Hengyu Liu, Chenxin Li, Yining Sun, Wuyang
+                                                                                  Li, Yifan Liu, Yiyang Lin, Yixuan Yuan, and Nanyang Ye,
+ [1] Ben  Mildenhall,  Pratul P  Srinivasan,  Matthew  Tancik,         “Concealgs:  Concealing invisible copyright information in
+     Jonathan T Barron, Ravi Ramamoorthi, and Ren Ng,  “Nerf:        3d gaussian splatting,”  in ICASSP 2025-2025 IEEE Interna-
+     Representing scenes as neural radiance fields for view synthe-           tional Conference on Acoustics, Speech and Signal Processing
+       sis,” Communications of the ACM, vol. 65, no. 1, pp. 99–106,         (ICASSP). IEEE, 2025, pp. 1–5.
+     2021.                                                                      [14] Jiren Zhu, Russell Kaplan, Justin Johnson, and Li Fei-Fei,
+ [2] Bernhard Kerbl, Georgios Kopanas, Thomas Leimk¨uhler, and         “Hidden: Hiding data with deep networks,”  in Proceedings
+     George Drettakis, “3d gaussian splatting for real-time radiance           of the European conference on computer vision (ECCV), 2018,
+      field rendering.,” ACM Trans. Graph., vol. 42, no. 4, pp. 139–          pp. 657–672.
+      1, 2023.                                                         [15] Zhaoyang Jia, Han Fang, and Weiming Zhang,  “Mbrs: En-
+ [3] Jonathan T Barron, Ben Mildenhall, Matthew Tancik, Peter         hancing robustness of dnn-based watermarking by mini-batch
+    Hedman, Ricardo Martin-Brualla, and Pratul P Srinivasan,          of real and simulated jpeg compression,” in Proceedings of the
+     “Mip-nerf: A multiscale representation for anti-aliasing neural         29th ACM international conference on multimedia, 2021, pp.
+     radiance fields,” in Proceedings of the IEEE/CVF international         41–49.
+     conference on computer vision, 2021, pp. 5855–5864.             [16] Jonathan T Barron, Ben Mildenhall, Dor Verbin, Pratul P
+                                                                              Srinivasan, and Peter Hedman,  “Mip-nerf 360: Unbounded [4] Thomas M¨uller, Alex Evans, Christoph Schied, and Alexander
+                                                                                 anti-aliased neural radiance fields,”   in Proceedings of the      Keller,  “Instant neural graphics primitives with a multireso-
+                                                          IEEE/CVF conference on computer vision and pattern recog-      lution hash encoding,” ACM transactions on graphics (TOG),
+                                                                                     nition, 2022, pp. 5470–5479.      vol. 41, no. 4, pp. 1–15, 2022.
+                                                                      [17] Ricardo Marques,  Christian Bouville,  Micka¨el Ribardiere, [5] Zehao Yu, Anpei Chen, Binbin Huang, Torsten Sattler, and
+                                                                      Luis Paulo Santos, and Kadi Bouatouch, “Spherical fibonacci     Andreas Geiger, “Mip-splatting: Alias-free 3d gaussian splat-
+                                                                            point sets for illumination integrals,”  in Computer Graphics      ting,” in Proceedings of the IEEE/CVF conference on computer
+                                                                  Forum. Wiley Online Library, 2013, vol. 32, pp. 134–143.      vision and pattern recognition, 2024, pp. 19447–19456.
+                                                                      [18] Zhengfei Kuang, Yunzhi Zhang, Hong-Xing Yu, Samir Agar-
+ [6] Youngdong Jang, Hyunje Park, Feng Yang, Heeju Ko, Euijin
+                                                                          wala, Elliott Wu, Jiajun Wu, et al., “Stanford-orb: a real-world
+     Choo, and Sangpil Kim,  “3d-gsw: 3d gaussian splatting for
+                                                               3d object inverse rendering benchmark,”  Advances in Neu-
+     robust watermarking,” in Proceedings of the Computer Vision
+                                                                                  ral Information Processing Systems, vol. 36, pp. 46938–46957,
+    and Pattern Recognition Conference, 2025, pp. 5938–5948.
+                                                                      2023.
+ [7] Zixuan Chen, Guangcong Wang, Jiahao Zhu, Jianhuang Lai,                                                                      [19] Ziyuan Luo, Qing Guo, Ka Chun Cheung, Simon See, and
+     and Xiaohua Xie,  “Guardsplat:  Efficient and robust water-                                                                        Renjie Wan, “Copyrnerf: Protecting the copyright of neural ra-
+     marking for 3d gaussian splatting,” in Proceedings of the Com-                                                                        diance fields,” in Proceedings of the IEEE/CVF international
+     puter Vision and Pattern Recognition Conference, 2025, pp.                                                                        conference on computer vision, 2023, pp. 22401–22411.
+     16325–16335.
+                                                                      [20] George L Nemhauser, Laurence A Wolsey, and Marshall L
+ [8] Youngdong Jang, Dong In Lee, MinHyuk Jang, Jong Wook           Fisher, “An analysis of approximations for maximizing sub-
+    Kim, Feng Yang, and Sangpil Kim,  “Waterf: Robust water-         modular set functions—i,”  Mathematical programming, vol.
+     marks in radiance fields for protection of copyrights,” in Pro-          14, no. 1, pp. 265–294, 1978.
+     ceedings of the IEEE/CVF Conference on Computer Vision and
+                                                                      [21] Zhou Wang, Alan C Bovik, Hamid R Sheikh, and Eero P Si-     Pattern Recognition, 2024, pp. 12087–12097.
+                                                                           moncelli, “Image quality assessment: from error visibility to
+ [9] Xiufeng Huang,  Ruiqi  Li,  Yiu-ming Cheung, Ka Chun           structural similarity,” IEEE transactions on image processing,
+     Cheung, Simon See, and Renjie Wan,   “Gaussianmarker:           vol. 13, no. 4, pp. 600–612, 2004.
+     Uncertainty-aware copyright protection of 3d gaussian splat-
+                                                                      [22] Richard Zhang, Phillip Isola, Alexei A Efros, Eli Shechtman,
+      ting,”  Advances in Neural Information Processing Systems,
+                                                                 and Oliver Wang, “The unreasonable effectiveness of deep fea-
+      vol. 37, pp. 33037–33060, 2024.
+                                                                                 tures as a perceptual metric,” in Proceedings of the IEEE con-
+[10] Qi Song, Ziyuan Luo, Ka Chun Cheung, Simon See, and Ren-          ference on computer vision and pattern recognition, 2018, pp.
+       jie Wan, “Protecting nerfs’ copyright via plug-and-play water-         586–595.
+     marking base model,”  in European Conference on Computer
+      Vision. Springer, 2024, pp. 57–73.                                                                                          7. FUNDING ACKNOWLEDGEMENTS
+[11] Chenxin Li, Brandon Y Feng, Zhiwen Fan, Panwang Pan, and
+    Zhangyang Wang,   “Steganerf: Embedding invisible infor-    This work was supported by JST SPRING Grant Number JP-
+     mation within neural radiance fields,”  in Proceedings of the   MJSP2123 and JST ASPIRE Grant Number JPMJAP2326, Japan.
+    IEEE/CVF international conference on computer vision, 2023,
+     pp. 441–453.                                                                8. COMPLIANCE WITH ETHICAL STANDARDS
+
+[12] Chenxin Li, Hengyu Liu, Zhiwen Fan, Wuyang Li, Yifan Liu,
+                                                                 This is a numerical simulation study for which no ethical approval
+    Panwang Pan, and Yixuan Yuan,  “Instantsplamp: Fast and
+                                                        was required.
+     generalizable stenography framework for generative gaussian
+      splatting,”   in The Thirteenth International Conference on
+     Learning Representations, 2025.

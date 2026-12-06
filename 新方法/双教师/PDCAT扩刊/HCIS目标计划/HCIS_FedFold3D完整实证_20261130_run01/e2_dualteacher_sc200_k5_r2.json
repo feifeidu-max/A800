@@ -1,0 +1,6182 @@
+{
+  "schema": "e2_room_topology_v1",
+  "input": {
+    "kind": "real_authorized_sealed_dualteacher_support",
+    "dataset": "ScanNet200",
+    "shot": 5,
+    "registration": 2,
+    "source_model": "DualTeacher_frozen_student",
+    "encoder_sha256": "abfc4f6a84ee39501bc0ac70044487512f9167525955bd5add4c6984e6bfce65",
+    "model_state_sha256": "a2be4865d7eecd3770709d672979b0ded7d29b366257be61d3a808eeb99b22c3",
+    "native_base_classes": 12,
+    "class_order": "base_first_native_local_indices",
+    "row_alignment_and_whitelist_verified": true,
+    "role": "train_support",
+    "scans": 236,
+    "room_definition": "sealed physical_room, not individual scan",
+    "input_feature_bytes": 7349248,
+    "files": {
+      "source": {
+        "file": "C:\\Ai\\a800\\新方法\\双教师\\工作二_TTA\\实验记录\\20261108_regis2_validation\\support_full_attempt1_fetch1\\artifacts\\source_support.npz",
+        "sha256": "76ff5e7f93070efde0a9fcaef4421adefb5571dd1f410b335d1d798f10c63bd0",
+        "arrays_read": [
+          "coord",
+          "feat",
+          "point_id",
+          "prob",
+          "row_index",
+          "scene"
+        ]
+      },
+      "labeled_memory": {
+        "file": "C:\\Ai\\a800\\新方法\\双教师\\工作二_TTA\\实验记录\\20261108_regis2_validation\\support_full_attempt1_fetch1\\artifacts\\control_memory.npz",
+        "sha256": "7111dd8781acb7fe5c9ca3eae3d2ad2f79d130dfdcb1847e9d57406d8712f55c",
+        "arrays_read": [
+          "label",
+          "scene",
+          "point_id",
+          "coord",
+          "feat"
+        ]
+      }
+    },
+    "seal_sha256": "923faa4176cae35d4dd54b3696897873333b0445af26b095f097a367f6151ac5",
+    "whitelist_sha256": "60e064031be7e86f6cf89b39e449c766ad042d5319d1a2536752a7a1f322f686",
+    "identity_sha256": "3e684abb35f41eb6491a3146a7d1366780d4e3e916cc9990870d8af83e3ef909"
+  },
+  "software": {
+    "python": "3.12.10",
+    "numpy": "2.5.3",
+    "blas_threads_requested": 2,
+    "script_sha256": "32311d7306c7e979f17eb64b84e397eddbd394f930385c30e9da9809b1fc4dc4"
+  },
+  "boundaries": {
+    "query_or_query_labels_read": false,
+    "formal_query_HM": null,
+    "checkpoint_read": false,
+    "cpu_only": true,
+    "transport_network_exercised": false,
+    "private_or_secure_aggregation_claim": false,
+    "only_aggregates_and_candidate_heads_persisted": true
+  },
+  "shape": {
+    "rows": 7177,
+    "features": 256,
+    "classes": 57
+  },
+  "partitions": {
+    "name": "simulated site layouts made from intact physical rooms; not real clients",
+    "iid": "uniform randomized room assignment, balanced room count; not point-IID",
+    "dirichlet": "per-dominant-class Dirichlet over sites; each room one draw; modes tie by class index; reject empty client draws",
+    "one_room": "one complete physical room per simulated site",
+    "seed": 20261130,
+    "requested_cluster_sites": 10,
+    "separate_train_only_draw_for_each_fit_role": true
+  },
+  "support_scoring": {
+    "role": "diagnostic authorized-support held-out top1, NOT query HM or mIoU",
+    "seed_outer": 20001130,
+    "seed_dev": 20001131,
+    "room_overlap": 0,
+    "held_out_not_used_for_selection": true,
+    "full_refit_after_selection": true,
+    "selection": "max dev class-macro pure head top1; tie fewer rounds then grid order",
+    "temperature": "dev only, min class-macro NLL",
+    "source_mix_alpha_grid": [
+      0.4
+    ],
+    "support_encoder_training_exposure_not_controlled": true,
+    "dev_grid": {
+      "rounds": [
+        8,
+        24,
+        48
+      ],
+      "prox_relative": [
+        0.01,
+        0.1
+      ],
+      "local_ridge_relative": [
+        0.001,
+        0.01,
+        0.1
+      ]
+    },
+    "selection_fit": {
+      "rows": 4563,
+      "observed_classes": 57,
+      "physical_rooms": 106,
+      "row_positions_sha256": "a3223fbf80a4b3b4748b196cbeb3fe1d362f49fdf2b61a7cdd278e24c207c89f"
+    },
+    "selection_dev": {
+      "rows": 1165,
+      "observed_classes": 33,
+      "physical_rooms": 36,
+      "row_positions_sha256": "5566d37512bf8d8805bb57e37f45df7f5ce0ed776da8abaf501e3d1b87fa4197"
+    },
+    "outer_fit": {
+      "rows": 5728,
+      "observed_classes": 57,
+      "physical_rooms": 142,
+      "row_positions_sha256": "c88d4e87d2f4ccffaad58f1815ddbb248bd98e417e1a5983df082637c7f31134"
+    },
+    "outer_evaluation": {
+      "rows": 1449,
+      "observed_classes": 34,
+      "physical_rooms": 47,
+      "row_positions_sha256": "7d33996c26f99165c232c54b968dae860ff6617df6bdd4eaeb8843e7b004016d"
+    },
+    "source_only_outer": {
+      "row_top1": 0.7135955831608005,
+      "class_macro_top1": 0.7435143173752456
+    }
+  },
+  "method_contracts": {
+    "sgca": "raw features, no intercept, 1/(K * distinct physical rooms for class * class count in physical room), trace-relative ridge .01; topology does not redefine weights",
+    "local_only": "fixed greatest-row client (ties by site index), sample-uniform ridge; absent classes masked; no collection or ensemble; this single client scores outside rooms",
+    "fedavg": "sample-weighted average of client FP32 serialized models; zero init; 8 full-batch local GD steps on raw features and squared one-hot ridge loss; not full-network FedAvg",
+    "fedprox": "same as FedAvg plus mu/2 times squared Frobenius distance to round-start W; no backbone update",
+    "fedproto": "one count-weighted class-sum exchange (FP32 sums); frozen nearest centroid (- squared L2); no representation/prototype regularization training",
+    "central_uniform_ridge": "same sample-uniform squared loss and trace-relative ridge as iterative baselines, centralized diagnostic"
+  },
+  "wire_scope": {
+    "measure": "len(serialized little-endian application messages); serialize and decode in process",
+    "fit_only": "full refit; dev selection/search, query feature traffic and topology placement excluded",
+    "optimizer_rounds_include_setup": true,
+    "final_readout_delivery_in_fit_totals": false,
+    "logical_broadcast": "one payload; unicast alternative replicates to all clients",
+    "excluded": [
+      "protocol/TLS/IP headers",
+      "out-of-band site/round identity",
+      "checkpoint/initial setup deployment",
+      "support-dev score gathering/calibration",
+      "retries",
+      "transport measurements"
+    ],
+    "caution": "SGCA compact Gram uses FP64; iterative updates and prototype sums use FP32. Byte rankings depend on precision, rounds, occupancy and encoding. Payloads are not private; small support groups can expose information."
+  },
+  "central_sgca": {
+    "full_fit": {
+      "lambda_actual": 0.05051727820005053,
+      "solver_rel_residual": 5.100505608088013e-15
+    },
+    "outer_support": {
+      "pure_head": {
+        "row_top1": 0.6549344375431332,
+        "class_macro_top1": 0.7027707618093714
+      },
+      "supported_classes": 57,
+      "heldout_rows_with_supported_class": 1449,
+      "temperature": 0.07509847160642741,
+      "alpha": 0.4,
+      "source_mixed": {
+        "row_top1": 0.7405106970324362,
+        "class_macro_top1": 0.7676583052310663
+      }
+    },
+    "temperature_selection": {
+      "dev_temperature_nll": 0.8005758889782542,
+      "dev_temperature_candidates": [
+        0.009387308950803426,
+        0.018774617901606852,
+        0.037549235803213704,
+        0.07509847160642741,
+        0.15019694321285482,
+        0.30039388642570963,
+        0.6007877728514193,
+        1.2015755457028385,
+        2.403151091405677
+      ],
+      "dev_temperature_grid_macro_nll": [
+        0.8658354785942104,
+        0.8523176970793499,
+        0.8154683771829828,
+        0.8005758889782542,
+        0.9616375484294024,
+        1.1349579603389006,
+        1.196037279300005,
+        1.2176295546394245,
+        1.2267314520253296
+      ],
+      "observed_dev_true_labels_seen": 1165
+    }
+  },
+  "topologies": {
+    "iid": {
+      "assignments": {
+        "selection_fit": {
+          "simulated_sites": 10,
+          "dirichlet_beta": null,
+          "empty_draws_rejected": 0,
+          "room_splits": 0,
+          "room_to_site_sha256_sorted_physical_room_order": "a76f85c9f23004216ce179c4d0bdcf9a71c7b8230438caac8d568bf35cc7c142",
+          "rooms_min_median_max": [
+            10,
+            11.0,
+            11
+          ],
+          "rows_min_median_max": [
+            325,
+            414.5,
+            696
+          ],
+          "classes_min_median_max": [
+            12,
+            14.0,
+            16
+          ],
+          "mean_client_total_variation_from_global": 0.7383436306341223,
+          "point_weighted_client_total_variation_from_global": 0.7299954675500452,
+          "client_counts": [
+            {
+              "site_index": 0,
+              "rows": 327,
+              "rooms": 11,
+              "classes": 13
+            },
+            {
+              "site_index": 1,
+              "rows": 696,
+              "rooms": 11,
+              "classes": 16
+            },
+            {
+              "site_index": 2,
+              "rows": 398,
+              "rooms": 11,
+              "classes": 16
+            },
+            {
+              "site_index": 3,
+              "rows": 325,
+              "rooms": 11,
+              "classes": 13
+            },
+            {
+              "site_index": 4,
+              "rows": 414,
+              "rooms": 11,
+              "classes": 14
+            },
+            {
+              "site_index": 5,
+              "rows": 573,
+              "rooms": 11,
+              "classes": 14
+            },
+            {
+              "site_index": 6,
+              "rows": 586,
+              "rooms": 10,
+              "classes": 14
+            },
+            {
+              "site_index": 7,
+              "rows": 445,
+              "rooms": 10,
+              "classes": 13
+            },
+            {
+              "site_index": 8,
+              "rows": 415,
+              "rooms": 10,
+              "classes": 12
+            },
+            {
+              "site_index": 9,
+              "rows": 384,
+              "rooms": 10,
+              "classes": 14
+            }
+          ]
+        },
+        "outer_fit": {
+          "simulated_sites": 10,
+          "dirichlet_beta": null,
+          "empty_draws_rejected": 0,
+          "room_splits": 0,
+          "room_to_site_sha256_sorted_physical_room_order": "c21d88452501cea0e76b6a455e6de10bfdfe6822a9887de398f658350a6df902",
+          "rooms_min_median_max": [
+            14,
+            14.0,
+            15
+          ],
+          "rows_min_median_max": [
+            422,
+            483.0,
+            1102
+          ],
+          "classes_min_median_max": [
+            13,
+            16.0,
+            23
+          ],
+          "mean_client_total_variation_from_global": 0.7033229640876415,
+          "point_weighted_client_total_variation_from_global": 0.6847916780453169,
+          "client_counts": [
+            {
+              "site_index": 0,
+              "rows": 422,
+              "rooms": 15,
+              "classes": 14
+            },
+            {
+              "site_index": 1,
+              "rows": 621,
+              "rooms": 15,
+              "classes": 17
+            },
+            {
+              "site_index": 2,
+              "rows": 480,
+              "rooms": 14,
+              "classes": 16
+            },
+            {
+              "site_index": 3,
+              "rows": 711,
+              "rooms": 14,
+              "classes": 20
+            },
+            {
+              "site_index": 4,
+              "rows": 486,
+              "rooms": 14,
+              "classes": 17
+            },
+            {
+              "site_index": 5,
+              "rows": 459,
+              "rooms": 14,
+              "classes": 14
+            },
+            {
+              "site_index": 6,
+              "rows": 454,
+              "rooms": 14,
+              "classes": 13
+            },
+            {
+              "site_index": 7,
+              "rows": 471,
+              "rooms": 14,
+              "classes": 16
+            },
+            {
+              "site_index": 8,
+              "rows": 522,
+              "rooms": 14,
+              "classes": 15
+            },
+            {
+              "site_index": 9,
+              "rows": 1102,
+              "rooms": 14,
+              "classes": 23
+            }
+          ]
+        },
+        "full_fit": {
+          "simulated_sites": 10,
+          "dirichlet_beta": null,
+          "empty_draws_rejected": 0,
+          "room_splits": 0,
+          "room_to_site_sha256_sorted_physical_room_order": "2bb7b88388e3dea682f0dee7e2d8bda207e608eba279bf99276157bff95686e5",
+          "rooms_min_median_max": [
+            18,
+            19.0,
+            19
+          ],
+          "rows_min_median_max": [
+            513,
+            696.5,
+            1034
+          ],
+          "classes_min_median_max": [
+            17,
+            20.0,
+            26
+          ],
+          "mean_client_total_variation_from_global": 0.6354170034006775,
+          "point_weighted_client_total_variation_from_global": 0.6259449817333089,
+          "client_counts": [
+            {
+              "site_index": 0,
+              "rows": 932,
+              "rooms": 19,
+              "classes": 25
+            },
+            {
+              "site_index": 1,
+              "rows": 776,
+              "rooms": 19,
+              "classes": 20
+            },
+            {
+              "site_index": 2,
+              "rows": 674,
+              "rooms": 19,
+              "classes": 22
+            },
+            {
+              "site_index": 3,
+              "rows": 719,
+              "rooms": 19,
+              "classes": 20
+            },
+            {
+              "site_index": 4,
+              "rows": 1034,
+              "rooms": 19,
+              "classes": 26
+            },
+            {
+              "site_index": 5,
+              "rows": 648,
+              "rooms": 19,
+              "classes": 19
+            },
+            {
+              "site_index": 6,
+              "rows": 749,
+              "rooms": 19,
+              "classes": 23
+            },
+            {
+              "site_index": 7,
+              "rows": 576,
+              "rooms": 19,
+              "classes": 17
+            },
+            {
+              "site_index": 8,
+              "rows": 556,
+              "rooms": 19,
+              "classes": 19
+            },
+            {
+              "site_index": 9,
+              "rows": 513,
+              "rooms": 18,
+              "classes": 18
+            }
+          ]
+        }
+      },
+      "methods": {
+        "sgca": {
+          "wire": {
+            "fit_rounds": 2,
+            "stages": {
+              "room_count_preflight": {
+                "uplink": {
+                  "messages": 10,
+                  "bytes_logical": 2320,
+                  "bytes_if_unicast": 2320,
+                  "min_message_bytes": 232,
+                  "max_message_bytes": 232,
+                  "sha256_of_length_framed_messages": "4a8f25e4a9b005f4262a7595b479108a30907d05759e92826c0e4ce427d9ba45"
+                },
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 232,
+                  "bytes_if_unicast": 2320,
+                  "min_message_bytes": 232,
+                  "max_message_bytes": 232,
+                  "sha256_of_length_framed_messages": "8160d4ffb05124e2110d9238102fda55f0a8eedf128a40dc9f2094591893a024"
+                }
+              },
+              "compact_sufficient_statistics": {
+                "uplink": {
+                  "messages": 10,
+                  "bytes_logical": 3799080,
+                  "bytes_if_unicast": 3799080,
+                  "min_message_bytes": 379908,
+                  "max_message_bytes": 379908,
+                  "sha256_of_length_framed_messages": "ac0c8244873fc80db88748cc346c7143056df026ddc7e2af8ece7ca3053d7569"
+                }
+              },
+              "final_readout_delivery": {
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 117224,
+                  "bytes_if_unicast": 1172240,
+                  "min_message_bytes": 117224,
+                  "max_message_bytes": 117224,
+                  "sha256_of_length_framed_messages": "a1e8ee9e4345dffa04b0fb6f27e74754820583de778c7caace91b2fcbf7aad00"
+                }
+              }
+            },
+            "fit_uplink_bytes": 3801400,
+            "fit_downlink_logical_bytes": 232,
+            "fit_downlink_unicast_bytes": 2320,
+            "fit_total_logical_bytes": 3801632,
+            "fit_total_unicast_bytes": 3803720,
+            "optional_final_delivery_downlink_logical_bytes": 117224,
+            "optional_final_delivery_downlink_unicast_bytes": 1172240
+          },
+          "outer_support": {
+            "pure_head": {
+              "row_top1": 0.6549344375431332,
+              "class_macro_top1": 0.7027707618093714
+            },
+            "supported_classes": 57,
+            "heldout_rows_with_supported_class": 1449,
+            "temperature": 0.07509847160642741,
+            "alpha": 0.4,
+            "source_mixed": {
+              "row_top1": 0.7405106970324362,
+              "class_macro_top1": 0.7676583052310663
+            }
+          },
+          "parity": {
+            "outer_fit": {
+              "central_delta": {
+                "G": {
+                  "max_abs": 3.552713678800501e-14,
+                  "fro_relative": 2.0900337175109012e-16
+                },
+                "H": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "fro_relative": 1.0976743783108986e-16
+                },
+                "W": {
+                  "max_abs": 2.8047009159593017e-14,
+                  "fro_relative": 1.7920229093433747e-13
+                }
+              },
+              "count_format": "dense_uint32",
+              "lambda_actual": 0.05054935842801565,
+              "solver_rel_residual": 5.110532730545042e-15,
+              "same_class_physical_room_weights": true,
+              "heldout_pure_head_argmax_disagreement": 0,
+              "heldout_score_delta": {
+                "max_abs": 4.6400383535427636e-14,
+                "fro_relative": 5.6670565528286775e-14
+              }
+            },
+            "full_fit": {
+              "central_delta": {
+                "G": {
+                  "max_abs": 4.263256414560601e-14,
+                  "fro_relative": 2.3750318771507827e-16
+                },
+                "H": {
+                  "max_abs": 5.551115123125783e-17,
+                  "fro_relative": 1.115009804814674e-16
+                },
+                "W": {
+                  "max_abs": 2.1866189414687653e-14,
+                  "fro_relative": 1.7943777203480034e-13
+                }
+              },
+              "count_format": "dense_uint32",
+              "lambda_actual": 0.05051727820005054,
+              "solver_rel_residual": 5.116953439272188e-15,
+              "same_class_physical_room_weights": true
+            }
+          }
+        },
+        "local_only": {
+          "selected": {
+            "ridge_rel": 0.001
+          },
+          "dev_grid": [
+            {
+              "config": {
+                "ridge_rel": 0.001
+              },
+              "row_top1": 0.15793991416309014,
+              "class_macro_top1": 0.20486111111111113
+            },
+            {
+              "config": {
+                "ridge_rel": 0.01
+              },
+              "row_top1": 0.151931330472103,
+              "class_macro_top1": 0.19791666666666666
+            },
+            {
+              "config": {
+                "ridge_rel": 0.1
+              },
+              "row_top1": 0.1536480686695279,
+              "class_macro_top1": 0.20012626262626262
+            }
+          ],
+          "temperature_selection": {
+            "dev_temperature_nll": 1.228733123037632,
+            "dev_temperature_candidates": [
+              0.012172614763366845,
+              0.02434522952673369,
+              0.04869045905346738,
+              0.09738091810693476,
+              0.19476183621386953,
+              0.38952367242773905,
+              0.7790473448554781,
+              1.5580946897109562,
+              3.1161893794219124
+            ],
+            "dev_temperature_grid_macro_nll": [
+              1.2289449753576187,
+              1.2290072264137823,
+              1.228733123037632,
+              1.231400903686236,
+              1.254463189382336,
+              1.299601105958442,
+              1.32212280730787,
+              1.3299663488971165,
+              1.3330188635802322
+            ],
+            "observed_dev_true_labels_seen": 208
+          },
+          "outer_fit": {
+            "site_index": 9,
+            "site_rows": 1102,
+            "lambda_actual": 0.004433113021607044,
+            "solver_rel_residual": 3.848034126730664e-15
+          },
+          "outer_support": {
+            "pure_head": {
+              "row_top1": 0.12215320910973085,
+              "class_macro_top1": 0.16707542694497152
+            },
+            "supported_classes": 23,
+            "heldout_rows_with_supported_class": 323,
+            "temperature": 0.04869045905346738,
+            "alpha": 0.4,
+            "source_mixed": {
+              "row_top1": 0.6149068322981367,
+              "class_macro_top1": 0.6475784699034657
+            }
+          },
+          "full_fit": {
+            "site_index": 4,
+            "site_rows": 1034,
+            "lambda_actual": 0.004651399087495532,
+            "solver_rel_residual": 3.838107568550465e-15
+          },
+          "wire": {
+            "fit_rounds": 0,
+            "stages": {},
+            "fit_uplink_bytes": 0,
+            "fit_downlink_logical_bytes": 0,
+            "fit_downlink_unicast_bytes": 0,
+            "fit_total_logical_bytes": 0,
+            "fit_total_unicast_bytes": 0,
+            "optional_final_delivery_downlink_logical_bytes": 0,
+            "optional_final_delivery_downlink_unicast_bytes": 0
+          }
+        },
+        "fedavg": {
+          "selected": {
+            "rounds": 48,
+            "mu_rel_to_local_max_eigenvalue": 0.0
+          },
+          "dev_grid": [
+            {
+              "config": {
+                "rounds": 8,
+                "mu_rel_to_local_max_eigenvalue": 0.0
+              },
+              "row_top1": 0.3776824034334764,
+              "class_macro_top1": 0.40561868686868685
+            },
+            {
+              "config": {
+                "rounds": 24,
+                "mu_rel_to_local_max_eigenvalue": 0.0
+              },
+              "row_top1": 0.4223175965665236,
+              "class_macro_top1": 0.4552659749670619
+            },
+            {
+              "config": {
+                "rounds": 48,
+                "mu_rel_to_local_max_eigenvalue": 0.0
+              },
+              "row_top1": 0.45407725321888415,
+              "class_macro_top1": 0.4880187747035573
+            }
+          ],
+          "temperature_selection": {
+            "dev_temperature_nll": 1.0055538608372114,
+            "dev_temperature_candidates": [
+              0.005776956809652326,
+              0.011553913619304652,
+              0.023107827238609303,
+              0.04621565447721861,
+              0.09243130895443721,
+              0.18486261790887443,
+              0.36972523581774885,
+              0.7394504716354977,
+              1.4789009432709954
+            ],
+            "dev_temperature_grid_macro_nll": [
+              1.0584299425643227,
+              1.052433350339233,
+              1.036744289539751,
+              1.0055538608372114,
+              1.0627160751600657,
+              1.1659168090122907,
+              1.2072198112539514,
+              1.222380872776769,
+              1.228920828826225
+            ],
+            "observed_dev_true_labels_seen": 1165
+          },
+          "outer_fit": {
+            "lambda_actual": 0.05037192733748074,
+            "mu_actual": 0.0,
+            "learning_rate": 0.001413842568195818
+          },
+          "outer_support": {
+            "pure_head": {
+              "row_top1": 0.3636991028295376,
+              "class_macro_top1": 0.4761138009275281
+            },
+            "supported_classes": 57,
+            "heldout_rows_with_supported_class": 1449,
+            "temperature": 0.04621565447721861,
+            "alpha": 0.4,
+            "source_mixed": {
+              "row_top1": 0.68391994478951,
+              "class_macro_top1": 0.7204229720810029
+            }
+          },
+          "full_fit": {
+            "lambda_actual": 0.05030543187156704,
+            "mu_actual": 0.0,
+            "learning_rate": 0.0015664858396406765
+          },
+          "wire": {
+            "fit_rounds": 49,
+            "stages": {
+              "optimizer_setup": {
+                "uplink": {
+                  "messages": 10,
+                  "bytes_logical": 280,
+                  "bytes_if_unicast": 280,
+                  "min_message_bytes": 28,
+                  "max_message_bytes": 28,
+                  "sha256_of_length_framed_messages": "86966631771095f15a61cb507cd1fcc3879931d70ffeff3f4948a3e5a3cca7bc"
+                },
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 28,
+                  "bytes_if_unicast": 280,
+                  "min_message_bytes": 28,
+                  "max_message_bytes": 28,
+                  "sha256_of_length_framed_messages": "0cb0723ec48dc77355a8ae686865320f2b13bdaee1efdcc17499455edde5248a"
+                }
+              },
+              "optimization": {
+                "downlink": {
+                  "messages": 48,
+                  "bytes_logical": 2801856,
+                  "bytes_if_unicast": 28018560,
+                  "min_message_bytes": 58372,
+                  "max_message_bytes": 58372,
+                  "sha256_of_length_framed_messages": "310399c2e794ba82d44662cf24a2c12d31a64eb66ae2e933ba0f9f9ffce6470c"
+                },
+                "uplink": {
+                  "messages": 480,
+                  "bytes_logical": 28022400,
+                  "bytes_if_unicast": 28022400,
+                  "min_message_bytes": 58380,
+                  "max_message_bytes": 58380,
+                  "sha256_of_length_framed_messages": "69998af1d15556fc65023f7f93f3264153519e0515015d1b84c76ecf0bdcd0a1"
+                }
+              },
+              "final_readout_delivery": {
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 58628,
+                  "bytes_if_unicast": 586280,
+                  "min_message_bytes": 58628,
+                  "max_message_bytes": 58628,
+                  "sha256_of_length_framed_messages": "01b8f7d7e9e517a50d388a3f9585fad58d8a550b4735dc4a93ce69771aad5d3f"
+                }
+              }
+            },
+            "fit_uplink_bytes": 28022680,
+            "fit_downlink_logical_bytes": 2801884,
+            "fit_downlink_unicast_bytes": 28018840,
+            "fit_total_logical_bytes": 30824564,
+            "fit_total_unicast_bytes": 56041520,
+            "optional_final_delivery_downlink_logical_bytes": 58628,
+            "optional_final_delivery_downlink_unicast_bytes": 586280
+          }
+        },
+        "fedprox": {
+          "selected": {
+            "rounds": 48,
+            "mu_rel_to_local_max_eigenvalue": 0.01
+          },
+          "dev_grid": [
+            {
+              "config": {
+                "rounds": 8,
+                "mu_rel_to_local_max_eigenvalue": 0.01
+              },
+              "row_top1": 0.3742489270386266,
+              "class_macro_top1": 0.40388257575757575
+            },
+            {
+              "config": {
+                "rounds": 24,
+                "mu_rel_to_local_max_eigenvalue": 0.01
+              },
+              "row_top1": 0.4206008583690987,
+              "class_macro_top1": 0.45242506587615283
+            },
+            {
+              "config": {
+                "rounds": 48,
+                "mu_rel_to_local_max_eigenvalue": 0.01
+              },
+              "row_top1": 0.45236051502145924,
+              "class_macro_top1": 0.4851778656126482
+            },
+            {
+              "config": {
+                "rounds": 8,
+                "mu_rel_to_local_max_eigenvalue": 0.1
+              },
+              "row_top1": 0.3184549356223176,
+              "class_macro_top1": 0.3415953008344313
+            },
+            {
+              "config": {
+                "rounds": 24,
+                "mu_rel_to_local_max_eigenvalue": 0.1
+              },
+              "row_top1": 0.40600858369098713,
+              "class_macro_top1": 0.43629227053140096
+            },
+            {
+              "config": {
+                "rounds": 48,
+                "mu_rel_to_local_max_eigenvalue": 0.1
+              },
+              "row_top1": 0.43433476394849785,
+              "class_macro_top1": 0.46492094861660077
+            }
+          ],
+          "temperature_selection": {
+            "dev_temperature_nll": 1.0083674434983194,
+            "dev_temperature_candidates": [
+              0.0056881819476162975,
+              0.011376363895232595,
+              0.02275272779046519,
+              0.04550545558093038,
+              0.09101091116186076,
+              0.18202182232372152,
+              0.36404364464744304,
+              0.7280872892948861,
+              1.4561745785897722
+            ],
+            "dev_temperature_grid_macro_nll": [
+              1.059780882788577,
+              1.0541287498869474,
+              1.0389334638027221,
+              1.0083674434983194,
+              1.0645377683827972,
+              1.1664688281872597,
+              1.2073866162981297,
+              1.222445388124227,
+              1.2289493488988503
+            ],
+            "observed_dev_true_labels_seen": 1165
+          },
+          "outer_fit": {
+            "lambda_actual": 0.05037192733748074,
+            "mu_actual": 10.60888118497467,
+            "learning_rate": 0.0013998447849734902
+          },
+          "outer_support": {
+            "pure_head": {
+              "row_top1": 0.357487922705314,
+              "class_macro_top1": 0.47067668289849834
+            },
+            "supported_classes": 57,
+            "heldout_rows_with_supported_class": 1449,
+            "temperature": 0.04550545558093038,
+            "alpha": 0.4,
+            "source_mixed": {
+              "row_top1": 0.68391994478951,
+              "class_macro_top1": 0.7205761583555127
+            }
+          },
+          "full_fit": {
+            "lambda_actual": 0.05030543187156704,
+            "mu_actual": 9.575070257879707,
+            "learning_rate": 0.001550976885593004
+          },
+          "wire": {
+            "fit_rounds": 49,
+            "stages": {
+              "optimizer_setup": {
+                "uplink": {
+                  "messages": 10,
+                  "bytes_logical": 280,
+                  "bytes_if_unicast": 280,
+                  "min_message_bytes": 28,
+                  "max_message_bytes": 28,
+                  "sha256_of_length_framed_messages": "86966631771095f15a61cb507cd1fcc3879931d70ffeff3f4948a3e5a3cca7bc"
+                },
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 28,
+                  "bytes_if_unicast": 280,
+                  "min_message_bytes": 28,
+                  "max_message_bytes": 28,
+                  "sha256_of_length_framed_messages": "d0aaee271749cb410be1148a17e40fd16211de77d1ebcf8c16c0279da31ce599"
+                }
+              },
+              "optimization": {
+                "downlink": {
+                  "messages": 48,
+                  "bytes_logical": 2801856,
+                  "bytes_if_unicast": 28018560,
+                  "min_message_bytes": 58372,
+                  "max_message_bytes": 58372,
+                  "sha256_of_length_framed_messages": "df07c75bdc905326eaf0807c3b387b784c8490b254b89b7d2d859a49b6fb05f5"
+                },
+                "uplink": {
+                  "messages": 480,
+                  "bytes_logical": 28022400,
+                  "bytes_if_unicast": 28022400,
+                  "min_message_bytes": 58380,
+                  "max_message_bytes": 58380,
+                  "sha256_of_length_framed_messages": "9b318925b82aadb974caca7f5385c9cf4e7f57f8cc756e7d4f55d6561b49114f"
+                }
+              },
+              "final_readout_delivery": {
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 58628,
+                  "bytes_if_unicast": 586280,
+                  "min_message_bytes": 58628,
+                  "max_message_bytes": 58628,
+                  "sha256_of_length_framed_messages": "dce60db45935783d61799e521bacaf94e49e0a21641ff00b3d6919147ad4ac5b"
+                }
+              }
+            },
+            "fit_uplink_bytes": 28022680,
+            "fit_downlink_logical_bytes": 2801884,
+            "fit_downlink_unicast_bytes": 28018840,
+            "fit_total_logical_bytes": 30824564,
+            "fit_total_unicast_bytes": 56041520,
+            "optional_final_delivery_downlink_logical_bytes": 58628,
+            "optional_final_delivery_downlink_unicast_bytes": 586280
+          }
+        },
+        "fedproto": {
+          "selected": {},
+          "dev_grid": [],
+          "temperature_selection": {
+            "dev_temperature_nll": 0.8683294809864117,
+            "dev_temperature_candidates": [
+              23.637096344999016,
+              47.27419268999803,
+              94.54838537999606,
+              189.09677075999213,
+              378.19354151998425,
+              756.3870830399685,
+              1512.774166079937,
+              3025.548332159874,
+              6051.096664319748
+            ],
+            "dev_temperature_grid_macro_nll": [
+              0.8709701605968994,
+              0.8683294809864117,
+              0.9187820166349943,
+              1.0493154242611553,
+              1.1466767551535055,
+              1.1930178322491507,
+              1.2145377866042268,
+              1.2248623697023102,
+              1.2299161195496098
+            ],
+            "observed_dev_true_labels_seen": 1165
+          },
+          "outer_fit": {
+            "fp32_sum_vs_central_centroids": {
+              "max_abs": 5.066394805908203e-07,
+              "fro_relative": 1.6390070196953433e-08
+            }
+          },
+          "outer_support": {
+            "pure_head": {
+              "row_top1": 0.48516218081435475,
+              "class_macro_top1": 0.5521016081562703
+            },
+            "supported_classes": 57,
+            "heldout_rows_with_supported_class": 1449,
+            "temperature": 47.27419268999803,
+            "alpha": 0.4,
+            "source_mixed": {
+              "row_top1": 0.6873706004140787,
+              "class_macro_top1": 0.7159033466045976
+            }
+          },
+          "full_fit": {
+            "fp32_sum_vs_central_centroids": {
+              "max_abs": 3.904808227872536e-07,
+              "fro_relative": 1.4686251088680957e-08
+            }
+          },
+          "wire": {
+            "fit_rounds": 1,
+            "stages": {
+              "class_prototype_statistics": {
+                "uplink": {
+                  "messages": 10,
+                  "bytes_logical": 215330,
+                  "bytes_if_unicast": 215330,
+                  "min_message_bytes": 17516,
+                  "max_message_bytes": 26786,
+                  "sha256_of_length_framed_messages": "f8d6eb79387cdb2d38f692f5600dab7b3698403ea96696ebbe800420ba2be62e"
+                }
+              },
+              "final_readout_delivery": {
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 58628,
+                  "bytes_if_unicast": 586280,
+                  "min_message_bytes": 58628,
+                  "max_message_bytes": 58628,
+                  "sha256_of_length_framed_messages": "f654ab5cc34b6783eaeaa093e5bbd3cd157c70245eecbad808821dcb56216a41"
+                }
+              }
+            },
+            "fit_uplink_bytes": 215330,
+            "fit_downlink_logical_bytes": 0,
+            "fit_downlink_unicast_bytes": 0,
+            "fit_total_logical_bytes": 215330,
+            "fit_total_unicast_bytes": 215330,
+            "optional_final_delivery_downlink_logical_bytes": 58628,
+            "optional_final_delivery_downlink_unicast_bytes": 586280
+          }
+        }
+      },
+      "wall_seconds": 2.251741599997331
+    },
+    "dirichlet_b01": {
+      "assignments": {
+        "selection_fit": {
+          "simulated_sites": 10,
+          "dirichlet_beta": 0.1,
+          "empty_draws_rejected": 0,
+          "room_splits": 0,
+          "room_to_site_sha256_sorted_physical_room_order": "a045b1fb7efcfdf36052e987631e28cb16ba3b26dae13839ce7ea1ea3797993e",
+          "rooms_min_median_max": [
+            3,
+            10.5,
+            18
+          ],
+          "rows_min_median_max": [
+            96,
+            414.0,
+            826
+          ],
+          "classes_min_median_max": [
+            3,
+            10.0,
+            19
+          ],
+          "mean_client_total_variation_from_global": 0.8008815512074964,
+          "point_weighted_client_total_variation_from_global": 0.7681646805199125,
+          "client_counts": [
+            {
+              "site_index": 0,
+              "rows": 416,
+              "rooms": 10,
+              "classes": 9
+            },
+            {
+              "site_index": 1,
+              "rows": 502,
+              "rooms": 6,
+              "classes": 10
+            },
+            {
+              "site_index": 2,
+              "rows": 560,
+              "rooms": 17,
+              "classes": 15
+            },
+            {
+              "site_index": 3,
+              "rows": 826,
+              "rooms": 18,
+              "classes": 19
+            },
+            {
+              "site_index": 4,
+              "rows": 96,
+              "rooms": 3,
+              "classes": 3
+            },
+            {
+              "site_index": 5,
+              "rows": 397,
+              "rooms": 12,
+              "classes": 8
+            },
+            {
+              "site_index": 6,
+              "rows": 412,
+              "rooms": 11,
+              "classes": 10
+            },
+            {
+              "site_index": 7,
+              "rows": 382,
+              "rooms": 8,
+              "classes": 11
+            },
+            {
+              "site_index": 8,
+              "rows": 658,
+              "rooms": 13,
+              "classes": 12
+            },
+            {
+              "site_index": 9,
+              "rows": 314,
+              "rooms": 8,
+              "classes": 8
+            }
+          ]
+        },
+        "outer_fit": {
+          "simulated_sites": 10,
+          "dirichlet_beta": 0.1,
+          "empty_draws_rejected": 0,
+          "room_splits": 0,
+          "room_to_site_sha256_sorted_physical_room_order": "746637979e18f4e70bd9faea44d80ad9b2b0c1bcc4949b61799754cbbafef53b",
+          "rooms_min_median_max": [
+            7,
+            13.0,
+            24
+          ],
+          "rows_min_median_max": [
+            201,
+            537.0,
+            916
+          ],
+          "classes_min_median_max": [
+            6,
+            12.5,
+            17
+          ],
+          "mean_client_total_variation_from_global": 0.7889408737153387,
+          "point_weighted_client_total_variation_from_global": 0.7695576748833526,
+          "client_counts": [
+            {
+              "site_index": 0,
+              "rows": 662,
+              "rooms": 10,
+              "classes": 14
+            },
+            {
+              "site_index": 1,
+              "rows": 452,
+              "rooms": 7,
+              "classes": 9
+            },
+            {
+              "site_index": 2,
+              "rows": 767,
+              "rooms": 22,
+              "classes": 15
+            },
+            {
+              "site_index": 3,
+              "rows": 776,
+              "rooms": 24,
+              "classes": 12
+            },
+            {
+              "site_index": 4,
+              "rows": 201,
+              "rooms": 8,
+              "classes": 6
+            },
+            {
+              "site_index": 5,
+              "rows": 448,
+              "rooms": 12,
+              "classes": 9
+            },
+            {
+              "site_index": 6,
+              "rows": 432,
+              "rooms": 14,
+              "classes": 11
+            },
+            {
+              "site_index": 7,
+              "rows": 526,
+              "rooms": 11,
+              "classes": 13
+            },
+            {
+              "site_index": 8,
+              "rows": 916,
+              "rooms": 17,
+              "classes": 17
+            },
+            {
+              "site_index": 9,
+              "rows": 548,
+              "rooms": 17,
+              "classes": 13
+            }
+          ]
+        },
+        "full_fit": {
+          "simulated_sites": 10,
+          "dirichlet_beta": 0.1,
+          "empty_draws_rejected": 0,
+          "room_splits": 0,
+          "room_to_site_sha256_sorted_physical_room_order": "1e5933d131c9a9acecd4b7ce19229ff268e0c68d2262df9e58ba35c455e30e51",
+          "rooms_min_median_max": [
+            10,
+            21.0,
+            29
+          ],
+          "rows_min_median_max": [
+            365,
+            726.5,
+            1107
+          ],
+          "classes_min_median_max": [
+            8,
+            15.0,
+            16
+          ],
+          "mean_client_total_variation_from_global": 0.7545390468070303,
+          "point_weighted_client_total_variation_from_global": 0.7452568058108465,
+          "client_counts": [
+            {
+              "site_index": 0,
+              "rows": 1107,
+              "rooms": 22,
+              "classes": 16
+            },
+            {
+              "site_index": 1,
+              "rows": 611,
+              "rooms": 10,
+              "classes": 15
+            },
+            {
+              "site_index": 2,
+              "rows": 720,
+              "rooms": 21,
+              "classes": 15
+            },
+            {
+              "site_index": 3,
+              "rows": 861,
+              "rooms": 29,
+              "classes": 14
+            },
+            {
+              "site_index": 4,
+              "rows": 365,
+              "rooms": 12,
+              "classes": 11
+            },
+            {
+              "site_index": 5,
+              "rows": 733,
+              "rooms": 22,
+              "classes": 14
+            },
+            {
+              "site_index": 6,
+              "rows": 427,
+              "rooms": 13,
+              "classes": 8
+            },
+            {
+              "site_index": 7,
+              "rows": 685,
+              "rooms": 17,
+              "classes": 15
+            },
+            {
+              "site_index": 8,
+              "rows": 911,
+              "rooms": 21,
+              "classes": 16
+            },
+            {
+              "site_index": 9,
+              "rows": 757,
+              "rooms": 22,
+              "classes": 16
+            }
+          ]
+        }
+      },
+      "methods": {
+        "sgca": {
+          "wire": {
+            "fit_rounds": 2,
+            "stages": {
+              "room_count_preflight": {
+                "uplink": {
+                  "messages": 10,
+                  "bytes_logical": 2320,
+                  "bytes_if_unicast": 2320,
+                  "min_message_bytes": 232,
+                  "max_message_bytes": 232,
+                  "sha256_of_length_framed_messages": "d37f7356b138913a9bef141198cb1c3c67d8ad6c7be36f554904e7597911172a"
+                },
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 232,
+                  "bytes_if_unicast": 2320,
+                  "min_message_bytes": 232,
+                  "max_message_bytes": 232,
+                  "sha256_of_length_framed_messages": "8160d4ffb05124e2110d9238102fda55f0a8eedf128a40dc9f2094591893a024"
+                }
+              },
+              "compact_sufficient_statistics": {
+                "uplink": {
+                  "messages": 10,
+                  "bytes_logical": 3799080,
+                  "bytes_if_unicast": 3799080,
+                  "min_message_bytes": 379908,
+                  "max_message_bytes": 379908,
+                  "sha256_of_length_framed_messages": "2c43cb772a7a7289089e93c4cd98dfe753d601fb7cd42e352a6b4fdde797ffac"
+                }
+              },
+              "final_readout_delivery": {
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 117224,
+                  "bytes_if_unicast": 1172240,
+                  "min_message_bytes": 117224,
+                  "max_message_bytes": 117224,
+                  "sha256_of_length_framed_messages": "b2bac4cec3299471e8c1dd3845a28028295277c2abdfeb84864a7000848d62e7"
+                }
+              }
+            },
+            "fit_uplink_bytes": 3801400,
+            "fit_downlink_logical_bytes": 232,
+            "fit_downlink_unicast_bytes": 2320,
+            "fit_total_logical_bytes": 3801632,
+            "fit_total_unicast_bytes": 3803720,
+            "optional_final_delivery_downlink_logical_bytes": 117224,
+            "optional_final_delivery_downlink_unicast_bytes": 1172240
+          },
+          "outer_support": {
+            "pure_head": {
+              "row_top1": 0.6549344375431332,
+              "class_macro_top1": 0.7027707618093714
+            },
+            "supported_classes": 57,
+            "heldout_rows_with_supported_class": 1449,
+            "temperature": 0.07509847160642741,
+            "alpha": 0.4,
+            "source_mixed": {
+              "row_top1": 0.7405106970324362,
+              "class_macro_top1": 0.7676583052310663
+            }
+          },
+          "parity": {
+            "outer_fit": {
+              "central_delta": {
+                "G": {
+                  "max_abs": 2.1316282072803006e-14,
+                  "fro_relative": 2.1554850851682094e-16
+                },
+                "H": {
+                  "max_abs": 1.1102230246251565e-16,
+                  "fro_relative": 1.1792408332299966e-16
+                },
+                "W": {
+                  "max_abs": 2.5748500553923748e-14,
+                  "fro_relative": 1.7902619367014927e-13
+                }
+              },
+              "count_format": "dense_uint32",
+              "lambda_actual": 0.05054935842801565,
+              "solver_rel_residual": 4.9277814146654586e-15,
+              "same_class_physical_room_weights": true,
+              "heldout_pure_head_argmax_disagreement": 0,
+              "heldout_score_delta": {
+                "max_abs": 4.8128168117500536e-14,
+                "fro_relative": 5.720610727086028e-14
+              }
+            },
+            "full_fit": {
+              "central_delta": {
+                "G": {
+                  "max_abs": 2.842170943040401e-14,
+                  "fro_relative": 2.357838784905819e-16
+                },
+                "H": {
+                  "max_abs": 5.551115123125783e-17,
+                  "fro_relative": 1.270721415418941e-16
+                },
+                "W": {
+                  "max_abs": 2.631228568361621e-14,
+                  "fro_relative": 1.9274506901346585e-13
+                }
+              },
+              "count_format": "dense_uint32",
+              "lambda_actual": 0.05051727820005054,
+              "solver_rel_residual": 5.037205794290761e-15,
+              "same_class_physical_room_weights": true
+            }
+          }
+        },
+        "local_only": {
+          "selected": {
+            "ridge_rel": 0.1
+          },
+          "dev_grid": [
+            {
+              "config": {
+                "ridge_rel": 0.001
+              },
+              "row_top1": 0.2875536480686695,
+              "class_macro_top1": 0.3039772727272727
+            },
+            {
+              "config": {
+                "ridge_rel": 0.01
+              },
+              "row_top1": 0.2909871244635193,
+              "class_macro_top1": 0.3068181818181818
+            },
+            {
+              "config": {
+                "ridge_rel": 0.1
+              },
+              "row_top1": 0.2952789699570815,
+              "class_macro_top1": 0.3115530303030303
+            }
+          ],
+          "temperature_selection": {
+            "dev_temperature_nll": 1.1432892872102665,
+            "dev_temperature_candidates": [
+              0.010145041641977902,
+              0.020290083283955804,
+              0.04058016656791161,
+              0.08116033313582321,
+              0.16232066627164643,
+              0.32464133254329286,
+              0.6492826650865857,
+              1.2985653301731714,
+              2.597130660346343
+            ],
+            "dev_temperature_grid_macro_nll": [
+              1.156793882200749,
+              1.1546939573067545,
+              1.1480800045778772,
+              1.1432892872102665,
+              1.1733279408325366,
+              1.2466920871804388,
+              1.2894082034857446,
+              1.304152876937925,
+              1.3097806726254664
+            ],
+            "observed_dev_true_labels_seen": 400
+          },
+          "outer_fit": {
+            "site_index": 8,
+            "site_rows": 916,
+            "lambda_actual": 0.4786889116243176,
+            "solver_rel_residual": 1.6960133298061691e-15
+          },
+          "outer_support": {
+            "pure_head": {
+              "row_top1": 0.13250517598343686,
+              "class_macro_top1": 0.16523664164122873
+            },
+            "supported_classes": 17,
+            "heldout_rows_with_supported_class": 253,
+            "temperature": 0.08116033313582321,
+            "alpha": 0.4,
+            "source_mixed": {
+              "row_top1": 0.6714975845410628,
+              "class_macro_top1": 0.700380301384664
+            }
+          },
+          "full_fit": {
+            "site_index": 0,
+            "site_rows": 1107,
+            "lambda_actual": 0.4738614976328142,
+            "solver_rel_residual": 1.4939396754196437e-15
+          },
+          "wire": {
+            "fit_rounds": 0,
+            "stages": {},
+            "fit_uplink_bytes": 0,
+            "fit_downlink_logical_bytes": 0,
+            "fit_downlink_unicast_bytes": 0,
+            "fit_total_logical_bytes": 0,
+            "fit_total_unicast_bytes": 0,
+            "optional_final_delivery_downlink_logical_bytes": 0,
+            "optional_final_delivery_downlink_unicast_bytes": 0
+          }
+        },
+        "fedavg": {
+          "selected": {
+            "rounds": 48,
+            "mu_rel_to_local_max_eigenvalue": 0.0
+          },
+          "dev_grid": [
+            {
+              "config": {
+                "rounds": 8,
+                "mu_rel_to_local_max_eigenvalue": 0.0
+              },
+              "row_top1": 0.33905579399141633,
+              "class_macro_top1": 0.3612689393939394
+            },
+            {
+              "config": {
+                "rounds": 24,
+                "mu_rel_to_local_max_eigenvalue": 0.0
+              },
+              "row_top1": 0.45236051502145924,
+              "class_macro_top1": 0.48079984628897676
+            },
+            {
+              "config": {
+                "rounds": 48,
+                "mu_rel_to_local_max_eigenvalue": 0.0
+              },
+              "row_top1": 0.4798283261802575,
+              "class_macro_top1": 0.5092089371980677
+            }
+          ],
+          "temperature_selection": {
+            "dev_temperature_nll": 1.009833317256397,
+            "dev_temperature_candidates": [
+              0.005534758569355517,
+              0.011069517138711033,
+              0.022139034277422066,
+              0.04427806855484413,
+              0.08855613710968827,
+              0.17711227421937653,
+              0.35422454843875306,
+              0.7084490968775061,
+              1.4168981937550122
+            ],
+            "dev_temperature_grid_macro_nll": [
+              1.046243250780609,
+              1.0437843765160182,
+              1.0352525852343977,
+              1.009833317256397,
+              1.0667747178536748,
+              1.1662834434154938,
+              1.2073954678292727,
+              1.2224620704945475,
+              1.2289577440508153
+            ],
+            "observed_dev_true_labels_seen": 1165
+          },
+          "outer_fit": {
+            "lambda_actual": 0.050371927337480735,
+            "mu_actual": 0.0,
+            "learning_rate": 0.0013134240419228995
+          },
+          "outer_support": {
+            "pure_head": {
+              "row_top1": 0.378191856452726,
+              "class_macro_top1": 0.4821328377641535
+            },
+            "supported_classes": 57,
+            "heldout_rows_with_supported_class": 1449,
+            "temperature": 0.04427806855484413,
+            "alpha": 0.4,
+            "source_mixed": {
+              "row_top1": 0.6901311249137336,
+              "class_macro_top1": 0.7259115252727614
+            }
+          },
+          "full_fit": {
+            "lambda_actual": 0.05030543187156703,
+            "mu_actual": 0.0,
+            "learning_rate": 0.0013511560464792396
+          },
+          "wire": {
+            "fit_rounds": 49,
+            "stages": {
+              "optimizer_setup": {
+                "uplink": {
+                  "messages": 10,
+                  "bytes_logical": 280,
+                  "bytes_if_unicast": 280,
+                  "min_message_bytes": 28,
+                  "max_message_bytes": 28,
+                  "sha256_of_length_framed_messages": "682416a616475a8856c034ced7c742b54b6e577a56808eae3235a6c77a10aa18"
+                },
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 28,
+                  "bytes_if_unicast": 280,
+                  "min_message_bytes": 28,
+                  "max_message_bytes": 28,
+                  "sha256_of_length_framed_messages": "ff4f121f65ca12b35dd9cdc68afb16c6f760866252ae9efc2280cec5e7f3c309"
+                }
+              },
+              "optimization": {
+                "downlink": {
+                  "messages": 48,
+                  "bytes_logical": 2801856,
+                  "bytes_if_unicast": 28018560,
+                  "min_message_bytes": 58372,
+                  "max_message_bytes": 58372,
+                  "sha256_of_length_framed_messages": "793e5261af6a6f1f76207e9bd9429369431e84aaae0e57467939b4f6a0181856"
+                },
+                "uplink": {
+                  "messages": 480,
+                  "bytes_logical": 28022400,
+                  "bytes_if_unicast": 28022400,
+                  "min_message_bytes": 58380,
+                  "max_message_bytes": 58380,
+                  "sha256_of_length_framed_messages": "6ae04e1be30fe03938b1c89c1f013b1bfab5dea281674c16ef3b69cca2eb37df"
+                }
+              },
+              "final_readout_delivery": {
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 58628,
+                  "bytes_if_unicast": 586280,
+                  "min_message_bytes": 58628,
+                  "max_message_bytes": 58628,
+                  "sha256_of_length_framed_messages": "c79a24555d67f7ad2a826a3da90201e7227b0120cf01dfaf94069984b2763a84"
+                }
+              }
+            },
+            "fit_uplink_bytes": 28022680,
+            "fit_downlink_logical_bytes": 2801884,
+            "fit_downlink_unicast_bytes": 28018840,
+            "fit_total_logical_bytes": 30824564,
+            "fit_total_unicast_bytes": 56041520,
+            "optional_final_delivery_downlink_logical_bytes": 58628,
+            "optional_final_delivery_downlink_unicast_bytes": 586280
+          }
+        },
+        "fedprox": {
+          "selected": {
+            "rounds": 48,
+            "mu_rel_to_local_max_eigenvalue": 0.01
+          },
+          "dev_grid": [
+            {
+              "config": {
+                "rounds": 8,
+                "mu_rel_to_local_max_eigenvalue": 0.01
+              },
+              "row_top1": 0.3339055793991416,
+              "class_macro_top1": 0.35795454545454547
+            },
+            {
+              "config": {
+                "rounds": 24,
+                "mu_rel_to_local_max_eigenvalue": 0.01
+              },
+              "row_top1": 0.4454935622317597,
+              "class_macro_top1": 0.4735122968818621
+            },
+            {
+              "config": {
+                "rounds": 48,
+                "mu_rel_to_local_max_eigenvalue": 0.01
+              },
+              "row_top1": 0.47725321888412015,
+              "class_macro_top1": 0.5063680281071586
+            },
+            {
+              "config": {
+                "rounds": 8,
+                "mu_rel_to_local_max_eigenvalue": 0.1
+              },
+              "row_top1": 0.30472103004291845,
+              "class_macro_top1": 0.32196969696969696
+            },
+            {
+              "config": {
+                "rounds": 24,
+                "mu_rel_to_local_max_eigenvalue": 0.1
+              },
+              "row_top1": 0.41030042918454934,
+              "class_macro_top1": 0.42770778436539303
+            },
+            {
+              "config": {
+                "rounds": 48,
+                "mu_rel_to_local_max_eigenvalue": 0.1
+              },
+              "row_top1": 0.4609442060085837,
+              "class_macro_top1": 0.4896382301273606
+            }
+          ],
+          "temperature_selection": {
+            "dev_temperature_nll": 1.0126436295711192,
+            "dev_temperature_candidates": [
+              0.005462943969886096,
+              0.010925887939772193,
+              0.021851775879544386,
+              0.04370355175908877,
+              0.08740710351817754,
+              0.17481420703635508,
+              0.34962841407271017,
+              0.6992568281454203,
+              1.3985136562908407
+            ],
+            "dev_temperature_grid_macro_nll": [
+              1.047836645013671,
+              1.0454046760451872,
+              1.0372631855056955,
+              1.0126436295711192,
+              1.0690428382803752,
+              1.167117047966226,
+              1.2076570592613787,
+              1.222564782429611,
+              1.229003583078046
+            ],
+            "observed_dev_true_labels_seen": 1165
+          },
+          "outer_fit": {
+            "lambda_actual": 0.050371927337480735,
+            "mu_actual": 11.420027290680933,
+            "learning_rate": 0.0013004204113786122
+          },
+          "outer_support": {
+            "pure_head": {
+              "row_top1": 0.37405106970324364,
+              "class_macro_top1": 0.47880438978038753
+            },
+            "supported_classes": 57,
+            "heldout_rows_with_supported_class": 1449,
+            "temperature": 0.04370355175908877,
+            "alpha": 0.4,
+            "source_mixed": {
+              "row_top1": 0.6873706004140787,
+              "class_macro_top1": 0.7227230696903061
+            }
+          },
+          "full_fit": {
+            "lambda_actual": 0.05030543187156703,
+            "mu_actual": 11.101101411787248,
+            "learning_rate": 0.0013377788640354371
+          },
+          "wire": {
+            "fit_rounds": 49,
+            "stages": {
+              "optimizer_setup": {
+                "uplink": {
+                  "messages": 10,
+                  "bytes_logical": 280,
+                  "bytes_if_unicast": 280,
+                  "min_message_bytes": 28,
+                  "max_message_bytes": 28,
+                  "sha256_of_length_framed_messages": "682416a616475a8856c034ced7c742b54b6e577a56808eae3235a6c77a10aa18"
+                },
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 28,
+                  "bytes_if_unicast": 280,
+                  "min_message_bytes": 28,
+                  "max_message_bytes": 28,
+                  "sha256_of_length_framed_messages": "cf0a3d70f94ce957b264229fb72b704afa60694ce59f8fc7713117dc49359c2f"
+                }
+              },
+              "optimization": {
+                "downlink": {
+                  "messages": 48,
+                  "bytes_logical": 2801856,
+                  "bytes_if_unicast": 28018560,
+                  "min_message_bytes": 58372,
+                  "max_message_bytes": 58372,
+                  "sha256_of_length_framed_messages": "4851bbff843a187af939f8f6fd5e6fec231e5d33f4b9774d4f974fcee7f6b1a4"
+                },
+                "uplink": {
+                  "messages": 480,
+                  "bytes_logical": 28022400,
+                  "bytes_if_unicast": 28022400,
+                  "min_message_bytes": 58380,
+                  "max_message_bytes": 58380,
+                  "sha256_of_length_framed_messages": "e145138aec7c1f53e9ff8b17066e46b59c5d22b15092f2dcb64926f69fd7e76d"
+                }
+              },
+              "final_readout_delivery": {
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 58628,
+                  "bytes_if_unicast": 586280,
+                  "min_message_bytes": 58628,
+                  "max_message_bytes": 58628,
+                  "sha256_of_length_framed_messages": "540b86436390b3799bb1274fc81ec14dd12295e723954c9b6d2641cde7d67234"
+                }
+              }
+            },
+            "fit_uplink_bytes": 28022680,
+            "fit_downlink_logical_bytes": 2801884,
+            "fit_downlink_unicast_bytes": 28018840,
+            "fit_total_logical_bytes": 30824564,
+            "fit_total_unicast_bytes": 56041520,
+            "optional_final_delivery_downlink_logical_bytes": 58628,
+            "optional_final_delivery_downlink_unicast_bytes": 586280
+          }
+        },
+        "fedproto": {
+          "selected": {},
+          "dev_grid": [],
+          "temperature_selection": {
+            "dev_temperature_nll": 0.8683294811681448,
+            "dev_temperature_candidates": [
+              23.637096344999016,
+              47.27419268999803,
+              94.54838537999606,
+              189.09677075999213,
+              378.19354151998425,
+              756.3870830399685,
+              1512.774166079937,
+              3025.548332159874,
+              6051.096664319748
+            ],
+            "dev_temperature_grid_macro_nll": [
+              0.8709701608744164,
+              0.8683294811681448,
+              0.9187820165732308,
+              1.0493154245313943,
+              1.14667675531638,
+              1.1930178323234206,
+              1.2145377866387876,
+              1.2248623697187795,
+              1.2299161195576094
+            ],
+            "observed_dev_true_labels_seen": 1165
+          },
+          "outer_fit": {
+            "fp32_sum_vs_central_centroids": {
+              "max_abs": 7.510185238146505e-07,
+              "fro_relative": 1.9765258908207766e-08
+            }
+          },
+          "outer_support": {
+            "pure_head": {
+              "row_top1": 0.48516218081435475,
+              "class_macro_top1": 0.5521016081562703
+            },
+            "supported_classes": 57,
+            "heldout_rows_with_supported_class": 1449,
+            "temperature": 47.27419268999803,
+            "alpha": 0.4,
+            "source_mixed": {
+              "row_top1": 0.6873706004140787,
+              "class_macro_top1": 0.7159033466045976
+            }
+          },
+          "full_fit": {
+            "fp32_sum_vs_central_centroids": {
+              "max_abs": 4.76837158203125e-07,
+              "fro_relative": 1.9015271892906242e-08
+            }
+          },
+          "wire": {
+            "fit_rounds": 1,
+            "stages": {
+              "class_prototype_statistics": {
+                "uplink": {
+                  "messages": 10,
+                  "bytes_logical": 144260,
+                  "bytes_if_unicast": 144260,
+                  "min_message_bytes": 8246,
+                  "max_message_bytes": 16486,
+                  "sha256_of_length_framed_messages": "c96a16e445552710bdd5cd752ae8d346c7e60ab4dd40590433892b644594bbf5"
+                }
+              },
+              "final_readout_delivery": {
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 58628,
+                  "bytes_if_unicast": 586280,
+                  "min_message_bytes": 58628,
+                  "max_message_bytes": 58628,
+                  "sha256_of_length_framed_messages": "34910130dd73711366781cce7dca16b1d3e8e6ab865460dff99bf561013d7909"
+                }
+              }
+            },
+            "fit_uplink_bytes": 144260,
+            "fit_downlink_logical_bytes": 0,
+            "fit_downlink_unicast_bytes": 0,
+            "fit_total_logical_bytes": 144260,
+            "fit_total_unicast_bytes": 144260,
+            "optional_final_delivery_downlink_logical_bytes": 58628,
+            "optional_final_delivery_downlink_unicast_bytes": 586280
+          }
+        }
+      },
+      "wall_seconds": 2.1327461000037147
+    },
+    "dirichlet_b05": {
+      "assignments": {
+        "selection_fit": {
+          "simulated_sites": 10,
+          "dirichlet_beta": 0.5,
+          "empty_draws_rejected": 0,
+          "room_splits": 0,
+          "room_to_site_sha256_sorted_physical_room_order": "533cf5120133bbe7220bf8898ceabb6c9c4767bef6e94489d7628a81bbbe4e91",
+          "rooms_min_median_max": [
+            5,
+            10.5,
+            17
+          ],
+          "rows_min_median_max": [
+            252,
+            363.5,
+            960
+          ],
+          "classes_min_median_max": [
+            7,
+            11.0,
+            20
+          ],
+          "mean_client_total_variation_from_global": 0.7723721190132788,
+          "point_weighted_client_total_variation_from_global": 0.7253171069991988,
+          "client_counts": [
+            {
+              "site_index": 0,
+              "rows": 764,
+              "rooms": 12,
+              "classes": 16
+            },
+            {
+              "site_index": 1,
+              "rows": 380,
+              "rooms": 12,
+              "classes": 12
+            },
+            {
+              "site_index": 2,
+              "rows": 349,
+              "rooms": 9,
+              "classes": 9
+            },
+            {
+              "site_index": 3,
+              "rows": 637,
+              "rooms": 17,
+              "classes": 20
+            },
+            {
+              "site_index": 4,
+              "rows": 253,
+              "rooms": 11,
+              "classes": 10
+            },
+            {
+              "site_index": 5,
+              "rows": 277,
+              "rooms": 10,
+              "classes": 9
+            },
+            {
+              "site_index": 6,
+              "rows": 252,
+              "rooms": 5,
+              "classes": 7
+            },
+            {
+              "site_index": 7,
+              "rows": 313,
+              "rooms": 8,
+              "classes": 10
+            },
+            {
+              "site_index": 8,
+              "rows": 960,
+              "rooms": 12,
+              "classes": 19
+            },
+            {
+              "site_index": 9,
+              "rows": 378,
+              "rooms": 10,
+              "classes": 12
+            }
+          ]
+        },
+        "outer_fit": {
+          "simulated_sites": 10,
+          "dirichlet_beta": 0.5,
+          "empty_draws_rejected": 0,
+          "room_splits": 0,
+          "room_to_site_sha256_sorted_physical_room_order": "f1a341ad459e3664d2bafc26826742330c6f2c588cbb8152226df2544d864f10",
+          "rooms_min_median_max": [
+            11,
+            14.0,
+            20
+          ],
+          "rows_min_median_max": [
+            293,
+            519.0,
+            1208
+          ],
+          "classes_min_median_max": [
+            9,
+            15.5,
+            28
+          ],
+          "mean_client_total_variation_from_global": 0.7196735320372895,
+          "point_weighted_client_total_variation_from_global": 0.6759606466129334,
+          "client_counts": [
+            {
+              "site_index": 0,
+              "rows": 293,
+              "rooms": 11,
+              "classes": 9
+            },
+            {
+              "site_index": 1,
+              "rows": 527,
+              "rooms": 17,
+              "classes": 16
+            },
+            {
+              "site_index": 2,
+              "rows": 442,
+              "rooms": 14,
+              "classes": 11
+            },
+            {
+              "site_index": 3,
+              "rows": 1208,
+              "rooms": 20,
+              "classes": 28
+            },
+            {
+              "site_index": 4,
+              "rows": 527,
+              "rooms": 15,
+              "classes": 15
+            },
+            {
+              "site_index": 5,
+              "rows": 410,
+              "rooms": 14,
+              "classes": 12
+            },
+            {
+              "site_index": 6,
+              "rows": 714,
+              "rooms": 11,
+              "classes": 17
+            },
+            {
+              "site_index": 7,
+              "rows": 511,
+              "rooms": 15,
+              "classes": 16
+            },
+            {
+              "site_index": 8,
+              "rows": 780,
+              "rooms": 13,
+              "classes": 21
+            },
+            {
+              "site_index": 9,
+              "rows": 316,
+              "rooms": 12,
+              "classes": 12
+            }
+          ]
+        },
+        "full_fit": {
+          "simulated_sites": 10,
+          "dirichlet_beta": 0.5,
+          "empty_draws_rejected": 0,
+          "room_splits": 0,
+          "room_to_site_sha256_sorted_physical_room_order": "3ba9c5e8d1fe5518d6971ba33b616ae73055940c6a929933363eb005e0949f3f",
+          "rooms_min_median_max": [
+            10,
+            18.0,
+            33
+          ],
+          "rows_min_median_max": [
+            487,
+            699.0,
+            1119
+          ],
+          "classes_min_median_max": [
+            14,
+            17.0,
+            28
+          ],
+          "mean_client_total_variation_from_global": 0.6945835342035319,
+          "point_weighted_client_total_variation_from_global": 0.6804621935572099,
+          "client_counts": [
+            {
+              "site_index": 0,
+              "rows": 762,
+              "rooms": 19,
+              "classes": 18
+            },
+            {
+              "site_index": 1,
+              "rows": 984,
+              "rooms": 23,
+              "classes": 19
+            },
+            {
+              "site_index": 2,
+              "rows": 561,
+              "rooms": 18,
+              "classes": 15
+            },
+            {
+              "site_index": 3,
+              "rows": 552,
+              "rooms": 18,
+              "classes": 19
+            },
+            {
+              "site_index": 4,
+              "rows": 1119,
+              "rooms": 33,
+              "classes": 28
+            },
+            {
+              "site_index": 5,
+              "rows": 748,
+              "rooms": 22,
+              "classes": 19
+            },
+            {
+              "site_index": 6,
+              "rows": 487,
+              "rooms": 15,
+              "classes": 14
+            },
+            {
+              "site_index": 7,
+              "rows": 658,
+              "rooms": 10,
+              "classes": 14
+            },
+            {
+              "site_index": 8,
+              "rows": 740,
+              "rooms": 14,
+              "classes": 16
+            },
+            {
+              "site_index": 9,
+              "rows": 566,
+              "rooms": 17,
+              "classes": 14
+            }
+          ]
+        }
+      },
+      "methods": {
+        "sgca": {
+          "wire": {
+            "fit_rounds": 2,
+            "stages": {
+              "room_count_preflight": {
+                "uplink": {
+                  "messages": 10,
+                  "bytes_logical": 2320,
+                  "bytes_if_unicast": 2320,
+                  "min_message_bytes": 232,
+                  "max_message_bytes": 232,
+                  "sha256_of_length_framed_messages": "05a3c70d1309e914097cc428fec87d397b2d6fc156856b877593a4308aa7afcc"
+                },
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 232,
+                  "bytes_if_unicast": 2320,
+                  "min_message_bytes": 232,
+                  "max_message_bytes": 232,
+                  "sha256_of_length_framed_messages": "8160d4ffb05124e2110d9238102fda55f0a8eedf128a40dc9f2094591893a024"
+                }
+              },
+              "compact_sufficient_statistics": {
+                "uplink": {
+                  "messages": 10,
+                  "bytes_logical": 3799080,
+                  "bytes_if_unicast": 3799080,
+                  "min_message_bytes": 379908,
+                  "max_message_bytes": 379908,
+                  "sha256_of_length_framed_messages": "aa75f9850e19d48f7005ddab5b527487ab79621d3c15f59f476c78e05c2ea0d9"
+                }
+              },
+              "final_readout_delivery": {
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 117224,
+                  "bytes_if_unicast": 1172240,
+                  "min_message_bytes": 117224,
+                  "max_message_bytes": 117224,
+                  "sha256_of_length_framed_messages": "638cfcc8d1eacb723a20202135615e4db3cc9573ad2199e0bfc22a5b623947e6"
+                }
+              }
+            },
+            "fit_uplink_bytes": 3801400,
+            "fit_downlink_logical_bytes": 232,
+            "fit_downlink_unicast_bytes": 2320,
+            "fit_total_logical_bytes": 3801632,
+            "fit_total_unicast_bytes": 3803720,
+            "optional_final_delivery_downlink_logical_bytes": 117224,
+            "optional_final_delivery_downlink_unicast_bytes": 1172240
+          },
+          "outer_support": {
+            "pure_head": {
+              "row_top1": 0.6549344375431332,
+              "class_macro_top1": 0.7027707618093714
+            },
+            "supported_classes": 57,
+            "heldout_rows_with_supported_class": 1449,
+            "temperature": 0.07509847160642741,
+            "alpha": 0.4,
+            "source_mixed": {
+              "row_top1": 0.7405106970324362,
+              "class_macro_top1": 0.7676583052310663
+            }
+          },
+          "parity": {
+            "outer_fit": {
+              "central_delta": {
+                "G": {
+                  "max_abs": 4.263256414560601e-14,
+                  "fro_relative": 2.199332601665678e-16
+                },
+                "H": {
+                  "max_abs": 5.551115123125783e-17,
+                  "fro_relative": 1.1324582815774283e-16
+                },
+                "W": {
+                  "max_abs": 2.0794997668271975e-14,
+                  "fro_relative": 1.7758154390857282e-13
+                }
+              },
+              "count_format": "dense_uint32",
+              "lambda_actual": 0.05054935842801565,
+              "solver_rel_residual": 5.226077084867815e-15,
+              "same_class_physical_room_weights": true,
+              "heldout_pure_head_argmax_disagreement": 0,
+              "heldout_score_delta": {
+                "max_abs": 3.77267661555436e-14,
+                "fro_relative": 5.380125743555354e-14
+              }
+            },
+            "full_fit": {
+              "central_delta": {
+                "G": {
+                  "max_abs": 4.263256414560601e-14,
+                  "fro_relative": 2.3469408339310673e-16
+                },
+                "H": {
+                  "max_abs": 5.551115123125783e-17,
+                  "fro_relative": 1.254534378160063e-16
+                },
+                "W": {
+                  "max_abs": 1.989641090771599e-14,
+                  "fro_relative": 1.7395001104504182e-13
+                }
+              },
+              "count_format": "dense_uint32",
+              "lambda_actual": 0.05051727820005054,
+              "solver_rel_residual": 4.971555874455106e-15,
+              "same_class_physical_room_weights": true
+            }
+          }
+        },
+        "local_only": {
+          "selected": {
+            "ridge_rel": 0.1
+          },
+          "dev_grid": [
+            {
+              "config": {
+                "ridge_rel": 0.001
+              },
+              "row_top1": 0.11072961373390558,
+              "class_macro_top1": 0.1846590909090909
+            },
+            {
+              "config": {
+                "ridge_rel": 0.01
+              },
+              "row_top1": 0.10987124463519313,
+              "class_macro_top1": 0.18276515151515152
+            },
+            {
+              "config": {
+                "ridge_rel": 0.1
+              },
+              "row_top1": 0.11158798283261803,
+              "class_macro_top1": 0.1856060606060606
+            }
+          ],
+          "temperature_selection": {
+            "dev_temperature_nll": 1.223444931810207,
+            "dev_temperature_candidates": [
+              0.010343655071248098,
+              0.020687310142496196,
+              0.04137462028499239,
+              0.08274924056998478,
+              0.16549848113996957,
+              0.33099696227993913,
+              0.6619939245598783,
+              1.3239878491197565,
+              2.647975698239513
+            ],
+            "dev_temperature_grid_macro_nll": [
+              1.2309874071587834,
+              1.2297727179404554,
+              1.226788405530143,
+              1.223444931810207,
+              1.242148213232007,
+              1.2839326735734213,
+              1.3090711153751302,
+              1.3182050095773976,
+              1.321810984050056
+            ],
+            "observed_dev_true_labels_seen": 144
+          },
+          "outer_fit": {
+            "site_index": 3,
+            "site_rows": 1208,
+            "lambda_actual": 0.5312490488404057,
+            "solver_rel_residual": 2.332068476476722e-15
+          },
+          "outer_support": {
+            "pure_head": {
+              "row_top1": 0.23671497584541062,
+              "class_macro_top1": 0.28979666185913194
+            },
+            "supported_classes": 28,
+            "heldout_rows_with_supported_class": 497,
+            "temperature": 0.08274924056998478,
+            "alpha": 0.4,
+            "source_mixed": {
+              "row_top1": 0.6859903381642513,
+              "class_macro_top1": 0.7201428825821139
+            }
+          },
+          "full_fit": {
+            "site_index": 4,
+            "site_rows": 1119,
+            "lambda_actual": 0.5599653117943545,
+            "solver_rel_residual": 2.2221944363818807e-15
+          },
+          "wire": {
+            "fit_rounds": 0,
+            "stages": {},
+            "fit_uplink_bytes": 0,
+            "fit_downlink_logical_bytes": 0,
+            "fit_downlink_unicast_bytes": 0,
+            "fit_total_logical_bytes": 0,
+            "fit_total_unicast_bytes": 0,
+            "optional_final_delivery_downlink_logical_bytes": 0,
+            "optional_final_delivery_downlink_unicast_bytes": 0
+          }
+        },
+        "fedavg": {
+          "selected": {
+            "rounds": 48,
+            "mu_rel_to_local_max_eigenvalue": 0.0
+          },
+          "dev_grid": [
+            {
+              "config": {
+                "rounds": 8,
+                "mu_rel_to_local_max_eigenvalue": 0.0
+              },
+              "row_top1": 0.32532188841201715,
+              "class_macro_top1": 0.3426383399209486
+            },
+            {
+              "config": {
+                "rounds": 24,
+                "mu_rel_to_local_max_eigenvalue": 0.0
+              },
+              "row_top1": 0.41802575107296136,
+              "class_macro_top1": 0.43629227053140096
+            },
+            {
+              "config": {
+                "rounds": 48,
+                "mu_rel_to_local_max_eigenvalue": 0.0
+              },
+              "row_top1": 0.448068669527897,
+              "class_macro_top1": 0.466862922705314
+            }
+          ],
+          "temperature_selection": {
+            "dev_temperature_nll": 1.0047900140837596,
+            "dev_temperature_candidates": [
+              0.005682060642244213,
+              0.011364121284488425,
+              0.02272824256897685,
+              0.0454564851379537,
+              0.0909129702759074,
+              0.1818259405518148,
+              0.3636518811036296,
+              0.7273037622072592,
+              1.4546075244145185
+            ],
+            "dev_temperature_grid_macro_nll": [
+              1.0683205519028303,
+              1.0630894517027503,
+              1.0440981594934433,
+              1.0047900140837596,
+              1.0731887781378122,
+              1.1725726840952635,
+              1.209902912990447,
+              1.223567851216632,
+              1.2294794535951403
+            ],
+            "observed_dev_true_labels_seen": 1165
+          },
+          "outer_fit": {
+            "lambda_actual": 0.050371927337480735,
+            "mu_actual": 0.0,
+            "learning_rate": 0.001320098862871695
+          },
+          "outer_support": {
+            "pure_head": {
+              "row_top1": 0.3616287094547964,
+              "class_macro_top1": 0.47416150094811393
+            },
+            "supported_classes": 57,
+            "heldout_rows_with_supported_class": 1449,
+            "temperature": 0.0454564851379537,
+            "alpha": 0.4,
+            "source_mixed": {
+              "row_top1": 0.6866804692891649,
+              "class_macro_top1": 0.72394864864327
+            }
+          },
+          "full_fit": {
+            "lambda_actual": 0.050305431871567045,
+            "mu_actual": 0.0,
+            "learning_rate": 0.0013559548476263234
+          },
+          "wire": {
+            "fit_rounds": 49,
+            "stages": {
+              "optimizer_setup": {
+                "uplink": {
+                  "messages": 10,
+                  "bytes_logical": 280,
+                  "bytes_if_unicast": 280,
+                  "min_message_bytes": 28,
+                  "max_message_bytes": 28,
+                  "sha256_of_length_framed_messages": "4a5b877b429b5a663b3319e4f7c1bfe9857abd2ac06e744650fb726f8ae86f17"
+                },
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 28,
+                  "bytes_if_unicast": 280,
+                  "min_message_bytes": 28,
+                  "max_message_bytes": 28,
+                  "sha256_of_length_framed_messages": "857280e2cbd29231f055a7a4cb5c3ca5d715804ef143e57713d07bc45265da28"
+                }
+              },
+              "optimization": {
+                "downlink": {
+                  "messages": 48,
+                  "bytes_logical": 2801856,
+                  "bytes_if_unicast": 28018560,
+                  "min_message_bytes": 58372,
+                  "max_message_bytes": 58372,
+                  "sha256_of_length_framed_messages": "e35db1539c17e61791e328ddbfd85dea433cd2fbe6f12a203fd4945bef8aa85e"
+                },
+                "uplink": {
+                  "messages": 480,
+                  "bytes_logical": 28022400,
+                  "bytes_if_unicast": 28022400,
+                  "min_message_bytes": 58380,
+                  "max_message_bytes": 58380,
+                  "sha256_of_length_framed_messages": "ddd1991b821fe37d3b54a9f6c1d14f6f773317f7234ed5aed80f5b8d3120923d"
+                }
+              },
+              "final_readout_delivery": {
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 58628,
+                  "bytes_if_unicast": 586280,
+                  "min_message_bytes": 58628,
+                  "max_message_bytes": 58628,
+                  "sha256_of_length_framed_messages": "1c5412ee9b978f7506f14aeef9f89e055dc8c96a5528c7077bddeb7cf74d8e9e"
+                }
+              }
+            },
+            "fit_uplink_bytes": 28022680,
+            "fit_downlink_logical_bytes": 2801884,
+            "fit_downlink_unicast_bytes": 28018840,
+            "fit_total_logical_bytes": 30824564,
+            "fit_total_unicast_bytes": 56041520,
+            "optional_final_delivery_downlink_logical_bytes": 58628,
+            "optional_final_delivery_downlink_unicast_bytes": 586280
+          }
+        },
+        "fedprox": {
+          "selected": {
+            "rounds": 48,
+            "mu_rel_to_local_max_eigenvalue": 0.01
+          },
+          "dev_grid": [
+            {
+              "config": {
+                "rounds": 8,
+                "mu_rel_to_local_max_eigenvalue": 0.01
+              },
+              "row_top1": 0.3201716738197425,
+              "class_macro_top1": 0.33734766139657446
+            },
+            {
+              "config": {
+                "rounds": 24,
+                "mu_rel_to_local_max_eigenvalue": 0.01
+              },
+              "row_top1": 0.41373390557939915,
+              "class_macro_top1": 0.4307682806324111
+            },
+            {
+              "config": {
+                "rounds": 48,
+                "mu_rel_to_local_max_eigenvalue": 0.01
+              },
+              "row_top1": 0.4446351931330472,
+              "class_macro_top1": 0.46449549846288973
+            },
+            {
+              "config": {
+                "rounds": 8,
+                "mu_rel_to_local_max_eigenvalue": 0.1
+              },
+              "row_top1": 0.2832618025751073,
+              "class_macro_top1": 0.2959280303030303
+            },
+            {
+              "config": {
+                "rounds": 24,
+                "mu_rel_to_local_max_eigenvalue": 0.1
+              },
+              "row_top1": 0.3785407725321888,
+              "class_macro_top1": 0.39809782608695654
+            },
+            {
+              "config": {
+                "rounds": 48,
+                "mu_rel_to_local_max_eigenvalue": 0.1
+              },
+              "row_top1": 0.4223175965665236,
+              "class_macro_top1": 0.4399223210364515
+            }
+          ],
+          "temperature_selection": {
+            "dev_temperature_nll": 1.0078991304669587,
+            "dev_temperature_candidates": [
+              0.005605114689978593,
+              0.011210229379957186,
+              0.022420458759914372,
+              0.044840917519828744,
+              0.08968183503965749,
+              0.17936367007931497,
+              0.35872734015862995,
+              0.7174546803172599,
+              1.4349093606345198
+            ],
+            "dev_temperature_grid_macro_nll": [
+              1.0702046595016186,
+              1.0652464459774227,
+              1.0469424534097516,
+              1.0078991304669587,
+              1.0753664212585117,
+              1.1732856763167776,
+              1.2101203128468605,
+              1.223652670662564,
+              1.2295171725521759
+            ],
+            "observed_dev_true_labels_seen": 1165
+          },
+          "outer_fit": {
+            "lambda_actual": 0.050371927337480735,
+            "mu_actual": 11.362281615886712,
+            "learning_rate": 0.0013070291507779888
+          },
+          "outer_support": {
+            "pure_head": {
+              "row_top1": 0.3581780538302277,
+              "class_macro_top1": 0.47201888253711305
+            },
+            "supported_classes": 57,
+            "heldout_rows_with_supported_class": 1449,
+            "temperature": 0.044840917519828744,
+            "alpha": 0.4,
+            "source_mixed": {
+              "row_top1": 0.6859903381642513,
+              "class_macro_top1": 0.7234890898197407
+            }
+          },
+          "full_fit": {
+            "lambda_actual": 0.050305431871567045,
+            "mu_actual": 11.061812203640175,
+            "learning_rate": 0.0013425301565707826
+          },
+          "wire": {
+            "fit_rounds": 49,
+            "stages": {
+              "optimizer_setup": {
+                "uplink": {
+                  "messages": 10,
+                  "bytes_logical": 280,
+                  "bytes_if_unicast": 280,
+                  "min_message_bytes": 28,
+                  "max_message_bytes": 28,
+                  "sha256_of_length_framed_messages": "4a5b877b429b5a663b3319e4f7c1bfe9857abd2ac06e744650fb726f8ae86f17"
+                },
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 28,
+                  "bytes_if_unicast": 280,
+                  "min_message_bytes": 28,
+                  "max_message_bytes": 28,
+                  "sha256_of_length_framed_messages": "c0fec7f270f6993dc7ef3a271b2d59c15d865e5e7c6e6a0d34b8267f5077dfb0"
+                }
+              },
+              "optimization": {
+                "downlink": {
+                  "messages": 48,
+                  "bytes_logical": 2801856,
+                  "bytes_if_unicast": 28018560,
+                  "min_message_bytes": 58372,
+                  "max_message_bytes": 58372,
+                  "sha256_of_length_framed_messages": "dc0cd11091d648546ff6ddd15c36c331ba947f39577689e49954c7f7e0e1217e"
+                },
+                "uplink": {
+                  "messages": 480,
+                  "bytes_logical": 28022400,
+                  "bytes_if_unicast": 28022400,
+                  "min_message_bytes": 58380,
+                  "max_message_bytes": 58380,
+                  "sha256_of_length_framed_messages": "b1869414e197db992dc7dc02e0dfd547d0ab57f903720be87f1f5f3dade348ff"
+                }
+              },
+              "final_readout_delivery": {
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 58628,
+                  "bytes_if_unicast": 586280,
+                  "min_message_bytes": 58628,
+                  "max_message_bytes": 58628,
+                  "sha256_of_length_framed_messages": "bda4e75a94d19b20b9d314bfee5d6f53b4d382dc5c5f64e66383c978d5b0bf8b"
+                }
+              }
+            },
+            "fit_uplink_bytes": 28022680,
+            "fit_downlink_logical_bytes": 2801884,
+            "fit_downlink_unicast_bytes": 28018840,
+            "fit_total_logical_bytes": 30824564,
+            "fit_total_unicast_bytes": 56041520,
+            "optional_final_delivery_downlink_logical_bytes": 58628,
+            "optional_final_delivery_downlink_unicast_bytes": 586280
+          }
+        },
+        "fedproto": {
+          "selected": {},
+          "dev_grid": [],
+          "temperature_selection": {
+            "dev_temperature_nll": 0.8683294799292302,
+            "dev_temperature_candidates": [
+              23.637096344999016,
+              47.27419268999803,
+              94.54838537999606,
+              189.09677075999213,
+              378.19354151998425,
+              756.3870830399685,
+              1512.774166079937,
+              3025.548332159874,
+              6051.096664319748
+            ],
+            "dev_temperature_grid_macro_nll": [
+              0.8709701574302329,
+              0.8683294799292302,
+              0.9187820166392853,
+              1.0493154245175187,
+              1.146676755295203,
+              1.1930178323162877,
+              1.2145377866372054,
+              1.224862369718693,
+              1.229916119557775
+            ],
+            "observed_dev_true_labels_seen": 1165
+          },
+          "outer_fit": {
+            "fp32_sum_vs_central_centroids": {
+              "max_abs": 5.910793952068616e-07,
+              "fro_relative": 1.652200136540137e-08
+            }
+          },
+          "outer_support": {
+            "pure_head": {
+              "row_top1": 0.48516218081435475,
+              "class_macro_top1": 0.5521016081562703
+            },
+            "supported_classes": 57,
+            "heldout_rows_with_supported_class": 1449,
+            "temperature": 47.27419268999803,
+            "alpha": 0.4,
+            "source_mixed": {
+              "row_top1": 0.6873706004140787,
+              "class_macro_top1": 0.7159033466045976
+            }
+          },
+          "full_fit": {
+            "fp32_sum_vs_central_centroids": {
+              "max_abs": 5.550682544708252e-07,
+              "fro_relative": 1.6453809210065125e-08
+            }
+          },
+          "wire": {
+            "fit_rounds": 1,
+            "stages": {
+              "class_prototype_statistics": {
+                "uplink": {
+                  "messages": 10,
+                  "bytes_logical": 181340,
+                  "bytes_if_unicast": 181340,
+                  "min_message_bytes": 14426,
+                  "max_message_bytes": 28846,
+                  "sha256_of_length_framed_messages": "3765a182aafbd669e1362d5219961edd67d21ff8ad2790999cd32923851bc8f1"
+                }
+              },
+              "final_readout_delivery": {
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 58628,
+                  "bytes_if_unicast": 586280,
+                  "min_message_bytes": 58628,
+                  "max_message_bytes": 58628,
+                  "sha256_of_length_framed_messages": "5f9117818cbc7fa9707d2f89cb1b6e23b2583f6a333076f145e56af93ceddf94"
+                }
+              }
+            },
+            "fit_uplink_bytes": 181340,
+            "fit_downlink_logical_bytes": 0,
+            "fit_downlink_unicast_bytes": 0,
+            "fit_total_logical_bytes": 181340,
+            "fit_total_unicast_bytes": 181340,
+            "optional_final_delivery_downlink_logical_bytes": 58628,
+            "optional_final_delivery_downlink_unicast_bytes": 586280
+          }
+        }
+      },
+      "wall_seconds": 2.1370689999967
+    },
+    "one_room": {
+      "assignments": {
+        "selection_fit": {
+          "simulated_sites": 106,
+          "dirichlet_beta": null,
+          "empty_draws_rejected": 0,
+          "room_splits": 0,
+          "room_to_site_sha256_sorted_physical_room_order": "5e8ecb03daec6f350174da46332d25c5c10e581b1c59bba81bcd655595a9a2d6",
+          "rooms_min_median_max": [
+            1,
+            1.0,
+            1
+          ],
+          "rows_min_median_max": [
+            16,
+            32.0,
+            382
+          ],
+          "classes_min_median_max": [
+            1,
+            1.0,
+            6
+          ],
+          "mean_client_total_variation_from_global": 0.974121212873027,
+          "point_weighted_client_total_variation_from_global": 0.9479671191095862,
+          "client_counts": [
+            {
+              "site_index": 0,
+              "rows": 48,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 1,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 2,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 3,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 4,
+              "rows": 28,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 5,
+              "rows": 48,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 6,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 7,
+              "rows": 64,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 8,
+              "rows": 29,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 9,
+              "rows": 64,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 10,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 11,
+              "rows": 64,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 12,
+              "rows": 253,
+              "rooms": 1,
+              "classes": 4
+            },
+            {
+              "site_index": 13,
+              "rows": 24,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 14,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 15,
+              "rows": 48,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 16,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 17,
+              "rows": 108,
+              "rooms": 1,
+              "classes": 4
+            },
+            {
+              "site_index": 18,
+              "rows": 46,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 19,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 20,
+              "rows": 319,
+              "rooms": 1,
+              "classes": 5
+            },
+            {
+              "site_index": 21,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 22,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 23,
+              "rows": 48,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 24,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 25,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 26,
+              "rows": 64,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 27,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 28,
+              "rows": 63,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 29,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 30,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 31,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 32,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 33,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 34,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 35,
+              "rows": 31,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 36,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 37,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 38,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 39,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 40,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 41,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 42,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 43,
+              "rows": 48,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 44,
+              "rows": 64,
+              "rooms": 1,
+              "classes": 3
+            },
+            {
+              "site_index": 45,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 46,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 47,
+              "rows": 47,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 48,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 49,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 50,
+              "rows": 30,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 51,
+              "rows": 27,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 52,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 53,
+              "rows": 160,
+              "rooms": 1,
+              "classes": 3
+            },
+            {
+              "site_index": 54,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 55,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 56,
+              "rows": 28,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 57,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 58,
+              "rows": 29,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 59,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 60,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 61,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 62,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 63,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 64,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 65,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 66,
+              "rows": 29,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 67,
+              "rows": 26,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 68,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 69,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 70,
+              "rows": 382,
+              "rooms": 1,
+              "classes": 6
+            },
+            {
+              "site_index": 71,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 72,
+              "rows": 64,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 73,
+              "rows": 29,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 74,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 75,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 76,
+              "rows": 80,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 77,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 78,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 79,
+              "rows": 64,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 80,
+              "rows": 62,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 81,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 82,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 83,
+              "rows": 48,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 84,
+              "rows": 96,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 85,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 86,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 87,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 88,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 89,
+              "rows": 48,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 90,
+              "rows": 64,
+              "rooms": 1,
+              "classes": 3
+            },
+            {
+              "site_index": 91,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 92,
+              "rows": 48,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 93,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 94,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 95,
+              "rows": 48,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 96,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 97,
+              "rows": 29,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 98,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 99,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 100,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 101,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 102,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 103,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 104,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 105,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            }
+          ]
+        },
+        "outer_fit": {
+          "simulated_sites": 142,
+          "dirichlet_beta": null,
+          "empty_draws_rejected": 0,
+          "room_splits": 0,
+          "room_to_site_sha256_sorted_physical_room_order": "47831534e8998b718b6a57df499f1c0e4b368d5cc1b2226f05cacb3152786e74",
+          "rooms_min_median_max": [
+            1,
+            1.0,
+            1
+          ],
+          "rows_min_median_max": [
+            16,
+            32.0,
+            382
+          ],
+          "classes_min_median_max": [
+            1,
+            1.0,
+            6
+          ],
+          "mean_client_total_variation_from_global": 0.9758611023684003,
+          "point_weighted_client_total_variation_from_global": 0.9587090319824599,
+          "client_counts": [
+            {
+              "site_index": 0,
+              "rows": 48,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 1,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 2,
+              "rows": 64,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 3,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 4,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 5,
+              "rows": 59,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 6,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 7,
+              "rows": 28,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 8,
+              "rows": 48,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 9,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 10,
+              "rows": 64,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 11,
+              "rows": 29,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 12,
+              "rows": 64,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 13,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 14,
+              "rows": 64,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 15,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 16,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 17,
+              "rows": 253,
+              "rooms": 1,
+              "classes": 4
+            },
+            {
+              "site_index": 18,
+              "rows": 24,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 19,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 20,
+              "rows": 48,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 21,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 22,
+              "rows": 108,
+              "rooms": 1,
+              "classes": 4
+            },
+            {
+              "site_index": 23,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 24,
+              "rows": 46,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 25,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 26,
+              "rows": 319,
+              "rooms": 1,
+              "classes": 5
+            },
+            {
+              "site_index": 27,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 28,
+              "rows": 80,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 29,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 30,
+              "rows": 48,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 31,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 32,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 33,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 34,
+              "rows": 64,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 35,
+              "rows": 29,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 36,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 37,
+              "rows": 63,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 38,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 39,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 40,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 41,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 42,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 43,
+              "rows": 31,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 44,
+              "rows": 61,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 45,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 46,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 47,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 48,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 49,
+              "rows": 48,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 50,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 51,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 52,
+              "rows": 31,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 53,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 54,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 55,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 56,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 57,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 58,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 59,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 60,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 61,
+              "rows": 48,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 62,
+              "rows": 64,
+              "rooms": 1,
+              "classes": 3
+            },
+            {
+              "site_index": 63,
+              "rows": 45,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 64,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 65,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 66,
+              "rows": 47,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 67,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 68,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 69,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 70,
+              "rows": 30,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 71,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 72,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 73,
+              "rows": 27,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 74,
+              "rows": 30,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 75,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 76,
+              "rows": 160,
+              "rooms": 1,
+              "classes": 3
+            },
+            {
+              "site_index": 77,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 78,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 79,
+              "rows": 28,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 80,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 81,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 82,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 83,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 84,
+              "rows": 29,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 85,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 86,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 87,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 88,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 89,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 90,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 91,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 92,
+              "rows": 29,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 93,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 94,
+              "rows": 26,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 95,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 96,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 97,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 98,
+              "rows": 382,
+              "rooms": 1,
+              "classes": 6
+            },
+            {
+              "site_index": 99,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 100,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 101,
+              "rows": 64,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 102,
+              "rows": 29,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 103,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 104,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 105,
+              "rows": 80,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 106,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 107,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 108,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 109,
+              "rows": 64,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 110,
+              "rows": 62,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 111,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 112,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 113,
+              "rows": 48,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 114,
+              "rows": 96,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 115,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 116,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 117,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 118,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 119,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 120,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 121,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 122,
+              "rows": 48,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 123,
+              "rows": 64,
+              "rooms": 1,
+              "classes": 3
+            },
+            {
+              "site_index": 124,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 125,
+              "rows": 48,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 126,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 127,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 128,
+              "rows": 48,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 129,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 130,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 131,
+              "rows": 29,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 132,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 133,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 134,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 135,
+              "rows": 46,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 136,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 137,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 138,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 139,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 140,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 141,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            }
+          ]
+        },
+        "full_fit": {
+          "simulated_sites": 189,
+          "dirichlet_beta": null,
+          "empty_draws_rejected": 0,
+          "room_splits": 0,
+          "room_to_site_sha256_sorted_physical_room_order": "2429e8ab4038a9141cabfa4354c2376600bc40af0d7550a32765daee4d7d7845",
+          "rooms_min_median_max": [
+            1,
+            1.0,
+            1
+          ],
+          "rows_min_median_max": [
+            16,
+            32.0,
+            382
+          ],
+          "classes_min_median_max": [
+            1,
+            1.0,
+            6
+          ],
+          "mean_client_total_variation_from_global": 0.977023162616029,
+          "point_weighted_client_total_variation_from_global": 0.9653316392453879,
+          "client_counts": [
+            {
+              "site_index": 0,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 1,
+              "rows": 48,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 2,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 3,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 4,
+              "rows": 64,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 5,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 6,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 7,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 8,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 9,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 10,
+              "rows": 59,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 11,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 12,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 13,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 14,
+              "rows": 28,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 15,
+              "rows": 28,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 16,
+              "rows": 48,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 17,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 18,
+              "rows": 64,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 19,
+              "rows": 29,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 20,
+              "rows": 64,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 21,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 22,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 23,
+              "rows": 64,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 24,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 25,
+              "rows": 48,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 26,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 27,
+              "rows": 253,
+              "rooms": 1,
+              "classes": 4
+            },
+            {
+              "site_index": 28,
+              "rows": 24,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 29,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 30,
+              "rows": 48,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 31,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 32,
+              "rows": 108,
+              "rooms": 1,
+              "classes": 4
+            },
+            {
+              "site_index": 33,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 34,
+              "rows": 46,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 35,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 36,
+              "rows": 46,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 37,
+              "rows": 30,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 38,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 39,
+              "rows": 319,
+              "rooms": 1,
+              "classes": 5
+            },
+            {
+              "site_index": 40,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 41,
+              "rows": 80,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 42,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 43,
+              "rows": 48,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 44,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 45,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 46,
+              "rows": 31,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 47,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 48,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 49,
+              "rows": 64,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 50,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 51,
+              "rows": 47,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 52,
+              "rows": 29,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 53,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 54,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 55,
+              "rows": 63,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 56,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 57,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 58,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 59,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 60,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 61,
+              "rows": 30,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 62,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 63,
+              "rows": 31,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 64,
+              "rows": 61,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 65,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 66,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 67,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 68,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 69,
+              "rows": 48,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 70,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 71,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 72,
+              "rows": 31,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 73,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 74,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 75,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 76,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 77,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 78,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 79,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 80,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 81,
+              "rows": 48,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 82,
+              "rows": 64,
+              "rooms": 1,
+              "classes": 3
+            },
+            {
+              "site_index": 83,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 84,
+              "rows": 45,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 85,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 86,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 87,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 88,
+              "rows": 47,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 89,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 90,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 91,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 92,
+              "rows": 30,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 93,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 94,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 95,
+              "rows": 27,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 96,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 97,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 98,
+              "rows": 30,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 99,
+              "rows": 31,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 100,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 101,
+              "rows": 160,
+              "rooms": 1,
+              "classes": 3
+            },
+            {
+              "site_index": 102,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 103,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 104,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 105,
+              "rows": 28,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 106,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 107,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 108,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 109,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 110,
+              "rows": 29,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 111,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 112,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 113,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 114,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 115,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 116,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 117,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 118,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 119,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 120,
+              "rows": 27,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 121,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 122,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 123,
+              "rows": 29,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 124,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 125,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 126,
+              "rows": 26,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 127,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 128,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 129,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 130,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 131,
+              "rows": 382,
+              "rooms": 1,
+              "classes": 6
+            },
+            {
+              "site_index": 132,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 133,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 134,
+              "rows": 64,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 135,
+              "rows": 29,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 136,
+              "rows": 30,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 137,
+              "rows": 29,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 138,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 139,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 140,
+              "rows": 80,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 141,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 142,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 143,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 144,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 145,
+              "rows": 64,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 146,
+              "rows": 62,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 147,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 148,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 149,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 150,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 151,
+              "rows": 48,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 152,
+              "rows": 96,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 153,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 154,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 155,
+              "rows": 54,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 156,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 157,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 158,
+              "rows": 29,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 159,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 160,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 161,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 162,
+              "rows": 48,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 163,
+              "rows": 64,
+              "rooms": 1,
+              "classes": 3
+            },
+            {
+              "site_index": 164,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 165,
+              "rows": 48,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 166,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 167,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 168,
+              "rows": 48,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 169,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 170,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 171,
+              "rows": 45,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 172,
+              "rows": 29,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 173,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 174,
+              "rows": 96,
+              "rooms": 1,
+              "classes": 4
+            },
+            {
+              "site_index": 175,
+              "rows": 64,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 176,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 177,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 178,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 179,
+              "rows": 64,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 180,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 181,
+              "rows": 46,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 182,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 183,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 184,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 185,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 186,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            },
+            {
+              "site_index": 187,
+              "rows": 32,
+              "rooms": 1,
+              "classes": 2
+            },
+            {
+              "site_index": 188,
+              "rows": 16,
+              "rooms": 1,
+              "classes": 1
+            }
+          ]
+        }
+      },
+      "methods": {
+        "sgca": {
+          "wire": {
+            "fit_rounds": 2,
+            "stages": {
+              "room_count_preflight": {
+                "uplink": {
+                  "messages": 189,
+                  "bytes_logical": 2268,
+                  "bytes_if_unicast": 2268,
+                  "min_message_bytes": 12,
+                  "max_message_bytes": 12,
+                  "sha256_of_length_framed_messages": "7743fecd3d4f11e7905613afc50cadf4cb8effb05ce9143b796068a7ed831d86"
+                },
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 232,
+                  "bytes_if_unicast": 43848,
+                  "min_message_bytes": 232,
+                  "max_message_bytes": 232,
+                  "sha256_of_length_framed_messages": "8160d4ffb05124e2110d9238102fda55f0a8eedf128a40dc9f2094591893a024"
+                }
+              },
+              "compact_sufficient_statistics": {
+                "uplink": {
+                  "messages": 189,
+                  "bytes_logical": 71802612,
+                  "bytes_if_unicast": 71802612,
+                  "min_message_bytes": 379908,
+                  "max_message_bytes": 379908,
+                  "sha256_of_length_framed_messages": "a9ee2c6ac205e4db9ea2dd47413e4cf1a02f4836b971970618f5427eaccb6133"
+                }
+              },
+              "final_readout_delivery": {
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 117224,
+                  "bytes_if_unicast": 22155336,
+                  "min_message_bytes": 117224,
+                  "max_message_bytes": 117224,
+                  "sha256_of_length_framed_messages": "4bd418683a3bdd4c4b4ba61cdceed37fa0c6c6f7a385cd817752de7805568be0"
+                }
+              }
+            },
+            "fit_uplink_bytes": 71804880,
+            "fit_downlink_logical_bytes": 232,
+            "fit_downlink_unicast_bytes": 43848,
+            "fit_total_logical_bytes": 71805112,
+            "fit_total_unicast_bytes": 71848728,
+            "optional_final_delivery_downlink_logical_bytes": 117224,
+            "optional_final_delivery_downlink_unicast_bytes": 22155336
+          },
+          "outer_support": {
+            "pure_head": {
+              "row_top1": 0.6549344375431332,
+              "class_macro_top1": 0.7027707618093714
+            },
+            "supported_classes": 57,
+            "heldout_rows_with_supported_class": 1449,
+            "temperature": 0.07509847160642741,
+            "alpha": 0.4,
+            "source_mixed": {
+              "row_top1": 0.7405106970324362,
+              "class_macro_top1": 0.7676583052310663
+            }
+          },
+          "parity": {
+            "outer_fit": {
+              "central_delta": {
+                "G": {
+                  "max_abs": 6.394884621840902e-14,
+                  "fro_relative": 3.8812669480803796e-16
+                },
+                "H": {
+                  "max_abs": 5.551115123125783e-17,
+                  "fro_relative": 8.116468105687989e-17
+                },
+                "W": {
+                  "max_abs": 3.43683415060525e-14,
+                  "fro_relative": 2.1419335490319947e-13
+                }
+              },
+              "count_format": "bitmask",
+              "lambda_actual": 0.05054935842801564,
+              "solver_rel_residual": 5.5502710741412215e-15,
+              "same_class_physical_room_weights": true,
+              "heldout_pure_head_argmax_disagreement": 0,
+              "heldout_score_delta": {
+                "max_abs": 5.684341886080802e-14,
+                "fro_relative": 6.814159820698769e-14
+              }
+            },
+            "full_fit": {
+              "central_delta": {
+                "G": {
+                  "max_abs": 6.394884621840902e-14,
+                  "fro_relative": 4.3525110827011414e-16
+                },
+                "H": {
+                  "max_abs": 5.551115123125783e-17,
+                  "fro_relative": 9.239074233815824e-17
+                },
+                "W": {
+                  "max_abs": 2.5995698649250443e-14,
+                  "fro_relative": 2.308218276795084e-13
+                }
+              },
+              "count_format": "bitmask",
+              "lambda_actual": 0.05051727820005054,
+              "solver_rel_residual": 4.844182396316823e-15,
+              "same_class_physical_room_weights": true
+            }
+          }
+        },
+        "local_only": {
+          "selected": {
+            "ridge_rel": 0.001
+          },
+          "dev_grid": [
+            {
+              "config": {
+                "ridge_rel": 0.001
+              },
+              "row_top1": 0.0,
+              "class_macro_top1": 0.0
+            },
+            {
+              "config": {
+                "ridge_rel": 0.01
+              },
+              "row_top1": 0.0,
+              "class_macro_top1": 0.0
+            },
+            {
+              "config": {
+                "ridge_rel": 0.1
+              },
+              "row_top1": 0.0,
+              "class_macro_top1": 0.0
+            }
+          ],
+          "temperature_selection": {
+            "dev_temperature_nll": 1.3521744183908035,
+            "dev_temperature_candidates": [
+              0.016096279183575243,
+              0.03219255836715049,
+              0.06438511673430097,
+              0.12877023346860195,
+              0.2575404669372039,
+              0.5150809338744078,
+              1.0301618677488156,
+              2.060323735497631,
+              4.120647470995262
+            ],
+            "dev_temperature_grid_macro_nll": [
+              1.3521744183908035,
+              1.3521744183908035,
+              1.3521744183908035,
+              1.3521744183908035,
+              1.3521744183908035,
+              1.3521744183908035,
+              1.3521744183908035,
+              1.3521744183908035,
+              1.3521744183908035
+            ],
+            "observed_dev_true_labels_seen": 0
+          },
+          "outer_fit": {
+            "site_index": 98,
+            "site_rows": 382,
+            "lambda_actual": 0.0030278130340799033,
+            "solver_rel_residual": 2.227922491138199e-15
+          },
+          "outer_support": {
+            "pure_head": {
+              "row_top1": 0.0,
+              "class_macro_top1": 0.0
+            },
+            "supported_classes": 6,
+            "heldout_rows_with_supported_class": 0,
+            "temperature": 0.016096279183575243,
+            "alpha": 0.4,
+            "source_mixed": {
+              "row_top1": 0.567287784679089,
+              "class_macro_top1": 0.5936631203871454
+            }
+          },
+          "full_fit": {
+            "site_index": 131,
+            "site_rows": 382,
+            "lambda_actual": 0.0030278130340799033,
+            "solver_rel_residual": 2.227922491138199e-15
+          },
+          "wire": {
+            "fit_rounds": 0,
+            "stages": {},
+            "fit_uplink_bytes": 0,
+            "fit_downlink_logical_bytes": 0,
+            "fit_downlink_unicast_bytes": 0,
+            "fit_total_logical_bytes": 0,
+            "fit_total_unicast_bytes": 0,
+            "optional_final_delivery_downlink_logical_bytes": 0,
+            "optional_final_delivery_downlink_unicast_bytes": 0
+          }
+        },
+        "fedavg": {
+          "selected": {
+            "rounds": 48,
+            "mu_rel_to_local_max_eigenvalue": 0.0
+          },
+          "dev_grid": [
+            {
+              "config": {
+                "rounds": 8,
+                "mu_rel_to_local_max_eigenvalue": 0.0
+              },
+              "row_top1": 0.03261802575107296,
+              "class_macro_top1": 0.041193181818181816
+            },
+            {
+              "config": {
+                "rounds": 24,
+                "mu_rel_to_local_max_eigenvalue": 0.0
+              },
+              "row_top1": 0.11587982832618025,
+              "class_macro_top1": 0.10653409090909091
+            },
+            {
+              "config": {
+                "rounds": 48,
+                "mu_rel_to_local_max_eigenvalue": 0.0
+              },
+              "row_top1": 0.18025751072961374,
+              "class_macro_top1": 0.18323863636363635
+            }
+          ],
+          "temperature_selection": {
+            "dev_temperature_nll": 1.181407947807444,
+            "dev_temperature_candidates": [
+              0.004151248321115437,
+              0.008302496642230874,
+              0.016604993284461748,
+              0.033209986568923495,
+              0.06641997313784699,
+              0.13283994627569398,
+              0.26567989255138796,
+              0.5313597851027759,
+              1.0627195702055519
+            ],
+            "dev_temperature_grid_macro_nll": [
+              1.2363077633680226,
+              1.2336334076242308,
+              1.2204688275169422,
+              1.184566700275584,
+              1.181407947807444,
+              1.2095102454288402,
+              1.2235567906504974,
+              1.2295043999845015,
+              1.2322599465979904
+            ],
+            "observed_dev_true_labels_seen": 1165
+          },
+          "outer_fit": {
+            "lambda_actual": 0.05037192733748071,
+            "mu_actual": 0.0,
+            "learning_rate": 0.0006100996329876219
+          },
+          "outer_support": {
+            "pure_head": {
+              "row_top1": 0.0904071773636991,
+              "class_macro_top1": 0.1348065179461615
+            },
+            "supported_classes": 57,
+            "heldout_rows_with_supported_class": 1449,
+            "temperature": 0.06641997313784699,
+            "alpha": 0.4,
+            "source_mixed": {
+              "row_top1": 0.6997929606625258,
+              "class_macro_top1": 0.7294891410375062
+            }
+          },
+          "full_fit": {
+            "lambda_actual": 0.05030543187156703,
+            "mu_actual": 0.0,
+            "learning_rate": 0.0005973299693258935
+          },
+          "wire": {
+            "fit_rounds": 49,
+            "stages": {
+              "optimizer_setup": {
+                "uplink": {
+                  "messages": 189,
+                  "bytes_logical": 5292,
+                  "bytes_if_unicast": 5292,
+                  "min_message_bytes": 28,
+                  "max_message_bytes": 28,
+                  "sha256_of_length_framed_messages": "0e021bc55411e83f6f99df55eec902d7f536778dc0d52298677e32bb37d57053"
+                },
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 28,
+                  "bytes_if_unicast": 5292,
+                  "min_message_bytes": 28,
+                  "max_message_bytes": 28,
+                  "sha256_of_length_framed_messages": "2b1d17091f4c11665e8e2d402e41378e9be0d7f359a6c545b2146a317b8cd981"
+                }
+              },
+              "optimization": {
+                "downlink": {
+                  "messages": 48,
+                  "bytes_logical": 2801856,
+                  "bytes_if_unicast": 529550784,
+                  "min_message_bytes": 58372,
+                  "max_message_bytes": 58372,
+                  "sha256_of_length_framed_messages": "9362ee9f7ea1bfe63bb48f5d7814571b0cee4e27abb5ffa580d632fc2df6516c"
+                },
+                "uplink": {
+                  "messages": 9072,
+                  "bytes_logical": 529623360,
+                  "bytes_if_unicast": 529623360,
+                  "min_message_bytes": 58380,
+                  "max_message_bytes": 58380,
+                  "sha256_of_length_framed_messages": "e53b190661040d0b21519e7089066a39135a4e0e1538692c08ee3c8f8f08f00d"
+                }
+              },
+              "final_readout_delivery": {
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 58628,
+                  "bytes_if_unicast": 11080692,
+                  "min_message_bytes": 58628,
+                  "max_message_bytes": 58628,
+                  "sha256_of_length_framed_messages": "047de2072726debf069671a8295cb7e3185c7160c3eda5470e2eeab7b12114ee"
+                }
+              }
+            },
+            "fit_uplink_bytes": 529628652,
+            "fit_downlink_logical_bytes": 2801884,
+            "fit_downlink_unicast_bytes": 529556076,
+            "fit_total_logical_bytes": 532430536,
+            "fit_total_unicast_bytes": 1059184728,
+            "optional_final_delivery_downlink_logical_bytes": 58628,
+            "optional_final_delivery_downlink_unicast_bytes": 11080692
+          }
+        },
+        "fedprox": {
+          "selected": {
+            "rounds": 48,
+            "mu_rel_to_local_max_eigenvalue": 0.1
+          },
+          "dev_grid": [
+            {
+              "config": {
+                "rounds": 8,
+                "mu_rel_to_local_max_eigenvalue": 0.01
+              },
+              "row_top1": 0.029184549356223177,
+              "class_macro_top1": 0.039299242424242424
+            },
+            {
+              "config": {
+                "rounds": 24,
+                "mu_rel_to_local_max_eigenvalue": 0.01
+              },
+              "row_top1": 0.11330472103004292,
+              "class_macro_top1": 0.10369318181818182
+            },
+            {
+              "config": {
+                "rounds": 48,
+                "mu_rel_to_local_max_eigenvalue": 0.01
+              },
+              "row_top1": 0.1793991416309013,
+              "class_macro_top1": 0.18181818181818182
+            },
+            {
+              "config": {
+                "rounds": 8,
+                "mu_rel_to_local_max_eigenvalue": 0.1
+              },
+              "row_top1": 0.020600858369098713,
+              "class_macro_top1": 0.034564393939393936
+            },
+            {
+              "config": {
+                "rounds": 24,
+                "mu_rel_to_local_max_eigenvalue": 0.1
+              },
+              "row_top1": 0.11931330472103004,
+              "class_macro_top1": 0.11553030303030302
+            },
+            {
+              "config": {
+                "rounds": 48,
+                "mu_rel_to_local_max_eigenvalue": 0.1
+              },
+              "row_top1": 0.18197424892703862,
+              "class_macro_top1": 0.1884469696969697
+            }
+          ],
+          "temperature_selection": {
+            "dev_temperature_nll": 1.189953657843111,
+            "dev_temperature_candidates": [
+              0.0037297179711906574,
+              0.007459435942381315,
+              0.01491887188476263,
+              0.02983774376952526,
+              0.05967548753905052,
+              0.11935097507810104,
+              0.23870195015620208,
+              0.47740390031240415,
+              0.9548078006248083
+            ],
+            "dev_temperature_grid_macro_nll": [
+              1.2345123219203167,
+              1.2316473638384196,
+              1.219591011271558,
+              1.189953657843111,
+              1.1899845259406803,
+              1.2125697439966294,
+              1.2243544731869862,
+              1.2297725059640605,
+              1.2323685426997326
+            ],
+            "observed_dev_true_labels_seen": 1165
+          },
+          "outer_fit": {
+            "lambda_actual": 0.05037192733748071,
+            "mu_actual": 245.85644491545713,
+            "learning_rate": 0.0005546370630219375
+          },
+          "outer_support": {
+            "pure_head": {
+              "row_top1": 0.08350586611456176,
+              "class_macro_top1": 0.13042279411764707
+            },
+            "supported_classes": 57,
+            "heldout_rows_with_supported_class": 1449,
+            "temperature": 0.02983774376952526,
+            "alpha": 0.4,
+            "source_mixed": {
+              "row_top1": 0.6542443064182195,
+              "class_macro_top1": 0.6796185634467325
+            }
+          },
+          "full_fit": {
+            "lambda_actual": 0.05030543187156703,
+            "mu_actual": 251.11245510595904,
+            "learning_rate": 0.0005430282337765058
+          },
+          "wire": {
+            "fit_rounds": 49,
+            "stages": {
+              "optimizer_setup": {
+                "uplink": {
+                  "messages": 189,
+                  "bytes_logical": 5292,
+                  "bytes_if_unicast": 5292,
+                  "min_message_bytes": 28,
+                  "max_message_bytes": 28,
+                  "sha256_of_length_framed_messages": "0e021bc55411e83f6f99df55eec902d7f536778dc0d52298677e32bb37d57053"
+                },
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 28,
+                  "bytes_if_unicast": 5292,
+                  "min_message_bytes": 28,
+                  "max_message_bytes": 28,
+                  "sha256_of_length_framed_messages": "5947b8da337d94604a428f98e69dc7c6df6be216d24f740dd027fa11c2a562f1"
+                }
+              },
+              "optimization": {
+                "downlink": {
+                  "messages": 48,
+                  "bytes_logical": 2801856,
+                  "bytes_if_unicast": 529550784,
+                  "min_message_bytes": 58372,
+                  "max_message_bytes": 58372,
+                  "sha256_of_length_framed_messages": "100ee88f0a756075ea6f5623e724ca4d7c7ccf26c9e92f0d22742356acfdf7fd"
+                },
+                "uplink": {
+                  "messages": 9072,
+                  "bytes_logical": 529623360,
+                  "bytes_if_unicast": 529623360,
+                  "min_message_bytes": 58380,
+                  "max_message_bytes": 58380,
+                  "sha256_of_length_framed_messages": "5d88f41b8189911ea0d51eb7580ffd52066c011a2e335b310aec43cfc17bf080"
+                }
+              },
+              "final_readout_delivery": {
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 58628,
+                  "bytes_if_unicast": 11080692,
+                  "min_message_bytes": 58628,
+                  "max_message_bytes": 58628,
+                  "sha256_of_length_framed_messages": "e2ae724e04593b7c6c97dbe2b2f8e7487ce133b0e8359d8c8e7261f6085267f0"
+                }
+              }
+            },
+            "fit_uplink_bytes": 529628652,
+            "fit_downlink_logical_bytes": 2801884,
+            "fit_downlink_unicast_bytes": 529556076,
+            "fit_total_logical_bytes": 532430536,
+            "fit_total_unicast_bytes": 1059184728,
+            "optional_final_delivery_downlink_logical_bytes": 58628,
+            "optional_final_delivery_downlink_unicast_bytes": 11080692
+          }
+        },
+        "fedproto": {
+          "selected": {},
+          "dev_grid": [],
+          "temperature_selection": {
+            "dev_temperature_nll": 0.8683294811040577,
+            "dev_temperature_candidates": [
+              23.637096344999016,
+              47.27419268999803,
+              94.54838537999606,
+              189.09677075999213,
+              378.19354151998425,
+              756.3870830399685,
+              1512.774166079937,
+              3025.548332159874,
+              6051.096664319748
+            ],
+            "dev_temperature_grid_macro_nll": [
+              0.8709701606187086,
+              0.8683294811040577,
+              0.9187820168733365,
+              1.0493154244014002,
+              1.1466767552000745,
+              1.1930178322645524,
+              1.2145377866099,
+              1.2248623697046448,
+              1.2299161195506527
+            ],
+            "observed_dev_true_labels_seen": 1165
+          },
+          "outer_fit": {
+            "fp32_sum_vs_central_centroids": {
+              "max_abs": 4.6193599700927734e-07,
+              "fro_relative": 1.4961960425177097e-08
+            }
+          },
+          "outer_support": {
+            "pure_head": {
+              "row_top1": 0.48516218081435475,
+              "class_macro_top1": 0.5521016081562703
+            },
+            "supported_classes": 57,
+            "heldout_rows_with_supported_class": 1449,
+            "temperature": 47.27419268999803,
+            "alpha": 0.4,
+            "source_mixed": {
+              "row_top1": 0.6873706004140787,
+              "class_macro_top1": 0.7159033466045976
+            }
+          },
+          "full_fit": {
+            "fp32_sum_vs_central_centroids": {
+              "max_abs": 4.956102728215228e-07,
+              "fro_relative": 1.3397136024867543e-08
+            }
+          },
+          "wire": {
+            "fit_rounds": 1,
+            "stages": {
+              "class_prototype_statistics": {
+                "uplink": {
+                  "messages": 189,
+                  "bytes_logical": 256574,
+                  "bytes_if_unicast": 256574,
+                  "min_message_bytes": 1036,
+                  "max_message_bytes": 6186,
+                  "sha256_of_length_framed_messages": "617cf59e7baa6be9501018e39960d7548c538776e0f42e15d89342680060aded"
+                }
+              },
+              "final_readout_delivery": {
+                "downlink": {
+                  "messages": 1,
+                  "bytes_logical": 58628,
+                  "bytes_if_unicast": 11080692,
+                  "min_message_bytes": 58628,
+                  "max_message_bytes": 58628,
+                  "sha256_of_length_framed_messages": "ef59a65f6f4d3772eeda3e4891b4a982b2f42cbefe0b1c0222f6184a0d343a25"
+                }
+              }
+            },
+            "fit_uplink_bytes": 256574,
+            "fit_downlink_logical_bytes": 0,
+            "fit_downlink_unicast_bytes": 0,
+            "fit_total_logical_bytes": 256574,
+            "fit_total_unicast_bytes": 256574,
+            "optional_final_delivery_downlink_logical_bytes": 58628,
+            "optional_final_delivery_downlink_unicast_bytes": 11080692
+          }
+        }
+      },
+      "wall_seconds": 6.835497499996563
+    }
+  },
+  "central_uniform_ridge": {
+    "full_fit": {
+      "lambda_actual": 0.050305431871567025,
+      "solver_rel_residual": 4.944776651360365e-15
+    },
+    "temperature_selection": {
+      "dev_temperature_nll": 0.9324663458914269,
+      "dev_temperature_candidates": [
+        0.009007980984672374,
+        0.018015961969344747,
+        0.036031923938689495,
+        0.07206384787737899,
+        0.14412769575475798,
+        0.28825539150951596,
+        0.5765107830190319,
+        1.1530215660380638,
+        2.3060431320761277
+      ],
+      "dev_temperature_grid_macro_nll": [
+        0.969418683370904,
+        0.9672708848573817,
+        0.9601308741636941,
+        0.9324663458914269,
+        1.010664287204181,
+        1.1498667737651909,
+        1.202282226251955,
+        1.2204584918060482,
+        1.22807180999404
+      ],
+      "observed_dev_true_labels_seen": 1165
+    },
+    "outer_support": {
+      "pure_head": {
+        "row_top1": 0.5238095238095238,
+        "class_macro_top1": 0.6189054115750651
+      },
+      "supported_classes": 57,
+      "heldout_rows_with_supported_class": 1449,
+      "temperature": 0.07206384787737899,
+      "alpha": 0.4,
+      "source_mixed": {
+        "row_top1": 0.7273982056590752,
+        "class_macro_top1": 0.7583309010859411
+      }
+    }
+  },
+  "wall_fit_seconds": 13.522813999996288,
+  "readouts": {
+    "file": "e2_dualteacher_sc200_k5_r2_readouts.npz",
+    "sha256": "5939f6c53b69cf516f704ab14d7d689e5db81f1bbb1ac5d5bf3889f1cb11b886",
+    "bytes_on_disk_not_wire": 1612841,
+    "heads": [
+      "sgca_central",
+      "central_uniform_ridge",
+      "iid__sgca",
+      "iid__local_only",
+      "iid__fedavg",
+      "iid__fedprox",
+      "iid__fedproto",
+      "dirichlet_b01__sgca",
+      "dirichlet_b01__local_only",
+      "dirichlet_b01__fedavg",
+      "dirichlet_b01__fedprox",
+      "dirichlet_b01__fedproto",
+      "dirichlet_b05__sgca",
+      "dirichlet_b05__local_only",
+      "dirichlet_b05__fedavg",
+      "dirichlet_b05__fedprox",
+      "dirichlet_b05__fedproto",
+      "one_room__sgca",
+      "one_room__local_only",
+      "one_room__fedavg",
+      "one_room__fedprox",
+      "one_room__fedproto"
+    ],
+    "contract": {
+      "dataset": "ScanNet200",
+      "shot": 5,
+      "registration": 2,
+      "encoder_sha256": "abfc4f6a84ee39501bc0ac70044487512f9167525955bd5add4c6984e6bfce65",
+      "class_order": "frozen checkpoint native local indices [0,K)",
+      "raw_features": "mean by original point over test fragment visits; no extra normalization",
+      "scores": "raw @ W + bias, mask invalid class (Local-Only) before softmax",
+      "mix": "alpha * softmax(scores / temperature) + (1 - alpha) * source_prob; invalid raw falls back to source",
+      "local_only": "single fixed largest support client; see evidence for actual site",
+      "archived_mix": "archived calibration; not used in E2 support holdout comparison",
+      "source_model": "DualTeacher_frozen_student",
+      "native_base_classes": 12
+    }
+  }
+}

@@ -1,0 +1,621 @@
+{
+  "schema": "fixed86_score_audit_v1",
+  "passed": true,
+  "status": "complete",
+  "inputs": {
+    "score": {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/evidence/fixed_score01.json",
+      "file_sha256": "037454cbfe42fbb99d80a7b39216d59bfb955c17ef2652f531e117ce3ccf8ce9",
+      "canonical_full_sha256": "c8d7b99dce78a74c94620c51f269cde9f1e0d0c2035892f478a7617e902d17bd",
+      "bytes": 3025781
+    },
+    "registry": {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_registry01/models.json",
+      "file_sha256": "a2387786b291ee578aa40b72e9444262289422072a130e754e8f7455f9bc1f3e",
+      "canonical_full_sha256": "42359f6109e9c956f0ee11865460422c29586009574a01dc078a11b6d4235c7d",
+      "bytes": 312936
+    },
+    "prediction_manifest": {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/manifest.json",
+      "file_sha256": "d867edce256ac2983697868af816fff4b07f5605e8da84b9fe97c7f22dba63ca",
+      "canonical_full_sha256": "4f2d6277ec31f5e37fc0264f8fc3d7354d2ee432d5fae87bb868972859a73b0e",
+      "bytes": 452104
+    }
+  },
+  "scope": {
+    "numerical_version": "仅shared_source_fixed_spconv_v1的新86完整评分；旧68评分文件保留且不混合，不能直接将跨版本差异解释为方法效果。",
+    "arithmetic": "独立从每模型25×26整数CM重算TP/FP/FN/IoU/7类Base/18类Novel/25类All/HM与全部错误计数。",
+    "statistics": "每个support trial先等权平均两个训练seed，再五trial均值与样本SD(n−1)；同时保留分seed表、全部trial和负差值。",
+    "registration": "原68模型及固定50查询场景结果已见；主三方案B2_ORTH/LF0/LF01的预登记身份保留；LF1全20模型单列为后验机制补证，非独立query验证或预选winner。新数值版本统一重评，训练权重不变，旧68评分保留且不混合。",
+    "undefined": "union=0时IoU=0仍进宏平均；GT或预测分母=0时recall/precision/流动比例=null；任一未定义项使对应汇总未定义，不删项。",
+    "upstream": "不读GT、几何或预测NPZ；4300预测字节/原点覆盖/GT隔离仍由predcode04全量预检。本工具复核score声明与50个scene JSON身份。",
+    "validation": "核实际数值验证文件与两进程证据JSON、源/运行时静态hash。三scene验收不等于全部50scene确定性证明；库实件由执行主机的验证器核验。",
+    "single_trial": "B1/A1/LR0仅k5 trial1双seed，不报告support-trial SD；不把两个seed或点当成独立query样本。",
+    "selection": "不进行候选、checkpoint、阈值或trial选择，不做显著性声明。"
+  },
+  "checks": {
+    "models_checked": 86,
+    "predictions_prevalidated_claim": 4300,
+    "original_scenes": 50,
+    "counts": {
+      "raw_points": 75624966,
+      "valid_gt_points": 34366016,
+      "ignored_gt_points": 41258950
+    },
+    "shared_class_gt_points": [
+      2015772,
+      1210564,
+      893085,
+      1331367,
+      1790040,
+      8058301,
+      12703298,
+      713509,
+      547232,
+      782872,
+      48745,
+      420090,
+      65391,
+      582593,
+      7804,
+      53700,
+      1181342,
+      221678,
+      26788,
+      79514,
+      1152259,
+      139012,
+      210915,
+      119480,
+      10665
+    ],
+    "score_derived_tables_recomputed": true,
+    "float_absolute_tolerance": 1e-09,
+    "float_relative_tolerance": 1e-12,
+    "table_coverage_checked": true,
+    "trial_seed_aggregation_independently_rechecked": true,
+    "fixed_comparisons": 12,
+    "preregistered_primary_rows": 6,
+    "post_query_lf1_rows": 2,
+    "numerical_runtime_actual_pass_verified": true,
+    "prediction_manifest_verified": true
+  },
+  "numerical_runtime": {
+    "schema": "fixed_spconv_prediction_binding_v1",
+    "execution_variant": "spconv_fixed_single_descriptor_v1",
+    "runtime_module": {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixedruntimecode02/fixed_spconv_runtime.py",
+      "sha256": "939f6ca1e42f97a1e09acb7f2ba71fcd66c2a5f050ce5a49008f7450d2f57f89"
+    },
+    "policy": {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixedpolicy01/policy.json",
+      "file_sha256": "3f45f40339b9cd7157c1250ae266b5186de14322ad4e28a4742d2db60ca2afcf",
+      "canonical_sha256": "27d91b41241d3c09755ad8de8cabc87ee7ac1b4eca1a5fe6b8591b33f3e41387"
+    },
+    "validation": {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/evidence/fixed_numerical_validation01.json",
+      "file_sha256": "e5b2c82cb34c93ff370e2897c6b1a5f9d1fabcc3fab4b830c583994bbbf09327",
+      "report_sha256": "b0af77ff5a5efc1bcfda814e645060f69f510552f45d98eede01a77c110feebb"
+    },
+    "runtime_identity": {
+      "execution_variant": "spconv_fixed_single_descriptor_v1",
+      "policy_sha256": "27d91b41241d3c09755ad8de8cabc87ee7ac1b4eca1a5fe6b8591b33f3e41387",
+      "observer_source_sha256": "3b1cad349d918153d1e8be11005bdeb9585d5d920e779762126ddfd021f050b5",
+      "observer_report_sha256": "ca0e637a6634c293405d3258a3777f919e2c97a9c32010c6107ba028fb6ae103",
+      "runtime_source_sha256": "939f6ca1e42f97a1e09acb7f2ba71fcd66c2a5f050ce5a49008f7450d2f57f89",
+      "installed_library": {
+        "torch": "2.1.0+cu118",
+        "cuda": "11.8",
+        "spconv": "2.3.6",
+        "cumm": "0.4.11",
+        "modules": {
+          "spconv": {
+            "path": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/__init__.py",
+            "sha256": "c51232ea81b35f4a688c0cf9bc68d5b6478035ff95c86f4d94af1a51b31765a5"
+          },
+          "spconv.algo": {
+            "path": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/algo.py",
+            "sha256": "70cadcbc218d5d8b92f4c4d956061b44377df58938ebaff96095a1128361c162"
+          },
+          "spconv.algocore": {
+            "path": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/algocore.py",
+            "sha256": "3fe8525576734a1b3b1ff7003b58d06f1d633d66546fe3cee27d462ffd06d36f"
+          },
+          "spconv.core": {
+            "path": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/core.py",
+            "sha256": "e3545aa562ef5b6aadefbab6f24961adecfa334f19d649258d5f674b01b1ae5a"
+          },
+          "spconv.constants": {
+            "path": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/constants.py",
+            "sha256": "716366952ebffd209c12a36502c4f3a12f56095b05f5edc7ef034b86830cdb28"
+          },
+          "spconv.pytorch.ops": {
+            "path": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/ops.py",
+            "sha256": "9af6beeacba0b9ea8a5e68ed9a7600703f8abc2238bdcff3d8037b9de1974aac"
+          },
+          "spconv.pytorch.cppcore": {
+            "path": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/cppcore.py",
+            "sha256": "b82c614d972481f53e98b99eb0cd1906882e6a6fee6cbc02ff3d9213dcd0b1aa"
+          },
+          "cumm": {
+            "path": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/__init__.py",
+            "sha256": "f9e847ec2d9671b91988c21bfc9510bb3ccfda1a420ccd43d425a5a645384029"
+          },
+          "cumm.conv.bases": {
+            "path": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/bases.py",
+            "sha256": "5977fc5ca2f9b5295bdeb775d0a70a03391029191cff16cd42802f859e047b3e"
+          },
+          "cumm.gemm.algospec.core": {
+            "path": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/algospec/core.py",
+            "sha256": "eff434c9fa2ada47ca315eef58bd75deff754c9068f292828f146135d3614eb7"
+          }
+        }
+      },
+      "synthetic_cpu_backend": false,
+      "flags": {
+        "cpp_gemm": true,
+        "krsc": true,
+        "spconv_tf32": false,
+        "matmul_tf32": false,
+        "cudnn_tf32": false
+      },
+      "ops_signatures": {
+        "native": [
+          "features",
+          "filters",
+          "indice_pairs",
+          "indice_pair_num",
+          "num_activate_out",
+          "inverse",
+          "subm",
+          "algo",
+          "timer",
+          "bias",
+          "act_alpha",
+          "act_beta",
+          "act_type"
+        ],
+        "implicit": [
+          "features",
+          "filters",
+          "pair_fwd",
+          "pair_mask_fwd_splits",
+          "mask_argsort_fwd_splits",
+          "num_activate_out",
+          "masks",
+          "is_train",
+          "is_subm",
+          "timer",
+          "fp32_accum",
+          "bias",
+          "act_alpha",
+          "act_beta",
+          "act_type",
+          "output_scale",
+          "scale",
+          "output_add",
+          "output_add_scale",
+          "output_dtype"
+        ]
+      },
+      "pool_provenance": "core.ALL_NATIVE_PARAMS/ALL_IMPGEMM_PARAMS converted by algocore; never prebuilt pools",
+      "policy_keys": [
+        {
+          "family": "native",
+          "dtypes": [
+            0,
+            0,
+            0
+          ],
+          "K": 32,
+          "C": 6,
+          "arch": [
+            8,
+            0
+          ],
+          "op": "forward"
+        },
+        {
+          "family": "implicit",
+          "dtypes": [
+            0,
+            0,
+            0
+          ],
+          "K": 32,
+          "C": 32,
+          "arch": [
+            8,
+            0
+          ],
+          "op": "forward"
+        },
+        {
+          "family": "implicit",
+          "dtypes": [
+            0,
+            0,
+            0
+          ],
+          "K": 64,
+          "C": 64,
+          "arch": [
+            8,
+            0
+          ],
+          "op": "forward"
+        },
+        {
+          "family": "implicit",
+          "dtypes": [
+            0,
+            0,
+            0
+          ],
+          "K": 128,
+          "C": 128,
+          "arch": [
+            8,
+            0
+          ],
+          "op": "forward"
+        },
+        {
+          "family": "implicit",
+          "dtypes": [
+            0,
+            0,
+            0
+          ],
+          "K": 256,
+          "C": 256,
+          "arch": [
+            8,
+            0
+          ],
+          "op": "forward"
+        },
+        {
+          "family": "implicit",
+          "dtypes": [
+            0,
+            0,
+            0
+          ],
+          "K": 512,
+          "C": 512,
+          "arch": [
+            8,
+            0
+          ],
+          "op": "forward"
+        }
+      ],
+      "no_unknown_key_tuning": true,
+      "single_descriptor_profiling_may_occur": true,
+      "forward_only": true
+    },
+    "runtime_identity_sha256": "24253c20623eae8d8d7e2e9cb2d146cc21607b9de8d069c2cd7f34a00f8b24cb",
+    "static_library_sha256": "6af93996e76c3bf0354cd5d830826311a16a6ab0d4532293febd9aa88a0ba70e"
+  },
+  "marker_files": [
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/7b6477cb95.complete.json",
+      "file_sha256": "e5cde3b8e0eb8100920810e47ede51bd7a1b1c1704c81f8cfee33835018bf265",
+      "canonical_full_sha256": "0a0d6f89b70f984c07cdde0f33f85c8672683792522c3f1ebee87ed26a417f9e",
+      "bytes": 59990
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/c50d2d1d42.complete.json",
+      "file_sha256": "797d976bdd8685bf9525435235a8cc8e5102c78ad59e299ec9eb99b1a21700a5",
+      "canonical_full_sha256": "1ff8634c9c1db6e4d55a8f181bde79de56501746b01c2b08848c6ae41029d2fe",
+      "bytes": 52485
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/cc5237fd77.complete.json",
+      "file_sha256": "07a76d817be01d31d0da3a7e72df006c5fadf0f99d635154ff285d009491eb48",
+      "canonical_full_sha256": "1ab09fe81c0c6a23298a32af1a12d1eab06a9211a57c1d544cb284e10b8e1e0f",
+      "bytes": 52318
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/acd95847c5.complete.json",
+      "file_sha256": "435b1ed615db9bcc3595c079019bf082f29600c464ed9e5acc071e32ce4ad76c",
+      "canonical_full_sha256": "bbf905918bd647b9b22131aec0cd5353a8f1d81378f96536c03788a2620bc2f3",
+      "bytes": 52488
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/fb5a96b1a2.complete.json",
+      "file_sha256": "7cc5326f879ec9aa1b60c9efe104649c3988f6b36fe42014bfccfc5b46da754c",
+      "canonical_full_sha256": "2bb9ceb79e9ccd4192c9f4032bf12a2817fd4bb5410d56e9fe158c5ca4e427fd",
+      "bytes": 52492
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/a24f64f7fb.complete.json",
+      "file_sha256": "9171d99534e4d5265448872fc0d8bcf8ec4611f80125190cba632070eb1fc0fc",
+      "canonical_full_sha256": "712fcf18cbd0cb75a8b830f3468c2f46f886e6f3d1d3f794920844d3b092ffb3",
+      "bytes": 52326
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/1ada7a0617.complete.json",
+      "file_sha256": "ea26f8b4946383e035f3d781130b578363cc5aee842a185bc15e7796e8ba9e15",
+      "canonical_full_sha256": "74a0c306d07b84af9755261840838ba0aa5db7fd4618b389899cf1b88ad5e141",
+      "bytes": 52480
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/5eb31827b7.complete.json",
+      "file_sha256": "59a8e2b76a3bc340669899ec33a77f39e907637c6d6865b0cf0b3da2c7e7c9f1",
+      "canonical_full_sha256": "90af07706b9b9a6fcb9d725b361e982da8e16973e1fb529fabaadd586827091a",
+      "bytes": 52328
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/3e8bba0176.complete.json",
+      "file_sha256": "fa6dd69b00633d6eabe01ffc4ea7ce379dfe2acbafa79af1e084f27eaad82419",
+      "canonical_full_sha256": "bd043406fe2fb5f6df2fa44d07714e12fc042359405c6e69ae510a16ec70add8",
+      "bytes": 52487
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/3f15a9266d.complete.json",
+      "file_sha256": "fca7cb4a2a1a5c8c002e78db3cec14d39274720aef7e17f5f302a010eddb8a35",
+      "canonical_full_sha256": "9cc2335ab597e285f208709297ae5b9fb82379b4359f2aab6fa4317d7f0ae9cc",
+      "bytes": 52322
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/21d970d8de.complete.json",
+      "file_sha256": "edd4a8e7bb1f30e2b7080980b09f6b506005f3a4a59860b699b17da6a08364f6",
+      "canonical_full_sha256": "56662c1de4239f753653bcc3074ca5c5502664d298e653339c2b0e8ef43c6f84",
+      "bytes": 52465
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/5748ce6f01.complete.json",
+      "file_sha256": "fe726adaa8110a61e5f5c15caf814a1f15c5ec9a373b1ffb787ff0808a8c0d43",
+      "canonical_full_sha256": "65115108b0eed5230c174b13fb932e6cc638f7a11c16bd9b773c9926393c1355",
+      "bytes": 52406
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/c4c04e6d6c.complete.json",
+      "file_sha256": "1f1b41670fd8c8e3fd4b50423bb01748ec119b22053136415bfce4958e9c401e",
+      "canonical_full_sha256": "6ead9ade2dcf926d001fcebf4012d8d702f9668c0770d9d5d0aa1f9292fc307b",
+      "bytes": 52480
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/7831862f02.complete.json",
+      "file_sha256": "abff6703b57f1fd6dde3ade3763e0e30d061cd6e84e18f6f12200b48e75ae681",
+      "canonical_full_sha256": "45a1d0eeb0736cabe0c46ba496deb4691f089b7692dfd09a2f12b6e9acc17903",
+      "bytes": 52492
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/bde1e479ad.complete.json",
+      "file_sha256": "6eae9d133488281231fa68a0fcbb16d2f37167207b2509b9d3c19bfe101f98bd",
+      "canonical_full_sha256": "6298d4522fac08241233a14c7cb68144e0faa8cef14585afe38495d7ecca39c7",
+      "bytes": 52481
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/38d58a7a31.complete.json",
+      "file_sha256": "d1a667464c3436835c60426de32f96052947ec5d0ef860660b8c06e1128e3f55",
+      "canonical_full_sha256": "4872384bbdf6c3e56fc75f5ced40a329e35956c129b8475507a4ac5bb1ab9d2a",
+      "bytes": 52493
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/5ee7c22ba0.complete.json",
+      "file_sha256": "4c954551aeee39fcc41e48e8f897334029d79446ceedaeab5db4098872d5af7f",
+      "canonical_full_sha256": "232b2f1cf58c6c057a25160ae41a2c0f7633fbc36f6241121bc04edaa77f4f3f",
+      "bytes": 52375
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/f9f95681fd.complete.json",
+      "file_sha256": "665883fe263eaae7f382dd0cf4b741ae17146765340c741911e3876c285c50a6",
+      "canonical_full_sha256": "b6b21f6006a7768089ff89b60bd0f7fee06ca5c6dbb03adb0595b4fd7436f0cd",
+      "bytes": 52421
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/3864514494.complete.json",
+      "file_sha256": "e19a9c162c9de9a4752c976e0b5b52ab37534040e09102c92185165c509067c2",
+      "canonical_full_sha256": "059656e791c8813ed78ca1948aaed3b9fc172f822d35ea874937fa8d731012d2",
+      "bytes": 52374
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/40aec5fffa.complete.json",
+      "file_sha256": "626779c0505bf755a432774914c8852b2bbc15ccf9a998de63c01b6b001530d7",
+      "canonical_full_sha256": "e82ff071f53c8799aad122ca1eac6e6b46f7b0feb67406d2b72005494b6af583",
+      "bytes": 52336
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/13c3e046d7.complete.json",
+      "file_sha256": "e6eaa42396766df65ad39e01e65101b4de3f390884f7550238cc8156fdf1755f",
+      "canonical_full_sha256": "cf72cc6c110c758ca4a0b414da8a249886727eed0f188db7f720233f8f13183d",
+      "bytes": 52507
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/e398684d27.complete.json",
+      "file_sha256": "39daa2d52ad611bfdf2e970fb68a49cd7821ea596cbc7b8b07ef6073e0bac7cd",
+      "canonical_full_sha256": "1efae5009c8ba3f726ecf3057e5c5c43e98d166a92242f897fe7274321cb16c8",
+      "bytes": 52335
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/a8bf42d646.complete.json",
+      "file_sha256": "df45b487f6303dd78e45d825cb2f14002963d1be3e01292e97285e443dcfc36f",
+      "canonical_full_sha256": "af0dda5acc0e7049b34ebf46fe647c39a719662f549470af83d9752401902db8",
+      "bytes": 52494
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/45b0dac5e3.complete.json",
+      "file_sha256": "fc6b249e25731b3470686675f12e699cebcc63f8c6be7ea184ec64d87948941a",
+      "canonical_full_sha256": "42fe7145e2cbc91f8bf2d5a0884398c719deb6fda3d8619ea17ca155dd7c003b",
+      "bytes": 52380
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/31a2c91c43.complete.json",
+      "file_sha256": "67ab22c5a108073896d86ac61e1efc4723f18eb8247b3b879bd12075ce5db520",
+      "canonical_full_sha256": "877dea8e51c434cb98d634f5007fff96aa920c8ab46607b2f1dede6ebf72d6d2",
+      "bytes": 52412
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/e7af285f7d.complete.json",
+      "file_sha256": "939051bc4c652f0452f75fbf00600076829b038741abb088017f3539666852ad",
+      "canonical_full_sha256": "09c833bc7de40f56e5ff8dd374e2422031585edf80bd1632300571271d6c2b21",
+      "bytes": 52506
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/286b55a2bf.complete.json",
+      "file_sha256": "f6c6c0cd05f1d9e999dec343fbc07737f43155d4ecd9105d1d48a7a656dc02c2",
+      "canonical_full_sha256": "58946c9924bb96d589db865d7a7e1e0d27ca92db8e5642a0d26c504a70c80376",
+      "bytes": 52430
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/7bc286c1b6.complete.json",
+      "file_sha256": "bc8518f421fde7e1214da70996998c61936fe0ccf8822516ade79ce2b7cfd020",
+      "canonical_full_sha256": "8f5992e705dbbb72761d115b98dc1c675156af71d52bc34b0bbd3c8f9b85cd1d",
+      "bytes": 52425
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/f3685d06a9.complete.json",
+      "file_sha256": "b64ba795bcfdd741c58e211d9ee6a5437dfefb9c5630c8c89b87ff3f8349164f",
+      "canonical_full_sha256": "c8fe766684d978d059ab29ed19a465892020b7066977ab1350a2ec0e4947b1a5",
+      "bytes": 52367
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/b0a08200c9.complete.json",
+      "file_sha256": "eb2b9c0ab024249d9671ad50b263982aabd2cbf5286b6df7e456ed9acb73693d",
+      "canonical_full_sha256": "43e1627047a3cc189b7918c631d0a660b3ecdae6322b880119d0efa131007e98",
+      "bytes": 52504
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/825d228aec.complete.json",
+      "file_sha256": "7ea947cd7353f78e5fd5dce14b9d610a387f0075d5d15e8b626ce907106a5e5f",
+      "canonical_full_sha256": "1048bc9abc9ae9decee19dd66b29e50ea8a36620c23ee8acb536b760b68eb232",
+      "bytes": 52377
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/a980334473.complete.json",
+      "file_sha256": "1264735dfe9e39191ab62a246972f20a01adc8092e9dd9818d56b31fd5552dd2",
+      "canonical_full_sha256": "7d08e7bccb6ed01298e8e8a5642ab91e2717d095f360ce67c2f130a3ae98bedb",
+      "bytes": 52392
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/f2dc06b1d2.complete.json",
+      "file_sha256": "19e67a8476de82dbc318e51ba6b438c0fb297f7384ed6994b342f89de91481bf",
+      "canonical_full_sha256": "56d18b64e3f48edabbf20f4c3026fc0d814391d747ee64a35eb8c6f3769f53a0",
+      "bytes": 52378
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/5942004064.complete.json",
+      "file_sha256": "abb78d8bb032c0d8123daec01ca47e9f183a0cbdec3a7af6b7324a2bc0cdd1a5",
+      "canonical_full_sha256": "4612f99558bbf8a8db9441d1365fcefb597b04a874734ba2608c31c772ee2373",
+      "bytes": 52510
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/25f3b7a318.complete.json",
+      "file_sha256": "8b6fe5c4318905d3412cb05cd65608a24851c4917de7fbbd2a029b9bf354ed7a",
+      "canonical_full_sha256": "c568eac704d7244953fff90de04187a3092f6ce3adf107a787cde743c61ba559",
+      "bytes": 52502
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/bcd2436daf.complete.json",
+      "file_sha256": "8ca0a81beccd2730e550d03442f4170ffa0f9660bc7c67bceac448fb32d56f20",
+      "canonical_full_sha256": "4bfb5e6de82b5ca6c7e2c4bf959e42f1558bb5a931bfbba06181fe38375b8bfa",
+      "bytes": 52337
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/f3d64c30f8.complete.json",
+      "file_sha256": "d87c03773a891c7c2017afd2d8e67de76dd56931c15969ac668e67d18d09596b",
+      "canonical_full_sha256": "6d7fe631f2ba21c44489ce115dc6621abddce8c3e2e03d88429968cbe8ecf7ea",
+      "bytes": 52496
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/0d2ee665be.complete.json",
+      "file_sha256": "22418a519ec5ae12a89cfc7bdccce3173cbcaa69f9c8e3bb7ff6cb8ee7b0b906",
+      "canonical_full_sha256": "9c41272658c473fa87dccd04719452f10655bfa26ec48cd237bf23f36f323103",
+      "bytes": 52423
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/3db0a1c8f3.complete.json",
+      "file_sha256": "9a7b4acd9677dcddfbdb802bd6404873c1b88b1f800646780f90f1d29c3702c9",
+      "canonical_full_sha256": "726748bf4f9cafecfb71eda07b6cdfe729d91d2a17705513fd3cd58936daee9b",
+      "bytes": 52493
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/ac48a9b736.complete.json",
+      "file_sha256": "de10b6d00fbe64b1a20fe6c5ce9be76755f9d48416379078cc0bd5fadf270b93",
+      "canonical_full_sha256": "d79d0c3b76b5941dc62176a904c6d1a387f42e18450231c66d7af698335f1d70",
+      "bytes": 52444
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/c5439f4607.complete.json",
+      "file_sha256": "cb47f574cf3e6e1bc5e6fcc3c86ec42423e4fc8319ffdaecec38dd9e7d5790b5",
+      "canonical_full_sha256": "59e2f4122ee6db4bf535634ca344809cb99681caf691970fd76e228c9eaea635",
+      "bytes": 52494
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/578511c8a9.complete.json",
+      "file_sha256": "c5e2e38461183db62285e4597ed1513283e2d53324bc278c6b20bab15333bdf5",
+      "canonical_full_sha256": "3c1456f3b7784fd7a7774fa9d47a232acb2aaaaad687e3dce2a25e501bf5ed61",
+      "bytes": 52440
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/d755b3d9d8.complete.json",
+      "file_sha256": "f20cf886280aad24b77846813356a8a19760c42980064b1f24b6d1277be39f40",
+      "canonical_full_sha256": "3bb7cdb28d8f2d8b5805491fd275517e4e3bd2c1d5f44249e41f8fe4ac37e612",
+      "bytes": 52507
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/99fa5c25e1.complete.json",
+      "file_sha256": "7b6178b24e669a8a6fe6812d782b5b9d8b38c17c7b18da6a4845f81ab9b55293",
+      "canonical_full_sha256": "79c412189a29075b107e749edb75eaf9bfd48ce5507e0692ba7ceb2ba8d0b1d8",
+      "bytes": 52338
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/09c1414f1b.complete.json",
+      "file_sha256": "443f9da4e7a7118d07435ee2e10b88d7f6fae48057c0fbf661b65d4055452e53",
+      "canonical_full_sha256": "05c87f91994381bd16dcc81bd3f7968e31bc732383effe5b4872f77e0aeec56b",
+      "bytes": 52471
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/5f99900f09.complete.json",
+      "file_sha256": "f3bcb717c345e670a37ca2c5922f9acb4db9789445ea764ffbb4287131a98db2",
+      "canonical_full_sha256": "7c34fa2d07a3f2c15fc08bbfa5a53afef60f63060ccc21866e7ad9115730d2c5",
+      "bytes": 52485
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/9071e139d9.complete.json",
+      "file_sha256": "9919cfe5af4fa9f066a9cb83d5c422d3497e94304d5942e47d480c5da91de04b",
+      "canonical_full_sha256": "b24fbfc5a0f1c617c3bd40b47094f5e99ba4529eee69adfd5706467687d2237e",
+      "bytes": 52481
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/6115eddb86.complete.json",
+      "file_sha256": "6383d881540ac4d1104e11d14e91c4009711b730caa6250f2d40af3ae1b1444e",
+      "canonical_full_sha256": "154dc9f5789dfab4385d634314be06856e10413b1390c36a2acf49d816e48687",
+      "bytes": 52498
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/27dd4da69e.complete.json",
+      "file_sha256": "341712e35a8e68aa4648090cf0c40d4c212954547c1b35b95d9a9fb8bfef1d06",
+      "canonical_full_sha256": "383afd2be8b05a563684a794247d521d4e7d2dc603d2cb5e8dca6677fc9d252e",
+      "bytes": 52476
+    },
+    {
+      "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_predictions01/scenes/c49a8c6cff.complete.json",
+      "file_sha256": "564dbe4615348a194624bddf49d002ef12cee20dc79d7e8be0606442d02f41c9",
+      "canonical_full_sha256": "e674733109409bbde3d13715575a132bac6777f56bb76af710e6694cd182ea1b",
+      "bytes": 52342
+    }
+  ],
+  "tools_sha256": {
+    "audit_fixed86_score.py": "9c17ee413ca69a662b1ec16b7e10e76112af81326ecbd3938ad825a238d5de47",
+    "build_fixed86_registry.py": "9ca8d69db4bad0632fbdf5a337a25a89fae248aaeb0dbfacec5607f8fac8c53e",
+    "audit_final_score.py": "8a00127188f747e88bafa854f294f203ed5c5e9aeedb17835af05e02c9904817",
+    "build_thesis_analysis.py": "bb44533a67c0e7037a41608b9068554c6e550ffa4622269fd5a729fa5da57726"
+  },
+  "outputs": {
+    "tables.json": {
+      "file": "tables.json",
+      "file_sha256": "dee8264464b49ff6079117cf7866843ca8f88f5c2406dbbecd0fd52c83e92da6",
+      "tables_sha256": "6b08f91193f4f4fc1fdd6fb312e2135f949b72d779248fbb53348d960e540dc6"
+    },
+    "固定86统一重评统计.md": {
+      "file": "固定86统一重评统计.md",
+      "file_sha256": "02e46040fa0c05cc36a724919ffa9de04f176ca112a8223b6790d1730545e5a6"
+    }
+  },
+  "audit_sha256": "770b1568be8acb13c69a2200fdfec2890ec3a942648bfe0236a9c2f7032868c3"
+}

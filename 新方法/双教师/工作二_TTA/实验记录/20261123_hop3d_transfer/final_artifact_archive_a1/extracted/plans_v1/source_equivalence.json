@@ -1,0 +1,24 @@
+{
+  "files": {
+    "model_default": {
+      "actual_path": "C:\\Ai\\a800\\新方法\\双教师\\工作二_TTA\\恢复\\20261118_server_recovery_package_a2\\payload\\raw_four_settings\\bundle_v1\\实验记录\\20261109_scannetpp_raw\\source_readonly_attempt1\\model_default.py",
+      "actual_sha256": "1e3b44e4ffc9404e02cccd5999584ebac2997bd7e8a3574a48488d64fb90128b",
+      "class_ast_equal": {
+        "RegisTrainSegmentor": true
+      },
+      "normalized_diff": "--- C:\\Ai\\a800\\新方法\\双教师\\工作二_TTA\\恢复\\20261118_server_recovery_package_a2\\payload\\raw_four_settings\\bundle_v1\\实验记录\\20261109_scannetpp_raw\\source_readonly_attempt1\\model_default.py\n+++ C:\\Ai\\a800\\fewshot\\HOP3D_official_20260626\\pointcept\\models\\default.py\n@@ -1,8 +1,6 @@\n-import os\n import torch\n import torch.nn as nn\n import torch.nn.functional as F\n-from torch.utils.checkpoint import checkpoint\n import torch_scatter\n \n from pointcept.models.losses import build_criteria",
+      "reference_path": "C:\\Ai\\a800\\fewshot\\HOP3D_official_20260626\\pointcept\\models\\default.py",
+      "reference_sha256": "97b5196fe681fea5f777bd121382eab5ad49af40bb0325f72d7537d53e000774"
+    },
+    "test_transform": {
+      "actual_path": "C:\\Ai\\a800\\新方法\\双教师\\工作二_TTA\\恢复\\20261118_server_recovery_package_a2\\payload\\raw_four_settings\\bundle_v1\\实验记录\\20261109_scannetpp_raw\\source_inverse_readonly_attempt1\\transform.py",
+      "actual_sha256": "96102149811374dd7420c2d588d25aa5f4da9269605d627f1cb3f9bbbfb362f7",
+      "normalized_diff": "--- C:\\Ai\\a800\\新方法\\双教师\\工作二_TTA\\恢复\\20261118_server_recovery_package_a2\\payload\\raw_four_settings\\bundle_v1\\实验记录\\20261109_scannetpp_raw\\source_inverse_readonly_attempt1\\transform.py\n+++ C:\\Ai\\a800\\fewshot\\HOP3D_official_20260626\\pointcept\\datasets\\transform.py\n@@ -951,10 +951,6 @@\n                 data_dict[\"mask\"] = data_dict[\"mask\"][idx_unique]\n             if \"zslabel\" in data_dict.keys():\n                 data_dict[\"zslabel\"] = data_dict[\"zslabel\"][idx_unique]\n-            # v3: also sample anchor auxiliary fields if present\n-            for _ak in (\"anchor_conf\", \"anchor_teacher\", \"anchor_weight\", \"anchor_mask\"):\n-                if _ak in data_dict.keys():\n-                    data_dict[_ak] = data_dict[_ak][idx_unique]\n             return data_dict\n \n         elif self.mode == \"test\":  # test mode\n@@ -1148,9 +1144,6 @@\n                 data_dict[\"displacement\"] = data_dict[\"displacement\"][idx_crop]\n             if \"strength\" in data_dict.keys():\n                 data_dict[\"strength\"] = data_dict[\"strength\"][idx_crop]\n-            for _ak in (\"anchor_conf\", \"anchor_teacher\", \"anchor_weight\", \"anchor_mask\"):\n-                if _ak in data_dict.keys():\n-                    data_dict[_ak] = data_dict[_ak][idx_crop]\n         return data_dict\n \n ",
+      "reference_path": "C:\\Ai\\a800\\fewshot\\HOP3D_official_20260626\\pointcept\\datasets\\transform.py",
+      "reference_sha256": "8a4795a5c724df4bab1b193cc468848d2906d31867e842ee2c2253d13aed59c4"
+    }
+  },
+  "reference_is_hop3d_official_local_snapshot": true,
+  "runtime_source_is_recovery_repo": true,
+  "schema_version": 1
+}

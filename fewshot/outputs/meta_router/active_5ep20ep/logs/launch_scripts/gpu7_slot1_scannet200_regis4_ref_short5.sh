@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+set -e
+cd /duqifei/duqifei/fewshot/gfs-vl-rcpl-incremental-exp && CUDA_VISIBLE_DEVICES=7 python scripts/auto_resume_train.py --dataset scannet200 --config semseg-pt-v3m1-0-gfsregistrain_k5 --exp-name active_5ep20ep_ref_scannet200_regis4_k5_short5 --gpu 7 --num-gpus 1 --python /duqifei/duqifei/.conda/envs/pointcept/bin/python --bs-list 12 --regis regis4 --option 'regis_train_list=[regis4]' --option backbone_weight=/duqifei/duqifei/fewshot/exp/scannet200/ptv3_bk/model/model_best.pth --option epoch=5 --option eval_epoch=5 --option batch_size=12 --option batch_size_val=1 --option batch_size_test=1 --option num_worker=0 --option seed=59520004 --poll-seconds 30 --max-attempts 1 --no-auto-speedup-on-idle --no-epoch-rebatch --rcpl-chunk-list 32768

@@ -1,0 +1,40 @@
+{
+  "protocol": "BCS-ULFR prospective screening",
+  "steps": [
+    "Generate candidate configs only; do not full-train all candidates.",
+    "Run label-free diagnostic pass for each candidate action.",
+    "Apply the frozen bounded_cleanup rule.",
+    "If pass_count >= 2, train top2 by screen_score only.",
+    "If pass_count == 1, train the pass candidate and keep current reference as fallback.",
+    "If pass_count == 0, do not launch new candidate training; fallback to current reference.",
+    "After screened training, run ULFR-v1 final router on trained candidates.",
+    "Record every rejected candidate with its diagnostics and frozen decision."
+  ],
+  "constraints": {
+    "batch_size": 12,
+    "gpu_ids": [
+      6,
+      7
+    ],
+    "first_scale": "regis1",
+    "datasets": [
+      "scannet200",
+      "scannetpp"
+    ],
+    "forbidden_decision_inputs": [
+      "dataset id",
+      "split id",
+      "HM",
+      "IoU",
+      "query label",
+      "test label"
+    ],
+    "rule_is_frozen": true
+  },
+  "promotion_gate": {
+    "regis1_training_reduction": ">= 0.60",
+    "regis1_HM_preservation": ">= current reference - 0.001",
+    "top2_contains_eventual_best": ">= 3/4 shot-dataset cases",
+    "no_5shot_scannetpp_degradation": true
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "schema": "pdcat_v60_supplement_selection_v1",
+  "status": "one_week_execution_scope_active",
+  "reference": {
+    "method": "PDCAT frozen v60 dual teacher",
+    "main_result_source": "output/PDCAT_submit_20261029/ol_push/main.tex",
+    "main_hm_pct": {
+      "sc200_k1": 43.20,
+      "sc200_k5": 45.98,
+      "scpp_k1": 31.50,
+      "scpp_k5": 34.41
+    },
+    "selection_rule": "five-support-set means; no best-fold substitution",
+    "abandoned_training_optimization": "A/B PDCAT extension is archival only"
+  },
+  "selected_experiments": [
+    {
+      "id": "E1",
+      "name": "matched_anchor_budget_teacher_controls",
+      "controls": ["no_offline_anchors", "semantic_only", "instance_only", "teacher_consensus"],
+      "match": ["class_scene_candidate_inventory", "anchor_count", "weight_rule", "student_initialization", "training_budget"],
+      "unmatched_quotas": "report separately; do not silently discard",
+      "current_gate": "historical independent prediction identity and common point inventory must be verified"
+    },
+    {
+      "id": "E2",
+      "name": "CSR_by_RAR_factorial",
+      "levels": [
+        {"CSR": false, "RAR": false},
+        {"CSR": true, "RAR": false},
+        {"CSR": false, "RAR": true},
+        {"CSR": true, "RAR": true}
+      ],
+      "CSR_scope": ["offline_class_gate", "online_noise_suppression"],
+      "RAR_scope": ["confidence_weight", "class_scarcity_weight"],
+      "constraint": "disabling only noise_class_ids does not disable the offline CSR gate",
+      "current_gate": "CSR-off bank is required; do not mislabel an online-only switch as full CSR-off"
+    },
+    {
+      "id": "E3",
+      "name": "supervision_delivery_accounting",
+      "sources": ["base_native", "support", "consensus_anchor", "online_pseudo"],
+      "measurements": ["pre_merge_candidates", "post_native_gate", "post_sampling_and_crop", "final_supervised_points", "weighted_CE_contributions", "effective_weight_sums"],
+      "controlled_replay": "zero optimizer updates; verify original seg loss and restore model state and random state",
+      "constraint": "initialization-only replay is not a late-training or final-model result"
+    },
+    {
+      "id": "E4",
+      "name": "fixed_support_multiple_training_seeds",
+      "settings": ["sc200_k1_r2", "sc200_k5_r2", "scpp_k1_r2", "scpp_k5_r2"],
+      "training_seeds": [20261127, 20261128, 20261129],
+      "support_dataset_seed": 20,
+      "methods": ["reproduced_HOP3D", "original_dual_teacher"],
+      "epochs": 80,
+      "no_best_seed_selection": true,
+      "historical_reuse": "only when checkpoint, exact configuration and actual training seed are verified"
+    }
+  ],
+  "active_execution": {
+    "previous_full_scope_retained_as_archive": true,
+    "paused": true,
+    "paused_utc8": "2026-11-30 11:26",
+    "pause_reason": "user paused the supplements to run unrelated experiments; all GPU reservations retained",
+    "pause_record": "/chencen005/users/duqifei/pdcat_ext_train_v1/supplement_v60/pause_20261130/pause_record.json",
+    "target_delivery_utc8": "2026-12-03 18:00",
+    "hard_stop_utc8": "2026-12-06 18:00",
+    "new_80_epoch_runs": 0,
+    "new_gpu_reservations": 0,
+    "remaining_gpu_hour_cap": 60,
+    "existing_pair_only": {
+      "setting": "sc200_k5_r2",
+      "support_seed": 20,
+      "training_seed": 20261127,
+      "reservation_ids": [35, 57],
+      "interpretation": "single fixed-seed paired replication; dual-teacher checkpoint continuation at epoch 54"
+    },
+    "only_new_experiment": {
+      "id": "E1_post_crop_equal_budget_label_audit",
+      "setting": "sc200_k5_r2",
+      "device": "cpu",
+      "scene_count": 32,
+      "scene_draw": "ascending SHA-256 of pdcat-week1-e1-v1: followed by the scene ID, from the original training population",
+      "crop_seed_salt": "pdcat-week1-crop-v1:",
+      "modes": ["semantic", "instance", "consensus"],
+      "metric": "correct anchor label among selected points with known training-audit ground truth, with scene-level pairing",
+      "audit_labels_used_only_for_scoring": true,
+      "original_native_and_support_label_protection_preserved": true
+    },
+    "reuse_only": ["published four-setting table and paired support-set evidence", "E2 verified anchor inventories", "E3 existing zero-update delivery evidence"],
+    "do_not_start": ["teacher-control student retrains", "factorial retrains", "additional fixed-support seed controls", "backup sweeps"],
+    "deadline_rule": "archive available evidence; do not extend bookings or rerun failed training for this scope"
+  },
+  "shared_constraints": {
+    "inference_method_changed": false,
+    "main_results_overwritten": false,
+    "official_validation_for_hyperparameter_selection": false,
+    "reuse_abandoned_AB_student_results": false,
+    "annotation_scope": "disclose original support-scene/full-training audit labels by use; do not relabel as strict K-shot"
+  },
+  "compute_buffer": {
+    "reservation_ids": [35, 57],
+    "gpus": [5, 6],
+    "assignments": [
+      {"method": "baseline_hop3d_control", "gpu": 5, "reservation_id": 35, "start_utc8": "2026-11-29 00:00", "end_utc8": "2026-12-01 12:00", "reservation_version": 2},
+      {"method": "original_dual_teacher", "gpu": 6, "reservation_id": 57, "start_utc8": "2026-12-01 00:00", "end_utc8": "2026-12-01 20:00", "reservation_version": 1, "resume_from_epoch": 54}
+    ],
+    "retained_diagnostic_reservation": {"gpu": 7, "reservation_id": 36, "end_utc8": "2026-12-01 00:00", "scope": "not used by the one-week execution scope"},
+    "status": "reservations_verified",
+    "replaces_cancelled_reservation_id": 32,
+    "note": "GPU6 replaces GPU7 for E4 recovery after two memory-contention exits; GPU5 baseline is unchanged"
+  }
+}

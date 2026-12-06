@@ -1,0 +1,35 @@
+{
+  "name": "GW-SFS train-acc selector v1",
+  "frozen_before_replay": true,
+  "candidate_pool": [
+    100,
+    150,
+    180,
+    250,
+    400
+  ],
+  "short_training_epochs": 5,
+  "selection_signal": "last training accuracy from short train log only",
+  "forbidden_signals": [
+    "short validation/test HM",
+    "short validation/test mIoU",
+    "full100 HM",
+    "full100 mIoU",
+    "test labels outside normal training logs"
+  ],
+  "tie_break": "prefer official default H=180 if tied, else lower H",
+  "selected_H": 180,
+  "selected_short_last_train_acc": 0.4871,
+  "full_exhaustive_best_H": 180,
+  "selected_full_best_hm": 0.13502727645085907,
+  "full_exhaustive_best_hm": 0.13502727645085907,
+  "hm_gap": 0.0,
+  "short_total_elapsed_sec": 939.0,
+  "selected_full_elapsed_sec": 310.0,
+  "deploy_elapsed_sec": 1249.0,
+  "full_exhaustive_elapsed_sec": 1678.0,
+  "deploy_gpu_hours": 0.34694444444444444,
+  "full_exhaustive_gpu_hours": 0.4661111111111111,
+  "saving": 0.25566150178784264,
+  "status": "deployable_log_signal_replay_on_completed_GW_migration_runs; needs more splits for robustness"
+}

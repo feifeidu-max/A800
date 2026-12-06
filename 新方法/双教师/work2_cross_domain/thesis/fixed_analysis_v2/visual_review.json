@@ -1,0 +1,21 @@
+{
+  "schema": "cross_domain_statistics_visual_review_v1",
+  "analysis_directory": "thesis/fixed_analysis_v2",
+  "analysis_sha256": "f583fc6cd15e0ed8a4878d147a38a4fb001508479b4b9570e0eca78650feb91d",
+  "mode": "视觉代理因provider-not-found不可用，主会话直接检查全部5份预渲染PNG；修复一处图例后仅复验该图，其余4PNG逐字节一致沿用本次检查",
+  "pass": true,
+  "figures": [
+    {"file":"main_hm_support_trial_sd.png","sha256":"23635ebc0a9f05c45cfe119301ed55085b898fcfc13decb76eeb1292b50e8d14","pass":true,"evidence":"两shot分面、从零起始的HM轴、五支持试验散点与样本标准差均可读；LF1以斜线及后验补证文字区分，LF0保留OOF预选身份，中文无缺字裁切。"},
+    {"file":"paired_hm_each_trial.png","sha256":"bc8f0eac7bbc828a501d17f9d25bd31bf77ff2ec719e5a5b94d851d4fbe6cea8","pass":true,"evidence":"四分面完整显示六组固定比较及五支持试验，零线及1shot负收益可见；右下图例移到左下空白区后不再遮挡绿色曲线，原登记/后验面板区分清楚。"},
+    {"file":"class_iou_delta_k1.png","sha256":"e582c49b231e4c386c24a6c6ee7ab620fa1bce173ab487a658570ef239b90769","pass":true,"evidence":"六面板均保留25类协议顺序、7/18分界、正负差及误差线，下排LF1后验有斜线和文字标识。图较密，适合附录整页矢量展示，标签未遮挡。"},
+    {"file":"class_iou_delta_k5.png","sha256":"f8fcca4f150e78bb0fcbf4c1cf3a448648b7d63be519c9ea8071a3b3fb8e09b6","pass":true,"evidence":"六面板完整显示各类改善与下降，包括LF1对白板和搁板的负差；坐标零线、误差线、基新分界可见，无图例遮挡，宜附录整页使用。"},
+    {"file":"gt_group_flow_percent.png","sha256":"feaec9e9c2fa0ed35e6ad8228100357c900cde316672a983f9f71ae479f14629","pass":true,"evidence":"四分面统一0—100%比例，正确/同组错/跨组错/源私有的图例位于下方不挡柱，后验LF1柱加斜线，base到novel与novel到base方向标注清楚。"}
+  ],
+  "repair_history": "fixed_analysis_v1配对图右下5shot后验面板的右上图例遮住绿色曲线末段；v2仅将该图例移至左下。所有数值字段完全相同，其余四PNG逐字节一致。",
+  "limitations": [
+    "这是图形版面与可读性验收，统计正确性来自独立86模型审计，视觉通过不代表额外实验或显著性成立。",
+    "误差线为五个支持试验的样本标准差，双训练种子先在试验内平均；不是独立查询测试。",
+    "LF1全部比较属于查看旧查询后的固定系数补证；图中已明确标记。",
+    "逐类六面板图建议以整页PDF或SVG用于附录，缩成单栏小图会降低标签可读性。"
+  ]
+}

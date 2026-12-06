@@ -1,0 +1,285 @@
+{
+ "status": "STATUS 2026-11-09 19:05: Table 3 rows 1-2 have a documented source, but are NOT attributable to the final method. Preflight report P2 (L71-88) records v2 weighted share 1.93% -> v3_cb+A1A2 4.24% (2.20x) and cb13 weighted anchor total 21k -> 1,089k (51.8x). The 4.24%/51.8 are the v3_cb+A1A2 column; M5 then FAILED (L105-111) and the training pack was rolled back to v2 (L135-138), while the frozen final method uses v2c+A1+A2' whose anchor arrays are byte-identical to v2 (freeze report L4, L131, L239). Therefore 1.93% is a valid v2 baseline reference, but 4.24%/51.8 belong to the rejected v3_cb pack configuration and cannot be used as final-method evidence. Do not describe rows 1-2 as 'no source' any more. Rows 3-4 remain masked gradient-norm ratios (noisy 0.667837, nontarget 1.018853), not loss mass; the real total loss ratio is 0.886349. This is not masked by the row 1-2 provenance correction.",
+ "task": "Trace and, if possible, reproduce Table 3 (loss allocation) values in PDCAT/ICASSP main.tex: 1.93%->4.24%, 1.00->51.8, 100%->66.8%, 1.000->1.019",
+ "paper": {
+  "final_tex": "C:/Ai/a800/新方法/双教师/output/PDCAT_submit_20261029/ol_push/main.tex",
+  "table_lines": "288-291 (Table 3, label tab:weight)",
+  "definition_lines": "298-303 (Eq. eq:share, phi(S)=sum_{p in S} w_p CE(f_theta0(p), ytilde(p)) / sum_{p in B} w_p CE(...))",
+  "population_lines": "230 and 281-303 (4.07M anchors average, 3.85M-4.25M folds, 174.35M supervised points, 2.09M high-noise anchors, 0.09M anchor-poor anchors)"
+ },
+ "first_occurrence": {
+  "file": "ICASSP2027投稿 git repository",
+  "commit": "eb27997301d69c1015331fc089f990900cf0765b",
+  "author_date": "2026-09-05 22:03:51 +0800",
+  "message": "ICASSP 2027 draft: dual-teacher consensus anchors for GFS-PCS (EN + ZH, Overleaf-synced)",
+  "content": "Initial draft already contains 'effective anchor share rises 1.93%->4.24% (2.2x) and long-tail weighted anchor mass grows 51.8x'; no computation artifact accompanies it."
+ },
+ "local_search": {
+  "roots": [
+   "C:/Ai (all text-like files)",
+   "C:/Ai/a800/新方法/双教师 (py/ipynb/md/json/log/txt, excluding binaries)",
+   "C:/Users/feifei/AppData/Local/Temp"
+  ],
+  "patterns": [
+   "51.8",
+   "51.80",
+   "51.79",
+   "1.93",
+   "4.24",
+   "66.8",
+   "1.019",
+   "174350109",
+   "4117620",
+   "3853998",
+   "4184994",
+   "4246295",
+   "3938116",
+   "loss mass",
+   "weighted anchor mass",
+   "effective anchor share",
+   "long-tail",
+   "anchor_share",
+   "loss_share",
+   "longtail",
+   "w_sc",
+   "scarcity",
+   "frozen student"
+  ],
+  "results": [
+   "Only paper/derivative text, figure labels, PDF extracts and Overleaf helper scripts contain the numbers; no computation script/output/log found.",
+   "Notable text hits: figures/build-figure-v5.js:218; 图1/fig1_素材/README_素材对照.md:28; overleaf_work/audit_metrics.py:13 (assertion list only); overleaf_work/restructure_student.py:10 and define_S_sentence.py (text edits only).",
+   "output/PDCAT_camera_ready/anchor_stats.py is a prior-round anchor-count-only script; it does not compute loss mass.",
+   "p0_audit and static_alignment contain Aug-2026 audits (precision/coverage/calibration), none compute weighted loss mass or 51.8.",
+   "Git history ICASSP2027投稿: first occurrence eb27997; later commits 2c11e04, c7b769f, 508d87e only copy/reword the same numbers.",
+   "Codex sessions: .codex/sessions/2026/09/08/rollout-2026-09-08T19-34-47-...jsonl only contains Overleaf accessibility-tree dumps with the numbers; no calculation.",
+   "ZCode logs available only from late Oct/Nov 2026; no Sep computation record."
+  ]
+ },
+ "server_search": {
+  "status": "partial; target 172.16.34.42:30418 refused connections after ~17:50 (jump host reachable, no auth/secret printed)",
+  "completed_before_outage": [
+   "listed /duqifei/duqifei/fewshot/HOP3D and dual_teacher_v4 and /chencen005/users/duqifei/open3dis_cache/dual_teacher_v4",
+   "read work2/cfg_regis1.py lines 359-460: noise_class_ids 22 ids, noise_weight=0.4, class_weight dict 0.5-1.721749",
+   "read hop3d_extensions.py lines 371-431: per_point_weight = aw(clip 0.3-3) * class_weight; noise points overwritten to 0.4; divided by mean over real_label_mask",
+   "read audit_verification_20260911 tree, docs, scripts (no 51.8/loss-mass computation found in greps)",
+   "grep HOP3D text files for 51.8/4.24/1.93/66.8/1.019: only training-log accidental substrings (e.g. loss 1.9341), no Table 3 source",
+   "grep open3dis_cache text files: no hits",
+   "listed /duqifei/duqifei/chk_pdcat: anchor_stats.py + anchor_stats_v2c.json + support_only_H.py only (anchor counts / H-set reconstruction)"
+  ],
+  "not_completed": [
+   "full-text grep of /duqifei/duqifei/fewshot/HOP3D/figs/make_fig1_materials.py and figs scripts",
+   "reading design doc .../设计与方案/双教师v3实验设计_三注册叠加验证_20260828.md lines ~199-230 (referenced by 双教师0826/06_compact as source of frozen-model probe statements)",
+   "searching launch_logs (Aug 21-Sep 7) for 'gradient mass', 'clean ratio', 'anchor share', 'loss mass'",
+   "/tmp probe scripts and outputs from Aug 28-Sep 7 (p4_frozen_probe*, p8*, m5*, m7*)",
+   "direct computation from f2_anchor_isb_regis{1..5}_v2c/*.npz (anchor labels/conf) and calibration_v2/regis*.json",
+   "checking whether the 17 LT classes hold 4.66M total supervised points (51.8 * 0.09M) vs 0.09M anchors"
+  ]
+ },
+ "verified_facts": {
+  "fold_anchor_totals": [
+   4117620,
+   3853998,
+   4184994,
+   4246295,
+   3938116
+  ],
+  "mean_anchor_total": 4068204.6,
+  "anchor_share_of_174350109_pct": 2.3334,
+  "longtail_definition": "basefirst ids [13,14,15,28,32,34,36,38,39,42,47,49,51,52,53,54,55], i.e. class_weight>=1.5 excluding mirror (basefirst 24); 17 classes, class_weight range 1.56769-1.721749",
+  "longtail_names": [
+   "ceiling",
+   "doorframe",
+   "object",
+   "book",
+   "clothes",
+   "office chair",
+   "bag",
+   "toilet paper",
+   "recycling bin",
+   "telephone",
+   "jacket",
+   "armchair",
+   "computer tower",
+   "bathroom vanity",
+   "kitchen counter",
+   "shower wall",
+   "paper towel dispenser"
+  ],
+  "code_weight_range": {
+   "conf_clip": [
+    0.3,
+    3.0
+   ],
+   "class_weight": [
+    0.5,
+    1.721749
+   ],
+   "noise_override": 0.4,
+   "raw_u_min": 0.15,
+   "raw_u_max": 5.165247
+  },
+  "paper_stated_weight_range": {
+   "conf_clip": [
+    0.3,
+    3.0
+   ],
+   "scarcity_clip": [
+    0.5,
+    3.0
+   ],
+   "u_min": 0.15,
+   "u_max": 9.0
+  }
+ },
+ "math": {
+  "setup": "For a fixed student f_theta0, fixed point set S and positive CE, phi_u(S)=sum_S u_p CE_p / sum_B u_p CE_p (the mean normalizer cancels).",
+  "ratio": "R(S)=phi_u(S)/phi_1(S)=[sum_S u CE/sum_S CE]/[sum_B u CE/sum_B CE]=mu_S/mu_B, where mu_S, mu_B are CE-weighted means of u.",
+  "general_bound": "If u_p in [u_min,u_max] for all p and CE>=0, then mu_S,mu_B in [u_min,u_max], hence R in [u_min/u_max, u_max/u_min]. The same bound applies to absolute normalized mass mu_S/ubar because ubar>=u_min.",
+  "paper_formula_bound": "u in [0.15,9] => R <= 60. Therefore 51.8 is NOT mathematically impossible under the paper's stated clips alone; it would require mu_S/mu_B=51.8, e.g. mu_S close to 9 and mu_B close to 0.174.",
+  "actual_code_bound": "class_weight max 1.721749 => u in [0.15,5.165247] => for a fixed point set and fixed student, both the weighted-loss share ratio phi_u(S)/phi_1(S) and the absolute normalized mass ratio mu_S/ubar are bounded by u_max/u_min = 34.43 < 51.8. The former is exact because the mean normalizer cancels; the latter follows because ubar>=u_min.",
+  "precondition_for_51.8": "Either (a) the two columns use different point populations/definitions, e.g. before counts only 0.09M long-tail anchors while after counts all points of those classes (0.09M*51.8=4.662M, a plausible class-point total, unverified), or (b) weights outside [0.15,5.17] are used (e.g. unclipped scarcity weights), or (c) 'mass' is an unweighted count ratio, which is not a loss mass.",
+  "consistency_check_other_rows": "RETRACTED: an earlier draft used the 66.8% row as a phi share (mu_B=0.4/0.668). The recovered probe JSON shows 66.8% is a masked gradient-norm ratio (noisy_gnorm 111.6113599/167.1237065=0.667837), not a loss share. Do not use it in any phi/loss-share consistency argument. The remaining rows are not used to bound 51.8."
+ },
+ "recommendation": "Do not retain 51.8 as a loss-mass ratio without an original artifact. Replace it with quantities that can be recomputed from the anchor banks: fold anchor totals 4,117,620 / 3,853,998 / 4,184,994 / 4,246,295 / 3,938,116 (mean 4.068M), the 17 anchor-poor classes defined by basefirst class_weight>=1.5 excluding mirror, their anchor count (paper says 0.09M average, exact per-fold values still to be recomputed from the v2c npz), the 22 high-noise-class anchor count (paper says 2.09M, same caveat), and total supervised points 174,350,109. If the intended meaning was 'all long-tail-class points per long-tail anchor', label it explicitly as a coverage/count ratio, not as loss mass.",
+ "found_sources": {
+  "design_doc": "/duqifei/duqifei/fewshot/HOP3D/project_mirror/Open3DIS识别精度提升专题_20260825/设计与方案/双教师v3实验设计_三注册叠加验证_20260828.md",
+  "P4_probe_spec": "line 117: frozen v2 checkpoint, >=50 scenes, three configs, per-class gradient norm and loss composition",
+  "gates": "lines 216-220: N1 NOISY-class VLM point masked grad norm ratio <=0.70; N2 non-NOISY clean+anchor+patch grad ratio >=0.90; N3 loss ratio in [0.9,1.1]",
+  "exact_values": "line 225: 首轮实测 N1=0.668 PASS / N2=1.019 PASS / N3(loss比)=0.886 FAIL; total grad norm ratio 142.5/147.5=0.966",
+  "interpretation": "Table 3 rows 3 and 4 (66.8%, 1.019) are real measured values but are masked GRADIENT-NORM ratios of NOISY VLM points and clean points, NOT loss-mass shares. The paper label \"loss mass\" is a mislabel. The actual loss ratio measured was 0.886 and was explicitly rejected as a scale metric.",
+  "probe_logs": [
+   "/tmp/p4_v2.log",
+   "/tmp/p4v2_run.log",
+   "/tmp/p4v2_v2a12.json",
+   "/tmp/p4v2_v2bare.json",
+   "/tmp/p4_exp_v2/events.out.tfevents.1787921175.f2lohu4kc94pq-0"
+  ],
+  "fig_script": "/duqifei/duqifei/fewshot/HOP3D/figs/make_fig1_materials.py only reads class_weight 0.5-1.75 and plots them; no 1.93/4.24/51.8 computation",
+  "P2": "design doc line 115 pre-registers P2 discourse accounting with target anchor share >=1.5x current (~2% -> >=3%), but no exact 1.93/4.24/51.8 and P2 script/result still not located",
+  "launch_logs": "Aug21-Sep07 launch_logs grep for gradient mass/clean ratio/anchor share/loss mass/51.8: zero hits"
+ },
+ "conclusion_updated": "Rows 1-2 are documented but are simulation estimates from manifest counts plus class weights, on the rolled-back v3_cb pack with no noise override; they are not per-point loss masses and not final-method evidence. 1.93% is the v2 class-weighted reference; 4.24%/51.8 belong to v3_cb+A1A2. Rows 3-4 are masked gradient-norm ratios (0.667837/1.018853), not loss mass.",
+ "recovered_p4_probe": {
+  "local_dir": "C:/Ai/a800/新方法/双教师/output/PDCAT_camera_ready/audit_51x_20261109/recovered_p4_input",
+  "files": [
+   "p4v2_v2a12.json",
+   "p4v2_v2bare.json",
+   "双教师v3实验设计_三注册叠加验证_20260828.md",
+   "SHA256SUMS.txt"
+  ],
+  "sha256": {
+   "p4v2_v2a12.json": "82cd0608886c15ca857d2db6d4efccc82a4cf599cceaa170f7bda72101392ef0",
+   "p4v2_v2bare.json": "3730c32b024c3db28ad8ef48756c83b26ad4fdbb7b4b97202bdd38b1ab26cdc4",
+   "design_doc": "7558aec9740b803caecab8aaf014162734ffd49a78314e21196f835ca962da4f"
+  },
+  "top_level_keys": [
+   "total",
+   "gnorm",
+   "gnorm_cb_row",
+   "anchor_gnorm",
+   "cb_gnorm",
+   "noisy_gnorm",
+   "nontarget_gnorm",
+   "cb_points",
+   "anchor_points",
+   "noisy_points",
+   "sup_points",
+   "anchor_n",
+   "cb_n",
+   "noisy_n",
+   "nontarget_n",
+   "elapsed_s"
+  ],
+  "v2a12": {
+   "total": 1.1971485543251037,
+   "gnorm": 142.5113301234356,
+   "anchor_gnorm": 51.418766271633245,
+   "cb_gnorm": 138.63451198979786,
+   "noisy_gnorm": 111.61135990360131,
+   "nontarget_gnorm": 144.34005686757024,
+   "cb_points": 10378.32,
+   "anchor_points": 2661.28,
+   "noisy_points": 20855.48,
+   "sup_points": 147864.16,
+   "anchor_n": 24.0,
+   "cb_n": 25.0,
+   "noisy_n": 25.0,
+   "nontarget_n": 25.0,
+   "elapsed_s": 121.5
+  },
+  "v2bare": {
+   "total": 1.3506519031524657,
+   "gnorm": 147.54873992044014,
+   "anchor_gnorm": 50.832616755377124,
+   "cb_gnorm": 130.1878478218342,
+   "noisy_gnorm": 167.1237064777034,
+   "nontarget_gnorm": 141.66912150288292,
+   "cb_points": 10378.32,
+   "anchor_points": 2661.28,
+   "noisy_points": 20855.48,
+   "sup_points": 147864.16,
+   "anchor_n": 24.0,
+   "cb_n": 25.0,
+   "noisy_n": 25.0,
+   "nontarget_n": 25.0,
+   "elapsed_s": 121.3
+  },
+  "computed_ratios_v2a12_over_v2bare": {
+   "noisy_gnorm": 0.667837,
+   "nontarget_gnorm": 1.018853,
+   "total_gnorm": 0.965859,
+   "total_loss": 0.886349,
+   "anchor_gnorm": 1.011531,
+   "cb_gnorm": 1.064881
+  },
+  "reproduces_table3": {
+   "66.8pct": "YES: noisy_gnorm 111.61135990360131/167.1237064777034=0.667837",
+   "1.019": "YES: nontarget_gnorm 144.34005686757024/141.66912150288292=1.018853",
+   "true_loss_ratio": "0.886349 (v2a12 total / v2bare total), not 0.668"
+  },
+  "identity_limits": "JSON contains no checkpoint path, no config path, no explicit n_batches/n_scenes, and no gradient-definition text. anchor_n=24, cb_n=25, noisy_n=25, nontarget_n=25 suggests 25 batches (design doc says >=50 scenes, batch 2); sup_points=147864.16 is a per-batch mean. Identity is inferred only from filenames and the design doc, not from the JSON.",
+  "point_shares_in_probe": {
+   "anchor_points_over_sup": 0.017991,
+   "noisy_points_over_sup": 0.141047,
+   "cb_points_over_sup": 0.070188
+  },
+  "note": "The JSONs do not contain per-point weights or loss shares, so 1.93/4.24/51.8 are not reproducible from them."
+ },
+ "table3_rows_1_2_source": {
+  "preflight_report": "/duqifei/duqifei/fewshot/HOP3D/project_mirror/Open3DIS识别精度提升专题_20260825/结题与检验报告/挂卡前检验报告_20260828.md",
+  "preflight_P2_lines": "L71-88; method at L71 uses f2_anchor_isb_regis2_v3_cb final pack + anchor_w=clip(1+3(conf-0.6),0.3,3) + w[cls]=1/sqrt(exposure), exposure=anchors+5000 patch, mean-normalized clip[0.5,3], Base=1; numbers at L76 (1.93%->4.24%, 2.20x), L77 (cb13 21k->1,089k, 51.8x), L78 (bag/couch 0.00048->0.01115, 23x), L79-81 (couch 435k->719k, bag 208->8020, office chair ->535k)",
+  "v2_reference_weights": "L75-80: v2 coverage 2.21% (3.85M/174M); v2 weighted anchor share 1.93%; v2 cb13 weighted total ~21k; v2 couch 435k; v2 bag 208. This is the unweighted v2 reference column.",
+  "cb13_definition": "13 classes listed at L115-129: shower curtain, kitchen counter, shower wall, bag, book, clothes, jacket, mirror, telephone, recycling bin, bathroom vanity, paper towel dispenser, office chair. Builder note L103: CB 13 classes use thr=min(thr,0.5)+g_150 blind zone.",
+  "rollback": "M5 four-gate FAIL for regis2/4/5 (L105-111: overall purity 0.6661/0.6590/0.6695; per-CB pur>=0.60 only 3/13,3/13,5/13). L135-138: each failing registration reverts to f2_anchor_isb_regis{2,4,5} (v2, 76.7% purity)+A1A2 instead of v3_cb; v3_cb sealed as evidence.",
+  "freeze_report": "/duqifei/duqifei/fewshot/HOP3D/project_mirror/Open3DIS识别精度提升专题_20260825/论文准备/双教师方法冻结报告_v3p2_20260830.md",
+  "freeze_lines": "L4: frozen recipe = v2c + A1 + A2-prime. L131: anchor pack f2_anchor_isb_regis{2,4,5} (v2c schema), ~3.85M anchors, 2.2% coverage, 76.7% purity. L239: v2c anchor arrays byte-identical to v2 over 2402 scenes, v2c only adds anchor_conf/anchor_teacher; regis4/regis5 novel anchor totals 4,246,295/3,938,116 identical to v2.",
+  "attribution_conclusion": "1.93% is the v2 baseline reference and is valid. 4.24% and 51.8x were measured on the v3_cb+A1A2 configuration, whose pack was rejected by M5 and rolled back; the final frozen v2c+A1+A2-prime pack has the same anchor arrays as v2. Hence 4.24%/51.8x are documented but not attributable to the final method; they must not be presented as final-method loss allocation.",
+  "p2_script_check": "test -e /tmp/p2_voice_share.py => EXISTS (checked only, not read or executed). The report L87 names this script as the accounting script.",
+  "copied_evidence": "C:/Ai/a800/新方法/双教师/output/PDCAT_camera_ready/recheck_20261109/recovered_p2_source/ (preflight_20260828/, freeze_20260830/, design_v3_20260828/, SHA256SUMS.txt, excerpts_with_lines.txt)",
+  "sha256": {
+   "preflight": "14648e6fc9835432c9776fcce523d53081ef369d2ec44ccea0c9844d412e4269",
+   "freeze": "12f2776532ec827ee0cf5288714156e4255db1d388630ed854d9a5daa2ec7fd4",
+   "design": "7558aec9740b803caecab8aaf014162734ffd49a78314e21196f835ca962da4f"
+  }
+ },
+ "p2_script_analysis": {
+  "server_path": "/tmp/p2_voice_share.py",
+  "stat": "6207 bytes, mtime 2026-08-28 20:25:38.816943126 +0800, 109 lines",
+  "sha256": "f1ea3baff2681bf96cb5d6ada83f765b3ada45b5588e7601af6835e1c7b9fe5c",
+  "local_copy": "C:/Ai/a800/新方法/双教师/output/PDCAT_camera_ready/recheck_20261109/recovered_p2_source/p2_script_input/p2_voice_share.py",
+  "inputs": [
+   "GT_ROOT=/datasets/public/ScanNet200/train (only used to list scene names; sample unused)",
+   "/tmp/class_weight_v2_regis2.json (sha256 033de972b553b303180b92b30f26620d3e47811f820095bbeb64b5ae9f565083; 57 floats 0.5-1.721749)",
+   "/tmp/class_weight_v3_regis2.json (sha256 d675390ad42dd055bdbd4fa790008b2892316794bcd8e72debc4d4fae63b61f3; 57 floats 0.5-2.209138)",
+   "/chencen005/users/duqifei/open3dis_cache/dual_teacher_v4/f2_anchor_isb_regis2_v3_cb/manifest.json",
+   "/chencen005/users/duqifei/open3dis_cache/dual_teacher_v4/f2_anchor_isb_regis2_v2/manifest.json"
+  ],
+  "selection": "random.seed(1); random.sample(all_scenes,30), but the sample list is never used afterwards.",
+  "computation": "reads manifest total_points/anchor_points/scenes[].class_counts only; no npz, no anchor_conf, no per-point data. Assumes total supervised = total_pts*0.6, avg anchor_w=1.65 fixed (from mean conf 0.816), non-anchor weight=1.0.",
+  "noise_override": "ABSENT: no noise/omega/0.4 anywhere in the script, so it does not model A2-prime noise suppression.",
+  "patch": "only a comment mentions patch; no 5000-patch computation in the script (patch 5000 is in the external class-weight JSON construction / report L71,L87).",
+  "output": "NO JSON/CSV/NPZ output path; only print() statements. Numbers were transcribed from stdout into the report.",
+  "cb13_names": "shower curtain, kitchen counter, shower wall, bag, book, clothes, jacket, mirror, telephone, recycling bin, bathroom vanity, paper towel dispenser, office chair",
+  "interpretation": "1.93% and 4.24% are simplified weighted-anchor-share estimates from manifests; 51.8 is sum(class_count*v3_weight*1.65)/sum(class_count*v2_weight*1.0) over cb13. They are not per-point CE loss masses, and the 4.24/51.8 column is v3_cb+A1A2 without noise override."
+ }
+}

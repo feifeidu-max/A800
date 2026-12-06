@@ -1,0 +1,4016 @@
+{
+  "schema": "cross_domain_source_prefix_probe_v1",
+  "prefix": "formal",
+  "status": "diagnosed",
+  "complete": true,
+  "query_gt_loaded": false,
+  "probe_source_sha256": "56e2db1594ffd8528d02a62f942d99e8ed2c1132b48b5d23963855fe4e8d7ec3",
+  "arguments": {
+    "code_root": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/snapshots/verify04",
+    "prediction_code_root": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/predcode03",
+    "linear_code_root": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/linearcode01",
+    "predictions": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/final_predictions01",
+    "repository": "/duqifei/duqifei/fewshot/HOP3D",
+    "source_config": "/duqifei/duqifei/fewshot/HOP3D/exp/scannet200/hop3d_formal_phase1_scannet200_5shot_gpu4567_20260701_run1/config.py",
+    "source_weight": "/duqifei/duqifei/fewshot/HOP3D/exp/scannet200/hop3d_formal_phase1_scannet200_5shot_gpu4567_20260701_run1/model/model_best.pth",
+    "source_head": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/cache01/source_head.pt",
+    "source_head_sha256": "94b9c92ab54c12dc587c2f3697643b4aed7a49a678ece32e96eb7d264992a351",
+    "target_root": "/datasets/public/ScanNetpp",
+    "live_verification": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/evidence/live_verification04.json",
+    "shared_forward_root": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/sharedcode01",
+    "shared_forward_evidence": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/evidence/shared_forward_gpu01.json",
+    "score_report": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/evidence/final_score01.json",
+    "score_audit": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/evidence/replay_inputs01/final_score_audit01.json",
+    "out": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/fixed_prefix04",
+    "self_test": false,
+    "prefix": "formal",
+    "registry": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/final_registry01/models.json",
+    "protocol": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/snapshots/verify04/evidence/protocol_7plus18_candidate.json",
+    "registration": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/snapshots/verify04/evidence/target_k5_trial1_manifest.json",
+    "snapshot_dir": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/snapshots/verify04/evidence/source_snapshot_20261106",
+    "execution_spec": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/snapshots/verify04/execution_spec_gpu.json"
+  },
+  "execution_version_notice": "Fixed spconv runtime is a new numerical version; historical differences retained, not a fixed-policy acceptance test.",
+  "events": [
+    {
+      "stage": "before_live_gate",
+      "precision": {
+        "matmul_allow_tf32": false,
+        "cudnn_allow_tf32": true,
+        "float32_matmul_precision": "highest",
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": false,
+        "deterministic_algorithms": false,
+        "cpu_threads": 4,
+        "interop_threads": 64,
+        "cublas_workspace_config": null,
+        "pythonhashseed_environment": null,
+        "python_hash_randomization": 1,
+        "allow_fp16_reduced_precision_reduction": true,
+        "allow_bf16_reduced_precision_reduction": true
+      }
+    },
+    {
+      "stage": "after_live_gate",
+      "precision": {
+        "matmul_allow_tf32": false,
+        "cudnn_allow_tf32": true,
+        "float32_matmul_precision": "highest",
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": false,
+        "deterministic_algorithms": false,
+        "cpu_threads": 4,
+        "interop_threads": 64,
+        "cublas_workspace_config": null,
+        "pythonhashseed_environment": null,
+        "python_hash_randomization": 1,
+        "allow_fp16_reduced_precision_reduction": true,
+        "allow_bf16_reduced_precision_reduction": true
+      }
+    },
+    {
+      "stage": "load_heads_cpu_then_shared"
+    },
+    {
+      "stage": "formal_after_precision_set",
+      "precision": {
+        "matmul_allow_tf32": false,
+        "cudnn_allow_tf32": false,
+        "float32_matmul_precision": "highest",
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": false,
+        "deterministic_algorithms": false,
+        "cpu_threads": 4,
+        "interop_threads": 64,
+        "cublas_workspace_config": null,
+        "pythonhashseed_environment": null,
+        "python_hash_randomization": 1,
+        "allow_fp16_reduced_precision_reduction": true,
+        "allow_bf16_reduced_precision_reduction": true
+      }
+    },
+    {
+      "stage": "formal_source_make_head_hash_delete",
+      "gc_collect": false,
+      "empty_cache": false
+    },
+    {
+      "stage": "immediately_before_first_source_forward",
+      "precision": {
+        "matmul_allow_tf32": false,
+        "cudnn_allow_tf32": false,
+        "float32_matmul_precision": "highest",
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": false,
+        "deterministic_algorithms": false,
+        "cpu_threads": 4,
+        "interop_threads": 64,
+        "cublas_workspace_config": null,
+        "pythonhashseed_environment": null,
+        "python_hash_randomization": 1,
+        "allow_fp16_reduced_precision_reduction": true,
+        "allow_bf16_reduced_precision_reduction": true
+      }
+    },
+    {
+      "stage": "after_first_source_forward",
+      "precision": {
+        "matmul_allow_tf32": false,
+        "cudnn_allow_tf32": false,
+        "float32_matmul_precision": "highest",
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": false,
+        "deterministic_algorithms": false,
+        "cpu_threads": 4,
+        "interop_threads": 64,
+        "cublas_workspace_config": null,
+        "pythonhashseed_environment": null,
+        "python_hash_randomization": 1,
+        "allow_fp16_reduced_precision_reduction": true,
+        "allow_bf16_reduced_precision_reduction": true
+      }
+    },
+    {
+      "stage": "after_second_source_forward",
+      "precision": {
+        "matmul_allow_tf32": false,
+        "cudnn_allow_tf32": false,
+        "float32_matmul_precision": "highest",
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": false,
+        "deterministic_algorithms": false,
+        "cpu_threads": 4,
+        "interop_threads": 64,
+        "cublas_workspace_config": null,
+        "pythonhashseed_environment": null,
+        "python_hash_randomization": 1,
+        "allow_fp16_reduced_precision_reduction": true,
+        "allow_bf16_reduced_precision_reduction": true
+      }
+    }
+  ],
+  "already_imported_algorithm_state_before": [
+    {
+      "module": "cumm",
+      "version": "0.4.11",
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/__init__.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/__pycache__/__init__.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.__version__",
+      "version": "0.4.11",
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/__version__.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/__pycache__/__version__.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.common",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/common.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/__pycache__/common.cpython-38.pyc",
+        "_CACHED_CUDA_INCLUDE_LIB": null
+      }
+    },
+    {
+      "module": "cumm.constants",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/constants.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/__pycache__/constants.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.conv",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/__init__.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/__pycache__/__init__.cpython-38.pyc",
+        "algospec": {
+          "type": "builtins.module",
+          "known_attributes": {}
+        }
+      }
+    },
+    {
+      "module": "cumm.conv.algospec",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/algospec/__init__.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/algospec/__pycache__/__init__.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.conv.algospec.all",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/algospec/all.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/algospec/__pycache__/all.cpython-38.pyc",
+        "ALGO_TO_SPEC": {
+          "type": "dict",
+          "length": 5,
+          "entries": [
+            {
+              "key": "GemmAlgo.Simt",
+              "value": {
+                "type": "builtins.type"
+              }
+            },
+            {
+              "key": "GemmAlgo.SimtDP4A",
+              "value": {
+                "type": "builtins.type"
+              }
+            },
+            {
+              "key": "GemmAlgo.Volta",
+              "value": {
+                "type": "builtins.type"
+              }
+            },
+            {
+              "key": "GemmAlgo.Turing",
+              "value": {
+                "type": "builtins.type"
+              }
+            },
+            {
+              "key": "GemmAlgo.Ampere",
+              "value": {
+                "type": "builtins.type"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "cumm.conv.algospec.simt",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/algospec/simt.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/algospec/__pycache__/simt.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.conv.algospec.turing",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/algospec/turing.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/algospec/__pycache__/turing.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.conv.algospec.volta",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/algospec/volta.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/algospec/__pycache__/volta.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.conv.bases",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/bases.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/__pycache__/bases.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.conv.input_iters",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/input_iters.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/__pycache__/input_iters.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.conv.kernel",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/kernel.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/__pycache__/kernel.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.conv.main",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/main.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/__pycache__/main.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.conv.nvrtc_code",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/nvrtc_code.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/__pycache__/nvrtc_code.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.conv.params",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/params.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/__pycache__/params.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.conv.sparse_iters",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/sparse_iters.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/__pycache__/sparse_iters.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.core_cc",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/core_cc.cpython-38-x86_64-linux-gnu.so",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "cumm.core_cc.csrc",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "cumm.core_cc.csrc.arrayref",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "cumm.core_cc.tensorview_bind",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "cumm.cudasim",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/cudasim/__init__.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/cudasim/__pycache__/__init__.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.cudasim.checkers",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/cudasim/checkers.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/cudasim/__pycache__/checkers.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.cudasim.debug",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/cudasim/debug.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/cudasim/__pycache__/debug.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.dtypes",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/dtypes.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/__pycache__/dtypes.cpython-38.pyc",
+        "tf32": {
+          "type": "cumm.dtypes.DType",
+          "known_attributes": {},
+          "repr": "tv::tfloat32_t"
+        }
+      }
+    },
+    {
+      "module": "cumm.gemm",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/__init__.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/__pycache__/__init__.cpython-38.pyc",
+        "algospec": {
+          "type": "builtins.module",
+          "known_attributes": {}
+        }
+      }
+    },
+    {
+      "module": "cumm.gemm.algospec",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/algospec/__init__.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/algospec/__pycache__/__init__.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.algospec.all",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/algospec/all.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/algospec/__pycache__/all.cpython-38.pyc",
+        "ALGO_TO_SPEC": {
+          "type": "dict",
+          "length": 5,
+          "entries": [
+            {
+              "key": "GemmAlgo.Simt",
+              "value": {
+                "type": "builtins.type"
+              }
+            },
+            {
+              "key": "GemmAlgo.SimtDP4A",
+              "value": {
+                "type": "builtins.type"
+              }
+            },
+            {
+              "key": "GemmAlgo.Volta",
+              "value": {
+                "type": "builtins.type"
+              }
+            },
+            {
+              "key": "GemmAlgo.Turing",
+              "value": {
+                "type": "builtins.type"
+              }
+            },
+            {
+              "key": "GemmAlgo.Ampere",
+              "value": {
+                "type": "builtins.type"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "cumm.gemm.algospec.bases",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/algospec/bases.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/algospec/__pycache__/bases.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.algospec.core",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/algospec/core.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/algospec/__pycache__/core.cpython-38.pyc",
+        "_GEMM_MIN_ARCH_TO_ALGO": {
+          "type": "list",
+          "length": 5,
+          "entries": [
+            {
+              "key": "0",
+              "value": {
+                "type": "tuple",
+                "length": 2,
+                "entries": [
+                  {
+                    "key": "0",
+                    "value": [
+                      3,
+                      5
+                    ]
+                  },
+                  {
+                    "key": "1",
+                    "value": [
+                      "Simt"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "key": "1",
+              "value": {
+                "type": "tuple",
+                "length": 2,
+                "entries": [
+                  {
+                    "key": "0",
+                    "value": [
+                      6,
+                      1
+                    ]
+                  },
+                  {
+                    "key": "1",
+                    "value": [
+                      "SimtDP4A",
+                      "SimtDP2A"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "key": "2",
+              "value": {
+                "type": "tuple",
+                "length": 2,
+                "entries": [
+                  {
+                    "key": "0",
+                    "value": [
+                      7,
+                      0
+                    ]
+                  },
+                  {
+                    "key": "1",
+                    "value": [
+                      "Volta"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "key": "3",
+              "value": {
+                "type": "tuple",
+                "length": 2,
+                "entries": [
+                  {
+                    "key": "0",
+                    "value": [
+                      7,
+                      5
+                    ]
+                  },
+                  {
+                    "key": "1",
+                    "value": [
+                      "Turing"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "key": "4",
+              "value": {
+                "type": "tuple",
+                "length": 2,
+                "entries": [
+                  {
+                    "key": "0",
+                    "value": [
+                      8,
+                      0
+                    ]
+                  },
+                  {
+                    "key": "1",
+                    "value": [
+                      "Ampere"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "_GEMM_ALGO_TO_MIN_ARCH": {
+          "type": "dict",
+          "length": 6,
+          "entries": [
+            {
+              "key": "Simt",
+              "value": {
+                "type": "tuple",
+                "length": 2,
+                "entries": [
+                  {
+                    "key": "0",
+                    "value": 3
+                  },
+                  {
+                    "key": "1",
+                    "value": 5
+                  }
+                ]
+              }
+            },
+            {
+              "key": "SimtDP4A",
+              "value": {
+                "type": "tuple",
+                "length": 2,
+                "entries": [
+                  {
+                    "key": "0",
+                    "value": 6
+                  },
+                  {
+                    "key": "1",
+                    "value": 1
+                  }
+                ]
+              }
+            },
+            {
+              "key": "SimtDP2A",
+              "value": {
+                "type": "tuple",
+                "length": 2,
+                "entries": [
+                  {
+                    "key": "0",
+                    "value": 6
+                  },
+                  {
+                    "key": "1",
+                    "value": 1
+                  }
+                ]
+              }
+            },
+            {
+              "key": "Volta",
+              "value": {
+                "type": "tuple",
+                "length": 2,
+                "entries": [
+                  {
+                    "key": "0",
+                    "value": 7
+                  },
+                  {
+                    "key": "1",
+                    "value": 0
+                  }
+                ]
+              }
+            },
+            {
+              "key": "Turing",
+              "value": {
+                "type": "tuple",
+                "length": 2,
+                "entries": [
+                  {
+                    "key": "0",
+                    "value": 7
+                  },
+                  {
+                    "key": "1",
+                    "value": 5
+                  }
+                ]
+              }
+            },
+            {
+              "key": "Ampere",
+              "value": {
+                "type": "tuple",
+                "length": 2,
+                "entries": [
+                  {
+                    "key": "0",
+                    "value": 8
+                  },
+                  {
+                    "key": "1",
+                    "value": 0
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "algos": {
+          "type": "list",
+          "length": 1,
+          "entries": [
+            {
+              "key": "0",
+              "value": "Ampere"
+            }
+          ]
+        },
+        "algo": "Ampere"
+      }
+    },
+    {
+      "module": "cumm.gemm.algospec.simt",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/algospec/simt.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/algospec/__pycache__/simt.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.algospec.turing",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/algospec/turing.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/algospec/__pycache__/turing.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.algospec.volta",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/algospec/volta.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/algospec/__pycache__/volta.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.arch",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/arch/__init__.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/arch/__pycache__/__init__.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.arch.cpasync",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/arch/cpasync.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/arch/__pycache__/cpasync.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.arch.instmma",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/arch/instmma.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/arch/__pycache__/instmma.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.arch.ldmatrix",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/arch/ldmatrix.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/arch/__pycache__/ldmatrix.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.arch.memory",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/arch/memory.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/arch/__pycache__/memory.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.arch.tensorop",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/arch/tensorop.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/arch/__pycache__/tensorop.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.bases",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/bases.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/__pycache__/bases.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.blockmma",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/blockmma/__init__.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/blockmma/__pycache__/__init__.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.blockmma.mma",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/blockmma/mma.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/blockmma/__pycache__/mma.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.blockmma.mma_multistage",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/blockmma/mma_multistage.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/blockmma/__pycache__/mma_multistage.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.codeops",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/codeops.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/__pycache__/codeops.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.constants",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/constants.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/__pycache__/constants.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.core",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/core/__init__.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/core/__pycache__/__init__.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.core.metaarray",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/core/metaarray.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/core/__pycache__/metaarray.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.gemmmath",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/gemmmath/__init__.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/gemmmath/__pycache__/__init__.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.kernel",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/kernel.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/__pycache__/kernel.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.layout",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/layout.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/__pycache__/layout.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.layout_tensorop",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/layout_tensorop.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/__pycache__/layout_tensorop.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.main",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/main.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/__pycache__/main.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.mask",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/mask.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/__pycache__/mask.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.mask_iters",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/mask_iters.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/__pycache__/mask_iters.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.nvrtc_code",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/nvrtc_code.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/__pycache__/nvrtc_code.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.out_iters",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/out_iters.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/__pycache__/out_iters.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.output_op",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/output_op/__init__.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/output_op/__pycache__/__init__.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.output_op.apply",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/output_op/apply.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/output_op/__pycache__/apply.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.output_op.linear",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/output_op/linear.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/output_op/__pycache__/linear.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.outputs",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/outputs/__init__.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/outputs/__pycache__/__init__.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.thread_map",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/thread_map.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/__pycache__/thread_map.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.turing_iters",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/turing_iters.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/__pycache__/turing_iters.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.turing_my_iters",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/turing_my_iters.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/__pycache__/turing_my_iters.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.turing_out_iters",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/turing_out_iters.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/__pycache__/turing_out_iters.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.utils",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/utils.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/__pycache__/utils.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.volta_iters",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/volta_iters.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/__pycache__/volta_iters.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.volta_out_iters",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/volta_out_iters.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/__pycache__/volta_out_iters.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.wmma",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/wmma/__init__.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/wmma/__pycache__/__init__.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.wmma.simt",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/wmma/simt.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/wmma/__pycache__/simt.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.wmma.turing",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/wmma/turing.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/wmma/__pycache__/turing.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.wmma.volta",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/wmma/volta.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/wmma/__pycache__/volta.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.nvrtc",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/nvrtc/__init__.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/nvrtc/__pycache__/__init__.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.tensorview",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/tensorview/__init__.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/tensorview/__pycache__/__init__.cpython-38.pyc",
+        "tf32": 13
+      }
+    },
+    {
+      "module": "cumm.tensorview.gemm",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/tensorview/gemm.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/tensorview/__pycache__/gemm.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.tensorview.utils",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/tensorview/utils.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/tensorview/__pycache__/utils.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "spconv",
+      "version": "2.3.6",
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/__init__.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/__pycache__/__init__.cpython-38.pyc",
+        "algocore": {
+          "type": "builtins.module",
+          "known_attributes": {}
+        },
+        "algo": {
+          "type": "builtins.module",
+          "known_attributes": {}
+        }
+      }
+    },
+    {
+      "module": "spconv.__version__",
+      "version": "2.3.6",
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/__version__.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/__pycache__/__version__.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "spconv.algo",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/algo.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/__pycache__/algo.cpython-38.pyc",
+        "algocore": {
+          "type": "builtins.module",
+          "known_attributes": {}
+        },
+        "ALL_ALGO_DESPS": {
+          "type": "list",
+          "length": 84,
+          "entries": [
+            {
+              "key": "0",
+              "value": {
+                "type": "cumm.core_cc.tensorview_bind.GemmAlgoDesp",
+                "known_attributes": {},
+                "repr": "Simt_f32f32f32f32f32ttt_m64n256k8m32n64k8A1_200_S1"
+              }
+            },
+            {
+              "key": "1",
+              "value": {
+                "type": "cumm.core_cc.tensorview_bind.GemmAlgoDesp",
+                "known_attributes": {},
+                "repr": "Simt_f32f32f32f32f32tnt_m64n256k8m32n64k8A1_200_S1"
+              }
+            },
+            {
+              "key": "2",
+              "value": {
+                "type": "cumm.core_cc.tensorview_bind.GemmAlgoDesp",
+                "known_attributes": {},
+                "repr": "Simt_f32f32f32f32f32ntt_m64n256k8m32n64k8A1_210_S2"
+              }
+            },
+            {
+              "key": "3",
+              "value": {
+                "type": "cumm.core_cc.tensorview_bind.GemmAlgoDesp",
+                "known_attributes": {},
+                "repr": "Simt_f32f32f32f32f32ttt_m32n128k16m32n32k8A1_200_S1"
+              }
+            },
+            {
+              "key": "4",
+              "value": {
+                "type": "cumm.core_cc.tensorview_bind.GemmAlgoDesp",
+                "known_attributes": {},
+                "repr": "Simt_f32f32f32f32f32tnt_m32n128k16m32n32k8A1_200_S1"
+              }
+            },
+            {
+              "key": "5",
+              "value": {
+                "type": "cumm.core_cc.tensorview_bind.GemmAlgoDesp",
+                "known_attributes": {},
+                "repr": "Simt_f32f32f32f32f32ntt_m32n128k16m32n32k8A1_210_S2"
+              }
+            },
+            {
+              "key": "6",
+              "value": {
+                "type": "cumm.core_cc.tensorview_bind.GemmAlgoDesp",
+                "known_attributes": {},
+                "repr": "Simt_f32f32f32f32f32ttt_m32n512k8m32n64k8A1_200_S1"
+              }
+            },
+            {
+              "key": "7",
+              "value": {
+                "type": "cumm.core_cc.tensorview_bind.GemmAlgoDesp",
+                "known_attributes": {},
+                "repr": "Simt_f32f32f32f32f32tnt_m32n512k8m32n64k8A1_200_S1"
+              }
+            }
+          ]
+        },
+        "ALL_CONV_ALGO_DESPS": {
+          "type": "list",
+          "length": 644,
+          "entries": [
+            {
+              "key": "0",
+              "value": {
+                "type": "cumm.core_cc.tensorview_bind.ConvAlgoDesp",
+                "known_attributes": {},
+                "repr": "Simt_f32f32f32f32f32ttt_m32n128k16m32n32k8A1_200_C311LLL_SK"
+              }
+            },
+            {
+              "key": "1",
+              "value": {
+                "type": "cumm.core_cc.tensorview_bind.ConvAlgoDesp",
+                "known_attributes": {},
+                "repr": "Simt_f32f32f32f32f32ttt_m32n128k16m32n32k8A1_200_C311LLL_SKD"
+              }
+            },
+            {
+              "key": "2",
+              "value": {
+                "type": "cumm.core_cc.tensorview_bind.ConvAlgoDesp",
+                "known_attributes": {},
+                "repr": "Simt_f32f32f32f32f32tnt_m32n128k16m32n32k8A1_200_C301LLL_SK"
+              }
+            },
+            {
+              "key": "3",
+              "value": {
+                "type": "cumm.core_cc.tensorview_bind.ConvAlgoDesp",
+                "known_attributes": {},
+                "repr": "Simt_f32f32f32f32f32tnt_m32n128k16m32n32k8A1_200_C301LLL_SKD"
+              }
+            },
+            {
+              "key": "4",
+              "value": {
+                "type": "cumm.core_cc.tensorview_bind.ConvAlgoDesp",
+                "known_attributes": {},
+                "repr": "Simt_f16f16f16f32f32ttt_m32n128k16m32n32k8A1_200_C311LLL_SK"
+              }
+            },
+            {
+              "key": "5",
+              "value": {
+                "type": "cumm.core_cc.tensorview_bind.ConvAlgoDesp",
+                "known_attributes": {},
+                "repr": "Simt_f16f16f16f32f32ttt_m32n128k16m32n32k8A1_200_C311LLL_SKD"
+              }
+            },
+            {
+              "key": "6",
+              "value": {
+                "type": "cumm.core_cc.tensorview_bind.ConvAlgoDesp",
+                "known_attributes": {},
+                "repr": "Simt_f16f16f16f32f32tnt_m32n128k16m32n32k8A1_200_C301LLL_SK"
+              }
+            },
+            {
+              "key": "7",
+              "value": {
+                "type": "cumm.core_cc.tensorview_bind.ConvAlgoDesp",
+                "known_attributes": {},
+                "repr": "Simt_f16f16f16f32f32tnt_m32n128k16m32n32k8A1_200_C301LLL_SKD"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "spconv.algocore",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/algocore.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/__pycache__/algocore.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "spconv.build",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/build.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/__pycache__/build.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "spconv.constants",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/constants.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/__pycache__/constants.cpython-38.pyc",
+        "SPCONV_ALLOW_TF32": false
+      }
+    },
+    {
+      "module": "spconv.core",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/core.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/__pycache__/core.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "spconv.core_cc",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/core_cc.cpython-38-x86_64-linux-gnu.so",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.csrc",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.csrc.hash",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.csrc.hash.core",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.csrc.sparse",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.csrc.sparse.all",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.csrc.sparse.all.ops1d",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.csrc.sparse.all.ops2d",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.csrc.sparse.all.ops3d",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.csrc.sparse.all.ops4d",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.csrc.sparse.all.ops_cpu1d",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.csrc.sparse.all.ops_cpu2d",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.csrc.sparse.all.ops_cpu3d",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.csrc.sparse.all.ops_cpu4d",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.csrc.sparse.alloc",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.csrc.sparse.convops",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.csrc.sparse.convops.convops",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.csrc.sparse.convops.gemmops",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.csrc.sparse.convops.spops",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.csrc.sparse.inference",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.csrc.utils",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.csrc.utils.boxops",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.csrc.utils.pcc",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.cumm",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.cumm.common",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.cumm.conv",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.cumm.conv.main",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.cumm.gemm",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.cumm.gemm.main",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.cppconstants",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/cppconstants.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/__pycache__/cppconstants.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "spconv.debug_utils",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/debug_utils.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/__pycache__/debug_utils.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "spconv.pytorch",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/__init__.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/__pycache__/__init__.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "spconv.pytorch.constants",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/constants.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/__pycache__/constants.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "spconv.pytorch.conv",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/conv.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/__pycache__/conv.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "spconv.pytorch.core",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/core.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/__pycache__/core.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "spconv.pytorch.cppcore",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/cppcore.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/__pycache__/cppcore.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "spconv.pytorch.functional",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/functional.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/__pycache__/functional.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "spconv.pytorch.hash",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/hash.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/__pycache__/hash.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "spconv.pytorch.identity",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/identity.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/__pycache__/identity.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "spconv.pytorch.modules",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/modules.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/__pycache__/modules.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "spconv.pytorch.ops",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/ops.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/__pycache__/ops.cpython-38.pyc",
+        "SPCONV_ALLOW_TF32": false
+      }
+    },
+    {
+      "module": "spconv.pytorch.pool",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/pool.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/__pycache__/pool.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "spconv.pytorch.tables",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/tables.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/__pycache__/tables.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "spconv.tools",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/tools.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/__pycache__/tools.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "spconv.utils",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/utils/__init__.py",
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/utils/__pycache__/__init__.cpython-38.pyc"
+      }
+    }
+  ],
+  "scene": "7b6477cb95",
+  "scene_index": 0,
+  "fragment": 1,
+  "fragment_points": 102400,
+  "raw_points": 1317897,
+  "prepared_points": 753034,
+  "fragment_input_sha256": "9c5a891d54bff1dcf419a715abcd7c4caeb44a137846a04b396860d71d698577",
+  "geometry_sha256": {
+    "coord": "a6ef3070be46dc85f00352d68228d945b25d4a6b7c0a9a95f3587b045a268f69",
+    "color": "25c6ad2ec1272528efd8b5832f3dc2ec725979ced4e6dcf8d056d84364144dfb",
+    "normal": "5cd5116a73ef11e51eda77902594cf3dbb5de8ced6f667b5c484e437caaef3f0"
+  },
+  "historical_first4096_feature_sha256": "8cbe03812e5dc8a62103c479b0c40352418977df8e328436f2fa0654c47976b9",
+  "accumulator_count": 68,
+  "warmup": false,
+  "empty_cache_called": false,
+  "source_state_sha256": "ebee5b2fbc12c0e09dff1ca5886b6858e4481406517b2a66057ed299f1b5ca4c",
+  "source_backbone_sha256": "7f1d265f1d96f313e04341c7b83a4c501239d524ebb5e29a15caed75043fd0b4",
+  "source_metadata": {
+    "config_path": "/chencen005/users/duqifei/from_home/fewshot/HOP3D/exp/scannet200/hop3d_formal_phase1_scannet200_5shot_gpu4567_20260701_run1/config.py",
+    "weight_path": "/chencen005/users/duqifei/from_home/fewshot/HOP3D/exp/scannet200/hop3d_formal_phase1_scannet200_5shot_gpu4567_20260701_run1/model/model_best.pth",
+    "config_sha256": "d8ce104eb36b6b7f0400ccf0fdca9163508fe1c4507ef1400ed37f18bb018549",
+    "weight_sha256": "4cea217dd2059556dbd60c7caa840734544250a0c3e91cb9ecb9daf29e30ec2d",
+    "strict_load": true,
+    "checkpoint_load_device": "cpu",
+    "checkpoint_trust": "user-audited exact SHA256",
+    "device": "cuda:0",
+    "seed": 20261106,
+    "memory_fraction": 0.35,
+    "rng_policy": "reset seed per fragment in fork_rng; restore caller CPU/CUDA0/NumPy/Python states",
+    "state_sha256": "ebee5b2fbc12c0e09dff1ca5886b6858e4481406517b2a66057ed299f1b5ca4c",
+    "backbone_sha256": "7f1d265f1d96f313e04341c7b83a4c501239d524ebb5e29a15caed75043fd0b4"
+  },
+  "input_arrays": {
+    "source_parameters": {
+      "dtypes": [
+        "torch.float32"
+      ],
+      "devices": [
+        "cuda:0"
+      ],
+      "all_eval": true,
+      "trainable_parameters": []
+    },
+    "head_parameters": {
+      "dtypes": [
+        "torch.float32"
+      ],
+      "devices": [
+        "cuda:0"
+      ],
+      "all_eval": true
+    },
+    "fragment_input": {
+      "coord": {
+        "shape": [
+          102400,
+          3
+        ],
+        "dtype": "float32",
+        "device": "cpu_numpy"
+      },
+      "grid_coord": {
+        "shape": [
+          102400,
+          3
+        ],
+        "dtype": "int64",
+        "device": "cpu_numpy"
+      },
+      "feat": {
+        "shape": [
+          102400,
+          6
+        ],
+        "dtype": "float32",
+        "device": "cpu_numpy"
+      },
+      "offset": {
+        "shape": [
+          1
+        ],
+        "dtype": "int64",
+        "device": "cpu_numpy"
+      }
+    }
+  },
+  "code_sha256": {
+    "old/live_model.py": "16248539729bfffd03a4f597d2aebecc2b6a92bb13f2169b857a314c2daa09e4",
+    "old/target_adapter.py": "e9d6816c97836d50e1a6f506f81bb04c6d81dd625e414936f82a6816af24c4dd",
+    "old/target_data.py": "a4a3e2736dcb1e89d5a10fa1ced6b953d9bf314ee2081fc0b074f2ad4a43b2f8",
+    "old/novel_head.py": "11ec09e8c9f829b360cf5977b06677db06df36a40d75366e3e38a667507776db",
+    "old/protocol.py": "ce153001a16e15ff6f422a958a456aeac67971ee1c4199fb20e1432d19d3f87c",
+    "old/verify_live.py": "c39ecf53026a7e1ad83c347d7275a67787b9fbf6c79c09cf28f9d89dbcfdde33",
+    "old/head_train.py": "3c7caa8e912d34c339387f996576286fa9bd3f8d0ae668b2abcf2d45448df58a",
+    "old/run_query_predictions.py": "66af8c558a41fef58faa888a11655609251c2c1490ab3fd7a06b0c91c1a1730e",
+    "old/score_predictions.py": "6b08e060cda311984704ab6655fea8a1f6eaebb4d8c3513fd147818c8ee5adb3",
+    "round2/run_frozen_head_predictions.py": "07a09e280afc9815d5247051744ac74edbcc12882c5e4c2377d1aaa3f784c880",
+    "round2/score_frozen_heads.py": "fd2dbb66bcdd5838e278bc1c8dffc8e1a79be5182920b33b35550f19196717a8",
+    "round2/test_frozen_head_predictions.py": "68a7e313069b3a342ad0b9677a2a7e45d6e4af5afed2cd2e4eef7b2cfd19066d",
+    "probe": "56e2db1594ffd8528d02a62f942d99e8ed2c1132b48b5d23963855fe4e8d7ec3"
+  },
+  "shared_code_binding": {
+    "evidence_path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/evidence/shared_forward_gpu01.json",
+    "evidence_sha256": "c6a0c8b2ee57e718f88eb4fb30ec9131aaade9df47d838c96a933caf001906b8",
+    "files": {
+      "shared_head_forward.py": {
+        "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/sharedcode01/shared_head_forward.py",
+        "sha256": "8fe67f823aa8d7f239496e4255bc67a0e9f847691c0743724f993991a6e8796e"
+      },
+      "verify_shared_forward.py": {
+        "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/sharedcode01/verify_shared_forward.py",
+        "sha256": "5f65f7f6ab70f8c9c11e6edd625e89eef3ebab3ae23e37198f113c17ab43a3da"
+      },
+      "linear_head.py": {
+        "path": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/round2/linearcode01/linear_head.py",
+        "sha256": "133ae645586ed6da9eb2e0ec534ea910b652baf8c13808ae5204d3540f1726d8"
+      }
+    }
+  },
+  "formal_manifest_sha256": "6c28e73fb1e822aa279e2e999045f43a4fa1616b83e23cb71adf4a7d0bf03a59",
+  "limitations": [
+    "Startup compute order matches the selected prefix; metadata binding/getters/reporting add read-only instrumentation.",
+    "Only two identical source fragment forwards; no 68-head inference, prediction accumulation, final scoring or GT.",
+    "Formal historical feature hash was recorded after first shared-head check; this probe hashes source output directly.",
+    "The second forward retains the first output; it tests within-process stability, not an independent fresh process.",
+    "Run formal and diagnostic in separate fresh processes; matching history supports prefix association, not one-operation causality.",
+    "Identical replaycode01 already differed in one fresh process and matched in another; a matching prefix probe does not close cross-process stability."
+  ],
+  "active_stage": "second_source_forward",
+  "first": {
+    "features_sha256": "6f236a5a903da00fa893ae3ea8a68e5957668979da27ef904a418a63ac12b010",
+    "base_logits_sha256": "4cc4b0eb7746d0de416bfdbf2c652ae324a7b22ff73b0a355c337f6bf6a869b4",
+    "first4096_sha256": "9f5056e05c1514d11a2e875e66e2ba967468b68101c2a09bd447a71794158d61",
+    "features_dtype": "torch.float32",
+    "features_device": "cuda:0",
+    "base_dtype": "torch.float32",
+    "base_device": "cuda:0",
+    "rng_before": {
+      "python": "54e130ff2bd0d6a10d02b0421a23921d7e159989db758f5dea8891f92144c9f9",
+      "numpy": "7b94403f646e2da577b2387d071e7dd25234c11319b66b04f886a92d05b6650c",
+      "torch_cpu": "4845350f047f53c7e481d34de392ccf4b450f14ee23bc8a470a6c37d22f03284",
+      "cuda0": "cb375f5cec565fcd8314fb1dfdcf48a3475f58e189539f0cecf3a84fe8cf8675"
+    },
+    "rng_after": {
+      "python": "54e130ff2bd0d6a10d02b0421a23921d7e159989db758f5dea8891f92144c9f9",
+      "numpy": "7b94403f646e2da577b2387d071e7dd25234c11319b66b04f886a92d05b6650c",
+      "torch_cpu": "4845350f047f53c7e481d34de392ccf4b450f14ee23bc8a470a6c37d22f03284",
+      "cuda0": "cb375f5cec565fcd8314fb1dfdcf48a3475f58e189539f0cecf3a84fe8cf8675"
+    },
+    "rng_restored": true,
+    "features_file": "first_features4096.npy",
+    "features_file_sha256": "aa3ea450c5f322b6c55a531c0c76f3f9e6629fc608fff64911ff94b99db9d2f4"
+  },
+  "second": {
+    "features_sha256": "6f236a5a903da00fa893ae3ea8a68e5957668979da27ef904a418a63ac12b010",
+    "base_logits_sha256": "4cc4b0eb7746d0de416bfdbf2c652ae324a7b22ff73b0a355c337f6bf6a869b4",
+    "first4096_sha256": "9f5056e05c1514d11a2e875e66e2ba967468b68101c2a09bd447a71794158d61",
+    "rng_before": {
+      "python": "54e130ff2bd0d6a10d02b0421a23921d7e159989db758f5dea8891f92144c9f9",
+      "numpy": "7b94403f646e2da577b2387d071e7dd25234c11319b66b04f886a92d05b6650c",
+      "torch_cpu": "4845350f047f53c7e481d34de392ccf4b450f14ee23bc8a470a6c37d22f03284",
+      "cuda0": "cb375f5cec565fcd8314fb1dfdcf48a3475f58e189539f0cecf3a84fe8cf8675"
+    },
+    "rng_after": {
+      "python": "54e130ff2bd0d6a10d02b0421a23921d7e159989db758f5dea8891f92144c9f9",
+      "numpy": "7b94403f646e2da577b2387d071e7dd25234c11319b66b04f886a92d05b6650c",
+      "torch_cpu": "4845350f047f53c7e481d34de392ccf4b450f14ee23bc8a470a6c37d22f03284",
+      "cuda0": "cb375f5cec565fcd8314fb1dfdcf48a3475f58e189539f0cecf3a84fe8cf8675"
+    },
+    "rng_restored": true,
+    "features_file": "second_features4096.npy",
+    "features_file_sha256": "aa3ea450c5f322b6c55a531c0c76f3f9e6629fc608fff64911ff94b99db9d2f4"
+  },
+  "repeat": {
+    "features": {
+      "exact": true,
+      "unequal_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    "base_logits": {
+      "exact": true,
+      "unequal_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    }
+  },
+  "source_model_config": {
+    "type": "OrthoProtoSegmentorBase",
+    "num_classes": 12,
+    "backbone_out_channels": 256,
+    "backbone": {
+      "type": "PT-v3m1",
+      "in_channels": 6,
+      "order": [
+        "z",
+        "z-trans",
+        "hilbert",
+        "hilbert-trans"
+      ],
+      "stride": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "enc_depths": [
+        2,
+        2,
+        2,
+        6,
+        2
+      ],
+      "enc_channels": [
+        32,
+        64,
+        128,
+        256,
+        512
+      ],
+      "enc_num_head": [
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "enc_patch_size": [
+        1024,
+        1024,
+        1024,
+        1024,
+        1024
+      ],
+      "dec_depths": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "dec_channels": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "dec_num_head": [
+        4,
+        4,
+        8,
+        16
+      ],
+      "dec_patch_size": [
+        1024,
+        1024,
+        1024,
+        1024
+      ],
+      "mlp_ratio": 4,
+      "qkv_bias": true,
+      "qk_scale": null,
+      "attn_drop": 0.0,
+      "proj_drop": 0.0,
+      "drop_path": 0.3,
+      "shuffle_orders": true,
+      "pre_norm": true,
+      "enable_rpe": false,
+      "enable_flash": true,
+      "upcast_attention": false,
+      "upcast_softmax": false,
+      "cls_mode": false,
+      "pdnorm_bn": false,
+      "pdnorm_ln": false,
+      "pdnorm_decouple": true,
+      "pdnorm_adaptive": false,
+      "pdnorm_affine": true,
+      "pdnorm_conditions": [
+        "ScanNet",
+        "S3DIS",
+        "Structured3D"
+      ]
+    },
+    "criteria": [
+      {
+        "type": "CrossEntropyLoss",
+        "loss_weight": 1.0,
+        "ignore_index": -1
+      },
+      {
+        "type": "LovaszLoss",
+        "mode": "multiclass",
+        "loss_weight": 1.0,
+        "ignore_index": -1
+      }
+    ]
+  },
+  "source_non_tensor_attributes": {
+    "backbone": {
+      "training": false,
+      "shuffle_orders": true,
+      "order": {
+        "type": "list",
+        "length": 4,
+        "entries": [
+          {
+            "key": "0",
+            "value": "z"
+          },
+          {
+            "key": "1",
+            "value": "z-trans"
+          },
+          {
+            "key": "2",
+            "value": "hilbert"
+          },
+          {
+            "key": "3",
+            "value": "hilbert-trans"
+          }
+        ]
+      }
+    },
+    "backbone.embedding.stem.conv": {
+      "training": false,
+      "algo": {
+        "type": "spconv.core.ConvAlgo",
+        "known_attributes": {},
+        "repr": "<ConvAlgo.Native: 0>"
+      },
+      "indice_key": "stem"
+    },
+    "backbone.enc.enc0.block0.cpe.0": {
+      "training": false,
+      "algo": {
+        "type": "spconv.core.ConvAlgo",
+        "known_attributes": {},
+        "repr": "<ConvAlgo.MaskImplicitGemm: 1>"
+      },
+      "indice_key": "stage0"
+    },
+    "backbone.enc.enc0.block0.attn": {
+      "training": false,
+      "patch_size": 1024,
+      "enable_flash": true,
+      "order_index": 0,
+      "enable_rpe": false,
+      "upcast_attention": false,
+      "upcast_softmax": false
+    },
+    "backbone.enc.enc0.block1.cpe.0": {
+      "training": false,
+      "algo": {
+        "type": "spconv.core.ConvAlgo",
+        "known_attributes": {},
+        "repr": "<ConvAlgo.MaskImplicitGemm: 1>"
+      },
+      "indice_key": "stage0"
+    },
+    "backbone.enc.enc0.block1.attn": {
+      "training": false,
+      "patch_size": 1024,
+      "enable_flash": true,
+      "order_index": 1,
+      "enable_rpe": false,
+      "upcast_attention": false,
+      "upcast_softmax": false
+    },
+    "backbone.enc.enc1.down": {
+      "training": false,
+      "shuffle_orders": true
+    },
+    "backbone.enc.enc1.block0.cpe.0": {
+      "training": false,
+      "algo": {
+        "type": "spconv.core.ConvAlgo",
+        "known_attributes": {},
+        "repr": "<ConvAlgo.MaskImplicitGemm: 1>"
+      },
+      "indice_key": "stage1"
+    },
+    "backbone.enc.enc1.block0.attn": {
+      "training": false,
+      "patch_size": 1024,
+      "enable_flash": true,
+      "order_index": 0,
+      "enable_rpe": false,
+      "upcast_attention": false,
+      "upcast_softmax": false
+    },
+    "backbone.enc.enc1.block1.cpe.0": {
+      "training": false,
+      "algo": {
+        "type": "spconv.core.ConvAlgo",
+        "known_attributes": {},
+        "repr": "<ConvAlgo.MaskImplicitGemm: 1>"
+      },
+      "indice_key": "stage1"
+    },
+    "backbone.enc.enc1.block1.attn": {
+      "training": false,
+      "patch_size": 1024,
+      "enable_flash": true,
+      "order_index": 1,
+      "enable_rpe": false,
+      "upcast_attention": false,
+      "upcast_softmax": false
+    },
+    "backbone.enc.enc2.down": {
+      "training": false,
+      "shuffle_orders": true
+    },
+    "backbone.enc.enc2.block0.cpe.0": {
+      "training": false,
+      "algo": {
+        "type": "spconv.core.ConvAlgo",
+        "known_attributes": {},
+        "repr": "<ConvAlgo.MaskImplicitGemm: 1>"
+      },
+      "indice_key": "stage2"
+    },
+    "backbone.enc.enc2.block0.attn": {
+      "training": false,
+      "patch_size": 1024,
+      "enable_flash": true,
+      "order_index": 0,
+      "enable_rpe": false,
+      "upcast_attention": false,
+      "upcast_softmax": false
+    },
+    "backbone.enc.enc2.block1.cpe.0": {
+      "training": false,
+      "algo": {
+        "type": "spconv.core.ConvAlgo",
+        "known_attributes": {},
+        "repr": "<ConvAlgo.MaskImplicitGemm: 1>"
+      },
+      "indice_key": "stage2"
+    },
+    "backbone.enc.enc2.block1.attn": {
+      "training": false,
+      "patch_size": 1024,
+      "enable_flash": true,
+      "order_index": 1,
+      "enable_rpe": false,
+      "upcast_attention": false,
+      "upcast_softmax": false
+    },
+    "backbone.enc.enc3.down": {
+      "training": false,
+      "shuffle_orders": true
+    },
+    "backbone.enc.enc3.block0.cpe.0": {
+      "training": false,
+      "algo": {
+        "type": "spconv.core.ConvAlgo",
+        "known_attributes": {},
+        "repr": "<ConvAlgo.MaskImplicitGemm: 1>"
+      },
+      "indice_key": "stage3"
+    },
+    "backbone.enc.enc3.block0.attn": {
+      "training": false,
+      "patch_size": 1024,
+      "enable_flash": true,
+      "order_index": 0,
+      "enable_rpe": false,
+      "upcast_attention": false,
+      "upcast_softmax": false
+    },
+    "backbone.enc.enc3.block1.cpe.0": {
+      "training": false,
+      "algo": {
+        "type": "spconv.core.ConvAlgo",
+        "known_attributes": {},
+        "repr": "<ConvAlgo.MaskImplicitGemm: 1>"
+      },
+      "indice_key": "stage3"
+    },
+    "backbone.enc.enc3.block1.attn": {
+      "training": false,
+      "patch_size": 1024,
+      "enable_flash": true,
+      "order_index": 1,
+      "enable_rpe": false,
+      "upcast_attention": false,
+      "upcast_softmax": false
+    },
+    "backbone.enc.enc3.block2.cpe.0": {
+      "training": false,
+      "algo": {
+        "type": "spconv.core.ConvAlgo",
+        "known_attributes": {},
+        "repr": "<ConvAlgo.MaskImplicitGemm: 1>"
+      },
+      "indice_key": "stage3"
+    },
+    "backbone.enc.enc3.block2.attn": {
+      "training": false,
+      "patch_size": 1024,
+      "enable_flash": true,
+      "order_index": 2,
+      "enable_rpe": false,
+      "upcast_attention": false,
+      "upcast_softmax": false
+    },
+    "backbone.enc.enc3.block3.cpe.0": {
+      "training": false,
+      "algo": {
+        "type": "spconv.core.ConvAlgo",
+        "known_attributes": {},
+        "repr": "<ConvAlgo.MaskImplicitGemm: 1>"
+      },
+      "indice_key": "stage3"
+    },
+    "backbone.enc.enc3.block3.attn": {
+      "training": false,
+      "patch_size": 1024,
+      "enable_flash": true,
+      "order_index": 3,
+      "enable_rpe": false,
+      "upcast_attention": false,
+      "upcast_softmax": false
+    },
+    "backbone.enc.enc3.block4.cpe.0": {
+      "training": false,
+      "algo": {
+        "type": "spconv.core.ConvAlgo",
+        "known_attributes": {},
+        "repr": "<ConvAlgo.MaskImplicitGemm: 1>"
+      },
+      "indice_key": "stage3"
+    },
+    "backbone.enc.enc3.block4.attn": {
+      "training": false,
+      "patch_size": 1024,
+      "enable_flash": true,
+      "order_index": 0,
+      "enable_rpe": false,
+      "upcast_attention": false,
+      "upcast_softmax": false
+    },
+    "backbone.enc.enc3.block5.cpe.0": {
+      "training": false,
+      "algo": {
+        "type": "spconv.core.ConvAlgo",
+        "known_attributes": {},
+        "repr": "<ConvAlgo.MaskImplicitGemm: 1>"
+      },
+      "indice_key": "stage3"
+    },
+    "backbone.enc.enc3.block5.attn": {
+      "training": false,
+      "patch_size": 1024,
+      "enable_flash": true,
+      "order_index": 1,
+      "enable_rpe": false,
+      "upcast_attention": false,
+      "upcast_softmax": false
+    },
+    "backbone.enc.enc4.down": {
+      "training": false,
+      "shuffle_orders": true
+    },
+    "backbone.enc.enc4.block0.cpe.0": {
+      "training": false,
+      "algo": {
+        "type": "spconv.core.ConvAlgo",
+        "known_attributes": {},
+        "repr": "<ConvAlgo.MaskImplicitGemm: 1>"
+      },
+      "indice_key": "stage4"
+    },
+    "backbone.enc.enc4.block0.attn": {
+      "training": false,
+      "patch_size": 1024,
+      "enable_flash": true,
+      "order_index": 0,
+      "enable_rpe": false,
+      "upcast_attention": false,
+      "upcast_softmax": false
+    },
+    "backbone.enc.enc4.block1.cpe.0": {
+      "training": false,
+      "algo": {
+        "type": "spconv.core.ConvAlgo",
+        "known_attributes": {},
+        "repr": "<ConvAlgo.MaskImplicitGemm: 1>"
+      },
+      "indice_key": "stage4"
+    },
+    "backbone.enc.enc4.block1.attn": {
+      "training": false,
+      "patch_size": 1024,
+      "enable_flash": true,
+      "order_index": 1,
+      "enable_rpe": false,
+      "upcast_attention": false,
+      "upcast_softmax": false
+    },
+    "backbone.dec.dec3.block0.cpe.0": {
+      "training": false,
+      "algo": {
+        "type": "spconv.core.ConvAlgo",
+        "known_attributes": {},
+        "repr": "<ConvAlgo.MaskImplicitGemm: 1>"
+      },
+      "indice_key": "stage3"
+    },
+    "backbone.dec.dec3.block0.attn": {
+      "training": false,
+      "patch_size": 1024,
+      "enable_flash": true,
+      "order_index": 0,
+      "enable_rpe": false,
+      "upcast_attention": false,
+      "upcast_softmax": false
+    },
+    "backbone.dec.dec3.block1.cpe.0": {
+      "training": false,
+      "algo": {
+        "type": "spconv.core.ConvAlgo",
+        "known_attributes": {},
+        "repr": "<ConvAlgo.MaskImplicitGemm: 1>"
+      },
+      "indice_key": "stage3"
+    },
+    "backbone.dec.dec3.block1.attn": {
+      "training": false,
+      "patch_size": 1024,
+      "enable_flash": true,
+      "order_index": 1,
+      "enable_rpe": false,
+      "upcast_attention": false,
+      "upcast_softmax": false
+    },
+    "backbone.dec.dec2.block0.cpe.0": {
+      "training": false,
+      "algo": {
+        "type": "spconv.core.ConvAlgo",
+        "known_attributes": {},
+        "repr": "<ConvAlgo.MaskImplicitGemm: 1>"
+      },
+      "indice_key": "stage2"
+    },
+    "backbone.dec.dec2.block0.attn": {
+      "training": false,
+      "patch_size": 1024,
+      "enable_flash": true,
+      "order_index": 0,
+      "enable_rpe": false,
+      "upcast_attention": false,
+      "upcast_softmax": false
+    },
+    "backbone.dec.dec2.block1.cpe.0": {
+      "training": false,
+      "algo": {
+        "type": "spconv.core.ConvAlgo",
+        "known_attributes": {},
+        "repr": "<ConvAlgo.MaskImplicitGemm: 1>"
+      },
+      "indice_key": "stage2"
+    },
+    "backbone.dec.dec2.block1.attn": {
+      "training": false,
+      "patch_size": 1024,
+      "enable_flash": true,
+      "order_index": 1,
+      "enable_rpe": false,
+      "upcast_attention": false,
+      "upcast_softmax": false
+    },
+    "backbone.dec.dec1.block0.cpe.0": {
+      "training": false,
+      "algo": {
+        "type": "spconv.core.ConvAlgo",
+        "known_attributes": {},
+        "repr": "<ConvAlgo.MaskImplicitGemm: 1>"
+      },
+      "indice_key": "stage1"
+    },
+    "backbone.dec.dec1.block0.attn": {
+      "training": false,
+      "patch_size": 1024,
+      "enable_flash": true,
+      "order_index": 0,
+      "enable_rpe": false,
+      "upcast_attention": false,
+      "upcast_softmax": false
+    },
+    "backbone.dec.dec1.block1.cpe.0": {
+      "training": false,
+      "algo": {
+        "type": "spconv.core.ConvAlgo",
+        "known_attributes": {},
+        "repr": "<ConvAlgo.MaskImplicitGemm: 1>"
+      },
+      "indice_key": "stage1"
+    },
+    "backbone.dec.dec1.block1.attn": {
+      "training": false,
+      "patch_size": 1024,
+      "enable_flash": true,
+      "order_index": 1,
+      "enable_rpe": false,
+      "upcast_attention": false,
+      "upcast_softmax": false
+    },
+    "backbone.dec.dec0.block0.cpe.0": {
+      "training": false,
+      "algo": {
+        "type": "spconv.core.ConvAlgo",
+        "known_attributes": {},
+        "repr": "<ConvAlgo.MaskImplicitGemm: 1>"
+      },
+      "indice_key": "stage0"
+    },
+    "backbone.dec.dec0.block0.attn": {
+      "training": false,
+      "patch_size": 1024,
+      "enable_flash": true,
+      "order_index": 0,
+      "enable_rpe": false,
+      "upcast_attention": false,
+      "upcast_softmax": false
+    },
+    "backbone.dec.dec0.block1.cpe.0": {
+      "training": false,
+      "algo": {
+        "type": "spconv.core.ConvAlgo",
+        "known_attributes": {},
+        "repr": "<ConvAlgo.MaskImplicitGemm: 1>"
+      },
+      "indice_key": "stage0"
+    },
+    "backbone.dec.dec0.block1.attn": {
+      "training": false,
+      "patch_size": 1024,
+      "enable_flash": true,
+      "order_index": 1,
+      "enable_rpe": false,
+      "upcast_attention": false,
+      "upcast_softmax": false
+    }
+  },
+  "already_imported_spconv_cumm": [
+    {
+      "module": "cumm",
+      "version": "0.4.11",
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/__init__.py",
+      "file_sha256": "f9e847ec2d9671b91988c21bfc9510bb3ccfda1a420ccd43d425a5a645384029",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/__pycache__/__init__.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.__version__",
+      "version": "0.4.11",
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/__version__.py",
+      "file_sha256": "974453f0f1023b743c91e7e88a0a8cabbac2698dfaf6af7d6050fdd05d8509cf",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/__pycache__/__version__.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.common",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/common.py",
+      "file_sha256": "dfa6c15084eee2c97140ef411d819c90cd4032f5cb9695c4a24c2a9a93db11e7",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/__pycache__/common.cpython-38.pyc",
+        "_CACHED_CUDA_INCLUDE_LIB": null
+      }
+    },
+    {
+      "module": "cumm.constants",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/constants.py",
+      "file_sha256": "9cb668e1c1d351abb8c11d57af86d5451286e3d05583295774e7571a8d8904ac",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/__pycache__/constants.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.conv",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/__init__.py",
+      "file_sha256": "ea6ded2401c44ea0c8bed5c9645d6eb2f49b368aba1c897f03ce0307775807a2",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/__pycache__/__init__.cpython-38.pyc",
+        "algospec": {
+          "type": "builtins.module",
+          "known_attributes": {}
+        }
+      }
+    },
+    {
+      "module": "cumm.conv.algospec",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/algospec/__init__.py",
+      "file_sha256": "61502be3c0b74e2324f4d62ec9eca8f58cd8e9ea1c26b1273ce1ad2143808a4b",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/algospec/__pycache__/__init__.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.conv.algospec.all",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/algospec/all.py",
+      "file_sha256": "713804cd03b6ff314181d8014520e46bfff25f89cf0961fe90e5aac7e36ba259",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/algospec/__pycache__/all.cpython-38.pyc",
+        "ALGO_TO_SPEC": {
+          "type": "dict",
+          "length": 5,
+          "entries": [
+            {
+              "key": "GemmAlgo.Simt",
+              "value": {
+                "type": "builtins.type"
+              }
+            },
+            {
+              "key": "GemmAlgo.SimtDP4A",
+              "value": {
+                "type": "builtins.type"
+              }
+            },
+            {
+              "key": "GemmAlgo.Volta",
+              "value": {
+                "type": "builtins.type"
+              }
+            },
+            {
+              "key": "GemmAlgo.Turing",
+              "value": {
+                "type": "builtins.type"
+              }
+            },
+            {
+              "key": "GemmAlgo.Ampere",
+              "value": {
+                "type": "builtins.type"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "cumm.conv.algospec.simt",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/algospec/simt.py",
+      "file_sha256": "450eba322c063cc9f059d92c5bf623108fcbb620dc3ce966defd5b82a5e5a8ba",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/algospec/__pycache__/simt.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.conv.algospec.turing",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/algospec/turing.py",
+      "file_sha256": "6101f97e337dbcf44ad1932f9946939e23ed4451ede77f0bfd4ba436c32bc04e",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/algospec/__pycache__/turing.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.conv.algospec.volta",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/algospec/volta.py",
+      "file_sha256": "1d707d2fb61a8c0a0b05fec5bdb90fdc49cc9b2ee8e0be7cf109ea7ebc46f237",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/algospec/__pycache__/volta.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.conv.bases",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/bases.py",
+      "file_sha256": "5977fc5ca2f9b5295bdeb775d0a70a03391029191cff16cd42802f859e047b3e",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/__pycache__/bases.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.conv.input_iters",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/input_iters.py",
+      "file_sha256": "e640bbbeba22e30f937881cb437e235306818e54b71dd7c3f470e2c5731f987b",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/__pycache__/input_iters.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.conv.kernel",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/kernel.py",
+      "file_sha256": "7bb60812fb3f2e9eff64c91f7b09dd56504c9dd0d1a18a4c8a68b95c838a3618",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/__pycache__/kernel.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.conv.main",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/main.py",
+      "file_sha256": "f499a90df08affb49ad0092db93c93e87d76a05b40aea5fb793405df172774cb",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/__pycache__/main.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.conv.nvrtc_code",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/nvrtc_code.py",
+      "file_sha256": "634dc9ae83418bb8ed0d3b7b762480a766431eac17ef771f84bb7e5f0e12cf65",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/__pycache__/nvrtc_code.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.conv.params",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/params.py",
+      "file_sha256": "056e12745fa6d76321ce0aeba2f23a389e7dfa60ea2c39679e93560352d100f2",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/__pycache__/params.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.conv.sparse_iters",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/sparse_iters.py",
+      "file_sha256": "3844a322a07dce3607c0cba015f550c7d90b4f1689a085b7f319c05ab4342688",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/conv/__pycache__/sparse_iters.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.core_cc",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/core_cc.cpython-38-x86_64-linux-gnu.so",
+      "file_sha256": "408cbcbde208c5d6bef17ac723d821c19d7b5fc01e652b3ba606648554939b66",
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "cumm.core_cc.csrc",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "cumm.core_cc.csrc.arrayref",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "cumm.core_cc.tensorview_bind",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "cumm.cudasim",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/cudasim/__init__.py",
+      "file_sha256": "ecf868ed313ecb675fc143cf5c4fb846e29696eeb58f4eb10083dafa09d40102",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/cudasim/__pycache__/__init__.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.cudasim.checkers",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/cudasim/checkers.py",
+      "file_sha256": "9a51f19b481ca290de9b7289527fbac028335df0eab28fc2268b5a88da53c193",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/cudasim/__pycache__/checkers.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.cudasim.debug",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/cudasim/debug.py",
+      "file_sha256": "6825be8e20b19333b370ae9a8641b8dc60fa71be5cdafc484245fac0ea6c5b91",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/cudasim/__pycache__/debug.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.dtypes",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/dtypes.py",
+      "file_sha256": "f9c62abce2891922b218d1433b0b6c3c634c0a51825107d0bb4db9a8a3563077",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/__pycache__/dtypes.cpython-38.pyc",
+        "tf32": {
+          "type": "cumm.dtypes.DType",
+          "known_attributes": {},
+          "repr": "tv::tfloat32_t"
+        }
+      }
+    },
+    {
+      "module": "cumm.gemm",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/__init__.py",
+      "file_sha256": "9e8715789a0473c9342b68f06f6abc0243cd7d0531faaa4eb812952df5eec937",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/__pycache__/__init__.cpython-38.pyc",
+        "algospec": {
+          "type": "builtins.module",
+          "known_attributes": {}
+        }
+      }
+    },
+    {
+      "module": "cumm.gemm.algospec",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/algospec/__init__.py",
+      "file_sha256": "57f87a8a718f0c882b3e3594bba456e4bd5c7b905cb6316d2a7eb90b5d613b68",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/algospec/__pycache__/__init__.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.algospec.all",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/algospec/all.py",
+      "file_sha256": "caff99b08eba49ee9d9ab7087c727156f6bcfe23f92a5f51f2752bea7e61fbcd",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/algospec/__pycache__/all.cpython-38.pyc",
+        "ALGO_TO_SPEC": {
+          "type": "dict",
+          "length": 5,
+          "entries": [
+            {
+              "key": "GemmAlgo.Simt",
+              "value": {
+                "type": "builtins.type"
+              }
+            },
+            {
+              "key": "GemmAlgo.SimtDP4A",
+              "value": {
+                "type": "builtins.type"
+              }
+            },
+            {
+              "key": "GemmAlgo.Volta",
+              "value": {
+                "type": "builtins.type"
+              }
+            },
+            {
+              "key": "GemmAlgo.Turing",
+              "value": {
+                "type": "builtins.type"
+              }
+            },
+            {
+              "key": "GemmAlgo.Ampere",
+              "value": {
+                "type": "builtins.type"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "cumm.gemm.algospec.bases",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/algospec/bases.py",
+      "file_sha256": "e2cbbf9ce0817f8071df200abd00b0139658171018567eeb4031ea3c19eb2af9",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/algospec/__pycache__/bases.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.algospec.core",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/algospec/core.py",
+      "file_sha256": "eff434c9fa2ada47ca315eef58bd75deff754c9068f292828f146135d3614eb7",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/algospec/__pycache__/core.cpython-38.pyc",
+        "_GEMM_MIN_ARCH_TO_ALGO": {
+          "type": "list",
+          "length": 5,
+          "entries": [
+            {
+              "key": "0",
+              "value": {
+                "type": "tuple",
+                "length": 2,
+                "entries": [
+                  {
+                    "key": "0",
+                    "value": [
+                      3,
+                      5
+                    ]
+                  },
+                  {
+                    "key": "1",
+                    "value": [
+                      "Simt"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "key": "1",
+              "value": {
+                "type": "tuple",
+                "length": 2,
+                "entries": [
+                  {
+                    "key": "0",
+                    "value": [
+                      6,
+                      1
+                    ]
+                  },
+                  {
+                    "key": "1",
+                    "value": [
+                      "SimtDP4A",
+                      "SimtDP2A"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "key": "2",
+              "value": {
+                "type": "tuple",
+                "length": 2,
+                "entries": [
+                  {
+                    "key": "0",
+                    "value": [
+                      7,
+                      0
+                    ]
+                  },
+                  {
+                    "key": "1",
+                    "value": [
+                      "Volta"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "key": "3",
+              "value": {
+                "type": "tuple",
+                "length": 2,
+                "entries": [
+                  {
+                    "key": "0",
+                    "value": [
+                      7,
+                      5
+                    ]
+                  },
+                  {
+                    "key": "1",
+                    "value": [
+                      "Turing"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "key": "4",
+              "value": {
+                "type": "tuple",
+                "length": 2,
+                "entries": [
+                  {
+                    "key": "0",
+                    "value": [
+                      8,
+                      0
+                    ]
+                  },
+                  {
+                    "key": "1",
+                    "value": [
+                      "Ampere"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "_GEMM_ALGO_TO_MIN_ARCH": {
+          "type": "dict",
+          "length": 6,
+          "entries": [
+            {
+              "key": "Simt",
+              "value": {
+                "type": "tuple",
+                "length": 2,
+                "entries": [
+                  {
+                    "key": "0",
+                    "value": 3
+                  },
+                  {
+                    "key": "1",
+                    "value": 5
+                  }
+                ]
+              }
+            },
+            {
+              "key": "SimtDP4A",
+              "value": {
+                "type": "tuple",
+                "length": 2,
+                "entries": [
+                  {
+                    "key": "0",
+                    "value": 6
+                  },
+                  {
+                    "key": "1",
+                    "value": 1
+                  }
+                ]
+              }
+            },
+            {
+              "key": "SimtDP2A",
+              "value": {
+                "type": "tuple",
+                "length": 2,
+                "entries": [
+                  {
+                    "key": "0",
+                    "value": 6
+                  },
+                  {
+                    "key": "1",
+                    "value": 1
+                  }
+                ]
+              }
+            },
+            {
+              "key": "Volta",
+              "value": {
+                "type": "tuple",
+                "length": 2,
+                "entries": [
+                  {
+                    "key": "0",
+                    "value": 7
+                  },
+                  {
+                    "key": "1",
+                    "value": 0
+                  }
+                ]
+              }
+            },
+            {
+              "key": "Turing",
+              "value": {
+                "type": "tuple",
+                "length": 2,
+                "entries": [
+                  {
+                    "key": "0",
+                    "value": 7
+                  },
+                  {
+                    "key": "1",
+                    "value": 5
+                  }
+                ]
+              }
+            },
+            {
+              "key": "Ampere",
+              "value": {
+                "type": "tuple",
+                "length": 2,
+                "entries": [
+                  {
+                    "key": "0",
+                    "value": 8
+                  },
+                  {
+                    "key": "1",
+                    "value": 0
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "algos": {
+          "type": "list",
+          "length": 1,
+          "entries": [
+            {
+              "key": "0",
+              "value": "Ampere"
+            }
+          ]
+        },
+        "algo": "Ampere"
+      }
+    },
+    {
+      "module": "cumm.gemm.algospec.simt",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/algospec/simt.py",
+      "file_sha256": "5427a16749da159400251cbf2a50669623b21518929a4026259f80b5829e7299",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/algospec/__pycache__/simt.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.algospec.turing",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/algospec/turing.py",
+      "file_sha256": "15f2414a70cdcc8759af7492b9c7024b00d183af2075ec39909b9ada75e4f9c3",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/algospec/__pycache__/turing.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.algospec.volta",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/algospec/volta.py",
+      "file_sha256": "05c94e0236f8099643a0d82c8761dce3d4a4399c7b82071c5a40d98b634545cf",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/algospec/__pycache__/volta.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.arch",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/arch/__init__.py",
+      "file_sha256": "6d8bbb2a30dac661f59e1ab579d636d6fd19e369448d8e142c34833bf3ebfea9",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/arch/__pycache__/__init__.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.arch.cpasync",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/arch/cpasync.py",
+      "file_sha256": "84cf0a6f8f9983aa36596be7cc6c108a3860eb50067968e6fa1c4e0b61b0ad49",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/arch/__pycache__/cpasync.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.arch.instmma",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/arch/instmma.py",
+      "file_sha256": "e2fe27d3c319723db29c50e0c0159ff0787c318abd9448e6f2641a538f648b45",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/arch/__pycache__/instmma.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.arch.ldmatrix",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/arch/ldmatrix.py",
+      "file_sha256": "952b150f190d99ae2eff3308073c941dced89fc69f620e7753f375ba42009b9e",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/arch/__pycache__/ldmatrix.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.arch.memory",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/arch/memory.py",
+      "file_sha256": "26dc4440656a37513f41253a8beaf8e8d5003be682b9d3b2e56eefbfaa2b72fd",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/arch/__pycache__/memory.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.arch.tensorop",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/arch/tensorop.py",
+      "file_sha256": "2405caf6320f0d1bcd369df4ff9b38b43c3c99dbb9e1c7f5e54973080f3253d2",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/arch/__pycache__/tensorop.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.bases",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/bases.py",
+      "file_sha256": "5a42c4112b5a944b77a0b0c38cfd7e639d4a87a8ea9d99ce0e01f5845956657b",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/__pycache__/bases.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.blockmma",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/blockmma/__init__.py",
+      "file_sha256": "90a665c80ff7625f879421b2c88196e9c825229417871e046fa7422040272f93",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/blockmma/__pycache__/__init__.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.blockmma.mma",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/blockmma/mma.py",
+      "file_sha256": "0f2a132b961ea7ed6898a2be29ff55ed5e1f5b0af4d714b0318e33c875b424a9",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/blockmma/__pycache__/mma.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.blockmma.mma_multistage",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/blockmma/mma_multistage.py",
+      "file_sha256": "ed3053a5beb514249953cd5246ccbff0f71ad942c64b0df87a319ceee4166afc",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/blockmma/__pycache__/mma_multistage.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.codeops",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/codeops.py",
+      "file_sha256": "8e49d2b54351fb5fa3c6a5c80bf8e3c640acc9c5fa287c8749db197832fe4505",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/__pycache__/codeops.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.constants",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/constants.py",
+      "file_sha256": "9b33011b8da44c97344d5ec54a118953478385970d6d8c0d5f1e3c76ce64c6c5",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/__pycache__/constants.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.core",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/core/__init__.py",
+      "file_sha256": "bcea4fae4557ca9268102cc5b4dfcb45e58c82c6e38577773c24e289b49e6008",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/core/__pycache__/__init__.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.core.metaarray",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/core/metaarray.py",
+      "file_sha256": "32df0208744117789c32d0f01931b214b5c6e0c9c37f65d8e009ab0e6e18ea21",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/core/__pycache__/metaarray.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.gemmmath",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/gemmmath/__init__.py",
+      "file_sha256": "066ac3b3393f4f83bbc19bd8ae09cbffc7fcd9bb7b37dc63ca1bbc228cb34673",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/gemmmath/__pycache__/__init__.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.kernel",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/kernel.py",
+      "file_sha256": "f172b0d1d27ce03e70491706b54a075ded314ed24785f6e0e22a307c55073b69",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/__pycache__/kernel.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.layout",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/layout.py",
+      "file_sha256": "02527508c08cc6e7dd7ec15df14582a035146884d37dc76dc932bfe538b4abfe",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/__pycache__/layout.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.layout_tensorop",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/layout_tensorop.py",
+      "file_sha256": "c4b0573256ceb2a479a0849ed867bb412f938c78b1384d76d9df76d200373026",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/__pycache__/layout_tensorop.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.main",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/main.py",
+      "file_sha256": "bda95a417ccbc2e05d291aea802f0b59a8a03c37f79e6802987479e5e2d6e2d3",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/__pycache__/main.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.mask",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/mask.py",
+      "file_sha256": "045f0954eacb46577d777753399673d208ac92e06bbdcaa8b39ec29d7e1f92c1",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/__pycache__/mask.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.mask_iters",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/mask_iters.py",
+      "file_sha256": "64d123dbd04217caa04bfc4cc1b670139ffe3176ec67c9d77352f440b8d5a337",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/__pycache__/mask_iters.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.nvrtc_code",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/nvrtc_code.py",
+      "file_sha256": "8411d0d086226e9126dcd6b08b144c085be6f453cf97ed025f54bcae32012408",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/__pycache__/nvrtc_code.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.out_iters",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/out_iters.py",
+      "file_sha256": "c0fb7f4d2ad8cbb7dcdbe48161ba771877ff2d740486d24a583c6794d3b4e8b1",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/__pycache__/out_iters.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.output_op",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/output_op/__init__.py",
+      "file_sha256": "9868ee58ca32f75d2c360c579bdf039a0e0afd3057e80b8a991730c142c55139",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/output_op/__pycache__/__init__.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.output_op.apply",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/output_op/apply.py",
+      "file_sha256": "e94dbf1a7d532e1e3b6b1c9e12c55ad9d54809601399b6c973752d8366a85980",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/output_op/__pycache__/apply.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.output_op.linear",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/output_op/linear.py",
+      "file_sha256": "128bc9c05058e256be84b2f1986d5664ae647387bc141d228649570ef9c1b9f7",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/output_op/__pycache__/linear.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.outputs",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/outputs/__init__.py",
+      "file_sha256": "542d935b2437941754f1d925612dd17836ce11a1e5982dae8098bc45c905ab08",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/outputs/__pycache__/__init__.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.thread_map",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/thread_map.py",
+      "file_sha256": "97c868ea943b8339b2d2dd3dee4aa512c645d09e4d04cd4ad400d4a14aee8c4d",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/__pycache__/thread_map.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.turing_iters",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/turing_iters.py",
+      "file_sha256": "68ebd9140995f54c5f465dab75790f89bc9254c9b4ca88cff9d26c01ec11395b",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/__pycache__/turing_iters.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.turing_my_iters",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/turing_my_iters.py",
+      "file_sha256": "45b4f0725a7f65e283f10a24bb288b57a447410129ffe3e17ac9081d1e47dbfd",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/__pycache__/turing_my_iters.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.turing_out_iters",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/turing_out_iters.py",
+      "file_sha256": "4b40e194be060695f7e214a10b6058686bdf14bd2d6fc1cf247ca7c3a10f5585",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/__pycache__/turing_out_iters.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.utils",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/utils.py",
+      "file_sha256": "791af8d92a659b863dbe7f7d6dd1d5726362cbda6363ebce7a8bd5f2874ce932",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/__pycache__/utils.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.volta_iters",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/volta_iters.py",
+      "file_sha256": "fc0b22b88a398d2378371048044413aebb6accb627a0b2dd158d3b8ca01dad39",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/__pycache__/volta_iters.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.volta_out_iters",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/volta_out_iters.py",
+      "file_sha256": "757db5d8fd803f57e1cb563059c68bd03f818f5d05344361b8d9aced83d12716",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/__pycache__/volta_out_iters.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.wmma",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/wmma/__init__.py",
+      "file_sha256": "d761a2eef181d259ec38c1aecf70894ff61c0f72620e6434b0bb160810032c09",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/wmma/__pycache__/__init__.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.wmma.simt",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/wmma/simt.py",
+      "file_sha256": "6a72eb016c07a787efcb83f2417889fbaceb673fc9e256ff5d2e1355b1897771",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/wmma/__pycache__/simt.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.wmma.turing",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/wmma/turing.py",
+      "file_sha256": "267611f466b1a4873debc186a91160282530ae3e1adc79a9e1fa276c32097c83",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/wmma/__pycache__/turing.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.gemm.wmma.volta",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/wmma/volta.py",
+      "file_sha256": "5d621c55ea66b1c0ea213ccda0156e21f8128b346a449ca101e7168d0912b7a2",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/gemm/wmma/__pycache__/volta.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.nvrtc",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/nvrtc/__init__.py",
+      "file_sha256": "87f5d60e1a3ba52812a3dad645a9c35af78146bcf66aa87574164ce8b93a39ad",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/nvrtc/__pycache__/__init__.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.tensorview",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/tensorview/__init__.py",
+      "file_sha256": "faa28c56b340f02b04c3926027aaceb8483bc8399ea92bceb247cc2529f22825",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/tensorview/__pycache__/__init__.cpython-38.pyc",
+        "tf32": 13
+      }
+    },
+    {
+      "module": "cumm.tensorview.gemm",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/tensorview/gemm.py",
+      "file_sha256": "5eb844f6f423012d903d88ba544681c77398802fa6ef6ccabf24c003af11fc6d",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/tensorview/__pycache__/gemm.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "cumm.tensorview.utils",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/tensorview/utils.py",
+      "file_sha256": "67a566169470bce331a42f4ed86197a0d878bae4f990056153b9be06a19d9234",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/cumm/tensorview/__pycache__/utils.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "spconv",
+      "version": "2.3.6",
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/__init__.py",
+      "file_sha256": "c51232ea81b35f4a688c0cf9bc68d5b6478035ff95c86f4d94af1a51b31765a5",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/__pycache__/__init__.cpython-38.pyc",
+        "algocore": {
+          "type": "builtins.module",
+          "known_attributes": {}
+        },
+        "algo": {
+          "type": "builtins.module",
+          "known_attributes": {}
+        }
+      }
+    },
+    {
+      "module": "spconv.__version__",
+      "version": "2.3.6",
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/__version__.py",
+      "file_sha256": "09831c44734f099f437d45afa22b362470313548cadb63d3fbc6dadd0450bd64",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/__pycache__/__version__.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "spconv.algo",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/algo.py",
+      "file_sha256": "70cadcbc218d5d8b92f4c4d956061b44377df58938ebaff96095a1128361c162",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/__pycache__/algo.cpython-38.pyc",
+        "algocore": {
+          "type": "builtins.module",
+          "known_attributes": {}
+        },
+        "ALL_ALGO_DESPS": {
+          "type": "list",
+          "length": 84,
+          "entries": [
+            {
+              "key": "0",
+              "value": {
+                "type": "cumm.core_cc.tensorview_bind.GemmAlgoDesp",
+                "known_attributes": {},
+                "repr": "Simt_f32f32f32f32f32ttt_m64n256k8m32n64k8A1_200_S1"
+              }
+            },
+            {
+              "key": "1",
+              "value": {
+                "type": "cumm.core_cc.tensorview_bind.GemmAlgoDesp",
+                "known_attributes": {},
+                "repr": "Simt_f32f32f32f32f32tnt_m64n256k8m32n64k8A1_200_S1"
+              }
+            },
+            {
+              "key": "2",
+              "value": {
+                "type": "cumm.core_cc.tensorview_bind.GemmAlgoDesp",
+                "known_attributes": {},
+                "repr": "Simt_f32f32f32f32f32ntt_m64n256k8m32n64k8A1_210_S2"
+              }
+            },
+            {
+              "key": "3",
+              "value": {
+                "type": "cumm.core_cc.tensorview_bind.GemmAlgoDesp",
+                "known_attributes": {},
+                "repr": "Simt_f32f32f32f32f32ttt_m32n128k16m32n32k8A1_200_S1"
+              }
+            },
+            {
+              "key": "4",
+              "value": {
+                "type": "cumm.core_cc.tensorview_bind.GemmAlgoDesp",
+                "known_attributes": {},
+                "repr": "Simt_f32f32f32f32f32tnt_m32n128k16m32n32k8A1_200_S1"
+              }
+            },
+            {
+              "key": "5",
+              "value": {
+                "type": "cumm.core_cc.tensorview_bind.GemmAlgoDesp",
+                "known_attributes": {},
+                "repr": "Simt_f32f32f32f32f32ntt_m32n128k16m32n32k8A1_210_S2"
+              }
+            },
+            {
+              "key": "6",
+              "value": {
+                "type": "cumm.core_cc.tensorview_bind.GemmAlgoDesp",
+                "known_attributes": {},
+                "repr": "Simt_f32f32f32f32f32ttt_m32n512k8m32n64k8A1_200_S1"
+              }
+            },
+            {
+              "key": "7",
+              "value": {
+                "type": "cumm.core_cc.tensorview_bind.GemmAlgoDesp",
+                "known_attributes": {},
+                "repr": "Simt_f32f32f32f32f32tnt_m32n512k8m32n64k8A1_200_S1"
+              }
+            }
+          ]
+        },
+        "ALL_CONV_ALGO_DESPS": {
+          "type": "list",
+          "length": 644,
+          "entries": [
+            {
+              "key": "0",
+              "value": {
+                "type": "cumm.core_cc.tensorview_bind.ConvAlgoDesp",
+                "known_attributes": {},
+                "repr": "Simt_f32f32f32f32f32ttt_m32n128k16m32n32k8A1_200_C311LLL_SK"
+              }
+            },
+            {
+              "key": "1",
+              "value": {
+                "type": "cumm.core_cc.tensorview_bind.ConvAlgoDesp",
+                "known_attributes": {},
+                "repr": "Simt_f32f32f32f32f32ttt_m32n128k16m32n32k8A1_200_C311LLL_SKD"
+              }
+            },
+            {
+              "key": "2",
+              "value": {
+                "type": "cumm.core_cc.tensorview_bind.ConvAlgoDesp",
+                "known_attributes": {},
+                "repr": "Simt_f32f32f32f32f32tnt_m32n128k16m32n32k8A1_200_C301LLL_SK"
+              }
+            },
+            {
+              "key": "3",
+              "value": {
+                "type": "cumm.core_cc.tensorview_bind.ConvAlgoDesp",
+                "known_attributes": {},
+                "repr": "Simt_f32f32f32f32f32tnt_m32n128k16m32n32k8A1_200_C301LLL_SKD"
+              }
+            },
+            {
+              "key": "4",
+              "value": {
+                "type": "cumm.core_cc.tensorview_bind.ConvAlgoDesp",
+                "known_attributes": {},
+                "repr": "Simt_f16f16f16f32f32ttt_m32n128k16m32n32k8A1_200_C311LLL_SK"
+              }
+            },
+            {
+              "key": "5",
+              "value": {
+                "type": "cumm.core_cc.tensorview_bind.ConvAlgoDesp",
+                "known_attributes": {},
+                "repr": "Simt_f16f16f16f32f32ttt_m32n128k16m32n32k8A1_200_C311LLL_SKD"
+              }
+            },
+            {
+              "key": "6",
+              "value": {
+                "type": "cumm.core_cc.tensorview_bind.ConvAlgoDesp",
+                "known_attributes": {},
+                "repr": "Simt_f16f16f16f32f32tnt_m32n128k16m32n32k8A1_200_C301LLL_SK"
+              }
+            },
+            {
+              "key": "7",
+              "value": {
+                "type": "cumm.core_cc.tensorview_bind.ConvAlgoDesp",
+                "known_attributes": {},
+                "repr": "Simt_f16f16f16f32f32tnt_m32n128k16m32n32k8A1_200_C301LLL_SKD"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "spconv.algocore",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/algocore.py",
+      "file_sha256": "3fe8525576734a1b3b1ff7003b58d06f1d633d66546fe3cee27d462ffd06d36f",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/__pycache__/algocore.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "spconv.build",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/build.py",
+      "file_sha256": "fbf202e4c082b27f87657ff723a163afe9fa84995b0f4451bd9f0aa2f53c04f8",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/__pycache__/build.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "spconv.constants",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/constants.py",
+      "file_sha256": "716366952ebffd209c12a36502c4f3a12f56095b05f5edc7ef034b86830cdb28",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/__pycache__/constants.cpython-38.pyc",
+        "SPCONV_ALLOW_TF32": false
+      }
+    },
+    {
+      "module": "spconv.core",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/core.py",
+      "file_sha256": "e3545aa562ef5b6aadefbab6f24961adecfa334f19d649258d5f674b01b1ae5a",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/__pycache__/core.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "spconv.core_cc",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/core_cc.cpython-38-x86_64-linux-gnu.so",
+      "file_sha256": "707d3d62771bce0042d5d08b1bf7aafb6255ababbb44014454c416750b06fd5a",
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.csrc",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.csrc.hash",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.csrc.hash.core",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.csrc.sparse",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.csrc.sparse.all",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.csrc.sparse.all.ops1d",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.csrc.sparse.all.ops2d",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.csrc.sparse.all.ops3d",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.csrc.sparse.all.ops4d",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.csrc.sparse.all.ops_cpu1d",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.csrc.sparse.all.ops_cpu2d",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.csrc.sparse.all.ops_cpu3d",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.csrc.sparse.all.ops_cpu4d",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.csrc.sparse.alloc",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.csrc.sparse.convops",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.csrc.sparse.convops.convops",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.csrc.sparse.convops.gemmops",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.csrc.sparse.convops.spops",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.csrc.sparse.inference",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.csrc.utils",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.csrc.utils.boxops",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.csrc.utils.pcc",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.cumm",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.cumm.common",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.cumm.conv",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.cumm.conv.main",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.cumm.gemm",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.core_cc.cumm.gemm.main",
+      "version": null,
+      "file": null,
+      "file_sha256": null,
+      "already_exposed_algorithm_cache_attributes": {}
+    },
+    {
+      "module": "spconv.cppconstants",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/cppconstants.py",
+      "file_sha256": "586f4b49f48e90ba7c6739390cd5dbbd26be300d86dc8ab6edbc44c460c87daa",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/__pycache__/cppconstants.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "spconv.debug_utils",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/debug_utils.py",
+      "file_sha256": "50d5195d7fb71cbbb0841508d153a2dea1115a6ed227a4a7f12d1aebd301ba96",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/__pycache__/debug_utils.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "spconv.pytorch",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/__init__.py",
+      "file_sha256": "1436004c99606eb98ff0f91c5fbecbb06f15f5a258083b0ef6252e4acdae21f6",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/__pycache__/__init__.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "spconv.pytorch.constants",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/constants.py",
+      "file_sha256": "230b3e3ab4095933be767b80104418f315881c7a902a0111701b08b68b6652bb",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/__pycache__/constants.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "spconv.pytorch.conv",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/conv.py",
+      "file_sha256": "728e5eb2d90b449e05118893c833fc252e276d71fb307fd29c2488beb9670b9c",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/__pycache__/conv.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "spconv.pytorch.core",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/core.py",
+      "file_sha256": "ade266cee8c81b8a65625523dbb390dca7fc1911775783123875f5f540f848b3",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/__pycache__/core.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "spconv.pytorch.cppcore",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/cppcore.py",
+      "file_sha256": "b82c614d972481f53e98b99eb0cd1906882e6a6fee6cbc02ff3d9213dcd0b1aa",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/__pycache__/cppcore.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "spconv.pytorch.functional",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/functional.py",
+      "file_sha256": "d281ea121a58c78dbdd2583bf6470090b7534438c2d2ee63dc4604c688f2d2e1",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/__pycache__/functional.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "spconv.pytorch.hash",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/hash.py",
+      "file_sha256": "bc23e918b632cc0dd7f8fc982db16218840f64d0e0db7c4caf00f8ddc91ef1bf",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/__pycache__/hash.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "spconv.pytorch.identity",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/identity.py",
+      "file_sha256": "7d867487391c5355c76aeb41f83a9613d9996fa4d08bf4b222912a6fdd707244",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/__pycache__/identity.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "spconv.pytorch.modules",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/modules.py",
+      "file_sha256": "e6ca937c8084f9143cdaafab7877ad3f1b8d4356c01b48a5b0c0594e06da0e12",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/__pycache__/modules.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "spconv.pytorch.ops",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/ops.py",
+      "file_sha256": "9af6beeacba0b9ea8a5e68ed9a7600703f8abc2238bdcff3d8037b9de1974aac",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/__pycache__/ops.cpython-38.pyc",
+        "SPCONV_ALLOW_TF32": false
+      }
+    },
+    {
+      "module": "spconv.pytorch.pool",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/pool.py",
+      "file_sha256": "22165093f91de35483c7b7a7efba385337c97de2de8e0e7a258d4f27d1585a5e",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/__pycache__/pool.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "spconv.pytorch.tables",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/tables.py",
+      "file_sha256": "837f8e7db7c25b821e6cb99d310136d7d704485857d7af469449759c9a99fb24",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/pytorch/__pycache__/tables.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "spconv.tools",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/tools.py",
+      "file_sha256": "47731781a5d10ab264bd7c5fafdba3fcaab6d19bc81c1ddd0e96c2e2c4cd2810",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/__pycache__/tools.cpython-38.pyc"
+      }
+    },
+    {
+      "module": "spconv.utils",
+      "version": null,
+      "file": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/utils/__init__.py",
+      "file_sha256": "c71bd233c29fc0d7e45be1a1809cf983b532f4dd5929762fd12559b8e495d219",
+      "already_exposed_algorithm_cache_attributes": {
+        "__cached__": "/duqifei/duqifei/.conda/envs/pointcept/lib/python3.8/site-packages/spconv/utils/__pycache__/__init__.cpython-38.pyc"
+      }
+    }
+  ],
+  "source_verified_after": true,
+  "historical_feature_exact": false,
+  "outcome": "differences_found",
+  "exit_code": 2,
+  "elapsed_seconds": 26.562692876905203,
+  "report_sha256": "2a77a5f7bb2df71f0a3b1e0c952e43d5475a849ec933012421818aa43fd2959e"
+}

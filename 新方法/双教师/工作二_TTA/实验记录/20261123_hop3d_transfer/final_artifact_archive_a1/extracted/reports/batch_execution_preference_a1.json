@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "utc": "2026-11-23T05:18:15.129193+00:00",
+  "user_instruction": "不需要每套都检查，全部跑完检查就行",
+  "physical_gpu": 7,
+  "execution_policy": "finish registered whole-stage batches; unified acceptance after all experiments",
+  "per_registration_manual_acceptance": false,
+  "per_registration_agent_notifications": false,
+  "existing_support_job_preserved": true,
+  "support_job": "/chencen005/users/duqifei/work2_hop3d_readout_20261123_v3/jobs/support_all_a1",
+  "support_state_at_registration": {
+    "status": "running",
+    "pid": 832416,
+    "pgid": 832416,
+    "completed": 6,
+    "total": 20,
+    "current": "sc200_k5_r2",
+    "child_pid": 3278099
+  },
+  "source_method_manifest_sha256": "4744c991ca5cd2e9827e99e823c17d14558ec068d94cf912110586060844686f",
+  "source_method_or_model_changed": false,
+  "next_steps": [
+    "wait for entire support_all_a1 terminal state",
+    "submit one CPU select batch for all registrations without a completed selection",
+    "submit one GPU7 batch for all twenty registrations and both inference RNGs",
+    "after all queries complete, submit one CPU independent evaluation batch",
+    "run unified support-bank, prediction, metric, source-identity and cost acceptance"
+  ],
+  "necessary_runtime_contracts_retained": [
+    "strict checkpoint and source identity",
+    "sealed prerequisite integrity",
+    "GPU7 UUID and shared resource locks",
+    "query GT accessed only by independent evaluation after sealed predictions",
+    "fresh outputs and failed directories retained"
+  ],
+  "controller_submits_stage_batches_after_previous_stage_terminal": true,
+  "no_automatic_next_stage_in_running_scripts": true,
+  "pending_single_select_plan_not_launched": "plans_v1/select_scpp_k1_r2_a1.json",
+  "completed_selection_keys": [
+    "scpp_k5_r1",
+    "scpp_k1_r1",
+    "sc200_k5_r1",
+    "sc200_k1_r1",
+    "scpp_k5_r2"
+  ],
+  "query_gt_read_by_this_record": false
+}

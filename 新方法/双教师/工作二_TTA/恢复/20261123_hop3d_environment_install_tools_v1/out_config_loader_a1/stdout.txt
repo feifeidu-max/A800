@@ -1,0 +1,367 @@
+{
+  "config_py_head": [
+    {
+      "line": 1,
+      "text": "# Copyright (c) OpenMMLab. All rights reserved."
+    },
+    {
+      "line": 2,
+      "text": "import ast"
+    },
+    {
+      "line": 3,
+      "text": "import copy"
+    },
+    {
+      "line": 4,
+      "text": "import os"
+    },
+    {
+      "line": 5,
+      "text": "import os.path as osp"
+    },
+    {
+      "line": 6,
+      "text": "import platform"
+    },
+    {
+      "line": 7,
+      "text": "import shutil"
+    },
+    {
+      "line": 8,
+      "text": "import sys"
+    },
+    {
+      "line": 9,
+      "text": "import tempfile"
+    },
+    {
+      "line": 10,
+      "text": "import uuid"
+    },
+    {
+      "line": 11,
+      "text": "import warnings"
+    },
+    {
+      "line": 12,
+      "text": "from argparse import Action, ArgumentParser"
+    },
+    {
+      "line": 13,
+      "text": "from collections import abc"
+    },
+    {
+      "line": 14,
+      "text": "from importlib import import_module"
+    },
+    {
+      "line": 15,
+      "text": ""
+    },
+    {
+      "line": 16,
+      "text": "from addict import Dict"
+    },
+    {
+      "line": 17,
+      "text": "from yapf.yapflib.yapf_api import FormatCode"
+    },
+    {
+      "line": 18,
+      "text": ""
+    },
+    {
+      "line": 19,
+      "text": "from .misc import import_modules_from_strings"
+    },
+    {
+      "line": 20,
+      "text": "from .path import check_file_exist"
+    },
+    {
+      "line": 21,
+      "text": ""
+    },
+    {
+      "line": 22,
+      "text": "if platform.system() == \"Windows\":"
+    },
+    {
+      "line": 23,
+      "text": "    import regex as re"
+    },
+    {
+      "line": 24,
+      "text": "else:"
+    },
+    {
+      "line": 25,
+      "text": "    import re"
+    },
+    {
+      "line": 26,
+      "text": ""
+    },
+    {
+      "line": 27,
+      "text": "BASE_KEY = \"_base_\""
+    },
+    {
+      "line": 28,
+      "text": "DELETE_KEY = \"_delete_\""
+    },
+    {
+      "line": 29,
+      "text": "DEPRECATION_KEY = \"_deprecation_\""
+    },
+    {
+      "line": 30,
+      "text": "RESERVED_KEYS = [\"filename\", \"text\", \"pretty_text\"]"
+    },
+    {
+      "line": 31,
+      "text": ""
+    },
+    {
+      "line": 32,
+      "text": ""
+    },
+    {
+      "line": 33,
+      "text": "class ConfigDict(Dict):"
+    },
+    {
+      "line": 34,
+      "text": "    def __missing__(self, name):"
+    },
+    {
+      "line": 35,
+      "text": "        raise KeyError(name)"
+    },
+    {
+      "line": 36,
+      "text": ""
+    },
+    {
+      "line": 37,
+      "text": "    def __getattr__(self, name):"
+    },
+    {
+      "line": 38,
+      "text": "        try:"
+    },
+    {
+      "line": 39,
+      "text": "            value = super(ConfigDict, self).__getattr__(name)"
+    },
+    {
+      "line": 40,
+      "text": "        except KeyError:"
+    }
+  ],
+  "config_py_mmcv": [
+    {
+      "line": 87,
+      "text": "\"/home/kchen/projects/mmcv/tests/data/config/a.py\""
+    },
+    {
+      "line": 91,
+      "text": "\"Config [path: /home/kchen/projects/mmcv/tests/data/config/a.py]: \""
+    },
+    {
+      "line": 543,
+      "text": "import mmcv"
+    },
+    {
+      "line": 547,
+      "text": "return mmcv.dump(cfg_dict, file_format=file_format)"
+    },
+    {
+      "line": 549,
+      "text": "mmcv.dump(cfg_dict, file)"
+    }
+  ],
+  "models/builder.py": [
+    "\"\"\"",
+    "Model Builder",
+    "",
+    "Author: Zhaochong An (anzhaochong@outlook.com)",
+    "Please cite our work if the code is helpful to you.",
+    "\"\"\"",
+    "",
+    "from pointcept.utils.registry import Registry",
+    "",
+    "MODELS = Registry(\"models\")",
+    "MODULES = Registry(\"modules\")",
+    "",
+    "",
+    "def build_model(cfg):",
+    "    \"\"\"Build models.\"\"\"",
+    "    return MODELS.build(cfg)"
+  ],
+  "models/modules.py": [
+    "import sys",
+    "import torch.nn as nn",
+    "import spconv.pytorch as spconv",
+    "from collections import OrderedDict",
+    "from pointcept.models.utils.structure import Point",
+    "",
+    "",
+    "class PointModule(nn.Module):",
+    "    r\"\"\"PointModule",
+    "    placeholder, all module subclass from this will take Point in PointSequential.",
+    "    \"\"\"",
+    "",
+    "    def __init__(self, *args, **kwargs):",
+    "        super().__init__(*args, **kwargs)",
+    "",
+    "",
+    "class PointSequential(PointModule):",
+    "    r\"\"\"A sequential container.",
+    "    Modules will be added to it in the order they are passed in the constructor.",
+    "    Alternatively, an ordered dict of modules can also be passed in.",
+    "    \"\"\"",
+    "",
+    "    def __init__(self, *args, **kwargs):",
+    "        super().__init__()",
+    "        if len(args) == 1 and isinstance(args[0], OrderedDict):"
+  ],
+  "models/losses/__init__.py": [
+    "from .builder import build_criteria",
+    "",
+    "from .misc import CrossEntropyLoss, SmoothCELoss, DiceLoss, FocalLoss, BinaryFocalLoss",
+    "from .lovasz import LovaszLoss"
+  ],
+  "models/utils/structure.py": [
+    "import torch",
+    "import spconv.pytorch as spconv",
+    "",
+    "try:",
+    "    import ocnn",
+    "except ImportError:",
+    "    ocnn = None",
+    "from addict import Dict",
+    "",
+    "from pointcept.models.utils.serialization import encode, decode",
+    "from pointcept.models.utils import offset2batch, batch2offset",
+    "",
+    "",
+    "class Point(Dict):",
+    "    \"\"\"",
+    "    Point Structure of Pointcept",
+    "",
+    "    A Point (point cloud) in Pointcept is a dictionary that contains various properties of",
+    "    a batched point cloud. The property with the following names have a specific definition",
+    "    as follows:",
+    "",
+    "    - \"coord\": original coordinate of point cloud;",
+    "    - \"grid_coord\": grid coordinate for specific grid size (related to GridSampling);",
+    "    Point also support the following optional attributes:",
+    "    - \"offset\": if not exist, initialized as batch size is 1;"
+  ],
+  "repo/tools/train.py": [
+    "\"\"\"",
+    "Main Training Script",
+    "",
+    "Author: Zhaochong An (anzhaochong@outlook.com)",
+    "Please cite our work if the code is helpful to you.",
+    "\"\"\"",
+    "",
+    "from pointcept.engines.defaults import (",
+    "    default_argument_parser,",
+    "    default_config_parser,",
+    "    default_setup,",
+    ")",
+    "from pointcept.engines.train import TRAINERS",
+    "from pointcept.engines.launch import launch",
+    "",
+    "",
+    "def main_worker(cfg):",
+    "    cfg = default_setup(cfg)",
+    "    trainer = TRAINERS.build(dict(type=cfg.train.type, cfg=cfg))",
+    "    trainer.train()",
+    "",
+    "",
+    "def main():",
+    "    args = default_argument_parser().parse_args()",
+    "    cfg = default_config_parser(args.config_file, args.options)",
+    "",
+    "    launch(",
+    "        main_worker,",
+    "        num_gpus_per_machine=args.num_gpus,",
+    "        num_machines=args.num_machines,",
+    "        machine_rank=args.machine_rank,",
+    "        dist_url=args.dist_url,",
+    "        cfg=(cfg,),",
+    "    )",
+    "",
+    "",
+    "if __name__ == \"__main__\":",
+    "    main()"
+  ],
+  "repo/tools/test.py": [
+    "\"\"\"",
+    "Main Testing Script",
+    "",
+    "Author: Zhaochong An (anzhaochong@outlook.com)",
+    "Please cite our work if the code is helpful to you.",
+    "\"\"\"",
+    "",
+    "from pointcept.engines.defaults import (",
+    "    default_argument_parser,",
+    "    default_config_parser,",
+    "    default_setup,",
+    ")",
+    "from pointcept.engines.test import TESTERS",
+    "from pointcept.engines.launch import launch",
+    "",
+    "",
+    "def main_worker(cfg):",
+    "    cfg = default_setup(cfg)",
+    "    tester = TESTERS.build(dict(type=cfg.test.type, cfg=cfg))",
+    "    tester.test()",
+    "",
+    "",
+    "def main():",
+    "    args = default_argument_parser().parse_args()",
+    "    cfg = default_config_parser(args.config_file, args.options)",
+    "",
+    "    launch(",
+    "        main_worker,",
+    "        num_gpus_per_machine=args.num_gpus,",
+    "        num_machines=args.num_machines,",
+    "        machine_rank=args.machine_rank,",
+    "        dist_url=args.dist_url,",
+    "        cfg=(cfg,),",
+    "    )",
+    "",
+    "",
+    "if __name__ == \"__main__\":",
+    "    main()"
+  ],
+  "requirements": {
+    "repo/pointcept/models/PLA/requirements.txt": [
+      "open3d",
+      "numpy",
+      "torch==1.8.1+cu111",
+      "torchvision==0.9.1+cu111",
+      "tensorboardX",
+      "easydict",
+      "pyyaml",
+      "tqdm",
+      "SharedArray",
+      "scipy",
+      "opencv-python",
+      "plyfile",
+      "matplotlib",
+      "scikit-learn",
+      "scikit-image",
+      "pandas",
+      "transformers",
+      "clip @ git+https://github.com/openai/CLIP.git",
+      "spconv-cu111"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "cross_domain_statistics_visual_review_v1",
+  "analysis_directory": "thesis/analysis_v2",
+  "analysis_sha256": "0a1dd000570d425f7ba34bd25ce2aaf66f5d18a216b9a228cae4f8e5e01c7857",
+  "mode": "主会话直接检查全部5份预渲染PNG；本会话视觉代理因provider-not-found不可用",
+  "pass": true,
+  "figures": [
+    {"file":"main_hm_support_trial_sd.png","sha256":"ddc349b0d0265a1b6b40110bb6f1ff23daeb3055c6481ebacddacfe17cd2a5ae","pass":true,"evidence":"两shot分面，误差线与全部五trial点可见，轴从零开始，中文标题无裁切；两分面刻度不同但各自明确。"},
+    {"file":"paired_hm_each_trial.png","sha256":"458e64dc8f259e99d1d27c74bb82651ce5e81977e6630ba87d37e13967abf2b2","pass":true,"evidence":"三个固定配对、五trial全部显示；1shot负收益可见，零线明确，图例不挡数据点。"},
+    {"file":"class_iou_delta_k1.png","sha256":"2dcb2c9f9dc60a4afc334f6f57f8ce47532143dadded66696200b282897c48b0","pass":true,"evidence":"25类协议顺序与7/18分界可读，保留负差与误差线，无文本遮挡；适合附录整页展示。"},
+    {"file":"class_iou_delta_k5.png","sha256":"c3c84ecc015d03d7b69c7b547169198421c0adfd9206d04171b7c8b21ca4a96d","pass":true,"evidence":"25类完整保留，墙地板主导现象可见，不将近零类删掉；误差线及坐标未裁切。"},
+    {"file":"gt_group_flow_percent.png","sha256":"c9768748c85f1730743417a7a3e650e6d620491b85bd0dfc6352aeffdf643929","pass":true,"evidence":"四分面均为0—100%比例，图例移至底部外侧后不再遮挡柱形，四种预测去向可区分。"}
+  ],
+  "repair_history": "analysis_v1误判流动图的图例遮住右侧柱形；v2移至整图底部外侧，并将图中trial改为支持试验。数值表和原score未修改。",
+  "limitations": [
+    "这是版面和可读性验收，不是可重复性或方法有效性证明。",
+    "同权重单模型重放与原68头共享预测不逐位一致的问题尚待诊断，图中原score数字不因此变成部署可靠性结论。",
+    "误差线是支持试验样本标准差，不是独立查询测试或统计显著性。",
+    "SVG/PDF均保留矢量图形；中文可编辑程度由导出方式决定，数值与绘图作者源码可重生成。"
+  ]
+}

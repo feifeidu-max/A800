@@ -1,0 +1,5380 @@
+{
+  "version": 1,
+  "gate_pass": false,
+  "real_official_preparation_verified": true,
+  "started_unix": 1793952250.023078,
+  "query_gt_loaded": false,
+  "arguments": {
+    "root": "/duqifei/duqifei/fewshot/HOP3D",
+    "target_root": "/datasets/public/ScanNetpp",
+    "protocol": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/snapshots/verify01/evidence/protocol_7plus18_candidate.json",
+    "registration": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/snapshots/verify01/evidence/target_k5_trial1_manifest.json",
+    "source_config": "/duqifei/duqifei/fewshot/HOP3D/exp/scannet200/hop3d_formal_phase1_scannet200_5shot_gpu4567_20260701_run1/config.py",
+    "weight": "/duqifei/duqifei/fewshot/HOP3D/exp/scannet200/hop3d_formal_phase1_scannet200_5shot_gpu4567_20260701_run1/model/model_best.pth",
+    "snapshot_dir": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/snapshots/verify01/evidence/source_snapshot_20261106",
+    "out": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/evidence/live_verification01.json",
+    "execution_spec": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/snapshots/verify01/execution_spec_gpu.json",
+    "target_config": "/duqifei/duqifei/fewshot/HOP3D/configs/scannetpp/phase2_entropy_256_k5_5.py",
+    "seed": 20261106,
+    "max_forward_points": 102400
+  },
+  "scope": "one registered real support chunk and first original query scene; bounded model integration gate",
+  "limitations": [
+    "One scene/seed does not prove equivalence on every scene.",
+    "Only one bounded source forward per split; no model efficacy or accuracy evaluation.",
+    "Float32/float64 aggregation diagnostic reuses one real forward on covered indices only.",
+    "Formal runner must validate these exact file hashes and use official float32 accumulation.",
+    "The target_adapter formal_eval lock is unchanged."
+  ],
+  "execution_spec": {
+    "version": 2,
+    "scope": "cross_domain_trial1_k5_gpu_experiment",
+    "previous_preparation_spec": "execution_spec.json",
+    "authorization": "用户最新明确指示：GPU 已经空闲 请你进行接下来的实验",
+    "gpu_execution_allowed": true,
+    "allowed_future_gpu": 7,
+    "gpu_execution": {
+      "cuda_visible_devices": "7",
+      "device": "cuda:0",
+      "max_concurrent_processes": 1,
+      "torch_memory_fraction": 0.35,
+      "max_fragment_points": 102400,
+      "threads": 4,
+      "terminate_existing_processes": false,
+      "last_resource_probe": {
+        "total_mib": 81920,
+        "free_mib": 81216,
+        "used_mib": 6,
+        "utilization_percent": 0
+      }
+    },
+    "protocol_sha256": "9383535441dc3d979a4ca721d9914943bbb9c60cc043f1c5b19e175debcec1e0",
+    "source_checkpoint_sha256": "4cea217dd2059556dbd60c7caa840734544250a0c3e91cb9ecb9daf29e30ec2d",
+    "source_config_sha256": "d8ce104eb36b6b7f0400ccf0fdca9163508fe1c4507ef1400ed37f18bb018549",
+    "internal_classes": 30,
+    "evaluation_base_classes": 7,
+    "evaluation_novel_classes": 18,
+    "source_base_internal_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "protected_common_base_internal_ids": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "trainable_parameters": [
+      "novel_proto",
+      "classifier_n"
+    ],
+    "frozen_parameters": [
+      "backbone",
+      "base_proto",
+      "classifier"
+    ],
+    "frozen_backbone_mode": "eval",
+    "arms": [
+      "S0",
+      "Sinit",
+      "B1",
+      "A1"
+    ],
+    "initialization_seeds": [
+      20261106,
+      20261107
+    ],
+    "feature_seed": 20261106,
+    "first_trial": 1,
+    "first_shot": 5,
+    "support_cache": {
+      "entries": 90,
+      "positive_points_per_entry_max": 4096,
+      "unlabelled_points_per_entry_max": 4096,
+      "sampling": "fixed deterministic raw point sampling after label-independent full geometry forwards",
+      "feature_aggregation": "mean frozen per-fragment features on prepared points then inverse to raw; teacher computed from cached mean features",
+      "note": "This fixed training feature approximation is shared by B1/A1. Query evaluation aggregates per-fragment probabilities instead."
+    },
+    "head_training": {
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.01,
+      "steps_per_entry": 10,
+      "positive_points_per_entry": 1024,
+      "unlabelled_points_per_entry": 1024,
+      "gradient_clip_norm": 5.0,
+      "anchor_weight_B1": 0.0,
+      "anchor_weight_A1": 0.1,
+      "source_confidence_threshold": 0.9,
+      "exclude_authorized_novel_from_anchor": true,
+      "sampling": "equal cyclic support-entry exposure; per-step deterministic point sampling",
+      "hyperparameter_status": "predeclared engineering defaults, not tuned on target validation"
+    },
+    "evaluation": {
+      "original_scenes": 50,
+      "feature_forward_shared_across_arms": true,
+      "probability_accumulation_dtype": "torch.float32",
+      "argmax_internal_classes": 30,
+      "source_private_predictions_count_as_error": true,
+      "query_ground_truth": "separate scoring process after all predictions saved",
+      "live_verification_required": true
+    },
+    "early_continuation_gate": {
+      "HM_gain_over_B1_percentage_points": 0.3,
+      "Base_change_min_percentage_points": -0.3,
+      "both_seeds_same_direction": true,
+      "evaluation_original_scenes": 50,
+      "model_effectiveness_verified": false
+    },
+    "pre_gpu_requirements": [
+      "source checkpoint/class/recipe hashes bound",
+      "CPU head and gradient tests pass",
+      "official preprocessing equivalence verified before formal evaluation",
+      "same initialization and support exposure across B1/A1",
+      "query ground truth excluded until predictions saved",
+      "user releases GPU7 for this task"
+    ]
+  },
+  "bindings": {
+    "execution_spec_sha256": "e50584fd0331d4a4235a14cb52f054911c4dca1f5ca665b84376b80928125eea",
+    "protocol_file_sha256": "91f7681894957bde01b464fe3e60250ae899a07caebab0f916f1f5ba953c5661",
+    "registration_file_sha256": "b5cb147e2898eb494c7a63c861067aab65a29bf77651c152172af7abcb5476de",
+    "protocol_sha256": "9383535441dc3d979a4ca721d9914943bbb9c60cc043f1c5b19e175debcec1e0",
+    "registration_sha256": "2df008eed4c9b4e1ca6561f74e4e31d5d540d7830f85622415464addc495bfc8",
+    "source_sha256": {
+      "live_model.py": "16248539729bfffd03a4f597d2aebecc2b6a92bb13f2169b857a314c2daa09e4",
+      "target_adapter.py": "e9d6816c97836d50e1a6f506f81bb04c6d81dd625e414936f82a6816af24c4dd",
+      "target_data.py": "a4a3e2736dcb1e89d5a10fa1ced6b953d9bf314ee2081fc0b074f2ad4a43b2f8",
+      "novel_head.py": "a0ea482c8e1f61038166937177a8d5ec021b3eda8412ef59ad3d99f73ef45a1b",
+      "protocol.py": "ce153001a16e15ff6f422a958a456aeac67971ee1c4199fb20e1432d19d3f87c",
+      "verify_live.py": "62457871c68f492aeef42f84f16aaf5efad41fd95f37aa9414361480a15eb28b"
+    },
+    "snapshot_sha256": {
+      "dataset_defaults.py": "8fa1174d41d00960496f7087718557e73f77acb28719ce257a2b581fb51a76f3",
+      "engine_test.py": "7fd9f152a3e272a04bbc8052bcddeda13bd6655802148ae8028538e7c8a71084",
+      "model_default.py": "1e3b44e4ffc9404e02cccd5999584ebac2997bd7e8a3574a48488d64fb90128b",
+      "pp_phase2.py": "00d2f3324323da4a8679f5af7fa89ad74c48eb1f8f9674cac80e8ebef11ce029",
+      "scannetpp.py": "ae112c661305ba2e36b4ce025b4b6d74f36f2c2dcb79d198308981d797191639",
+      "source_phase1.py": "d8ce104eb36b6b7f0400ccf0fdca9163508fe1c4507ef1400ed37f18bb018549",
+      "transform.py": "96102149811374dd7420c2d588d25aa5f4da9269605d627f1cb3f9bbbfb362f7"
+    },
+    "live_source_sha256": {
+      "/duqifei/duqifei/fewshot/HOP3D/pointcept/datasets/defaults.py": "8fa1174d41d00960496f7087718557e73f77acb28719ce257a2b581fb51a76f3",
+      "/duqifei/duqifei/fewshot/HOP3D/pointcept/engines/test.py": "7fd9f152a3e272a04bbc8052bcddeda13bd6655802148ae8028538e7c8a71084",
+      "/duqifei/duqifei/fewshot/HOP3D/pointcept/models/default.py": "1e3b44e4ffc9404e02cccd5999584ebac2997bd7e8a3574a48488d64fb90128b",
+      "/duqifei/duqifei/fewshot/HOP3D/pointcept/datasets/scannetpp.py": "ae112c661305ba2e36b4ce025b4b6d74f36f2c2dcb79d198308981d797191639",
+      "/duqifei/duqifei/fewshot/HOP3D/pointcept/datasets/transform.py": "96102149811374dd7420c2d588d25aa5f4da9269605d627f1cb3f9bbbfb362f7",
+      "/chencen005/users/duqifei/from_home/fewshot/HOP3D/exp/scannet200/hop3d_formal_phase1_scannet200_5shot_gpu4567_20260701_run1/config.py": "d8ce104eb36b6b7f0400ccf0fdca9163508fe1c4507ef1400ed37f18bb018549",
+      "/duqifei/duqifei/fewshot/HOP3D/configs/scannetpp/phase2_entropy_256_k5_5.py": "00d2f3324323da4a8679f5af7fa89ad74c48eb1f8f9674cac80e8ebef11ce029"
+    },
+    "source_checkpoint_sha256": "4cea217dd2059556dbd60c7caa840734544250a0c3e91cb9ecb9daf29e30ec2d",
+    "resolved_target_recipe_sha256": "4c0edadb3828c7972d51a4829df4ea6d8a9b5c963fbb03501817f9e5752ad1b1"
+  },
+  "checks": {
+    "execution_gpu_authorized": true,
+    "execution_gpu7_only": true,
+    "execution_resource_policy": true,
+    "execution_float32_evaluation": true,
+    "execution_dimensions": true,
+    "execution_freeze_policy": true,
+    "protocol_digest": true,
+    "registered_protocol": true,
+    "registration_digest": true,
+    "source_weight_bound": true,
+    "source_class_order": true,
+    "registered_shot_trial": true,
+    "seed_predeclared": true,
+    "bounded_fragment_size": true,
+    "snapshot:dataset_defaults.py": true,
+    "snapshot:engine_test.py": true,
+    "snapshot:model_default.py": true,
+    "snapshot:pp_phase2.py": true,
+    "snapshot:scannetpp.py": true,
+    "snapshot:source_phase1.py": true,
+    "snapshot:transform.py": true,
+    "live_source:dataset_defaults.py": true,
+    "live_source:engine_test.py": true,
+    "live_source:model_default.py": true,
+    "live_source:scannetpp.py": true,
+    "live_source:transform.py": true,
+    "live_source:source_phase1.py": true,
+    "live_source:pp_phase2.py": true,
+    "weight_hash": true,
+    "train_split_hash": true,
+    "val_split_hash": true,
+    "registration_txt_hash": true,
+    "registration_recompiled": true,
+    "fifty_original_val_scenes": true,
+    "recorded_runtime": true,
+    "official_support_placeholder_only": true,
+    "real_support_preparation": true,
+    "official_query_placeholder_only": true,
+    "query_mapping": true,
+    "query_fragment_count": true,
+    "real_query_fragment:0": true,
+    "real_query_fragment:1": true,
+    "real_query_fragment:2": true,
+    "real_query_fragment:3": true,
+    "real_query_fragment:4": true,
+    "real_query_fragment:5": true,
+    "real_query_fragment:6": true,
+    "real_query_fragment:7": true,
+    "real_query_fragment:8": true,
+    "real_query_fragment:9": true,
+    "real_query_fragment:10": true,
+    "real_query_fragment:11": true,
+    "real_query_fragment:12": true,
+    "real_query_fragment:13": true,
+    "real_query_fragment:14": true,
+    "real_query_fragment:15": true,
+    "real_query_fragment:16": true,
+    "real_query_fragment:17": true,
+    "real_query_fragment:18": true,
+    "real_query_fragment:19": true,
+    "real_query_fragment:20": true,
+    "real_query_fragment:21": true,
+    "real_query_fragment:22": true,
+    "real_query_fragment:23": true,
+    "real_query_fragment:24": true,
+    "real_query_fragment:25": true,
+    "real_query_fragment:26": true,
+    "real_query_fragment:27": true,
+    "real_query_fragment:28": true,
+    "real_query_fragment:29": true,
+    "real_query_fragment:30": true,
+    "real_query_fragment:31": true,
+    "real_query_fragment:32": true,
+    "real_query_fragment:33": true,
+    "real_query_fragment:34": true,
+    "real_query_fragment:35": true,
+    "real_query_fragment:36": true,
+    "real_query_fragment:37": true,
+    "real_query_fragment:38": true,
+    "real_query_fragment:39": true,
+    "real_query_fragment:40": true,
+    "real_query_fragment:41": true,
+    "real_query_fragment:42": true,
+    "real_query_fragment:43": true,
+    "real_query_fragment:44": true,
+    "real_query_fragment:45": true,
+    "real_query_fragment:46": true,
+    "real_query_fragment:47": true,
+    "real_query_fragment:48": true,
+    "real_query_fragment:49": true,
+    "real_query_fragment:50": true,
+    "real_query_fragment:51": true,
+    "real_query_fragment:52": true,
+    "no_query_gt_read": true
+  },
+  "environment": {
+    "python": "3.8.20 (default, Oct  3 2024, 15:24:27) \n[GCC 11.2.0]",
+    "executable": "/duqifei/duqifei/.conda/envs/pointcept/bin/python",
+    "torch": "2.1.0+cu118",
+    "numpy": "1.24.3",
+    "cuda_visible_devices": "7"
+  },
+  "support_entry": {
+    "scene": "ab11145646_2",
+    "parent_scene": "ab11145646",
+    "chunk": 2,
+    "relative_path": "train_grid1mm_chunk6x6_stride3x3/ab11145646_2",
+    "raw_class_id": 17,
+    "internal_class_id": 12,
+    "shot": 5,
+    "trial": 1
+  },
+  "query_scene": "7b6477cb95",
+  "opened_arrays": [
+    {
+      "path": "/datasets/public/ScanNetpp/train_grid1mm_chunk6x6_stride3x3/ab11145646_2/coord.npy",
+      "permitted": true
+    },
+    {
+      "path": "/datasets/public/ScanNetpp/train_grid1mm_chunk6x6_stride3x3/ab11145646_2/color.npy",
+      "permitted": true
+    },
+    {
+      "path": "/datasets/public/ScanNetpp/train_grid1mm_chunk6x6_stride3x3/ab11145646_2/normal.npy",
+      "permitted": true
+    },
+    {
+      "path": "/datasets/public/ScanNetpp/train_grid1mm_chunk6x6_stride3x3/ab11145646_2/coord.npy",
+      "permitted": true
+    },
+    {
+      "path": "/datasets/public/ScanNetpp/train_grid1mm_chunk6x6_stride3x3/ab11145646_2/color.npy",
+      "permitted": true
+    },
+    {
+      "path": "/datasets/public/ScanNetpp/train_grid1mm_chunk6x6_stride3x3/ab11145646_2/normal.npy",
+      "permitted": true
+    },
+    {
+      "path": "/datasets/public/ScanNetpp/train_grid1mm_chunk6x6_stride3x3/ab11145646_2/segment.npy",
+      "permitted": true
+    },
+    {
+      "path": "/datasets/public/ScanNetpp/val/7b6477cb95/coord.npy",
+      "permitted": true
+    },
+    {
+      "path": "/datasets/public/ScanNetpp/val/7b6477cb95/color.npy",
+      "permitted": true
+    },
+    {
+      "path": "/datasets/public/ScanNetpp/val/7b6477cb95/normal.npy",
+      "permitted": true
+    },
+    {
+      "path": "/datasets/public/ScanNetpp/val/7b6477cb95/coord.npy",
+      "permitted": true
+    },
+    {
+      "path": "/datasets/public/ScanNetpp/val/7b6477cb95/color.npy",
+      "permitted": true
+    },
+    {
+      "path": "/datasets/public/ScanNetpp/val/7b6477cb95/normal.npy",
+      "permitted": true
+    }
+  ],
+  "support_preparation": {
+    "passed": true,
+    "fields": {
+      "coord": {
+        "passed": true,
+        "exact_equal": true,
+        "same_dtype": true,
+        "shape": [
+          230891,
+          3
+        ],
+        "other_shape": [
+          230891,
+          3
+        ],
+        "max_abs_diff": 0.0,
+        "atol": 0.0,
+        "rtol": 0.0,
+        "left_sha256": "5d05ae3843ca217665f69fa83dd76fb8280146f47162a694832c6e19382d63fd",
+        "right_sha256": "5d05ae3843ca217665f69fa83dd76fb8280146f47162a694832c6e19382d63fd"
+      },
+      "grid_coord": {
+        "passed": true,
+        "exact_equal": true,
+        "same_dtype": true,
+        "shape": [
+          230891,
+          3
+        ],
+        "other_shape": [
+          230891,
+          3
+        ],
+        "max_abs_diff": 0.0,
+        "atol": 0.0,
+        "rtol": 0.0,
+        "left_sha256": "d5dac164b64618d01e4a7a284d196c3d46c0a42cb1229867477f8e31b8e9073f",
+        "right_sha256": "d5dac164b64618d01e4a7a284d196c3d46c0a42cb1229867477f8e31b8e9073f"
+      },
+      "feat": {
+        "passed": true,
+        "exact_equal": true,
+        "same_dtype": true,
+        "shape": [
+          230891,
+          6
+        ],
+        "other_shape": [
+          230891,
+          6
+        ],
+        "max_abs_diff": 0.0,
+        "atol": 0.0,
+        "rtol": 0.0,
+        "left_sha256": "16e29b6fa6e7c42f8ceeeb5b3d94e73146d955d3f8d9bac9c92ef5bc33a719fe",
+        "right_sha256": "16e29b6fa6e7c42f8ceeeb5b3d94e73146d955d3f8d9bac9c92ef5bc33a719fe"
+      },
+      "offset": {
+        "passed": true,
+        "exact_equal": true,
+        "same_dtype": true,
+        "shape": [
+          1
+        ],
+        "other_shape": [
+          1
+        ],
+        "max_abs_diff": 0.0,
+        "atol": 0.0,
+        "rtol": 0.0,
+        "left_sha256": "0e0dcf1fba1dd9f779894fb40f6bacf3b762f46d77c59219139f56522eec02f1",
+        "right_sha256": "0e0dcf1fba1dd9f779894fb40f6bacf3b762f46d77c59219139f56522eec02f1"
+      }
+    },
+    "index": {
+      "passed": true,
+      "exact_equal": true,
+      "same_dtype": true,
+      "shape": [
+        230891
+      ],
+      "other_shape": [
+        230891
+      ],
+      "max_abs_diff": 0.0,
+      "atol": 0.0,
+      "rtol": 0.0,
+      "left_sha256": "c6d98e22d5829869dacda7bb680734509edb117b1dc84b8c26cdd74b90d57058",
+      "right_sha256": "c6d98e22d5829869dacda7bb680734509edb117b1dc84b8c26cdd74b90d57058"
+    }
+  },
+  "query_preparation": {
+    "mapping": {
+      "inverse": {
+        "passed": true,
+        "exact_equal": true,
+        "same_dtype": true,
+        "shape": [
+          1317897
+        ],
+        "other_shape": [
+          1317897
+        ],
+        "max_abs_diff": 0.0,
+        "atol": 0.0,
+        "rtol": 0.0,
+        "left_sha256": "6d4d818420a93749d46cbfa9d7d4975f5704f48f756914652b4728aa9501a809",
+        "right_sha256": "6d4d818420a93749d46cbfa9d7d4975f5704f48f756914652b4728aa9501a809"
+      },
+      "representative_ids": {
+        "passed": true,
+        "exact_equal": true,
+        "same_dtype": true,
+        "shape": [
+          753034
+        ],
+        "other_shape": [
+          753034
+        ],
+        "max_abs_diff": 0.0,
+        "atol": 0.0,
+        "rtol": 0.0,
+        "left_sha256": "b302726b444390a8ababfa70c50f59071e232cd03eeb34dc510e6e426091f181",
+        "right_sha256": "b302726b444390a8ababfa70c50f59071e232cd03eeb34dc510e6e426091f181"
+      }
+    },
+    "fragment_count": 53,
+    "fragments": [
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "4275d4f2e39f939ed7714b60694551de8dc4be6ca3efeb0cf3645a75eabe8e0e",
+            "right_sha256": "4275d4f2e39f939ed7714b60694551de8dc4be6ca3efeb0cf3645a75eabe8e0e"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "61bb283c9df3956bf8813c347f98a770b1ce8edcba330c5442894a78b09e327d",
+            "right_sha256": "61bb283c9df3956bf8813c347f98a770b1ce8edcba330c5442894a78b09e327d"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "b638c77af8d1a578adc76562f7571d502d120bf7f92af0323bfffeaf99de09a5",
+            "right_sha256": "b638c77af8d1a578adc76562f7571d502d120bf7f92af0323bfffeaf99de09a5"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "c6143d846d27169ea766cab7712cd6036f5be3af6b3b31f72122e0d33c70ffb5",
+            "right_sha256": "c6143d846d27169ea766cab7712cd6036f5be3af6b3b31f72122e0d33c70ffb5"
+          }
+        },
+        "fragment": 0
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "72f450bf4a4d2b69cd595dd9ebbbbcf33f7518840da6f0d79372db46157e0d0a",
+            "right_sha256": "72f450bf4a4d2b69cd595dd9ebbbbcf33f7518840da6f0d79372db46157e0d0a"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "3b84e1f50b2d194fc43004d829854c5966953db6d18ffb3fbf9604d0517a47cd",
+            "right_sha256": "3b84e1f50b2d194fc43004d829854c5966953db6d18ffb3fbf9604d0517a47cd"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "9790dc73f9d86bb196acbabebd25a629ad3f1997aa75c75263ada0203f8a6845",
+            "right_sha256": "9790dc73f9d86bb196acbabebd25a629ad3f1997aa75c75263ada0203f8a6845"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "dc0ed450281e0fe05a324e22024a18bcb5e475577727f77cb26da5640155907e",
+            "right_sha256": "dc0ed450281e0fe05a324e22024a18bcb5e475577727f77cb26da5640155907e"
+          }
+        },
+        "fragment": 1
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "24c392bde64ba590e7c1fd76849914b3b2692bac21279df91ff4341b5aab139b",
+            "right_sha256": "24c392bde64ba590e7c1fd76849914b3b2692bac21279df91ff4341b5aab139b"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "e62a12401749518b6bf622e50689f8a7741c625b50f4e11dd9fa8cce9c9d8460",
+            "right_sha256": "e62a12401749518b6bf622e50689f8a7741c625b50f4e11dd9fa8cce9c9d8460"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "a3a16ec53c4a8c9884ef9ec05ce5f0ea01e03d770a2b8517adf40c834e51ba80",
+            "right_sha256": "a3a16ec53c4a8c9884ef9ec05ce5f0ea01e03d770a2b8517adf40c834e51ba80"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "f3e034a88bb4ffc8dc45f67a1c6a71bcfb3af5ae775261cbe28db54416131c09",
+            "right_sha256": "f3e034a88bb4ffc8dc45f67a1c6a71bcfb3af5ae775261cbe28db54416131c09"
+          }
+        },
+        "fragment": 2
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "ba4ea101a45cc837117ea1248c9349496e19fd42acfe2584280f14ce7c94d68a",
+            "right_sha256": "ba4ea101a45cc837117ea1248c9349496e19fd42acfe2584280f14ce7c94d68a"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "1c9286537048375e6632d01ecd9606b9d25d9511544b45794682a2adce5472d1",
+            "right_sha256": "1c9286537048375e6632d01ecd9606b9d25d9511544b45794682a2adce5472d1"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "1cf0c2d5d4945135fe95241329a1c5d14e03f36732b9fc21ba07aa513954f44a",
+            "right_sha256": "1cf0c2d5d4945135fe95241329a1c5d14e03f36732b9fc21ba07aa513954f44a"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "017f48e142db2e5653e92521f8bcb4c427805cee4ab8945deff2f08b07baa1c1",
+            "right_sha256": "017f48e142db2e5653e92521f8bcb4c427805cee4ab8945deff2f08b07baa1c1"
+          }
+        },
+        "fragment": 3
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "b8491bb4d1c97d0f411245359e0163f47e2e4d7a10a6be193263df39855f9ee9",
+            "right_sha256": "b8491bb4d1c97d0f411245359e0163f47e2e4d7a10a6be193263df39855f9ee9"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "f73b98afb06f5253c9e1027d1a5fa114914862b9d684be7f428174450db2d999",
+            "right_sha256": "f73b98afb06f5253c9e1027d1a5fa114914862b9d684be7f428174450db2d999"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "520ec676f40da9fb927fac5842f19ef2ab834753c4cd21b2719ed1b1ff8b3618",
+            "right_sha256": "520ec676f40da9fb927fac5842f19ef2ab834753c4cd21b2719ed1b1ff8b3618"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "7ec388df8ad34e33be64b4d176301a3fdcb51ac609719d07b15d687df4a12285",
+            "right_sha256": "7ec388df8ad34e33be64b4d176301a3fdcb51ac609719d07b15d687df4a12285"
+          }
+        },
+        "fragment": 4
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "69c13b50766b745fdb2b22e684d56ab823209a9cd57971f2eb8aaa767c7bacaf",
+            "right_sha256": "69c13b50766b745fdb2b22e684d56ab823209a9cd57971f2eb8aaa767c7bacaf"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "554e6e4c9d63704dd9383012cc351e25aea7ae9d98d6b51ddbacdb685cdf61aa",
+            "right_sha256": "554e6e4c9d63704dd9383012cc351e25aea7ae9d98d6b51ddbacdb685cdf61aa"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "d2776e4601b7158da376e880bdc9709c2ca32a3eb7a6678ae5554aa984303f45",
+            "right_sha256": "d2776e4601b7158da376e880bdc9709c2ca32a3eb7a6678ae5554aa984303f45"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "149385499ef925861490773dcd9e496ca8288d50e11ff51187f7859843804b4b",
+            "right_sha256": "149385499ef925861490773dcd9e496ca8288d50e11ff51187f7859843804b4b"
+          }
+        },
+        "fragment": 5
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "2e5ff165d62cb8fb3b21ff589d9370143f6c0256131ecf5ea65c76ba2537addc",
+            "right_sha256": "2e5ff165d62cb8fb3b21ff589d9370143f6c0256131ecf5ea65c76ba2537addc"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "8a388d02bed2d8b5be32c286d72d77f853282a96f6331d1fd96e7ce06ebf7369",
+            "right_sha256": "8a388d02bed2d8b5be32c286d72d77f853282a96f6331d1fd96e7ce06ebf7369"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "73063cedf4e789212393b43306e0c0e2e2c7d8e2dac5dd9c81021a673c38d787",
+            "right_sha256": "73063cedf4e789212393b43306e0c0e2e2c7d8e2dac5dd9c81021a673c38d787"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "4760e875494fd3fd70a4e504a74b1eb6accab172c4c85715845c681bed8732c8",
+            "right_sha256": "4760e875494fd3fd70a4e504a74b1eb6accab172c4c85715845c681bed8732c8"
+          }
+        },
+        "fragment": 6
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "79543182f4190b0eebba24aa368de79f3b281320388f50372a30301917bb0fe3",
+            "right_sha256": "79543182f4190b0eebba24aa368de79f3b281320388f50372a30301917bb0fe3"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "009468d5d035cabc758dd0a6e5ab0486ac776858bde7de66d377a375e2d39a89",
+            "right_sha256": "009468d5d035cabc758dd0a6e5ab0486ac776858bde7de66d377a375e2d39a89"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "50722324a83d2315e62f605d3858ee6ad6fb474a5724e83465b90fa2d2690678",
+            "right_sha256": "50722324a83d2315e62f605d3858ee6ad6fb474a5724e83465b90fa2d2690678"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "b60298d16a4a1a3886ef0094e50a1671a922758bb3811854e67643e9e35e8ba9",
+            "right_sha256": "b60298d16a4a1a3886ef0094e50a1671a922758bb3811854e67643e9e35e8ba9"
+          }
+        },
+        "fragment": 7
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "b58d7955e790bf5b5b4dc3f85de460c02640acbb0e825f1d02fa88464802c2f6",
+            "right_sha256": "b58d7955e790bf5b5b4dc3f85de460c02640acbb0e825f1d02fa88464802c2f6"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "21211ee3a86c912f95ec3d4da931a6070e9dc7821f076b33f0794ef06310b4ee",
+            "right_sha256": "21211ee3a86c912f95ec3d4da931a6070e9dc7821f076b33f0794ef06310b4ee"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "94ebcafe84a31e7666fd204728a4be6d44f1a3795d6be11a0ac038d36ea08728",
+            "right_sha256": "94ebcafe84a31e7666fd204728a4be6d44f1a3795d6be11a0ac038d36ea08728"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "9b5acb5b4b641f5f9915e42b85089ee72c706d147fad82f3da174d5b7fe47bc2",
+            "right_sha256": "9b5acb5b4b641f5f9915e42b85089ee72c706d147fad82f3da174d5b7fe47bc2"
+          }
+        },
+        "fragment": 8
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "4e310860aac77db2a8000c5af68f0267657f4b00031b7c0cddc3b8b72cabb374",
+            "right_sha256": "4e310860aac77db2a8000c5af68f0267657f4b00031b7c0cddc3b8b72cabb374"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "5c521f2e03ef78bbf8d839fd9b24e57e3d67edcaa4569cd390ad75b1bfa8a2cb",
+            "right_sha256": "5c521f2e03ef78bbf8d839fd9b24e57e3d67edcaa4569cd390ad75b1bfa8a2cb"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "d23d2b4f3eaa547cd26a4e4cf44a63316b14e4d391f498e1e6731fec85e42d2f",
+            "right_sha256": "d23d2b4f3eaa547cd26a4e4cf44a63316b14e4d391f498e1e6731fec85e42d2f"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "73ca0c5ca2ea0837f49e85561c6da56b6687c6cf822603db52cfcd905de3248b",
+            "right_sha256": "73ca0c5ca2ea0837f49e85561c6da56b6687c6cf822603db52cfcd905de3248b"
+          }
+        },
+        "fragment": 9
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "c768a82edb756eadfe8bc80c7ba13a0e7528baf39db5ceaae7b84ba133bab63d",
+            "right_sha256": "c768a82edb756eadfe8bc80c7ba13a0e7528baf39db5ceaae7b84ba133bab63d"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "a913540eafbe275d049f01a4615d55a6eed2d31157d6aff4b7cf1e65b2caf359",
+            "right_sha256": "a913540eafbe275d049f01a4615d55a6eed2d31157d6aff4b7cf1e65b2caf359"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "eb2288ea438433c52d5a7e517099a143d5e720e175ac463b69bbbce7321ff733",
+            "right_sha256": "eb2288ea438433c52d5a7e517099a143d5e720e175ac463b69bbbce7321ff733"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "ae19e5ee6de341a2858ded4a9961ba583485e9affc8c0f120cdd2c6a92431397",
+            "right_sha256": "ae19e5ee6de341a2858ded4a9961ba583485e9affc8c0f120cdd2c6a92431397"
+          }
+        },
+        "fragment": 10
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "144a09520ce19ae4bbad360218848f316444f85f9f0250c9d44f14257a87d3f2",
+            "right_sha256": "144a09520ce19ae4bbad360218848f316444f85f9f0250c9d44f14257a87d3f2"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "769002b5d5fcb0ca430f69ae939b7f33d6ab27a4408da67ed10c359831e99ee2",
+            "right_sha256": "769002b5d5fcb0ca430f69ae939b7f33d6ab27a4408da67ed10c359831e99ee2"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "c355721ae939790aa626bd92acb9293cfb3be1950b67bc01f8a4f05862edc167",
+            "right_sha256": "c355721ae939790aa626bd92acb9293cfb3be1950b67bc01f8a4f05862edc167"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "17d5f424267bb93a51e67452bf8cf178f590325c951fd4bc0c9c9aea8a5ff9b9",
+            "right_sha256": "17d5f424267bb93a51e67452bf8cf178f590325c951fd4bc0c9c9aea8a5ff9b9"
+          }
+        },
+        "fragment": 11
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "327663ec29debc49c9dad941f6fb5a0aeef83d0fb9cf2cdb866d10400b9ec41d",
+            "right_sha256": "327663ec29debc49c9dad941f6fb5a0aeef83d0fb9cf2cdb866d10400b9ec41d"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "71bcc92b8d4c0950e830560696b32c37048dc407a3037fbd4c5bb0eed4279e2e",
+            "right_sha256": "71bcc92b8d4c0950e830560696b32c37048dc407a3037fbd4c5bb0eed4279e2e"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "dea101fd4414ab5caee7424cf3a1c42f5f878d83b7b78db90f5e550aab1229cd",
+            "right_sha256": "dea101fd4414ab5caee7424cf3a1c42f5f878d83b7b78db90f5e550aab1229cd"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "91308a1739150d932e84317d5c7080356e4cc868234f0d3d130c6c442e1ddf52",
+            "right_sha256": "91308a1739150d932e84317d5c7080356e4cc868234f0d3d130c6c442e1ddf52"
+          }
+        },
+        "fragment": 12
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "9fc1bfd07d9c4116f7f6f83175b2b4a09445b30a28401edc518eccd99a600506",
+            "right_sha256": "9fc1bfd07d9c4116f7f6f83175b2b4a09445b30a28401edc518eccd99a600506"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "4314f6d0afea9c23724fccaa3b8c351c1fd4617887d7ce366fead444ed67483e",
+            "right_sha256": "4314f6d0afea9c23724fccaa3b8c351c1fd4617887d7ce366fead444ed67483e"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "c5e8cb68ea11c9a087d66f9d7e3b429892382b734aaabf4a082e919682255fe0",
+            "right_sha256": "c5e8cb68ea11c9a087d66f9d7e3b429892382b734aaabf4a082e919682255fe0"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "76ed5b231c392fa68e396bd830414541150ce6bea65356bdb52c8c19079bf140",
+            "right_sha256": "76ed5b231c392fa68e396bd830414541150ce6bea65356bdb52c8c19079bf140"
+          }
+        },
+        "fragment": 13
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "fdf9e095426d0511b2728945ee93669934458efc64c52f4df47f6dc2f10987e6",
+            "right_sha256": "fdf9e095426d0511b2728945ee93669934458efc64c52f4df47f6dc2f10987e6"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "c8590fb5f5c83c58e9baa777cd428e417627b07e08bd85de0727fc39bbd8aec0",
+            "right_sha256": "c8590fb5f5c83c58e9baa777cd428e417627b07e08bd85de0727fc39bbd8aec0"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "b5e513429953aae53798adbcbf1c30bae09f415d547b8d1d74d8cc820d870e41",
+            "right_sha256": "b5e513429953aae53798adbcbf1c30bae09f415d547b8d1d74d8cc820d870e41"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "2eb432d47ed98d76852aac0fb94ae0f121ae435eb308e0ae4a920d5af7b32330",
+            "right_sha256": "2eb432d47ed98d76852aac0fb94ae0f121ae435eb308e0ae4a920d5af7b32330"
+          }
+        },
+        "fragment": 14
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "b61a7b24028e17fdcc140a2e815e353a01439994cf3a7a21b075c59d95722a99",
+            "right_sha256": "b61a7b24028e17fdcc140a2e815e353a01439994cf3a7a21b075c59d95722a99"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "b4f5c2def88ca7fa729dad1bffc5f965986b0658eb3e3429f30fad898dbc2e40",
+            "right_sha256": "b4f5c2def88ca7fa729dad1bffc5f965986b0658eb3e3429f30fad898dbc2e40"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "4eaf980701cf22b8db760be19ae18b2f854397a514e8ed6d009433b08392d8d5",
+            "right_sha256": "4eaf980701cf22b8db760be19ae18b2f854397a514e8ed6d009433b08392d8d5"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "e8d55faacb130bd932bcb6e317860b9fa185b0721e41f7bf29dea28f37643768",
+            "right_sha256": "e8d55faacb130bd932bcb6e317860b9fa185b0721e41f7bf29dea28f37643768"
+          }
+        },
+        "fragment": 15
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "13ba5a6b8aaa4eff2313f98726b9106c4edd54c5d7a4822e9d74ecbf66513feb",
+            "right_sha256": "13ba5a6b8aaa4eff2313f98726b9106c4edd54c5d7a4822e9d74ecbf66513feb"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "ffea89135dfc67bfaa028bc68d4f9b5c238e78df0f40068c9167464521d5724c",
+            "right_sha256": "ffea89135dfc67bfaa028bc68d4f9b5c238e78df0f40068c9167464521d5724c"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "2cd7111921e28ddbd96bee09e771b2fa203aa1e93b159876897db2607e35f2b3",
+            "right_sha256": "2cd7111921e28ddbd96bee09e771b2fa203aa1e93b159876897db2607e35f2b3"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "4e4d328ba513e6f5e2b8a4383c33b671b302eb2008fbeb663a12961307cccb8b",
+            "right_sha256": "4e4d328ba513e6f5e2b8a4383c33b671b302eb2008fbeb663a12961307cccb8b"
+          }
+        },
+        "fragment": 16
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "c6c16258d36ef9714d56a69c964bc30ca755c25d8c83a98fd365a8481888bbca",
+            "right_sha256": "c6c16258d36ef9714d56a69c964bc30ca755c25d8c83a98fd365a8481888bbca"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "f89583950fa2ae75332b0fe066e2bc5ec6566efca4aeb8450b9e2e47cb3d72f9",
+            "right_sha256": "f89583950fa2ae75332b0fe066e2bc5ec6566efca4aeb8450b9e2e47cb3d72f9"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "a09d72b31d1632669d73821ecb2141a549ed06b889a6263d7010050b637d5caf",
+            "right_sha256": "a09d72b31d1632669d73821ecb2141a549ed06b889a6263d7010050b637d5caf"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "9661c23d3821afca25fce7011bf63115473695bd93835896fe2584d4b43e39f0",
+            "right_sha256": "9661c23d3821afca25fce7011bf63115473695bd93835896fe2584d4b43e39f0"
+          }
+        },
+        "fragment": 17
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "08e578fb943bde0b78119f8f60e3b62e1519f6e2caf6d4d6600aca07d31f0bb3",
+            "right_sha256": "08e578fb943bde0b78119f8f60e3b62e1519f6e2caf6d4d6600aca07d31f0bb3"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "bb4f3e37392474042d260e73802df2a4d4d82d111d2331fa792ba1bfd5a31154",
+            "right_sha256": "bb4f3e37392474042d260e73802df2a4d4d82d111d2331fa792ba1bfd5a31154"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "4a84efd9e67e89ca30524c0d4cb090deb0bed10652970651e9c5b83552b91e0b",
+            "right_sha256": "4a84efd9e67e89ca30524c0d4cb090deb0bed10652970651e9c5b83552b91e0b"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "860c2a63f6ec1912ecb69efb582f5d374470444c216f21f2d2dd722ed800d3b3",
+            "right_sha256": "860c2a63f6ec1912ecb69efb582f5d374470444c216f21f2d2dd722ed800d3b3"
+          }
+        },
+        "fragment": 18
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "d76f3cf553acde39585c9e2a793a690b6ee8f07493761cbb56914d0b155883c0",
+            "right_sha256": "d76f3cf553acde39585c9e2a793a690b6ee8f07493761cbb56914d0b155883c0"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "7800618f9c2016650074c9ce1ca10dfe2d63f258589a35a91202c7b8f79ad92a",
+            "right_sha256": "7800618f9c2016650074c9ce1ca10dfe2d63f258589a35a91202c7b8f79ad92a"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "4fd70380eaf0ea7c94ab852176ac890251f5be57346a8dde43052d74c21c115a",
+            "right_sha256": "4fd70380eaf0ea7c94ab852176ac890251f5be57346a8dde43052d74c21c115a"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "68dbeaadec13a65d595e3c541c38f2b917db6b5632c33c4d99d65846733c348c",
+            "right_sha256": "68dbeaadec13a65d595e3c541c38f2b917db6b5632c33c4d99d65846733c348c"
+          }
+        },
+        "fragment": 19
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "971fb2a32e06c7df7e0b7c645db7a9f955e7aa6fbd5a4f97b4ff8de677fd080b",
+            "right_sha256": "971fb2a32e06c7df7e0b7c645db7a9f955e7aa6fbd5a4f97b4ff8de677fd080b"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "90ab029a8c96dc00c2fc74a4f14f14394dc1319267487f826a23e2d994fda626",
+            "right_sha256": "90ab029a8c96dc00c2fc74a4f14f14394dc1319267487f826a23e2d994fda626"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "682cf4aad5cfaaa7d2854a0136445b81e3ab453660205e74b6f04933b4dfd68c",
+            "right_sha256": "682cf4aad5cfaaa7d2854a0136445b81e3ab453660205e74b6f04933b4dfd68c"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "e7c141a8eaa33d83c3ad06a4236710391f04bcdbdbc9ba211ebbf55f8a7399b7",
+            "right_sha256": "e7c141a8eaa33d83c3ad06a4236710391f04bcdbdbc9ba211ebbf55f8a7399b7"
+          }
+        },
+        "fragment": 20
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "109247d680b80e24c955044a636d7297c82505220f43fbe8b4b53b1fa9116fa8",
+            "right_sha256": "109247d680b80e24c955044a636d7297c82505220f43fbe8b4b53b1fa9116fa8"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "e87872bb92cfa48a4c2bb64018ea46792c308780923735b0b1784f553946ff1f",
+            "right_sha256": "e87872bb92cfa48a4c2bb64018ea46792c308780923735b0b1784f553946ff1f"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "0da5aa29fb0e2c859221659acf261cbae96d18ac10875ebd0f1668e30d1aba8f",
+            "right_sha256": "0da5aa29fb0e2c859221659acf261cbae96d18ac10875ebd0f1668e30d1aba8f"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "b08a19c7e112f4e44514c2734af45136fc3e13054e8003a6a286815f8d3fbb06",
+            "right_sha256": "b08a19c7e112f4e44514c2734af45136fc3e13054e8003a6a286815f8d3fbb06"
+          }
+        },
+        "fragment": 21
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "16548a29f7c399915ce1c5d39e90587f6aa27c388fb660015e96bd2f833248b3",
+            "right_sha256": "16548a29f7c399915ce1c5d39e90587f6aa27c388fb660015e96bd2f833248b3"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "cd48f484e4ff0c2864ae8b9c72da01fd54f0efa1f1947a59bbcd583036dfa4b5",
+            "right_sha256": "cd48f484e4ff0c2864ae8b9c72da01fd54f0efa1f1947a59bbcd583036dfa4b5"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "3983ab25bd11149e33578b50934bfddfe844a07b79cc5c2b8c68771b19641e1e",
+            "right_sha256": "3983ab25bd11149e33578b50934bfddfe844a07b79cc5c2b8c68771b19641e1e"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "47b918e6d2baf7d4531e4861e881f981524934e04cfa355974effcec8ccef266",
+            "right_sha256": "47b918e6d2baf7d4531e4861e881f981524934e04cfa355974effcec8ccef266"
+          }
+        },
+        "fragment": 22
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "875871afde82682767660bec091e43e955ab97371a1947aa3c923b4acd3155f4",
+            "right_sha256": "875871afde82682767660bec091e43e955ab97371a1947aa3c923b4acd3155f4"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "0d13e8c604fffbd3eff59780e1f7c87671ad7686694587359009ef76ddc2a223",
+            "right_sha256": "0d13e8c604fffbd3eff59780e1f7c87671ad7686694587359009ef76ddc2a223"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "5551653ee75ccbd49a15422c6345d6851c6c0b433ec995cd8ea73616e1d5f551",
+            "right_sha256": "5551653ee75ccbd49a15422c6345d6851c6c0b433ec995cd8ea73616e1d5f551"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "4e3ba9915dba558c5c8dce19f09e96c79f104b0016efc007a9bdb338b893c22d",
+            "right_sha256": "4e3ba9915dba558c5c8dce19f09e96c79f104b0016efc007a9bdb338b893c22d"
+          }
+        },
+        "fragment": 23
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "88dd55f64110b4e02b0390d2933d0b9f0892bfd91a7ba3ca595d096527eac73b",
+            "right_sha256": "88dd55f64110b4e02b0390d2933d0b9f0892bfd91a7ba3ca595d096527eac73b"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "2e4fb89288e66b7e6cd77f428845920d453bcd15ca05e91e3a6ebc5db7908dca",
+            "right_sha256": "2e4fb89288e66b7e6cd77f428845920d453bcd15ca05e91e3a6ebc5db7908dca"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "1bec8c4c7fba275805441148fc9155af0a1f8841c53613a94e66c22ab958ed12",
+            "right_sha256": "1bec8c4c7fba275805441148fc9155af0a1f8841c53613a94e66c22ab958ed12"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "0aad9460a4f195c85e23ae006a707807a2564c046cc920807185fe92562690c4",
+            "right_sha256": "0aad9460a4f195c85e23ae006a707807a2564c046cc920807185fe92562690c4"
+          }
+        },
+        "fragment": 24
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "391064230dee31ce2981770aa54e7edeb11462af5b5f71edea841f707421d12b",
+            "right_sha256": "391064230dee31ce2981770aa54e7edeb11462af5b5f71edea841f707421d12b"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "ac6287cb7c4ec6fbd5cbdfe275bbd49ec7977bdb01f2f83595f37992b2ec8afd",
+            "right_sha256": "ac6287cb7c4ec6fbd5cbdfe275bbd49ec7977bdb01f2f83595f37992b2ec8afd"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "97c353ee7a4f7dfac0ca1e14864b8927547d83c1072936c424ec3638fda22467",
+            "right_sha256": "97c353ee7a4f7dfac0ca1e14864b8927547d83c1072936c424ec3638fda22467"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "4b798cdbc7499faaa0393ceed5d6a2ec002b1e9925b056ec81d1473c5edd022a",
+            "right_sha256": "4b798cdbc7499faaa0393ceed5d6a2ec002b1e9925b056ec81d1473c5edd022a"
+          }
+        },
+        "fragment": 25
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "cf483ce79ea43cb3dc07f6b1141c9dccd6ae9719cc137750c84a20c15428fa9f",
+            "right_sha256": "cf483ce79ea43cb3dc07f6b1141c9dccd6ae9719cc137750c84a20c15428fa9f"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "3f8617df83cc8603927c46c14ac043043e2ede1987c98519f74809ed4391ec41",
+            "right_sha256": "3f8617df83cc8603927c46c14ac043043e2ede1987c98519f74809ed4391ec41"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "43208b53444763444693462bcb529c47f5d1d4049ffc0737a9b2574dcd52adec",
+            "right_sha256": "43208b53444763444693462bcb529c47f5d1d4049ffc0737a9b2574dcd52adec"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "274b47ad7c407831117658a56cb14c91514428d4fec0aed9e7f271c96a6b2abc",
+            "right_sha256": "274b47ad7c407831117658a56cb14c91514428d4fec0aed9e7f271c96a6b2abc"
+          }
+        },
+        "fragment": 26
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "f28d522321644348d611cffdbd77405642ad89be39544dc25ba1b0e5bb31e4b2",
+            "right_sha256": "f28d522321644348d611cffdbd77405642ad89be39544dc25ba1b0e5bb31e4b2"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "fc6bb7b73dde011e7f15cdad16fcadff108446c207dc98778ac0d72e28e9d678",
+            "right_sha256": "fc6bb7b73dde011e7f15cdad16fcadff108446c207dc98778ac0d72e28e9d678"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "ba0e0fdbd096c0e4e8cde855c69a2e61f988e9ba3a70715b7cfff090aeaf9cf4",
+            "right_sha256": "ba0e0fdbd096c0e4e8cde855c69a2e61f988e9ba3a70715b7cfff090aeaf9cf4"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "692cb3b314491098c4f08de1ee84c23222f6b8c2eae74c47c9842e0e59d85970",
+            "right_sha256": "692cb3b314491098c4f08de1ee84c23222f6b8c2eae74c47c9842e0e59d85970"
+          }
+        },
+        "fragment": 27
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "9b33d1ca7a2ce78ceb2683af8bffae004ac166bbdf3b0261e6fcf28f480cd503",
+            "right_sha256": "9b33d1ca7a2ce78ceb2683af8bffae004ac166bbdf3b0261e6fcf28f480cd503"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "f1d3c52548c109a124aa322b3cab2788257096d27009779886912e7ece2caff9",
+            "right_sha256": "f1d3c52548c109a124aa322b3cab2788257096d27009779886912e7ece2caff9"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "ec49dae2c8ab1271c2cdfab80fb618901afe100ac9919f4e3955e4a6c77bb489",
+            "right_sha256": "ec49dae2c8ab1271c2cdfab80fb618901afe100ac9919f4e3955e4a6c77bb489"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "1896fbeba9954ee8963c60c4ae0cd4b5360c7ced94b725dd34f18921361f02ae",
+            "right_sha256": "1896fbeba9954ee8963c60c4ae0cd4b5360c7ced94b725dd34f18921361f02ae"
+          }
+        },
+        "fragment": 28
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "ed9052f6e121cfd0e1877e9746bee232afd7d88fcb185012eaad65db2bad905f",
+            "right_sha256": "ed9052f6e121cfd0e1877e9746bee232afd7d88fcb185012eaad65db2bad905f"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "af8f0c10b303734361a9841523442aeeb1568127bbb8b01155fb5d59ad160e3a",
+            "right_sha256": "af8f0c10b303734361a9841523442aeeb1568127bbb8b01155fb5d59ad160e3a"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "5c353c8b556789bd1e0939bc168bc11ad8d0ea0702e62917f8f5450ceb6bcac7",
+            "right_sha256": "5c353c8b556789bd1e0939bc168bc11ad8d0ea0702e62917f8f5450ceb6bcac7"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "429f7d360cc8f244df3578659f5a171c8c77f3b34d4095af54b1961cca47ee96",
+            "right_sha256": "429f7d360cc8f244df3578659f5a171c8c77f3b34d4095af54b1961cca47ee96"
+          }
+        },
+        "fragment": 29
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "75f440eb10c3426c09deea99fdafdbbd4b85ceadf2a293d78188a130085cebef",
+            "right_sha256": "75f440eb10c3426c09deea99fdafdbbd4b85ceadf2a293d78188a130085cebef"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "163da10f196f140d9ebcb09e0294c1210fda1e425aca698172a97e7daf50df3e",
+            "right_sha256": "163da10f196f140d9ebcb09e0294c1210fda1e425aca698172a97e7daf50df3e"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "bfb5d217bf8069894141acaf12ef83ee37ef57e93aed66fb8bb2e211bc8ed2fd",
+            "right_sha256": "bfb5d217bf8069894141acaf12ef83ee37ef57e93aed66fb8bb2e211bc8ed2fd"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "3c08e09d46d4e8364939a694dc1ec81b75156df2ab352fb81645494e93b9c50a",
+            "right_sha256": "3c08e09d46d4e8364939a694dc1ec81b75156df2ab352fb81645494e93b9c50a"
+          }
+        },
+        "fragment": 30
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "b3e0ad8eaa14876e1bba64a180ed3f8f842c7261e9e5a084394052986d642d8a",
+            "right_sha256": "b3e0ad8eaa14876e1bba64a180ed3f8f842c7261e9e5a084394052986d642d8a"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "e736fa8e57a5fd2c0f55bf97ddcafb0d656370caa9ac04823bbb466555f72029",
+            "right_sha256": "e736fa8e57a5fd2c0f55bf97ddcafb0d656370caa9ac04823bbb466555f72029"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "0955473def3de393c0c25bea95883f3c83cd33ef31bbc1bf9f84000aa45e3536",
+            "right_sha256": "0955473def3de393c0c25bea95883f3c83cd33ef31bbc1bf9f84000aa45e3536"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "3b183e96e5f040ee55c0a0eea5a141c8d87a443ea5036f6fc13ed1bdde3f3190",
+            "right_sha256": "3b183e96e5f040ee55c0a0eea5a141c8d87a443ea5036f6fc13ed1bdde3f3190"
+          }
+        },
+        "fragment": 31
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "ff4ce3ede962b54190d27ceaef33355f255b1a614077ee53ede99b55b0ad36c7",
+            "right_sha256": "ff4ce3ede962b54190d27ceaef33355f255b1a614077ee53ede99b55b0ad36c7"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "854b0c449ca09dea9386e5c3c441d5543544e12a493c5cb7e1f1fcd192b42c7b",
+            "right_sha256": "854b0c449ca09dea9386e5c3c441d5543544e12a493c5cb7e1f1fcd192b42c7b"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "c9e3b5c140e505679089d3d3b4c99c38b31b4d899b84680d64c9646d3e5ac880",
+            "right_sha256": "c9e3b5c140e505679089d3d3b4c99c38b31b4d899b84680d64c9646d3e5ac880"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "edefb5b302ce5b1e43a7d7299c2135ac490362cf4e843bbb97033644e8c8d050",
+            "right_sha256": "edefb5b302ce5b1e43a7d7299c2135ac490362cf4e843bbb97033644e8c8d050"
+          }
+        },
+        "fragment": 32
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "6719a0bc3113afdc3b3a3149a5737d0b526d866e2caad9c00e5efb165d997b62",
+            "right_sha256": "6719a0bc3113afdc3b3a3149a5737d0b526d866e2caad9c00e5efb165d997b62"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "0c3ccc2a4e1bb0be492fb4e38302e526fda75f1a5dc8406c555c7409e25462a9",
+            "right_sha256": "0c3ccc2a4e1bb0be492fb4e38302e526fda75f1a5dc8406c555c7409e25462a9"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "9a7acf96df76a1fe7a5984b3255bfe0694502b72fd7b8756c4269358f9ca1be0",
+            "right_sha256": "9a7acf96df76a1fe7a5984b3255bfe0694502b72fd7b8756c4269358f9ca1be0"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "218e57a8efd992cfa1d11108e7e17225ee28fed8e523d2b65a7be9353d85a848",
+            "right_sha256": "218e57a8efd992cfa1d11108e7e17225ee28fed8e523d2b65a7be9353d85a848"
+          }
+        },
+        "fragment": 33
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "a8b3c98364d6455f941ba6bd420db5470385242b096f78381fb7d812340e4aac",
+            "right_sha256": "a8b3c98364d6455f941ba6bd420db5470385242b096f78381fb7d812340e4aac"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "bbb0977b9afb3fe8475d5664583b0fff492018438126ae452ea4662a2876a868",
+            "right_sha256": "bbb0977b9afb3fe8475d5664583b0fff492018438126ae452ea4662a2876a868"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "de7cccc53da1f2cc5802529cad69b6b2c269b2125efa7ca7f8fb9e0016147a16",
+            "right_sha256": "de7cccc53da1f2cc5802529cad69b6b2c269b2125efa7ca7f8fb9e0016147a16"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "cac61672c8801e6a51e0c286a42cfbb8916dd23086a583a78808da35d822754e",
+            "right_sha256": "cac61672c8801e6a51e0c286a42cfbb8916dd23086a583a78808da35d822754e"
+          }
+        },
+        "fragment": 34
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "a1f9293d2310465308ac9275ce23486635e9cc22df646721db81422feada24c7",
+            "right_sha256": "a1f9293d2310465308ac9275ce23486635e9cc22df646721db81422feada24c7"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "e7dff85d1afd73d4c9c5c4bf65cfd1f6d1d29f16f83afa84da57a37d92455f88",
+            "right_sha256": "e7dff85d1afd73d4c9c5c4bf65cfd1f6d1d29f16f83afa84da57a37d92455f88"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "74f334c5c43dfd62950703eced15e58559637fd2ff8617ccb2f328b694501142",
+            "right_sha256": "74f334c5c43dfd62950703eced15e58559637fd2ff8617ccb2f328b694501142"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "b7a2c764d2f7929f89c511472049872744ec5a4160974cd66664e17b6a0d5e7e",
+            "right_sha256": "b7a2c764d2f7929f89c511472049872744ec5a4160974cd66664e17b6a0d5e7e"
+          }
+        },
+        "fragment": 35
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "7d55ca60792520d70bbcb241f551f4e1f242481ff2d858841f61eabcfea93da4",
+            "right_sha256": "7d55ca60792520d70bbcb241f551f4e1f242481ff2d858841f61eabcfea93da4"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "0153928211a03146dd81f61a93a015b67df8c0dc24d30c68b1d757d4e9f74a7c",
+            "right_sha256": "0153928211a03146dd81f61a93a015b67df8c0dc24d30c68b1d757d4e9f74a7c"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "5d2f1e28c8b3d81fa7341afcc9074b61e927d47112894df4804b3cc82ede8526",
+            "right_sha256": "5d2f1e28c8b3d81fa7341afcc9074b61e927d47112894df4804b3cc82ede8526"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "0d343d51dcdfacaab7f85f210deed3ea540fa43e314917cf5fc921c24fb3d885",
+            "right_sha256": "0d343d51dcdfacaab7f85f210deed3ea540fa43e314917cf5fc921c24fb3d885"
+          }
+        },
+        "fragment": 36
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "1c8d49d7a380de098d1acf8c2d7971ca86ab14fb4b5e36b8a09aa87e84d89e1c",
+            "right_sha256": "1c8d49d7a380de098d1acf8c2d7971ca86ab14fb4b5e36b8a09aa87e84d89e1c"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "1026da9d2ed4a2deaa4b5c44f4dfa23baeb279a703d9f353f7ec881709346ef0",
+            "right_sha256": "1026da9d2ed4a2deaa4b5c44f4dfa23baeb279a703d9f353f7ec881709346ef0"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "29b06d2b1363e2d4bc9524f43fc2a90a1dc13e6b5dfca15b51cd11e06d48c2ad",
+            "right_sha256": "29b06d2b1363e2d4bc9524f43fc2a90a1dc13e6b5dfca15b51cd11e06d48c2ad"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "cace47e0872595aeb3bb9e4a350a6ec5bcdd844b1273265b0885308033c1b415",
+            "right_sha256": "cace47e0872595aeb3bb9e4a350a6ec5bcdd844b1273265b0885308033c1b415"
+          }
+        },
+        "fragment": 37
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "05abfd9844065a76d76692aba3944d1e12e5aed68bacb8abdd4df857af6ce819",
+            "right_sha256": "05abfd9844065a76d76692aba3944d1e12e5aed68bacb8abdd4df857af6ce819"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "7951e8bf7d115c7604980d39f25aeb42c1ae6d3416a6e3434071f043097e2358",
+            "right_sha256": "7951e8bf7d115c7604980d39f25aeb42c1ae6d3416a6e3434071f043097e2358"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "1abf791228efe7a452ad76ced42498d0d552abd3dfd7d55f3ee803e10be620f8",
+            "right_sha256": "1abf791228efe7a452ad76ced42498d0d552abd3dfd7d55f3ee803e10be620f8"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "b6e6e784c46043c0b09b5d53201cc7de0e477209a84cbb8b9a01c51e5ff5552a",
+            "right_sha256": "b6e6e784c46043c0b09b5d53201cc7de0e477209a84cbb8b9a01c51e5ff5552a"
+          }
+        },
+        "fragment": 38
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "bd026c481b97933cffef1cd44588ce81c036d248a2ccdeb1281ae7fa6ccae0ca",
+            "right_sha256": "bd026c481b97933cffef1cd44588ce81c036d248a2ccdeb1281ae7fa6ccae0ca"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "7014cdfdb3441e1c654661ee5f2cfa27c89ec6f0ca18d5d57ece43429a057886",
+            "right_sha256": "7014cdfdb3441e1c654661ee5f2cfa27c89ec6f0ca18d5d57ece43429a057886"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "eea96992f2f3bf12d31d6306fbb5cba02f4fe8475926008aab110b9182638d71",
+            "right_sha256": "eea96992f2f3bf12d31d6306fbb5cba02f4fe8475926008aab110b9182638d71"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "0a0caa52e2320cfbc6934aa19637e3fd5f292578f251d60780b8de25ad818e43",
+            "right_sha256": "0a0caa52e2320cfbc6934aa19637e3fd5f292578f251d60780b8de25ad818e43"
+          }
+        },
+        "fragment": 39
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "e220728f9a9b2e22b3fc64696cdb3e7f9a608f53f5cf6b5f1bd601b21013097c",
+            "right_sha256": "e220728f9a9b2e22b3fc64696cdb3e7f9a608f53f5cf6b5f1bd601b21013097c"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "326b9b44217e250529634f20486eb566a12135b7a07e4c62dfe2ad8a1e11cb8a",
+            "right_sha256": "326b9b44217e250529634f20486eb566a12135b7a07e4c62dfe2ad8a1e11cb8a"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "2dddef7b8e39668ef34f2f0a045f8227918a62bd377f40d09dcb4b1f015ee671",
+            "right_sha256": "2dddef7b8e39668ef34f2f0a045f8227918a62bd377f40d09dcb4b1f015ee671"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "06fd5acbb1c0aecddb18f182e08cf632e81ac2cdcdddd0865ad1a0b65b7f5dad",
+            "right_sha256": "06fd5acbb1c0aecddb18f182e08cf632e81ac2cdcdddd0865ad1a0b65b7f5dad"
+          }
+        },
+        "fragment": 40
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "0abe7937c1f1a22c56915583316712c1feaf5bf5560c47f17d2517fcac8e7f49",
+            "right_sha256": "0abe7937c1f1a22c56915583316712c1feaf5bf5560c47f17d2517fcac8e7f49"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "f8010b2325ab71d0258a8ff2c98381a761cbf1250964dce89eded56ead795011",
+            "right_sha256": "f8010b2325ab71d0258a8ff2c98381a761cbf1250964dce89eded56ead795011"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "dc2f47f214073ecdf9ada864b3729ad5541cfe7514fc408f63ca625b5aa50ac2",
+            "right_sha256": "dc2f47f214073ecdf9ada864b3729ad5541cfe7514fc408f63ca625b5aa50ac2"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "05f08fbf238305b9aeab71ac049b1c9e6324ebe2197fc18565bc4fd46005eb03",
+            "right_sha256": "05f08fbf238305b9aeab71ac049b1c9e6324ebe2197fc18565bc4fd46005eb03"
+          }
+        },
+        "fragment": 41
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "d2a62f34823f09859920081f5cd9faf980cdea39fb7b7281b85977f3a9a2d3ae",
+            "right_sha256": "d2a62f34823f09859920081f5cd9faf980cdea39fb7b7281b85977f3a9a2d3ae"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "b0e0138fa4abdeae98657b01ae65a628b765e348d38c2e3d3f7c367767115cf5",
+            "right_sha256": "b0e0138fa4abdeae98657b01ae65a628b765e348d38c2e3d3f7c367767115cf5"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "7420affc32754008a8e34e9cb846059ed3c1e996710392c1d46be1a622cccb7b",
+            "right_sha256": "7420affc32754008a8e34e9cb846059ed3c1e996710392c1d46be1a622cccb7b"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "f2603d8acc5dc9829283e30d4866519744450b20d93537eb3d26b1c5f60da1c9",
+            "right_sha256": "f2603d8acc5dc9829283e30d4866519744450b20d93537eb3d26b1c5f60da1c9"
+          }
+        },
+        "fragment": 42
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "57c4dcfb8cf8bd93be19339bdd51f5885016cee4cf114af653b2d896957d9800",
+            "right_sha256": "57c4dcfb8cf8bd93be19339bdd51f5885016cee4cf114af653b2d896957d9800"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "3da245b5bc8bea9175aa1e0ba3b72d6c1d37083c1dcb88a78830b970589338fe",
+            "right_sha256": "3da245b5bc8bea9175aa1e0ba3b72d6c1d37083c1dcb88a78830b970589338fe"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "b81b7cd2da1d9108bfca0b531fcd52c61032697b5159a3291b050926353c9270",
+            "right_sha256": "b81b7cd2da1d9108bfca0b531fcd52c61032697b5159a3291b050926353c9270"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "613611f5fe70ba90b4498c222485d9af8049ca254ff722279569f505eef54686",
+            "right_sha256": "613611f5fe70ba90b4498c222485d9af8049ca254ff722279569f505eef54686"
+          }
+        },
+        "fragment": 43
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "b6a898b0d7dbd4885ffca7ad90bf13a9fb7ed5dfdf0e9e1553839f33197caef9",
+            "right_sha256": "b6a898b0d7dbd4885ffca7ad90bf13a9fb7ed5dfdf0e9e1553839f33197caef9"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "cf6203e398aa13930b3e8505caf96683754d58b2823610094cc8bc3af7edffb1",
+            "right_sha256": "cf6203e398aa13930b3e8505caf96683754d58b2823610094cc8bc3af7edffb1"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "bdcb7bd9e86780bf1c855ff00640ea927cf0a7f7e66c7c5da238999780f5ca2d",
+            "right_sha256": "bdcb7bd9e86780bf1c855ff00640ea927cf0a7f7e66c7c5da238999780f5ca2d"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "4f4581b3ef8b34f8668147fb872acc90b69aebc663c36a21bc98662e70cb0bde",
+            "right_sha256": "4f4581b3ef8b34f8668147fb872acc90b69aebc663c36a21bc98662e70cb0bde"
+          }
+        },
+        "fragment": 44
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "3c314e946906124dfe7d1dc247b8c2f12c75af70541434021687682eb2aa0494",
+            "right_sha256": "3c314e946906124dfe7d1dc247b8c2f12c75af70541434021687682eb2aa0494"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "3ddfc1b28f349d0057689ae6a494da86658c05c18290cada1a6762b106224376",
+            "right_sha256": "3ddfc1b28f349d0057689ae6a494da86658c05c18290cada1a6762b106224376"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "741e700c47729bb128356b243099adea40414c36a2ded441b159feb12b640a74",
+            "right_sha256": "741e700c47729bb128356b243099adea40414c36a2ded441b159feb12b640a74"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "d494975fa841aa51ccf5859bb55d0c4c4c96cde806fa7080f67a4034ac1a540a",
+            "right_sha256": "d494975fa841aa51ccf5859bb55d0c4c4c96cde806fa7080f67a4034ac1a540a"
+          }
+        },
+        "fragment": 45
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "36c04a354dfa5dd1b0739eea4a85093dca2a312d0e5677737d1a5f5899e47b3b",
+            "right_sha256": "36c04a354dfa5dd1b0739eea4a85093dca2a312d0e5677737d1a5f5899e47b3b"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "e474b22eab646fe52d48aa2aca00501fa79148819525dd584a049463518bb0a8",
+            "right_sha256": "e474b22eab646fe52d48aa2aca00501fa79148819525dd584a049463518bb0a8"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "6cf875714a43f84e83e505503211e380f53b921817fa3cd043420c69fe45e785",
+            "right_sha256": "6cf875714a43f84e83e505503211e380f53b921817fa3cd043420c69fe45e785"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "3ef18816b72c2a3ce43b91a397c72564f6c79ab400824ab57a43a13a312219cb",
+            "right_sha256": "3ef18816b72c2a3ce43b91a397c72564f6c79ab400824ab57a43a13a312219cb"
+          }
+        },
+        "fragment": 46
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "28193860319e5575c2449a779d9789d9eddda758de947743c7887e9c79d94809",
+            "right_sha256": "28193860319e5575c2449a779d9789d9eddda758de947743c7887e9c79d94809"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "1c1140e4f00b80908c72ad77c0902dccaab001b48c04a348371c901d8b0ae1af",
+            "right_sha256": "1c1140e4f00b80908c72ad77c0902dccaab001b48c04a348371c901d8b0ae1af"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "072cd16ed60d76ab2bca374aa72ebd04ef62093c3641b99d5d379ef6caf7f13f",
+            "right_sha256": "072cd16ed60d76ab2bca374aa72ebd04ef62093c3641b99d5d379ef6caf7f13f"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "35fd00b8ef8a6904f94cab1a851cfb749be1f4ca5bbdbdda8703bf3d908b5606",
+            "right_sha256": "35fd00b8ef8a6904f94cab1a851cfb749be1f4ca5bbdbdda8703bf3d908b5606"
+          }
+        },
+        "fragment": 47
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "fcb3acb9bbfc20a125688904d96d5cc58c7b6a9c62dd8656ca42549b7f036844",
+            "right_sha256": "fcb3acb9bbfc20a125688904d96d5cc58c7b6a9c62dd8656ca42549b7f036844"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "150f54eff6427a7a40f5058617cf469e8565ecfbd67494e389810de7a135917f",
+            "right_sha256": "150f54eff6427a7a40f5058617cf469e8565ecfbd67494e389810de7a135917f"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "2797ff5c56e78daf87bdd83cda41c1e1bdc4fe674c69fd37bbd922f386a32696",
+            "right_sha256": "2797ff5c56e78daf87bdd83cda41c1e1bdc4fe674c69fd37bbd922f386a32696"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "0a60da17c9af42e50307a632b94ae19b6f72bd30c8bc65d91ae1813fa1571da3",
+            "right_sha256": "0a60da17c9af42e50307a632b94ae19b6f72bd30c8bc65d91ae1813fa1571da3"
+          }
+        },
+        "fragment": 48
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "49635440c4ad7610ce76456f089c30a7ce80a4873b60d9f27b4240d96bd8bbdd",
+            "right_sha256": "49635440c4ad7610ce76456f089c30a7ce80a4873b60d9f27b4240d96bd8bbdd"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "ec0fd8be2fbfb1132d584df0158f2a32f7a488d49482ba8a90ada55ed8abff2b",
+            "right_sha256": "ec0fd8be2fbfb1132d584df0158f2a32f7a488d49482ba8a90ada55ed8abff2b"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "dcb2c0977b49fee06187a967e03bdabfa79dc417c7d4bf7bf60e6c0dd7d0fbf9",
+            "right_sha256": "dcb2c0977b49fee06187a967e03bdabfa79dc417c7d4bf7bf60e6c0dd7d0fbf9"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "6e8ad774a21abd093225cbf821f36ae7e457aa8066e6e6da0e61eb27fa03d3ca",
+            "right_sha256": "6e8ad774a21abd093225cbf821f36ae7e457aa8066e6e6da0e61eb27fa03d3ca"
+          }
+        },
+        "fragment": 49
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "60a6aec7c508a66c6e2b0304e6c2fc7a1a50ff9291e1a5ab3a3311f1b0a3c2fc",
+            "right_sha256": "60a6aec7c508a66c6e2b0304e6c2fc7a1a50ff9291e1a5ab3a3311f1b0a3c2fc"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "87327dc6642c9c2cb36cf840af6c677bd9c330ad6a7230d0c2e904b39117bab5",
+            "right_sha256": "87327dc6642c9c2cb36cf840af6c677bd9c330ad6a7230d0c2e904b39117bab5"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "6926c608988c59bd8d475bfbdf1bcbee78a4d1155fc6c3963abe74e27588eb0a",
+            "right_sha256": "6926c608988c59bd8d475bfbdf1bcbee78a4d1155fc6c3963abe74e27588eb0a"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "640a76085e4a07393f5646d1bc8ab13412436396ee28970f5ca155b671d96060",
+            "right_sha256": "640a76085e4a07393f5646d1bc8ab13412436396ee28970f5ca155b671d96060"
+          }
+        },
+        "fragment": 50
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "c8552e4a64add1a03da0c4a7fa5b7bd4133044d82be93e88b1b0aa887dba3916",
+            "right_sha256": "c8552e4a64add1a03da0c4a7fa5b7bd4133044d82be93e88b1b0aa887dba3916"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "a1d9dc6e61cdd5593e4705eff060bfdd648c628d22dba9dfce1c152ffd9474d9",
+            "right_sha256": "a1d9dc6e61cdd5593e4705eff060bfdd648c628d22dba9dfce1c152ffd9474d9"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "ad203b8aad0ddb7b7fe11984eba40b0c673910796bf9a830bcf195d4b3d2fe2a",
+            "right_sha256": "ad203b8aad0ddb7b7fe11984eba40b0c673910796bf9a830bcf195d4b3d2fe2a"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "87673165d351002a6042c56d99f418de55725df86b4187e3632219c42ba19ba8",
+            "right_sha256": "87673165d351002a6042c56d99f418de55725df86b4187e3632219c42ba19ba8"
+          }
+        },
+        "fragment": 51
+      },
+      {
+        "passed": true,
+        "fields": {
+          "coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "3df9c682e71b57dfd8e492293b60374c339a0ef64811d812ad7c999d5c067cca",
+            "right_sha256": "3df9c682e71b57dfd8e492293b60374c339a0ef64811d812ad7c999d5c067cca"
+          },
+          "grid_coord": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              3
+            ],
+            "other_shape": [
+              102400,
+              3
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "ef5f3125ece65e4e969079b3e889fa5f942b812ad2dd7679e27ae61ef3f1406c",
+            "right_sha256": "ef5f3125ece65e4e969079b3e889fa5f942b812ad2dd7679e27ae61ef3f1406c"
+          },
+          "feat": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400,
+              6
+            ],
+            "other_shape": [
+              102400,
+              6
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "62130ccd9839cdf6745cb8f201384390115718a738c0ba468de7d4cdf6adc694",
+            "right_sha256": "62130ccd9839cdf6745cb8f201384390115718a738c0ba468de7d4cdf6adc694"
+          },
+          "offset": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              1
+            ],
+            "other_shape": [
+              1
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05",
+            "right_sha256": "84957c0a8860d46bc2548436d042d816ec4942e467681e694de5fbc975e3de05"
+          },
+          "index": {
+            "passed": true,
+            "exact_equal": true,
+            "same_dtype": true,
+            "shape": [
+              102400
+            ],
+            "other_shape": [
+              102400
+            ],
+            "max_abs_diff": 0.0,
+            "atol": 0.0,
+            "rtol": 0.0,
+            "left_sha256": "6aa3498a6b156cd6ec112a686ce0cf49d7d2636563f1570ed8a3707474563537",
+            "right_sha256": "6aa3498a6b156cd6ec112a686ce0cf49d7d2636563f1570ed8a3707474563537"
+          }
+        },
+        "fragment": 52
+      }
+    ]
+  },
+  "source": {
+    "config_path": "/chencen005/users/duqifei/from_home/fewshot/HOP3D/exp/scannet200/hop3d_formal_phase1_scannet200_5shot_gpu4567_20260701_run1/config.py",
+    "weight_path": "/chencen005/users/duqifei/from_home/fewshot/HOP3D/exp/scannet200/hop3d_formal_phase1_scannet200_5shot_gpu4567_20260701_run1/model/model_best.pth",
+    "config_sha256": "d8ce104eb36b6b7f0400ccf0fdca9163508fe1c4507ef1400ed37f18bb018549",
+    "weight_sha256": "4cea217dd2059556dbd60c7caa840734544250a0c3e91cb9ecb9daf29e30ec2d",
+    "strict_load": true,
+    "checkpoint_load_device": "cpu",
+    "checkpoint_trust": "user-audited exact SHA256",
+    "device": "cuda:0",
+    "seed": 20261106,
+    "memory_fraction": 0.35,
+    "rng_policy": "reset seed per fragment in fork_rng; restore caller CPU/CUDA0/NumPy/Python states",
+    "state_sha256": "ebee5b2fbc12c0e09dff1ca5886b6858e4481406517b2a66057ed299f1b5ca4c",
+    "backbone_sha256": "7f1d265f1d96f313e04341c7b83a4c501239d524ebb5e29a15caed75043fd0b4"
+  },
+  "live_fragments": {},
+  "error": "orthogonal_() got an unexpected keyword argument 'generator'",
+  "traceback": "Traceback (most recent call last):\n  File \"/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/snapshots/verify01/verify_live.py\", line 486, in main\n    run(args, report)\n  File \"/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/snapshots/verify01/verify_live.py\", line 425, in run\n    head = source.make_head(args.seed).eval()\n  File \"/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/snapshots/verify01/live_model.py\", line 265, in make_head\n    return module.CrossDomainHead(self.model.base_proto, self.model.classifier,\n  File \"/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_cross_domain_20261106_gpu/snapshots/verify01/novel_head.py\", line 112, in __init__\n    nn.init.orthogonal_(novel, generator=generator)\nTypeError: orthogonal_() got an unexpected keyword argument 'generator'\n",
+  "finished_unix": 1793952276.592876,
+  "report_sha256": "29defde0e27909bc6b2fc66aff9dddd71b98e349dae8497bb45e59a48787a5ae"
+}

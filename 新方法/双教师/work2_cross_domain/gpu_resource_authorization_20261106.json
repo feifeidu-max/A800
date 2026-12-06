@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "authorization_date": "2026-11-06",
+  "user_instruction": "现在的gpu空闲了，你可以大量使用显存了",
+  "allowed_physical_gpu": 7,
+  "scope": "跨域第二工作后续需要的计算阶段",
+  "resource_policy": {
+    "previous_35_percent_limit_is_not_a_user_constraint_for_future_stages": true,
+    "proposed_memory_fraction_upper_bound": 0.85,
+    "proposed_total_memory_budget_gib": 68,
+    "parallelism": "依据实际峰值与吞吐决定，不为占满显存而分配",
+    "check_live_resources_before_launch": true,
+    "do_not_terminate_other_tasks": true
+  },
+  "current_run_decision": {
+    "stage": "predict01",
+    "observed_completed_scenes": 46,
+    "total_scenes": 50,
+    "observed_memory_used_mib": 8082,
+    "observed_memory_free_mib": 73141,
+    "observed_total_memory_mib": 81920,
+    "observed_at_unix": 1793958827.0472016,
+    "decision": "本轮临近完成且实际占用远未触及旧上限，继续运行，不重启、不改执行中快照或数值路径。",
+    "active_execution_spec_changed": false,
+    "note": "未来资源上限是执行建议，实际改变计算并行或数值路径前仍须验证等价性；不代表扩大实验trial或放宽研究门槛。"
+  }
+}

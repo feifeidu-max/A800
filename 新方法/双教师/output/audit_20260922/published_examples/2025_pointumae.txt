@@ -1,0 +1,367 @@
+PAGE 1
+      Point-UMAE: Unet-like Masked Autoencoders for Point
+                 Cloud Self-supervised Learning
+
+
+                       Hongliang Zeng                         Ping Zhang                           Fang Li
+                 South China University of Technology        South China University of Technology        South China University of Technology
+                        Guangzhou, China                        Guangzhou, China                        Guangzhou, China
+                      scutzenghongl@gmail.com                     pzhang@scut.edu.cn                         cslifang@scut.edu.cn
+
+                   Tingyu Ye                             Jiahua Wang                        Xianbo Yang
+          South China University of Technology        South China University of Technology        South China University of Technology10.1109/ICASSP49660.2025.10890081               Guangzhou, China                        Guangzhou, China                        Guangzhou, China
+DOI:            cstingyuye@mail.scut.edu.cn                 Jh Wang scut@outlook.com                 yangxbscut@gmail.com
+
+|
+IEEE
+
+            Abstract—Masked Autoencoders (MAE) demonstrated exceptional per-   point cloud patches at the lowest scale according to a predetermined©2025       formance in natural language processing and 2D vision tasks and have   masking  ratio. Next, we apply the farthest point sampling (FPS)
+        now been introduced into point cloud representation learning. We propose                                                                              algorithm to determine the downsampled point cloud at higher scales,
+         Point-UMAE, a novel self-supervised learning method based on a Unet-
+             like structure, designed to enhance the capture of local details and global   followed by using  the  k-nearest neighbors (KNN) algorithm  to
+           semantics in point clouds. Point-UMAE employs an asymmetric encoder-   identify feature merging groups. This strategy effectively prevents
+          decoder architecture with a top-down fine-grained masking strategy to   position information leakage at low scales and enhances multi-scale
+          improve multi-scale consistency. The pre-trained model achieves state-of-   masking efficiency.
+            the-art performance across various downstream tasks. Compared to the
+                                                                             Following  the design  principles  of MAE, we  constructed an            baseline Point-BERT, our method achieves a classification performance
+          improvement of 1% and 4.14% on the ModelNet40 and ScanObjectNN   asymmetric encoder-decoder structure during the pre-training phase.
+            datasets, respectively. We also investigate the impact of masking strategies   The decoder is equipped with a simplified multi-layer transformer979-8-3503-6874-1/25/$31.00         and encoder structures on performance.                             module, specifically designed for feature interpolation of masked
+|
+             Index Terms—Point cloud, Self supervised learning, MAE.
+                                                                                  point cloud patches at the lowest scale. After the pre-training phase,
+                                                                                   the complete Unet-like encoder is transferred to the fine-tuning stage.                                              I. INTRODUCTION
+                                                                            This indicates  that, apart from the task-specific prediction head,(ICASSP)             Self-supervised learning (SSL) [1]–[5] aims to enable models to ef-                                                                                   the weights of the downstream network model are fully initialized
+            fectively learn feature representations from data through pre-training                                                                            through the pre-training process.
+            tasks. Recently, the success of MAE [6] has inspired researchers to                                                                   The experiments demonstrate  significant achievements  of ourProcessing        introduce it into 3D signal processing [7]–[12]. However, the irregular                                                                    method  in multiple downstream  tasks. After  pre-training, Point-
+          sampling and sparsity of point clouds present additional challenges,                                              UMAE achieves an accuracy of 93.1% on the ModelNet40 [15]Signal        requiring algorithms not only to capture local features but also to                                                                                     dataset using linear Support Vector Machine (SVM) for classification,
+and       understand the global structure and geometric relationships of the   surpassing many fully supervised learning methods. After fine-tuning,
+           point clouds.                                                               Point-UMAE achieves  classification accuracies of 94.2% on the
+        We note that the success of Unet [13] in medical image segmenta-Speech                                                                ModelNet40 [15] dataset and 91.57% on the ScanObjectNN [16]
+           tion is attributed to its design for multi-scale feature fusion and spatial                                                                                         dataset. Additionally, we evaluate Point-UMAE’s performance in
+          information preservation. Swin-Unet [14] further demonstrated the                                                                                    tasks such as few-shot learning, part segmentation, and 3D object
+           potential of combining transformer architectures with Unet design                                                                                      detection, where Point-UMAE demonstrates the best performance.Acoustics,            principles, which inspired us to incorporate these advantages into
+on           self-supervised learning for point cloud signals. To the best of our                                     II. METHOD
+          knowledge, the most relevant prior work to our research is Point-                                                               As shown in Figure 1, during the pre-training phase, Point-UMAE
+       M2AE [10], which was the  first to introduce a multi-scale pre-                                                                                                            first segments and masks the input point cloud, then learns  itsConference        training framework for point cloud SSL. However, Point-M2AE has   multi-scale features and contextual information through the encoder.
+          a drawback of position information leakage at low scales. Addi-                                                                               Subsequently, the decoder reconstructs the original point cloud. After
+            tionally, Point-M2AE fails to fully transfer the advantages of the                                                                                        pre-training, the features learned by the encoder are utilized in the
+         Unet structure to downstream models. This results in the framework                                                                    model structure for downstream tasks.International       overemphasizing the aggregation of global features while neglecting
+IEEE        theInconstructionresponse, thisof localpaper detailproposesfeaturesPoint-UMAE,in downstreamdesignedtasks.to effec-   A. ForPointa givenPatch pointEmbeddingcloud X ∈RN×3, we apply the farthest point
+2025         tively integrate the advantages of multi-scale structures. Our approach   sampling (FPS) strategy to downsample and obtain m1 representative
+-       employs a top-down masking strategy to ensure mask consistency   center points. Then, using the k-nearest neighbors (KNN) algorithm,
+2025        across different scales. Specifically, we begin by randomly masking  we select and aggregate k1 neighboring points for each center point,
+                                                                                  constructing local point cloud patches P ∈Rm1×k1×3,
+             This work was supported by the Guangdong Major Project of Basic and
+           Applied Basic Research (2023B0303000016). (Corresponding author: PingICASSP        Zhang.)                                                P = KNN (FPS (X) , X) , P ∈Rm1×k1×3.         (1)
+
+
+
+
+        Authorized licensed use limited to: SOUTH CHINA UNIVERSITY OF TECHNOLOGY. Downloaded on March 11,2025 at 17:42:59 UTC from IEEE Xplore. Restrictions apply.
+
+PAGE 2
+    Fig. 1.  Overall architecture of our Point-UMAE. The upper part of the figure illustrates the block division of point clouds and the top-down multi-scale
+   masking strategy employed. Below, we elaborate on the detailed process of our method, where the encoder consists of a contraction path and an expansion
+    path, responsible for multi-scale feature extraction and interaction of contextual information. Subsequently, a structurally simple decoder and a reconstruction
+   head are used to reconstruct the masked point cloud.
+
+
+     For a predefined masking ratio α, at the initial scale s1, we mask   process, a multi-layer perceptron (MLP) and max-pooling layer are
+  m1 × α proportion of point cloud patches and use these masked   used to fuse these neighboring tokens. This integration process can
+   blocks to calculate the reconstruction loss. Starting from the second   be described by the following mathematical expression:
+   scale s2, for each subsequent scale si, we first perform FPS from the
+    set of visible point cloud blocks at the previous scale mi−1 ×(1−α)         TiC = θmax(MLP(KNN(¯Ti−1)),C    TiC ∈R mi×di¯             (3)
+   to downsample to ¯mi = mi × (1 −α) center points. Then, using the
+  KNN algorithm, we determine ki neighboring points for each center   In this process, θmax represents the operation of max pooling. Subse-
+   point based on these center points for feature merging.                 quently, we deploy a network structure consisting of l standard vision
+      Consistent with Point-MAE [7], we employ a Mini-PointNet [17]   transformer (Vit) blocks at the current scale to compute the attention
+   architecture to extract initial features for each point cloud patch. To   mechanism and interact with context information. The description of
+    facilitate model convergence, we choose to represent the positional    this process is as follows:
+   information of points within each patch using relative positions, i.e.,
+   by computing the difference between a point and its corresponding                       ¯TiC = Viti(TiC ),  ¯TiC ∈R mi×di.¯                     (4)
+   patch center and normalizing the  result. This  relative  positional
+   representation helps the model capture local structural features and     The expansion path is responsible for gradually passing features
+   enhance  its representation  capabilities for point cloud  data. The   from the highest scale sn back to the initial scale, ensuring that
+   mathematical expression of this process can be formalized as:         the features of each local block can be deeply fused with global
+                                                                       information from higher levels. This design strategy not only en-
+          T1C = Mini-Pointnet(Pvis), T1C ∈R m1×d1.¯                (2)   hances the model’s multi-scale understanding of point cloud data
+                                                                         but also, thanks to the consistency between the input and output
+   B. U-shaped Transformer Encoder                                 dimensions of the encoder, allows the model to flexibly expand and
+     The encoder receives tokenized input T1C and integrates local   adapt to a variety of downstream application tasks. Specifically, this
+   features into global features through a contracting path. Subsequently,   process is achieved through token upsampling techniques and skip-
+   the expanding path, through skip connections and feature propagation   connection mechanisms. Between scales si+1 and si, we use a token
+   mechanisms, gradually backpropagates high-level abstract features   propagation module to handle Ti+1E   at scale si. This module first
+   to the original scale, thus achieving comprehensive extraction of   looks for ki+1 nearest neighbors for each center point at scale si+1,
+   contextual information from the input data and deep interaction   then uses a weighted interpolation technique inspired by PointNet++
+   between multi-scale features.                                          [18] to reconstruct the tokens ˙TiE at scale si. Subsequently, the skip-
+     During the interaction between adjacent scale encoders, the en-   connected ¯TiC and ˙TiE are fused using a linear projection layer,
+   coder of a higher-level scale si receives input tokens TiC , which are
+   merged from the output ¯Ti−1C  of the encoder at the previous scale. In            TiE = θproj(¯TiC , ˙TiE ), TiE ∈R mi×di;¯                  (5)
+   the top-down masking strategy, the neighbors for token merging for
+   each center point at the current scale have been determined. In this                       ¯TiE = Viti(TiE ),  ¯TiE ∈R mi×di.¯                     (6)
+
+
+
+
+Authorized licensed use limited to: SOUTH CHINA UNIVERSITY OF TECHNOLOGY. Downloaded on March 11,2025 at 17:42:59 UTC from IEEE Xplore. Restrictions apply.
+
+PAGE 3
+                         TABLE I                                              TABLE III
+    CLASSIFICATION ON MODELNET40 [15] AND SCANOBJECTNN [16].    PART SEGMENTATION ON SHAPENETPART [23]. WE REPORT THE MEAN
+       WE REPORT THE SHAPE CLASSIFICATION ACCURACY (%).         IOU (%) OF ALL PART CATEGORIES (’mIoUC’) AND THE MEAN IOU OF
+                                                                          ALL INSTANCES (’mIoUI’) IN THE DATASET.
+                        ModelNet40          ScanObjectNN
+    Methods         Flops
+                                                                           Methods                  mIoUC        mIoUI                       w/o Votew/ VoteOBJ BGOBJ ONLYPB T50 RS
+                                                                                     PointNet [17]                     80.39            83.70
+    PointNet [17]        -        -      89.2    73.3      79.2        68.0
+                                                                                PointNet++ [18]                  81.85            85.10
+    PointNet++ [18]     -        -      90.7    82.3      84.3        77.9
+                                                     DGCNN [19]                     82.33            85.20
+  DGCNN [19]        -        -      92.9    82.8      86.2        78.1
+                                                                                            with Self-Supervised Representation Learning
+                  with Self-Supervised Representation Learning
+                                                                                   Transformer + OcCo [8]           83.42            85.10
+    Point-BERT [8]  4.8G   92.7    93.2   87.43     88.12      83.07
+                                                                            Point-BERT [8]                   84.11            85.60
+    Mask-Point [9]   4.8G      -      93.8   89.70     89.30      84.60
+                                                                                 Mask-Point [9]                    84.40            86.00
+   Point-MAE [7]   4.8G   93.2    93.8   90.02     88.29      85.18
+                                                                        Point-MAE [7]                             -              86.10
+   Point-M2AE [10] 3.6G   93.4    94.0   91.22     88.81      86.43
+                                                    GPM [24]                        84.20            85.80
+   Point-UMAE   1.9G   93.7    94.2   91.57     88.98      86.95
+                                                                   Point-UMAE                     84.56            86.13
+
+
+                        TABLE II
+                                                                             TABLE IV
+   FEW-SHOT CLASSIFICATION ON MODELNET40 [15]. WE REPORT THE
+                                                         3D OBJECT DETECTION ON SCANNETV2 [25]. WE REPORT THE
+      AVERAGE ACCURACY (%) AND STANDARD DEVIATION (%) OF 10
+                                                                  AVERAGE PRECISION AT TWO DIFFERENT IOU THRESHOLDS.
+                    INDEPENDENT EXPERIMENTS.
+
+                                                                             Methods                  AP25          AP50
+                             5-way                 10-way
+     Methods
+                           10-shot      20-shot      10-shot      20-shot               VoteNet [26]                   58.6              33.5
+                                                               STRL [27]                     59.5              38.4
+   DGCNN [19]       31.6 ± 2.8   40.8 ± 4.6   19.9 ± 2.1   16.9 ± 1.5
+                                                                                           PointContrast [28]              59.2              38.0
+    OcCo [20]          90.6 ± 2.8   92.5 ± 1.9   82.9 ± 1.3   86.5 ± 2.2
+                                                                                      DepthContrast [29]             61.3             –
+                  with Self-Supervised Representation Learning
+                                                              3DETR [30]                   62.1              37.9
+     Point-BERT [8]     94.6 ± 3.1   96.3 ± 2.7   91.0 ± 5.4   92.7 ± 5.1          3DETR-m [30]                 65.0              47.0
+     Mask-Point [9]     95.0 ± 3.7   97.2 ± 1.7   91.4 ± 4.0   93.4 ± 3.5             Point-BERT [8]                61.0              38.3
+    Point-MAE [7]     96.3 ± 2.5   97.8 ± 1.8   92.6 ± 4.1   95.0 ± 3.0             Mask-Point [9]                 64.2              42.1
+    Point-M2AE [10]   96.8 ± 1.8   98.3 ± 1.4   92.3 ± 4.5   95.0 ± 3.0           Point-UMAE                  66.1              48.4
+    Point-UMAE       97.1 ± 1.9   98.6 ± 0.7   92.6 ± 4.0   95.1 ± 3.0
+
+
+                                                                                                           III. EXPERIMENTAL EVALUATION
+   C. Point Cloud Reconstruction
+                                                                       A. Pre-training
+    We define the reconstruction of masked regions in the point cloud
+                                                We pretrained the Point-UMAE model on the ShapeNet [22]
+   as the objective of our SSL approach. This process involves a
+                                                                                 dataset, which contains 55 different categories totaling 57,448 3D
+   lightweight decoder tasked with efficiently interpolating the masked
+                                                                          shapes. During the pretraining process, we set the scale value to
+   areas’ features. Additionally, the reconstruction head uses the tokens
+                                                             3 and used a top-down random masking strategy with a masking
+   output by the decoder to recover the relative positional information.
+                                                                                  rate of 0.75 to mask the point cloud blocks. For the multiscale
+   To effectively handle masked positions, we introduce a shared and
+                                                                                  structure, we designed the corresponding numbers of point cloud
+   trainable masking token mechanism. At the initial scale, we append
+                                                                       blocks as m =  [128, 64, 32], and  set the token dimensions as
+  m1 × α masking tokens Tmask after the visible tokens. These tokens                                                          d = [384, 576, 768]. At each scale, the encoder consists of two
+   are then passed to the decoder for processing, which consists of two
+                                                                        transformer blocks. Additionally, the decoder also consists of two
+   standard Transformer blocks:
+                                                                        transformer blocks.
+
+          T D = Decoder(¯T1E , Tmask), T D ∈Rm1×d1.         (7)   B. Shape Classification
+                                                                        Table  I presents the evaluation  results for shape  classification    We use a reconstruction head consisting of a linear projection
+                                                                          accuracy. On the ModelNet40 dataset [15], our method achieved the   layer to reconstruct the k1 nearest neighbor points  at the  initial
+                                                                          highest accuracy in both settings, with and without voting, surpassing    scale. The loss calculation  is based on the L2 Chamfer distance
+                                                                           the baseline Point-BERT [8] by 1% in the voting scenario. On the    [21], measuring the difference between the reconstructed points and
+                                                             ScanObjectNN dataset [16], across three different partition settings,   the  original  points. In the self-supervised pretraining phase, we
+                                                                     our method achieved the best performance in both the “OBJ-BG”   do not use a contrastive loss, but focus on learning the intrinsic
+                                                                and the most challenging “PB T50 RS” sections, with accuracies of   feature representation of the point cloud through the pure masked
+                                                            91.57% and 86.95%, respectively. Under the “OBJ-ONLY” condition,   autoencoder. The mathematical expression for  this process  is as
+                                                         Point-UMAE achieved the second-best accuracy at 88.98%. In all   follows:
+                                                                             three cases, our method outperformed Point-M2AE [10].
+           P = θrec(T D), P ∈R(m1×α)×k1×3             (8)   C. Few-shot Classification
+                                     1                 1
+   LCD(P, ˆP) =       X min ∥p −ˆp∥22 +              X min ∥ˆp −p∥22 (9)    We evaluated the few-shot learning performance of Point-UMAE
+                  |P|                                            p∈P              by conducting N-way, K-shot experiments on the ModelNet40 [15]                              ˆp∈ˆP                   |ˆP|                    p∈P                                                    ˆp∈ˆP
+                                                                                 dataset. Specifically, we randomly selected N classes from Model-
+   where, ˆP denotes the ground truth.                              Net40 and sampled K objects from each class. Each experiment was
+
+
+
+
+Authorized licensed use limited to: SOUTH CHINA UNIVERSITY OF TECHNOLOGY. Downloaded on March 11,2025 at 17:42:59 UTC from IEEE Xplore. Restrictions apply.
+
+PAGE 4
+                                                   TABLE V
+     ABLATION EXPERIMENTS WITH POINT-UMAE PERTAINING ON THE SHAPENET [22] DATASET. THE FINE-TUNED ACCURACY (%) ACHIEVED IS
+                                          REPORTED. DEFAULT SETTINGS ARE MARKED IN GRAY .
+
+                 (a) Encoder depth                 (b) Decoder depth                      (c) Block Mask                          (d) Random Mask
+
+            Blocks     Acc (%)            Blocks     Acc (%)            Ratio    Loss    Acc (%)             Ratio    Loss    Acc (%)
+
+             1         93.79              1         93.89             0.40     1.73      93.53              0.60     1.43      93.72
+             2         94.24              2         94.24             0.60     1.94      93.64              0.70     1.51      94.13
+             3         94.21              3         94.22             0.70     2.07      93.21              0.75     1.53      94.24
+             4         94.25              4         94.17             0.80     2.15      92.79              0.80     1.67      94.19
+
+
+              (e) Number of Scales                             (f) Pre-training losses                                       (g) Token Dimension
+
+            Scales     Acc (%)          L2 CD    L1 CD   EMD    Acc (%)             1-st Scale   2-nd Scale    3-rd Scale   Acc (%)
+             1          93.68         ✓             -             -        94.24              384        384         384        93.82
+             2          93.94                      -     ✓            -        93.71              384        576         768        94.24
+             3          94.24                      -              -     ✓       93.74              256        512        1024       93.95
+             4          94.23         ✓             -     ✓       94.06              384        768        1536       94.21
+
+
+
+                                                                    outperformed Point-BERT [8] and Mask-Point [9], which do not have
+                                                                           the ability to extract multi-scale features.
+
+                                                                                     F. Visualization
+
+                                                We visually compared the top-down masking strategy employed
+                                                             by Point-UMAE with the bottom-up masking strategy used by Point-
+                                             M2AE [10]. As shown in Figure 2, the bottom-up masking strategy
+                                                                   used by Point-M2AE exhibits significant point cloud position leakage,
+                                                                          as this strategy can only guarantee the predetermined masking ratio at
+                                                                           the highest scale. In contrast, our top-down masking strategy demon-
+                                                                                    strates good consistency across all scales. Additionally, we show that
+                                                                   under a 60% masking ratio condition, Point-UMAE achieves high-
+                                                                             quality point cloud reconstruction.
+
+                                                               G. Ablation Study
+
+                                                             To determine  the optimal parameter  settings  for our method,
+                                                     we conducted a comparative analysis of different configurations,
+    Fig.  2.   Visualization  of  reconstruction. We compared the differences   as shown in Table V. These configurations include various aspects
+   between the top-down and the bottom-up masking strategy at the lowest scale.
+                                                                   such as transformer depth, masking strategies, number of scales,
+                                                                               loss functions, and feature dimensions. The default settings for our
+   repeated 10 times, and the average and standard deviation of the   method are highlighted in gray in the table. Notably, an encoder depth
+    results were calculated. As shown in Table II, we achieved state-of-   of 4 yielded the best performance; however, the performance gain
+    the-art (SOTA) performance in all four settings.                    compared to a 2-block configuration was minimal, while the number
+                                                                          of parameters nearly doubled. We confirmed that a random masking
+   D. Part Segmentation                                                                                   strategy, compared to block masking, is more effective at preserving
+    We evaluated the part segmentation performance of Point-UMAE   global information integrity at high masking ratios, thereby enhancing
+   on  the ShapeNetPart  [23]  dataset. Table  III  presents  the mean   the model’s ability to capture and understand global features during
+   Intersection over Union for all classes (mIoUC) and all instances   pre-training. Additionally, L2 Chamfer Distance (CD) loss proved
+   (mIoUI). Compared to the fully supervised method DGCNN [19],   to be more effective in capturing subtle differences between point
+   Point-UMAE achieved significant improvements of 2.23% and 0.93%   clouds.  Finally, the pyramid structure demonstrated a  significant
+   in these two key evaluation metrics, respectively. In the experimental   advantage in multi-scale feature encoding.
+    results, our method achieved an mIoUC of 84.65% and an mIoUI
+                                                                                                IV. CONCLUSION
+   of 86.13%, outperforming other point cloud self-supervised learning
+   methods.                                                                In this paper, we introduce Point-UMAE, an innovative frame-
+                                                            work for point cloud processing. This method adopts a top-down
+   E. 3D Object Detection                                        masking strategy, ensuring consistency in multi-scale masking, and
+     To evaluate the performance of the model on the challenging task   leverages the advantages of a multi-scale architecture by successfully
+   of 3D object detection, we conducted experiments on the ScanNetV2   transferring the Unet-like encoder architecture in both pre-training
+   [25] dataset. In this experiment, we used the same encoder archi-   and fine-tuning stages. Point-UMAE demonstrates competitiveness
+   tecture as 3DETR [30] at various scales and retrained the model   in various downstream tasks, including but not limited to 3D shape
+    specifically for the ScanNetV2 dataset. The experimental  results,    classification, part segmentation, and object detection. Looking ahead,
+   as shown in Table IV, demonstrate a significant improvement over  we plan to further enhance the performance of Point-UMAE by
+   the baseline algorithm 3DETR [30], with a 4% increase in AP25   expanding the scale of training data and exploring  its application
+   and a 10.5% performance gain in AP50. Additionally, our method   in a wider range of point cloud-based perception tasks.
+
+
+
+
+Authorized licensed use limited to: SOUTH CHINA UNIVERSITY OF TECHNOLOGY. Downloaded on March 11,2025 at 17:42:59 UTC from IEEE Xplore. Restrictions apply.
+
+PAGE 5
+                      REFERENCES                                  [21] H. Fan, H. Su, and L. J. Guibas, “A point set generation network for 3d
+                                                                                          object reconstruction from a single image,” in Proceedings of the IEEE
+     [1] Y. Yang, C. Feng, Y. Shen, and D. Tian, “Foldingnet: Point cloud        Conference on Computer Vision and Pattern Recognition (CVPR), July
+         auto-encoder via deep grid deformation,” in Proceedings of the IEEE        2017.
+        Conference on Computer Vision and Pattern Recognition (CVPR), June    [22] A. X. Chang, T. Funkhouser, L. Guibas, P. Hanrahan, Q. Huang, Z. Li,
+        2018.                                                                            S. Savarese, M. Savva, S. Song, H. Su et al., “Shapenet: An information-
+     [2]  J. Devlin, M.-W. Chang, K. Lee, and K. Toutanova, “Bert: Pre-training          rich 3d model repository,” arXiv preprint arXiv:1512.03012, 2015.
+         of deep bidirectional transformers for language understanding,” arXiv    [23] L. Yi, V. G. Kim, D. Ceylan, I.-C. Shen, M. Yan, H. Su, C. Lu, Q. Huang,
+         preprint arXiv:1810.04805, 2018.                                        A. Sheffer, and L. Guibas, “A scalable active framework for region
+     [3]  J. Sauder and B. Sievers, “Self-supervised deep learning on point clouds         annotation in 3d shape collections,” ACM Transactions on Graphics
+        by reconstructing space,” Advances in Neural Information Processing         (ToG), vol. 35, no. 6, pp. 1–12, 2016.
+         Systems, vol. 32, 2019.                                                   [24] Z. Li, Z. Gao, C. Tan, B. Ren, L. T. Yang, and S. Z. Li, “General
+     [4] Z. Xie, Z. Zhang, Y. Cao, Y. Lin,  J. Bao, Z. Yao, Q. Dai, and         point model pretraining with autoencoding and autoregressive,” in Pro-
+        H. Hu, “Simmim: A simple framework for masked image modeling,”         ceedings of the IEEE/CVF Conference on Computer Vision and Pattern
+          in Proceedings of the IEEE/CVF Conference on Computer Vision and         Recognition, 2024, pp. 20 954–20 964.
+         Pattern Recognition (CVPR), June 2022, pp. 9653–9663.                  [25] A. Dai, A. X. Chang, M. Savva, M. Halber,  T. Funkhouser, and
+     [5] A. Baevski, W.-N. Hsu, Q. Xu, A. Babu, J. Gu, and M. Auli, “Data2vec:       M. Niessner, “Scannet: Richly-annotated 3d reconstructions of indoor
+     A general framework for self-supervised learning in speech, vision and         scenes,” in Proceedings of the IEEE Conference on Computer Vision
+         language,” in International Conference on Machine Learning.  PMLR,       and Pattern Recognition (CVPR), July 2017.
+        2022, pp. 1298–1312.                                                    [26] Z. Ding, X. Han, and M. Niethammer, “Votenet: A deep learning
+     [6] K. He, X. Chen, S. Xie, Y. Li, P. Doll´ar, and R. Girshick, “Masked au-          label fusion method for multi-atlas segmentation,” in Medical Image
+         toencoders are scalable vision learners,” in Proceedings of the IEEE/CVF        Computing and Computer Assisted Intervention–MICCAI 2019: 22nd
+        Conference on Computer Vision and Pattern Recognition (CVPR), June         International Conference, Shenzhen, China, October 13–17, 2019, Pro-
+        2022, pp. 16 000–16 009.                                                       ceedings, Part III 22.  Springer, 2019, pp. 202–210.
+     [7] Y. Pang, W. Wang, F. E. Tay, W. Liu, Y. Tian, and L. Yuan, “Masked    [27] S. Huang, Y. Xie,  S.-C. Zhu, and Y. Zhu, “Spatio-temporal  self-
+         autoencoders for point cloud self-supervised learning,” in European         supervised representation learning for 3d point clouds,” in Proceedings
+         conference on computer vision.  Springer, 2022, pp. 604–621.                   of the IEEE/CVF International Conference on Computer Vision (ICCV),
+     [8] X. Yu, L. Tang, Y. Rao, T. Huang,  J. Zhou, and  J. Lu, “Point-bert:        October 2021, pp. 6535–6545.
+         Pre-training 3d point cloud transformers with masked point modeling,”    [28] S. Xie, J. Gu, D. Guo, C. R. Qi, L. Guibas, and O. Litany, “Point-
+          in Proceedings of the IEEE/CVF Conference on Computer Vision and          contrast: Unsupervised pre-training for 3d point cloud understanding,”
+         Pattern Recognition (CVPR), June 2022, pp. 19 313–19 322.                     in Computer Vision – ECCV 2020,Lecture Notes in Computer Science.
+     [9] H. Liu, M. Cai, and Y. J. Lee, “Masked discrimination for self-supervised         Springer, 2020, pp. 574–591.
+         learning on point clouds,” in European Conference on Computer Vision.    [29] Z. Zhang, R. Girdhar, A. Joulin, and I. Misra, “Self-supervised pretrain-
+         Springer, 2022, pp. 657–675.                                                 ing of 3d features on any point-cloud,” in Proceedings of the IEEE/CVF
+    [10] R. Zhang, Z. Guo, P. Gao, R. Fang, B. Zhao, D. Wang, Y. Qiao, and         International Conference on Computer Vision (ICCV), October 2021,
+        H. Li, “Point-m2ae: multi-scale masked autoencoders for hierarchical         pp. 10 252–10 263.
+         point cloud pre-training,” Advances in neural information processing    [30]  I. Misra, R. Girdhar, and A. Joulin, “An end-to-end transformer model
+         systems, vol. 35, pp. 27 061–27 074, 2022.                                        for 3d object detection,” in Proceedings of the IEEE/CVF International
+                                                                                Conference on Computer Vision (ICCV), October 2021, pp. 2906–2917.    [11] Z. Guo, R. Zhang, L. Qiu, X. Li, and P.-A. Heng, “Joint-mae: 2d-3d joint
+       masked autoencoders for 3d point cloud pre-training,” arXiv preprint
+        arXiv:2302.14007, 2023.
+    [12] H. Zeng,  P. Zhang,  F.  Li,  J. Wang, T. Ye, and  P. Guo, “Masked
+         generative extractor for synergistic representation and 3d generation of
+         point clouds,” arXiv preprint arXiv:2406.17342, 2024.
+    [13] O. Ronneberger, P. Fischer, and T. Brox, “U-net: Convolutional networks
+          for biomedical image segmentation,”  in Medical Image Computing
+        and Computer-Assisted Intervention – MICCAI 2015,Lecture Notes in
+        Computer Science.  Springer, 2015, pp. 234–241.
+    [14] H. Cao, Y. Wang, J. Chen, D. Jiang, X. Zhang, Q. Tian, and M. Wang,
+         “Swin-unet: Unet-like pure transformer for medical image segmenta-
+          tion,” in European conference on computer vision.  Springer, 2022, pp.
+        205–218.
+    [15] Z. Wu, S. Song, A. Khosla, F. Yu, L. Zhang, X. Tang, and J. Xiao, “3d
+         shapenets: A deep representation for volumetric shapes,” in Proceedings
+          of the IEEE Conference on Computer Vision and Pattern Recognition
+        (CVPR), June 2015.
+    [16] M. A. Uy, Q.-H. Pham, B.-S. Hua, T. Nguyen, and S.-K. Yeung, “Re-
+          visiting point cloud classification: A new benchmark dataset and clas-
+          sification model on real-world data,” in Proceedings of the IEEE/CVF
+         International Conference on Computer Vision (ICCV), October 2019.
+    [17] C. R. Qi, H. Su, K. Mo, and L. J. Guibas, “Pointnet: Deep learning on
+         point sets for 3d classification and segmentation,” in Proceedings of the
+       IEEE Conference on Computer Vision and Pattern Recognition (CVPR),
+         July 2017.
+    [18] C. R. Qi, L. Yi, H. Su, and L. J. Guibas, “Pointnet++: Deep hierarchical
+         feature learning on point sets in a metric space,” Advances in neural
+         information processing systems, vol. 30, 2017.
+    [19] Y. Wang, Y. Sun, Z. Liu, S. E. Sarma, M. M. Bronstein, and J. M.
+        Solomon, “Dynamic graph cnn for learning on point clouds,” ACM
+         Transactions on Graphics (tog), vol. 38, no. 5, pp. 1–12, 2019.
+    [20] H. Wang, Q. Liu, X. Yue, J. Lasenby, and M. J. Kusner, “Unsupervised
+         point cloud pre-training via occlusion completion,” in Proceedings of
+         the IEEE/CVF International Conference on Computer Vision (ICCV),
+        October 2021, pp. 9782–9792.
+
+
+
+
+Authorized licensed use limited to: SOUTH CHINA UNIVERSITY OF TECHNOLOGY. Downloaded on March 11,2025 at 17:42:59 UTC from IEEE Xplore. Restrictions apply.

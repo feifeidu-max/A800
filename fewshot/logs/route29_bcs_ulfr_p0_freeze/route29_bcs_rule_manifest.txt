@@ -1,0 +1,24 @@
+{
+  "method": "BCS-ULFR",
+  "rule": {
+    "delta_novel_mass": "0 > value >= -0.10",
+    "delta_entropy": "0 > value >= -0.20",
+    "delta_abs_margin": "value > 0",
+    "base_to_novel_ratio": "value < 0.08",
+    "high_conf_base_flip_ratio": "value < 0.05"
+  },
+  "score": "-delta_novel_mass - delta_entropy + delta_abs_margin - base_to_novel_ratio - high_conf_base_flip_ratio - 0.25*disagreement_ratio",
+  "forbidden_inputs": [
+    "HM",
+    "IoU",
+    "query labels",
+    "test labels",
+    "dataset id",
+    "split id"
+  ],
+  "decision": [
+    "no AHR direct P2",
+    "no AHR direct P4/full5",
+    "keep bounded_cleanup screening only"
+  ]
+}

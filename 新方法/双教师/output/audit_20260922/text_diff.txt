@@ -1,0 +1,89 @@
+--- du_20260920.pdf
++++ 20260921034135_143351_5076.pdf
+@@ -47,14 +47,16 @@
+ such as AttMPTI [16] and COSeg [17]. Related developments in-
+ clude generalized segmentation with GW [18], incremental segmen-
+ tation with PIFS [19], and few- and zero-shot prototype adaptation
++⋆Equal contribution.
++†Corresponding author: chencen@scut.edu.cn.
++This work was supported in part by the GuangDong Basic and Applied Basic
++Research Foundation under Grant No.2026A1515010388, and the Postdoc-
++toral Fellowship Program of CPSF under Grant GZC20251043.
++ORCID of Qifei Du: 0009-0006-4441-1110. ORCID of Yaofo Chen:
++0000-0001-8916-8368. ORCID of Cen Chen: 0000-0003-1389-0148.
+ [20].
+ These approaches emphasize geometric or prototype-based
+ transfer rather than external vision-language supervision.
+-⋆Equal contribution.
+-†Corresponding author: chencen@scut.edu.cn.
+-E-mail: Q. Du 1312943093@qq.com, Y. Chen chenyaofo@scut.edu.cn.
+-ORCID of Qifei Du: 0009-0006-4441-1110. ORCID of Yaofo Chen:
+-0000-0001-8916-8368. ORCID of Cen Chen: 0000-0003-1389-0148.
+ Vision-language models (VLMs) enable open-vocabulary per-
+ ception [21, 22, 23]. GFS-VL [10] and HOP3D [11] distill VLM
+ pseudo-labels.
+@@ -75,13 +77,11 @@
+ reliability. On the student side, uniform pseudo-label weighting dis-
+ regards point-wise confidence and class imbalance, allowing abun-
+ dant noise to overwhelm trustworthy signals and interfere with rep-
+-resentations learned from reliable base-class annotations. Related
+-work studies calibration [31], adaptive thresholding [32, 33], confi-
+-dence weighting [34], and class balancing [35].
+-The bottleneck involves both teacher capability and reliable su-
+-pervision delivery without disrupting base classes. We exploit com-
+-plementary teachers to strengthen reliable novel-class signals while
+-protecting base representations from unreliable supervision.
++resentations learned from reliable base-class annotations. The bot-
++tleneck involves both teacher capability and reliable supervision de-
++livery without disrupting base classes. We exploit complementary
++teachers to strengthen reliable novel-class signals while protecting
++base representations from unreliable supervision.
+ To address these limitations, we propose a dual-teacher collab-
+ orative distillation framework for GFS-PCS (Fig. 1). Predictions
+ from complementary vision-language and instance teachers are
+@@ -570,7 +570,22 @@
+ study online calibration and broader multi-teacher arbitration.
+ 
+ === PAGE 5 ===
+-6. REFERENCES
++6. ACKNOWLEDGMENT
++This work was supported in part by the GuangDong Basic and Ap-
++plied Basic Research Foundation under Grant No. 2026A1515010388,
++and in part by the Postdoctoral Fellowship Program of CPSF under
++Grant No. GZC20251043. The authors gratefully acknowledge the
++generous financial support of these programs, which was instrumen-
++tal in enabling the research presented in this paper and in making
++the extensive experiments reported herein feasible.
++The authors
++also wish to express their sincere appreciation for the continued
++support of these programs that allowed this line of investigation to
++be pursued to completion. The authors alone are responsible for
++the content of this paper, including all analyses, interpretations,
++and conclusions presented herein; these findings do not necessarily
++reflect the views or policies of the funding agencies.
++7. REFERENCES
+ [1] Y. Guo, H. Wang, Q. Hu, H. Liu, L. Liu, and M. Bennamoun,
+ “Deep learning for 3D point clouds: A survey,” IEEE Trans.
+ Pattern Anal. Mach. Intell., vol. 43, no. 12, pp. 4338–4364,
+@@ -677,20 +692,4 @@
+ (NeurIPS), vol. 36, 2023, pp. 68367–68390.
+ [30] Z. An et al., “Multimodality helps few-shot 3D point cloud
+ semantic segmentation,” in Proc. Int. Conf. Learn. Represent.
+-(ICLR), 2025.
+-[31] C. Guo, G. Pleiss, Y. Sun, and K. Q. Weinberger, “On cali-
+-bration of modern neural networks,” in Proc. Int. Conf. Mach.
+-Learn. (ICML), vol. 70, 2017, pp. 1321–1330.
+-[32] B. Zhang et al., “FlexMatch: Boosting semi-supervised learn-
+-ing with curriculum pseudo labeling,” in Adv. Neural Inf. Pro-
+-cess. Syst. (NeurIPS), vol. 34, 2021, pp. 18408–18419.
+-[33] Y. Wang et al., “FreeMatch: Self-adaptive thresholding for
+-semi-supervised learning,” in Proc. Int. Conf. Learn. Repre-
+-sent. (ICLR), 2023.
+-[34] H. Chen et al., “SoftMatch: Addressing the quantity-quality
+-trade-off in semi-supervised learning,” in Proc. Int. Conf.
+-Learn. Represent. (ICLR), 2023.
+-[35] Y. Cui, M. Jia, T.-Y. Lin, Y. Song, and S. Belongie, “Class-
+-balanced loss based on effective number of samples,” in Proc.
+-IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR),
+-2019, pp. 9260–9269.
++(ICLR), 2025, pp. 55414–55435.

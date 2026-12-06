@@ -1,0 +1,83 @@
+{
+  "schema": "cross_domain_auxiliary_tool_validation_v1",
+  "scope": "实际服务器环境中的工具边界测试及部署核验；不是正式十组缓存、74训练产物或最终评分的完成证明",
+  "server": "ssh a800",
+  "python": "/duqifei/duqifei/.conda/envs/pointcept/bin/python",
+  "gpu_used": false,
+  "runs": [
+    {
+      "tool": "audit_trial_cache_delivery.py",
+      "status": "passed",
+      "server_tests": 6,
+      "test_seconds": 0.859,
+      "exit_code": 0,
+      "coverage": [
+        "真实十组注册预算540/496/90/406",
+        "合成完整复用账本134条链接",
+        "旧load_cache完整18类读取",
+        "越权mask/原点ID/来源链/哈希拒绝",
+        "失败非零返回及输入不被修改"
+      ],
+      "not_tested": "allcache01真实最终产物尚未终态验收"
+    },
+    {
+      "tool": "audit_training_delivery.py",
+      "status": "passed",
+      "server_rejection_tests": 9,
+      "cross_family_comparison_passed": true,
+      "exact_union_test_passed": true,
+      "exit_code": 0,
+      "coverage": [
+        "缺失/重复/额外模型拒绝",
+        "源冻结张量变化及错误形状拒绝",
+        "抽样不一致拒绝",
+        "同结构初始化不一致拒绝",
+        "6重复模型张量不一致拒绝",
+        "不同结构允许不同初始化且精确68唯一组合"
+      ],
+      "not_tested": "正式60主模型和14消融模型的实际最终产物尚未生成"
+    },
+    {
+      "tool": "audit_final_score.py",
+      "status": "passed",
+      "server_tests": 21,
+      "exit_code": 0,
+      "coverage": [
+        "完整68模型及三对六组表",
+        "25x26整数混淆矩阵与私有错误",
+        "零union与HM零分母",
+        "完整试验缺失、改错HM、改动GT计数拒绝",
+        "文件SHA与canonical自哈希严格区分",
+        "样本SD及负trial不被过滤",
+        "重复JSON键和NaN拒绝"
+      ],
+      "not_tested": "真实final_score01与正式主表尚未生成"
+    },
+    {
+      "tool": "benchmark_single_model.py",
+      "version": "costcode02",
+      "status": "entry_loaded",
+      "server_help_exit_code": 0,
+      "reviewed": [
+        "固定68模型与3400预测完整预检",
+        "Pointcept实际源码及环境live gate前后核验",
+        "固定三模型前三场景、shared=None、无GT",
+        "原点预测逐位一致性与成本范围"
+      ],
+      "not_tested": "生产计时路径未运行；必须等待正式预测完整"
+    }
+  ],
+  "local_remote_file_sha256_match": true,
+  "file_sha256": {
+    "audit_trial_cache_delivery.py": "f7c84acb3939c75296db1990c8909073c71bb10faf85d8d80d0f982eeb66d73e",
+    "test_audit_trial_cache_delivery.py": "22d549e90aaa7a42ff926eee430ee59708fa0c5f3dacc3cb023be43a80a66914",
+    "audit_training_delivery.py": "80630b5afa754a3258d76ae70d15bf6bcbab9b2d960c0971b8a6e320262c5e3c",
+    "audit_final_score.py": "8a00127188f747e88bafa854f294f203ed5c5e9aeedb17835af05e02c9904817",
+    "benchmark_single_model.py": "ff8b74fe4d265328b06e0a41263991a15248d4f21923b5b3803c5133587209c7"
+  },
+  "cost_stage_requests": {
+    "current_unstarted": ["cost_base02", "cost_linear02", "cost_protected02"],
+    "superseded_unstarted": ["cost_base01", "cost_linear01", "cost_protected01"]
+  },
+  "deployment_note": "cost_linear02配置首次上传目标路径误写H3D，scp退出1且未创建目标文件；随后改为HOP3D正确目录上传成功。未覆盖或启动计算任务。"
+}

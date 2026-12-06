@@ -1,0 +1,7 @@
+_base_ = ["semseg-pt-v3m1-0-gfsregistrain_k5_lphr_protoinit.py"]
+
+train = dict(type="GFS_VL_LPFA_BlendHead_Trainer")
+regis_train_list = ["regis1"]
+lpfa_align_weight = 0.01
+lpfa_max_points = 8192
+lpfa_head_blend = 0.5

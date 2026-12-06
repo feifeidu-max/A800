@@ -1,0 +1,276 @@
+{
+  "meta": {
+    "id": "hcis-fig2",
+    "title": "Native prototype and offline SGCA versus in-flight FedFold-3D",
+    "system": {
+      "name": "FedFold-3D",
+      "one_liner": "Fold weights once, stream features on GPU, and export labels only."
+    },
+    "family": "systems",
+    "kind": "mechanism",
+    "figure_kind": "comparison",
+    "template": "mechanism",
+    "mechanism": {
+      "group": "comparison",
+      "base": "flowchart",
+      "arrangement": "panels-column"
+    },
+    "column": "single",
+    "width_pt": 392,
+    "max_height_pt": 220.5,
+    "panels": 2,
+    "direction": "left-right",
+    "palette": "pastel-regions",
+    "font": "helvetica",
+    "step_markers": "none",
+    "language": "en",
+    "version": 1,
+    "notes": "The supplied 16:9 reference determines layout and palette. The cube is an oblique grid, not 3D rendering. Dashed dividers distinguish PCIe domains; fine dashes within the feature icon indicate chunk cuts. Folded weights and input chunks take separate paths. Pictograms are not to scale."
+  },
+  "panels": [
+    {
+      "id": "native",
+      "label": "(a) Conventional Native Prototype + SGCA Pipeline (Memory & PCIe Cliff)",
+      "panel_label": "(a)",
+      "axis": "alternatives",
+      "order": 0
+    },
+    {
+      "id": "folded",
+      "label": "(b) FedFold-3D: Algebraic Prototype Folding & In-Flight GPU Streaming (Ours)",
+      "panel_label": "(b)",
+      "axis": "alternatives",
+      "order": 1
+    }
+  ],
+  "containers": [
+    {
+      "id": "native-panel",
+      "label": "(a) Conventional Native Prototype + SGCA Pipeline (Memory & PCIe Cliff)",
+      "kind": "solid",
+      "role": "existing",
+      "order": 0,
+      "title_position": "top-left"
+    },
+    {
+      "id": "gpu-vram",
+      "label": "GPU VRAM",
+      "kind": "solid",
+      "role": "existing",
+      "order": 1,
+      "title_position": "top-left",
+      "parent": "native-panel"
+    },
+    {
+      "id": "host-ram",
+      "label": "Host CPU RAM",
+      "kind": "solid",
+      "role": "existing",
+      "order": 2,
+      "title_position": "top-left",
+      "parent": "native-panel"
+    },
+    {
+      "id": "folded-panel",
+      "label": "(b) FedFold-3D: Algebraic Prototype Folding & In-Flight GPU Streaming (Ours)",
+      "kind": "solid",
+      "role": "novel",
+      "order": 3,
+      "title_position": "top-left"
+    },
+    {
+      "id": "in-flight",
+      "label": "On-GPU In-Flight Boundary",
+      "kind": "solid",
+      "role": "novel",
+      "order": 4,
+      "title_position": "top-left",
+      "parent": "folded-panel"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a-features",
+      "parent": "gpu-vram",
+      "label": "Backbone Features",
+      "role": "existing",
+      "kind": "module",
+      "order": 0,
+      "panel": "native"
+    },
+    {
+      "id": "a-tensor",
+      "parent": "gpu-vram",
+      "label": "3D Prototype Tensor",
+      "role": "existing",
+      "kind": "compute",
+      "order": 1,
+      "panel": "native"
+    },
+    {
+      "id": "a-readback",
+      "parent": "host-ram",
+      "label": "Host PCIe Readback",
+      "role": "existing",
+      "kind": "store",
+      "order": 2,
+      "panel": "native"
+    },
+    {
+      "id": "a-sgca",
+      "parent": "host-ram",
+      "label": "Offline SGCA Head",
+      "role": "existing",
+      "kind": "module",
+      "order": 3,
+      "panel": "native"
+    },
+    {
+      "id": "b-features",
+      "parent": "in-flight",
+      "label": "Backbone Features",
+      "role": "existing",
+      "kind": "module",
+      "order": 4,
+      "panel": "folded"
+    },
+    {
+      "id": "b-fold",
+      "parent": "in-flight",
+      "label": "Algebraic Folding",
+      "role": "novel",
+      "kind": "compute",
+      "order": 5,
+      "panel": "folded"
+    },
+    {
+      "id": "b-gemm",
+      "parent": "in-flight",
+      "label": "In-Flight Dual GEMM",
+      "role": "novel",
+      "kind": "compute",
+      "order": 6,
+      "panel": "folded"
+    },
+    {
+      "id": "b-fusion",
+      "parent": "in-flight",
+      "label": "In-Flight Fusion",
+      "role": "novel",
+      "kind": "compute",
+      "order": 7,
+      "panel": "folded"
+    },
+    {
+      "id": "b-labels",
+      "parent": "folded-panel",
+      "label": "uint8",
+      "role": "existing",
+      "kind": "port",
+      "order": 8,
+      "panel": "folded"
+    }
+  ],
+  "edges": [
+    {
+      "id": "native-expand",
+      "from": "a-features",
+      "to": "a-tensor",
+      "label": "expand",
+      "kind": "data",
+      "weight": "main",
+      "from_side": "right",
+      "to_side": "left",
+      "panel": "native"
+    },
+    {
+      "id": "native-dump",
+      "from": "a-features",
+      "to": "a-readback",
+      "label": "D2H Dump / PCIe Bus",
+      "kind": "data",
+      "weight": "main",
+      "from_side": "bottom",
+      "to_side": "left",
+      "panel": "native"
+    },
+    {
+      "id": "native-pass",
+      "from": "a-readback",
+      "to": "a-sgca",
+      "label": "2nd pass",
+      "kind": "data",
+      "weight": "main",
+      "from_side": "right",
+      "to_side": "left",
+      "panel": "native"
+    },
+    {
+      "id": "folded-stream",
+      "from": "b-features",
+      "to": "b-gemm",
+      "label": "stream",
+      "kind": "data",
+      "weight": "main",
+      "from_side": "right",
+      "to_side": "left",
+      "panel": "folded"
+    },
+    {
+      "id": "folded-weights",
+      "from": "b-fold",
+      "to": "b-gemm",
+      "label": "2D GEMM",
+      "kind": "data",
+      "weight": "normal",
+      "from_side": "right",
+      "to_side": "left",
+      "panel": "folded"
+    },
+    {
+      "id": "folded-fuse",
+      "from": "b-gemm",
+      "to": "b-fusion",
+      "label": "fuse + argmax",
+      "kind": "data",
+      "weight": "main",
+      "from_side": "right",
+      "to_side": "left",
+      "panel": "folded"
+    },
+    {
+      "id": "folded-output",
+      "from": "b-fusion",
+      "to": "b-labels",
+      "label": "uint8 labels",
+      "kind": "data",
+      "weight": "main",
+      "from_side": "right",
+      "to_side": "left",
+      "panel": "folded"
+    }
+  ],
+  "deltas": [
+    {
+      "id": "folding-delta",
+      "panel": "folded",
+      "target": "b-fold",
+      "change": "added",
+      "note": "Avoids materializing the broadcast prototype tensor."
+    },
+    {
+      "id": "readback-delta",
+      "panel": "folded",
+      "target": "b-gemm",
+      "change": "added",
+      "note": "Scores both heads on the device rather than reading back features."
+    },
+    {
+      "id": "fusion-delta",
+      "panel": "folded",
+      "target": "b-fusion",
+      "change": "added",
+      "note": "Fuses logits and takes argmax on GPU rather than adapting off-device."
+    }
+  ]
+}

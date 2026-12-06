@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "eval_weight_rule": "class_room",
+  "note": "Stage 2 anchor mechanisms. Supports are held out for out-of-fold scoring; anchors are fixed prior data and are never held out or used as selection ground truth. Both anchor variants share the same anchor point set, A22 grid and selection rule. Controls include the three support-only rules because stage-1 D12 showed the best support-only variant differs by dataset (uniform on ScanNet++, class on ScanNet200).",
+  "anchor_budget": {
+    "scene_cap_sc200": 128,
+    "scene_cap_scpp": 64,
+    "points_per_class_scene": 512,
+    "hard_cap_parents_per_class": 8
+  },
+  "variants": [
+    {"name": "ridge_uniform", "type": "ridge", "weight": "uniform", "alphas": "A22",
+     "question": "control: strongest support-only rule on ScanNet++ D12"},
+    {"name": "ridge_class", "type": "ridge", "weight": "class", "alphas": "A22",
+     "question": "control: strongest support-only rule on ScanNet200 D12"},
+    {"name": "ridge_room22", "type": "ridge", "weight": "class_room", "alphas": "A22",
+     "question": "control: sealed rule with the extended mixing range"},
+    {"name": "anchor_mix", "type": "anchor_mix", "weight": "class_room", "alphas": "A22",
+     "betas": [0.0, 0.25, 0.5],
+     "question": "control: anchors fused as extra weighted supervision"},
+    {"name": "anchor_struct", "type": "anchor_struct", "weight": "class_room", "alphas": "A22",
+     "etas": [0.0, 0.25, 0.5],
+     "question": "test: anchors shape only the ridge penalty, support keeps the target"}
+  ]
+}

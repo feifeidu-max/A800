@@ -1,0 +1,21 @@
+{
+  "query_gt_read": false,
+  "files": [
+    {
+      "path": "/chencen005/users/duqifei/work2_recovery_20261118_v1/repo/pointcept/datasets/scannet.py",
+      "sha256": "22e0866f25174b5c9fea75fcb62c97911ced16a4369c70d8956f1c5165387934",
+      "classes": [
+        {
+          "name": "ScanNet200Dataset_TEST",
+          "first_line": 440,
+          "text": "class ScanNet200Dataset_TEST(ScanNet200Dataset_GFS):\n    \"\"\"\n    ScanNet200 dataset class for testing on base and novel classes.\n    \"\"\"\n\n    def __init__(self, **kwargs):\n        super().__init__(**kwargs)\n        self.base_class_names = list(CLASS_LABELS_BASE)\n        # Determine novel classes as those in CLASS_LABELS_BASE_NOVEL but not in base\n        self.novel_class_names = [\n            label\n            for label in CLASS_LABELS_BASE_NOVEL\n            if label not in CLASS_LABELS_BASE\n        ]\n        # Create a mapping from class name to new index for base and novel classes\n        class_to_idx_map = {\n            name: idx\n            for idx, name in enumerate(\n                self.base_class_names + self.novel_class_names\n            )\n        }\n        # Build a lookup array to convert original 200 labels to the GFS label indices\n        self.lookup_array = np.full(\n            len(CLASS_LABELS_200), self.bg_label, dtype=np.int32\n        )\n        for idx, label in enumerate(CLASS_LABELS_200):\n            if label in class_to_idx_map:\n                self.lookup_array[idx] = class_to_idx_map[label]"
+        },
+        {
+          "name": "ScanNet200Dataset_TEST_vis",
+          "first_line": 471,
+          "text": "class ScanNet200Dataset_TEST_vis(ScanNet200Dataset_TEST):\n    \"\"\"\n    ScanNet200 dataset class for visualization.\n    Extends the test dataset by preparing additional data for visualization,\n    including coordinates and color information.\n    \"\"\"\n\n    def prepare_test_data(self, idx):\n        \"\"\"\n        Prepare test data with visualization details.\n\n        Args:\n            idx (int): Index of the data sample.\n\n        Returns:\n            dict: Dictionary containing segmentation, name, coord, color,\n                  and a list of transformed fragments.\n        \"\"\"\n        # Load and transform the sample\n        data_dict = self.get_data(idx)\n        data_dict = self.transform(data_dict)\n        result_dict = {\n            \"segment\": data_dict.pop(\"segment\"),\n            \"name\": data_dict.pop(\"name\"),\n            \"coord\": data_dict[\"coord\"],\n            \"color\": data_dict[\"color\"],\n        }\n        if \"origin_segment\" in data_dict:\n            assert \"inverse\" in data_dict\n            result_dict[\"origin_segment\"] = data_dict.pop(\"origin_segment\")\n            result_dict[\"inverse\"] = data_dict.pop(\"inverse\")\n\n        # Apply augmentation transforms\n        data_dict_list = [\n            aug(deepcopy(data_dict)) for aug in self.aug_transform\n        ]\n\n        # Build fragments via voxelization and cropping\n        fragment_list = []\n        for data in data_dict_list:\n            if self.test_voxelize is not None:\n                data_part_list = self.test_voxelize(data)\n            else:\n                data[\"index\"] = np.arange(data[\"coord\"].shape[0])\n                data_part_list = [data]\n            for data_part in data_part_list:\n                if self.test_crop is not None:\n                    data_part = self.test_crop(data_part)\n                else:\n                    data_part = [data_part]\n                fragment_list += data_part\n\n        # Apply any post-processing transforms to all fragments\n        result_dict[\"fragment_list\"] = [\n            self.post_transform(fragment) for fragment in fragment_list\n        ]\n        return result_dict"
+        }
+      ]
+    }
+  ]
+}

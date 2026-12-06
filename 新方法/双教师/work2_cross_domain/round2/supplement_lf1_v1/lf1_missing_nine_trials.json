@@ -1,0 +1,54 @@
+{
+  "schema": "cross_domain_confirmation_training_v1",
+  "protocol_sha256": "9383535441dc3d979a4ca721d9914943bbb9c60cc043f1c5b19e175debcec1e0",
+  "source_checkpoint_sha256": "4cea217dd2059556dbd60c7caa840734544250a0c3e91cb9ecb9daf29e30ec2d",
+  "selected_from_development": "a99661f8fec22192c0738dab89dbdde9b09369222dc5768fdd9bd3dd1355556b",
+  "feature_seed": 20261106,
+  "seeds": [20261106, 20261107],
+  "training": {
+    "passes": 10,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "positive_points": 1024,
+    "unlabelled_points": 1024,
+    "gradient_clip": 5.0,
+    "source_confidence_threshold": 0.9,
+    "optimizer": "AdamW",
+    "validation_chunk_points": 2048,
+    "checkpoint_selection": "fixed last step only"
+  },
+  "resources": {"gpu": 7, "device": "cuda:0", "memory_fraction": 0.85, "concurrent_processes": 1},
+  "scope": "已查看固定50个query及原68模型结果后的有限LF1补证，完整特征线性头anchor=1固定扩展；不是开发期预选winner或独立验证。只补缺失九组，不按后续query分数删trial、改参数或选checkpoint；原68结果单独保留。",
+  "experiments": [
+    {"shot": 1, "trial": 1}, {"shot": 1, "trial": 2}, {"shot": 1, "trial": 3},
+    {"shot": 1, "trial": 4}, {"shot": 1, "trial": 5},
+    {"shot": 5, "trial": 2}, {"shot": 5, "trial": 3}, {"shot": 5, "trial": 4}, {"shot": 5, "trial": 5}
+  ],
+  "candidates": [
+    {"id": "B2_ORTH", "role": "baseline", "init": "random", "orth_weight": 1.0, "anchor_weight": 0.0, "anchor": "uniform"},
+    {"id": "LF1", "role": "ablation", "init": "linear_full", "orth_weight": 0.0, "anchor_weight": 1.0, "anchor": "uniform", "feature_space": "full"}
+  ],
+  "supplement": {
+    "schema": "lf1_post_query_supplement_v1",
+    "registered_on": "2026-11-07",
+    "selection_origin": "post_query_extension",
+    "development_hash_role": "历史开发证据链接，为原trainer必需字段；不表示LF1经开发选择胜出",
+    "observed_query_scene_count": 50,
+    "new_lf1_heads": 18,
+    "repeat_baseline_heads": 18,
+    "existing_lf1_heads": 2,
+    "final_lf1_heads": 20,
+    "training_runs": 36,
+    "training_steps": 18000,
+    "reuse_k5_trial1_from": "ablation01",
+    "fixed_comparisons": ["LF1-LF0", "LF1-LF01", "LF1-B2_ORTH"],
+    "prediction_default_models": 36,
+    "prediction_include_reference_linear_models": 72,
+    "prediction_blocker": "单模型rawpred重放诊断尚未闭合；闭合前不得启动本补证预测",
+    "prediction_mode_rule": "只依数值诊断结论选择36或72，不依query分数；跨运行不能证明rawpred exact时，72模式加入原LF0/LF01权重共享本次骨干",
+    "reporting": "每比较完整20个同shot/trial/seed配对；先trial内平均双seed，再五trial均值和样本SD；同时报告新类recall及错误流动，保留所有负差值",
+    "original_68_unchanged": true,
+    "independent_query_validation": false,
+    "preselected_winner": false
+  }
+}

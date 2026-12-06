@@ -1,0 +1,69 @@
+{
+ "schema_version": 1,
+ "phase": "paused_waiting_ssh_recovery",
+ "recorded_local": "2026-11-18T17:26:00+08:00",
+ "remote_target": "/chencen005/users/duqifei/work2_recovery_20261118_v1/backups/sc200_k5_original_archive_restore_v1",
+ "remote_target_created": true,
+ "remote_dirs_created": [
+  "archives",
+  "tools",
+  "selections/20261108_score_calibration_select_attempt1",
+  "receipts/members",
+  "logs",
+  "incoming"
+ ],
+ "local_preparation": {
+  "manifest": "C:/Ai/a800/新方法/双教师/工作二_TTA/恢复/tools/20261118_sc200_restore_manifest.json",
+  "manifest_sha256_verified_against_a2": true,
+  "archives_total": 14,
+  "archives_local_sha256_all_match_report": true,
+  "total_archive_bytes": 1278585594,
+  "selection_original_from_20261108_score_calibration": true,
+  "selection_seal_sha256": "0c8cc2006b69e4aebb93a47236bf81a2c794219b553453c5df811d4fc630a5da",
+  "selection_json_sha256": "fc86004d6b557b9e99a5af9cd3312480396bdd70b8c4425a6a169fdd9ad41b7b"
+ },
+ "remote_uploaded": {
+  "tools/20261118_sc200_restore_manifest.json": true,
+  "tools/20261118_remote_extract_verify_sc200.py": true,
+  "selections/20261108_score_calibration_select_attempt1/selection_seal.json": true,
+  "seals_present": [
+   "archives/reg1_seed20261106_full_pred/seal/prediction_seal.json",
+   "archives/reg1_seed20261107_full_pred/seal/prediction_seal.json",
+   "archives/reg2_seed20261106_full_pred/seal/prediction_seal.json",
+   "archives/reg2_seed20261107_full_pred/seal/prediction_seal.json",
+   "archives/reg2_support_full/seal/support_seal.json",
+   "archives/reg3_seed20261106_full_pred/seal/prediction_seal.json",
+   "archives/reg3_seed20261107_full_pred/seal/prediction_seal.json",
+   "archives/reg3_support_full/seal/support_seal.json",
+   "archives/reg4_seed20261106_full_pred/seal/prediction_seal.json"
+  ]
+ },
+ "remote_pending_small_files": [
+  "archives/reg4_seed20261107_full_pred/seal/prediction_seal.json",
+  "archives/reg4_support_full/seal/support_seal.json",
+  "archives/reg5_seed20261106_full_pred/seal/prediction_seal.json",
+  "archives/reg5_seed20261107_full_pred/seal/prediction_seal.json",
+  "archives/reg5_support_full/seal/support_seal.json",
+  "selections/20261108_score_calibration_select_attempt1/selection.json"
+ ],
+ "transfer_helper_ready": "C:/Ai/a800/新方法/双教师/工作二_TTA/恢复/tools/20261118_transfer_sc200.py",
+ "archives_transferred": 0,
+ "archives_total": 14,
+ "incoming_partials": [],
+ "extraction_started": false,
+ "receipts_written": false,
+ "ssh_state_at_pause": "channel 0: open failed: connect failed: Connection refused (non-auth); coordinator requested pause",
+ "actions_not_taken": [
+  "no overwrite of existing remote files",
+  "no new attempt directory created",
+  "no second transfer started after failure",
+  "no extraction or receipt written yet"
+ ],
+ "resume_plan": [
+  "wait for coordinator confirmation that ssh a800 is usable",
+  "upload the 6 pending small files only (no overwrite; existence check)",
+  "transfer 14 archives to incoming/<slug>.bundle.tar.gz.part with max 2 concurrent, verify sha256, then rename without overwrite",
+  "run remote python3 -I -B 20261118_remote_extract_verify_sc200.py against the manifest",
+  "fetch receipts/restore_receipt.json to local small JSON"
+ ]
+}

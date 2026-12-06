@@ -1,0 +1,236 @@
+{
+  "meta": {
+    "id": "hcis-fig2",
+    "title": "Native prototype plus SGCA versus FedFold-3D folding and streaming",
+    "family": "ai",
+    "venue": "icml",
+    "kind": "architecture",
+    "figure_kind": "comparison",
+    "ai": {
+      "kinds": [
+        "side-by-side-contrast",
+        "stage-pipeline"
+      ],
+      "subfield": "science-engineering",
+      "arrangement": "bands",
+      "grouping": [
+        "framed-boxes",
+        "tinted-regions"
+      ],
+      "samples": "none",
+      "materials": [
+        "schematic vector diagrams only"
+      ]
+    },
+    "column": "double",
+    "width_pt": 432.0,
+    "max_height_pt": 203.0,
+    "template": "baseline-vs-ours",
+    "direction": "left-right",
+    "palette": "custom",
+    "font": "inter",
+    "language": "en",
+    "version": 3,
+    "caption_draft": "(a) Native prototype + SGCA: prototype tensor expansion on the GPU, host PCIe readback and the offline SGCA head. (b) FedFold-3D: algebraic folding, chunked on-GPU dual-head streaming and in-flight fusion. Peak VRAM 19.61 to 1.67 GiB, 336.3 GB host I/O removed, 58.1% lower latency.",
+    "notes": "Richer redraw of the previous box-only Fig. 2 following the supplied reference; the top-panel red is deliberately desaturated (brick red).",
+    "open_questions": []
+  },
+  "containers": [
+    {
+      "id": "panel-a",
+      "label": "(a) Native prototype + SGCA",
+      "kind": "solid",
+      "role": "existing"
+    },
+    {
+      "id": "gpu-a",
+      "label": "GPU VRAM",
+      "kind": "solid",
+      "role": "existing",
+      "parent": "panel-a"
+    },
+    {
+      "id": "host-a",
+      "label": "Host CPU RAM",
+      "kind": "solid",
+      "role": "existing",
+      "parent": "panel-a"
+    },
+    {
+      "id": "panel-b",
+      "label": "(b) FedFold-3D",
+      "kind": "solid",
+      "role": "novel"
+    },
+    {
+      "id": "on-gpu",
+      "label": "On-GPU in-flight boundary",
+      "kind": "solid",
+      "role": "novel",
+      "parent": "panel-b"
+    },
+    {
+      "id": "kpi-banner",
+      "label": "Key metrics",
+      "kind": "solid",
+      "role": "novel"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "backbone-a",
+      "label": "Backbone features",
+      "kind": "module",
+      "role": "existing",
+      "parent": "gpu-a",
+      "symbol": "feature matrix"
+    },
+    {
+      "id": "tensor-a",
+      "label": "3D prototype tensor",
+      "kind": "module",
+      "role": "baseline",
+      "parent": "gpu-a",
+      "symbol": "isometric wireframe cube"
+    },
+    {
+      "id": "readback-a",
+      "label": "Host PCIe readback",
+      "kind": "module",
+      "role": "baseline",
+      "parent": "host-a",
+      "symbol": "DRAM stick"
+    },
+    {
+      "id": "sgca-head",
+      "label": "Offline SGCA head",
+      "kind": "module",
+      "role": "baseline",
+      "parent": "host-a",
+      "symbol": "hourglass"
+    },
+    {
+      "id": "backbone-b",
+      "label": "Backbone features",
+      "kind": "module",
+      "role": "existing",
+      "parent": "on-gpu",
+      "symbol": "sliced feature matrix"
+    },
+    {
+      "id": "folding-b",
+      "label": "Algebraic folding",
+      "kind": "module",
+      "role": "novel",
+      "parent": "on-gpu",
+      "symbol": "cube collapsing into a matrix"
+    },
+    {
+      "id": "gemm-b",
+      "label": "In-flight dual GEMM",
+      "kind": "module",
+      "role": "novel",
+      "parent": "on-gpu",
+      "symbol": "strip split into two GEMM blocks"
+    },
+    {
+      "id": "fusion-b",
+      "label": "In-flight fusion",
+      "kind": "module",
+      "role": "novel",
+      "parent": "panel-b",
+      "symbol": "weighted adder and argmax"
+    }
+  ],
+  "edges": [
+    {
+      "id": "pcie-dump",
+      "from": "tensor-a",
+      "to": "readback-a",
+      "label": "D2H dump",
+      "kind": "data",
+      "style": "solid",
+      "weight": "normal"
+    },
+    {
+      "id": "expand",
+      "from": "backbone-a",
+      "to": "tensor-a",
+      "label": "expand",
+      "kind": "data",
+      "style": "solid",
+      "weight": "normal"
+    },
+    {
+      "id": "second-pass",
+      "from": "readback-a",
+      "to": "sgca-head",
+      "label": "2nd pass",
+      "kind": "data",
+      "style": "solid",
+      "weight": "normal"
+    },
+    {
+      "id": "stream",
+      "from": "backbone-b",
+      "to": "folding-b",
+      "label": "stream",
+      "kind": "data",
+      "style": "solid",
+      "weight": "normal"
+    },
+    {
+      "id": "gemm",
+      "from": "folding-b",
+      "to": "gemm-b",
+      "label": "2D GEMM",
+      "kind": "data",
+      "style": "solid",
+      "weight": "normal"
+    },
+    {
+      "id": "fuse",
+      "from": "gemm-b",
+      "to": "fusion-b",
+      "label": "fuse",
+      "kind": "data",
+      "style": "solid",
+      "weight": "normal"
+    }
+  ],
+  "lanes": [],
+  "annotations": [
+    {
+      "id": "title-a",
+      "text": "(a) Native prototype + SGCA",
+      "anchor": "panel-a"
+    },
+    {
+      "id": "title-b",
+      "text": "(b) FedFold-3D",
+      "anchor": "panel-b"
+    }
+  ],
+  "legend": {
+    "mode": "none"
+  },
+  "style_overrides": {
+    "palette_roles": {
+      "canvas": "#FFFFFF",
+      "module": "#F2F7FB",
+      "module-alt": [
+        "#FBF1F0",
+        "#FBF0E7"
+      ],
+      "stroke": "#2B5B84",
+      "text": "#334155",
+      "accent": "#2A8C82"
+    },
+    "font_size_pt": {
+      "title": 8.2,
+      "label": 6.8,
+      "small": 6.8
+    }
+  },
+  "notes": "All numbers match the manuscript Table 1 and Fig. 2 caption. Icons are schematic."
+}

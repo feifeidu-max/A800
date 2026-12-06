@@ -1,0 +1,20 @@
+{
+  "schema": "fixed86_score_audit_v1",
+  "passed": false,
+  "status": "failed",
+  "scope": {
+    "numerical_version": "仅shared_source_fixed_spconv_v1的新86完整评分；旧68评分文件保留且不混合，不能直接将跨版本差异解释为方法效果。",
+    "arithmetic": "独立从每模型25×26整数CM重算TP/FP/FN/IoU/7类Base/18类Novel/25类All/HM与全部错误计数。",
+    "statistics": "每个support trial先等权平均两个训练seed，再五trial均值与样本SD(n−1)；同时保留分seed表、全部trial和负差值。",
+    "registration": "原68模型及固定50查询场景结果已见；主三方案B2_ORTH/LF0/LF01的预登记身份保留；LF1全20模型单列为后验机制补证，非独立query验证或预选winner。新数值版本统一重评，训练权重不变，旧68评分保留且不混合。",
+    "undefined": "union=0时IoU=0仍进宏平均；GT或预测分母=0时recall/precision/流动比例=null；任一未定义项使对应汇总未定义，不删项。",
+    "upstream": "不读GT、几何或预测NPZ；4300预测字节/原点覆盖/GT隔离仍由predcode04全量预检。本工具复核score声明与50个scene JSON身份。",
+    "validation": "核实际数值验证文件与两进程证据JSON、源/运行时静态hash。三scene验收不等于全部50scene确定性证明；库实件由执行主机的验证器核验。",
+    "single_trial": "B1/A1/LR0仅k5 trial1双seed，不报告support-trial SD；不把两个seed或点当成独立query样本。",
+    "selection": "不进行候选、checkpoint、阈值或trial选择，不做显著性声明。"
+  },
+  "error": "AuditError: prediction manifest.manifest_sha256: 已报='48122c257a218406728fd17f35448422a032aa503cbee477488c5912160a7ceb'，期望='d867edce256ac2983697868af816fff4b07f5605e8da84b9fe97c7f22dba63ca'",
+  "tables_published": false,
+  "audit_source_sha256": "7beab0f24932e2dae008ba78e5c24fdc11ca0cf2439a51815d160d208c070ddb",
+  "audit_sha256": "5ebca357e1d4277bab30a788299e7d5ab7d0ea769be483b3c1605b4b868e222c"
+}

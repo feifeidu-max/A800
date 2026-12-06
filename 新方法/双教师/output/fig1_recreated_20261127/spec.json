@@ -1,0 +1,310 @@
+{
+  "meta": {
+    "id": "support-guided-readout-recreated",
+    "title": "Support-guided readout on a frozen scene model",
+    "family": "ai",
+    "venue": "aaai",
+    "kind": "architecture",
+    "figure_kind": "whole-system",
+    "column": "double",
+    "width_pt": 540,
+    "max_height_pt": 208.8,
+    "template": "ai",
+    "direction": "left-right",
+    "palette": "custom",
+    "font": "inter",
+    "language": "en",
+    "version": 1,
+    "ai": {
+      "kinds": [
+        "stage-pipeline",
+        "model-anatomy"
+      ],
+      "subfield": "vision",
+      "arrangement": "bands",
+      "grouping": [
+        "framed-boxes",
+        "tinted-regions",
+        "whitespace"
+      ],
+      "samples": "none",
+      "materials": [
+        "User-provided two-band diagram; vector schematic room clouds reconstructed from that illustration."
+      ],
+      "notes": "User explicitly selected the reference image and requested faithful recreation. Scene cards are schematic, not experimental data. Two-band layout and selected image supersede template selection."
+    },
+    "caption_draft": "Support-guided readout on a frozen scene model. Class- and scene-balanced fitting and support-side holdouts calibrate a reusable readout. Query inference fuses its predictions with the frozen source head in the same base–novel vocabulary. Dashed arrows transfer fitted parameters; point clouds are schematic.",
+    "open_questions": [],
+    "notes": "Reference-matched composition. Natural page size 540 × 208.8 pt, 6.3 pt minimum type. Frozen model is shared between support and query. Source-probability edge corrected to originate at the source head. Intentional lint advice: shared branch junctions, reference-matched phase-title hierarchy, schematic cell and dot colors, and thin white bar highlights."
+  },
+  "containers": [
+    {
+      "id": "source-model",
+      "label": "Frozen model",
+      "kind": "solid",
+      "role": "existing"
+    },
+    {
+      "id": "calibration",
+      "label": "Calibrate & refit",
+      "kind": "solid",
+      "role": "novel"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "supports",
+      "label": "Labeled supports",
+      "kind": "module",
+      "role": "external",
+      "symbol": "editable vector motifs"
+    },
+    {
+      "id": "support-encoder",
+      "label": "Encoder",
+      "kind": "module",
+      "role": "existing",
+      "parent": "source-model",
+      "symbol": "editable vector motifs"
+    },
+    {
+      "id": "source-support-head",
+      "label": "Source head",
+      "kind": "module",
+      "role": "existing",
+      "parent": "source-model",
+      "symbol": "editable vector motifs"
+    },
+    {
+      "id": "ridge",
+      "label": "Balanced ridge",
+      "kind": "module",
+      "role": "novel",
+      "symbol": "editable vector motifs"
+    },
+    {
+      "id": "holdouts",
+      "label": "Support holdouts",
+      "kind": "module",
+      "role": "novel",
+      "parent": "calibration",
+      "symbol": "editable vector motifs"
+    },
+    {
+      "id": "refit",
+      "label": "All-support refit",
+      "kind": "module",
+      "role": "novel",
+      "parent": "calibration",
+      "symbol": "editable vector motifs"
+    },
+    {
+      "id": "query",
+      "label": "Query scene",
+      "kind": "module",
+      "role": "external",
+      "symbol": "editable vector motifs"
+    },
+    {
+      "id": "encoder",
+      "label": "Frozen encoder",
+      "kind": "module",
+      "role": "existing",
+      "symbol": "editable vector motifs"
+    },
+    {
+      "id": "readout",
+      "label": "Calibrated readout",
+      "kind": "module",
+      "role": "novel",
+      "symbol": "editable vector motifs"
+    },
+    {
+      "id": "source-query-head",
+      "label": "Frozen source head",
+      "kind": "module",
+      "role": "existing",
+      "symbol": "editable vector motifs"
+    },
+    {
+      "id": "fusion",
+      "label": "Probability fusion",
+      "kind": "module",
+      "role": "novel",
+      "symbol": "editable vector motifs"
+    },
+    {
+      "id": "output",
+      "label": "Base + novel",
+      "kind": "module",
+      "role": "external",
+      "symbol": "editable vector motifs"
+    }
+  ],
+  "edges": [
+    {
+      "id": "support-forward",
+      "from": "supports",
+      "to": "source-model",
+      "kind": "data",
+      "style": "solid",
+      "label": "",
+      "weight": "main"
+    },
+    {
+      "id": "support-features",
+      "from": "source-model",
+      "to": "ridge",
+      "kind": "data",
+      "style": "solid",
+      "label": "",
+      "weight": "main"
+    },
+    {
+      "id": "ridge-calibration",
+      "from": "ridge",
+      "to": "calibration",
+      "kind": "data",
+      "style": "solid",
+      "label": "",
+      "weight": "main"
+    },
+    {
+      "id": "support-labels",
+      "from": "supports",
+      "to": "ridge",
+      "kind": "data",
+      "style": "solid",
+      "label": "Support labels & scene information",
+      "weight": "thin"
+    },
+    {
+      "id": "source-probabilities",
+      "from": "source-support-head",
+      "to": "calibration",
+      "kind": "data",
+      "style": "solid",
+      "label": "Source-model probabilities",
+      "weight": "thin"
+    },
+    {
+      "id": "readout-parameters",
+      "from": "calibration",
+      "to": "readout",
+      "kind": "control",
+      "style": "dashed",
+      "label": "W, T",
+      "weight": "thin"
+    },
+    {
+      "id": "fusion-parameter",
+      "from": "calibration",
+      "to": "fusion",
+      "kind": "control",
+      "style": "dashed",
+      "label": "α",
+      "weight": "thin"
+    },
+    {
+      "id": "query-forward",
+      "from": "query",
+      "to": "encoder",
+      "kind": "data",
+      "style": "solid",
+      "label": "",
+      "weight": "main"
+    },
+    {
+      "id": "feature-to-readout",
+      "from": "encoder",
+      "to": "readout",
+      "kind": "data",
+      "style": "solid",
+      "label": "",
+      "weight": "main"
+    },
+    {
+      "id": "feature-to-source",
+      "from": "encoder",
+      "to": "source-query-head",
+      "kind": "data",
+      "style": "solid",
+      "label": "",
+      "weight": "main"
+    },
+    {
+      "id": "readout-fusion",
+      "from": "readout",
+      "to": "fusion",
+      "kind": "data",
+      "style": "solid",
+      "label": "",
+      "weight": "main"
+    },
+    {
+      "id": "source-fusion",
+      "from": "source-query-head",
+      "to": "fusion",
+      "kind": "data",
+      "style": "solid",
+      "label": "",
+      "weight": "main"
+    },
+    {
+      "id": "joint-output",
+      "from": "fusion",
+      "to": "output",
+      "kind": "data",
+      "style": "solid",
+      "label": "",
+      "weight": "main"
+    }
+  ],
+  "lanes": [
+    {
+      "id": "support-stage",
+      "label": "Support setup",
+      "kind": "phase",
+      "order": 0
+    },
+    {
+      "id": "query-stage",
+      "label": "Query inference",
+      "kind": "phase",
+      "order": 1
+    }
+  ],
+  "annotations": [
+    {
+      "id": "selected-parameters",
+      "text": "W, T, α",
+      "anchor": "calibration"
+    },
+    {
+      "id": "phase-titles",
+      "text": "Support setup; Query inference"
+    }
+  ],
+  "legend": {
+    "mode": "none"
+  },
+  "style_overrides": {
+    "palette_roles": {
+      "canvas": "#FFFFFF",
+      "module": "#ECF2FA",
+      "module-alt": [
+        "#E7F4EF",
+        "#FFF3DF"
+      ],
+      "stroke": "#607D9C",
+      "text": "#203348",
+      "accent": "#238777"
+    },
+    "font_size_pt": {
+      "label": 6.3,
+      "small": 6.3,
+      "title": 10.35
+    }
+  },
+  "notes": "Vector recreation requested by user. All scene dots are schematic SVG geometry. No manuscript, remote project or submission has been overwritten. Probability bars illustrate the interface and do not encode measured confidence values."
+}

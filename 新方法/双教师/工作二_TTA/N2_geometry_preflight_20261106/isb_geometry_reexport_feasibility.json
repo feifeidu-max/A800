@@ -1,0 +1,113 @@
+{
+  "scene": "scene0392_00",
+  "audit_kind": "static_source_and_exact_path_existence_only",
+  "status": "geometry_interface_feasible_checkpoint_identity_blocked",
+  "model_executed": false,
+  "gpu_used": false,
+  "gt_arrays_loaded": false,
+  "support_locked_or_val_scene_content_loaded": false,
+  "known_environment": {
+    "python": "/chencen005/users/duqifei/envs/open3dis/bin/python",
+    "exists": true,
+    "isbnet_compiled_ops_import_test_performed": false,
+    "limitation": "Executable existence does not prove CUDA/custom-op compatibility. No model or environment execution was requested."
+  },
+  "entrypoint": {
+    "path": "/chencen005/users/duqifei/open3dis_repo/segmenter3d/ISBNet/tools/test.py",
+    "positional_arguments": ["config", "checkpoint"],
+    "config": "/chencen005/users/duqifei/open3dis_repo/segmenter3d/ISBNet/configs/scannet200/isbnet_scannet200_train_infer.yaml",
+    "direct_execution_safe_for_this_task": false,
+    "reason": "Stock dataset loads a tuple containing semantic and instance GT; forward_test hard-codes exports into old cache aliases. A geometry-only adapter and isolated export implementation are required, without changing old production code."
+  },
+  "checkpoint_candidates_checked": [
+    {
+      "path": "/chencen005/users/duqifei/open3dis_repo/segmenter3d/ISBNet/pretrains/scannet200/head_scannetv2_200_val.pth",
+      "source": "Open3DIS docs/DATA.md example inference command",
+      "exists": false
+    },
+    {
+      "path": "/chencen005/users/duqifei/open3dis_repo/segmenter3d/ISBNet/pretrains/scannet200/pretrain_scannetv2_200_val.pth",
+      "source": "train-infer YAML pretrain field; not the tools/test.py positional inference checkpoint",
+      "exists": false
+    },
+    {
+      "path": "/chencen005/users/duqifei/open3dis_repo/segmenter3d/ISBNet/pretrains/best_baseline.pth",
+      "source": "train-infer YAML comment",
+      "exists": false
+    }
+  ],
+  "bounded_checkpoint_location_checks": {
+    "/chencen005/users/duqifei/open3dis_repo/segmenter3d/ISBNet/pretrains": "absent",
+    "/chencen005/users/duqifei/open3dis_pretrains/isbnet": "absent",
+    "/chencen005/users/duqifei/open3dis_pretrains": "only foundation_models child observed"
+  },
+  "minimal_geometry_interface": {
+    "authorized_inputs": [
+      "HOP3D data/ScanNet200/train/scene0392_00/coord.npy float32[N,3] in original PLY vertex order",
+      "HOP3D data/ScanNet200/train/scene0392_00/color.npy uint8[N,3]",
+      "scene0392_00.txt axisAlignment matrix; geometry metadata only",
+      "/chencen005/users/duqifei/open3dis_data/Scannet200_3D/superpoints/scene0392_00.pth int64[N]"
+    ],
+    "historical_geometry_preprocess": {
+      "axis_alignment": "x_aligned = (A @ homogeneous(raw_xyz).T).T[:, :3]",
+      "fixed_test_rotation": "theta=0.35*pi; R=[[cos(theta),sin(theta),0],[-sin(theta),cos(theta),0],[0,0,1]]; coords_float=x_aligned @ R",
+      "voxel_coords": "q = coords_float*50; q -= min(q, axis=0); coords=int64(q); prepend batch index 0",
+      "rgb": "feats=color/127.5-1.0",
+      "superpoints": "spps=unique(original_spps, return_inverse=True)[1], preserving point row order",
+      "labels": "semantic_labels and instance_labels are freshly allocated constant -100 arrays. They are compatibility placeholders, not loaded targets.",
+      "collation": "Use a geometry-only custom collator with instance_batch_offsets=[0,0] and batch_size=1. Do not reuse stock __getitem__ inst_num=max(instance_label)+1 on all-ignore placeholders (would be -99).",
+      "mapping": "voxel_coords, v2p_map, p2v_map = voxelization_idx(batch_indexed_integer_coords, 1)",
+      "batch_keys": ["scan_ids", "batch_idxs", "voxel_coords", "p2v_map", "v2p_map", "coords_float", "feats", "semantic_labels", "instance_labels", "spps", "instance_batch_offsets", "spatial_shape", "batch_size"],
+      "fixed_inference": "model.eval(), requires_grad=False, semantic_only=False, x4_split=False; fixed code/checkpoint/config/input hashes"
+    },
+    "raw_point_restoration": {
+      "point_id": "arange(N), where N=237895 for this scene",
+      "dc32": "dc_raw[i] = voxel_mask_features[v2p_map[i]]",
+      "mask_before_spp": "mask_raw[k,i] = mask_voxel[k,v2p_map[i]]",
+      "mask_after_spp": "mask_final[k,i] = mean(mask_raw[k,j] for spps[j]==spps[i]) >= 0.5",
+      "rle": "Encode mask_final over original i axis. Axis alignment/test rotation alter coordinates, not vertex identity."
+    }
+  },
+  "spps": {
+    "separately_loadable": true,
+    "source_generator": "/chencen005/users/duqifei/scannet_raw/gen_superpoints.py",
+    "source_contract": "Copies the native geometric oversegmentation segIndices in PLY vertex order; no GT instance aggregation is used for this cache.",
+    "source_cache_content_not_reloaded_in_this_followup": true,
+    "mesh_recompute_option": "A mesh-only segmentator could generate a new oversegmentation, but runtime/tool availability was not tested, and it would be a changed resource rather than an identical cache replay. No recomputation authorized here."
+  },
+  "disclosures_required": [
+    "ISBNet is pretrained with source supervision; do not call the full system unsupervised.",
+    "Predicted semantic foreground filtering and category-specific matrix NMS affect saved proposals, despite omitted final_class.",
+    "conf is a predicted confidence after NMS decay, not calibrated objectness or GT IoU.",
+    "DC32 and ISB proposals share the same model and are not independent evidence sources.",
+    "All comparison arms must receive the same newly generated proposal/feature resources, label budget and frozen source model."
+  ],
+  "minimal_next_requirement": "Recover the actual inference checkpoint with absolute path, SHA256 and source provenance. If it is a different checkpoint, declare a new resource/version instead of claiming regeneration with the same frozen ISB. Then separately verify compiled-op environment and implement an isolated geometry-only exporter before any GPU run.",
+  "related_evidence": "calibration_provenance_and_isb_schema.json",
+  "existing_cache_exploratory_use": {
+    "required_label": "legacy_cache_provenance_partial",
+    "assessment": "Code-level order restoration plus inspected schema/length support a conditional exploratory probe using existing cache. Missing historical SHA binding is a reproducibility limitation, not proof of query-GT leakage.",
+    "not_claimed": ["formal reproduction", "verified model weight identity", "fully bound production provenance", "confirmed query-GT leakage"],
+    "read_whitelist": ["proposal ins", "proposal conf", "DC32 tensor"],
+    "identity_requirement": "Main thread freezes actual selected input files SHA256 before probe; no GT-bearing infer .pth is opened.",
+    "representative_scene": "scene0392_00",
+    "representative_schema": {
+      "proposal_file_keys": ["ins", "conf"],
+      "ins": "list of 100 RLE dicts; each has length=237895 and counts (alternating one-based start and run length)",
+      "conf": "list of 100 predicted numeric scores; exact scalar dtype was not captured in the prior metadata output",
+      "dc32": "torch float32 tensor [237895,32]",
+      "point_id": "implicit original PLY vertex row i; no explicit point_id field",
+      "rle_decode": "for s,l in pairs(counts): mask[s-1:s-1+l]=True"
+    },
+    "paths": {
+      "proposals": "/chencen005/users/duqifei/open3dis_data/Scannet200_3D/isbnet_clsagnostic_scannet200/<scene>.pth",
+      "dc32": "/chencen005/users/duqifei/open3dis_data/Scannet200_3D/dc_feat_scannet200/<scene>.pth",
+      "superpoints": "/chencen005/users/duqifei/open3dis_data/Scannet200_3D/superpoints/<scene>.pth",
+      "raw_geometry": "/duqifei/duqifei/fewshot/HOP3D/data/ScanNet200/train/<scene>/coord.npy",
+      "source_query": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_selective_20261106/runs/dev/scenes/<scene>/query.npz"
+    },
+    "development_scenes": ["scene0392_00", "scene0181_01", "scene0276_00", "scene0445_01", "scene0336_01", "scene0656_01", "scene0617_00"],
+    "coverage": "7/7 proposal, DC32 and superpoint files previously checked; not rechecked in this follow-up",
+    "probe_launched_by_this_agent": false
+  }
+}

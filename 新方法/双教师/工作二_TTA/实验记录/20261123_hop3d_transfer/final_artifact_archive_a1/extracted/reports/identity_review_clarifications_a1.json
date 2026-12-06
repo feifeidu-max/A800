@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "utc": "2026-11-23T03:06:00.512115+00:00",
+  "source_model": "HOP3D_REGISTrain_same_protocol_reproduction",
+  "no_extra_dualteacher_anchor": true,
+  "hop3d_native_vlm_terms_retained": true,
+  "trainer_counts": {
+    "GFS_VL_Trainer": 5,
+    "GFS_VL_DualTeacherAccum_Trainer": 15
+  },
+  "accumulation_trainer_scope": "GFS_VL_Trainer inheritance; microbatch2 accumulation4; no additional dualteacher anchor dataset",
+  "smoke_proves": [
+    "frozen_model_state",
+    "same_forward_features_and_probabilities",
+    "raw_point_axis",
+    "source_zero_probability_copy",
+    "synthetic_CPU_GPU_FP64_scores"
+  ],
+  "smoke_does_not_prove": [
+    "historical_HM_reproduction",
+    "query_metric_gain"
+  ],
+  "historical_hm_comparison": "posthoc reference after independent paired evaluation; never used as delta denominator",
+  "identity_excludes_stage_and_seed": true,
+  "source_select_rng": 20261106,
+  "query_rngs": [
+    20261106,
+    20261107
+  ],
+  "CPU_select_visibility": "empty CUDA_VISIBLE_DEVICES; no model construction",
+  "query_labels": "only independent evaluate after both complete query seals",
+  "source_zero_probability_bytes_checked_in_query": true,
+  "readonly_review_blockers_found": false,
+  "query_gt_read_by_this_record": false,
+  "immutable_manifest_sha256": "4744c991ca5cd2e9827e99e823c17d14558ec068d94cf912110586060844686f"
+}

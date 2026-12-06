@@ -1,0 +1,88 @@
+{
+  "status": "archived_existing_run_without_rerun",
+  "archive_date_local": "2026-11-07",
+  "provenance_status": "legacy_cache_provenance_partial",
+  "source_of_archive": "本轮 functions.Bash 已返回的 SSH stdin 脚本及完整 stdout；当次远端未写诊断文件，本地现按工具记录恢复保存。不是重新执行产生的结果。",
+  "original_invocation": {
+    "host_alias": "a800",
+    "transport": "ssh -o BatchMode=yes -o ConnectTimeout=10 a800",
+    "remote_python": "/duqifei/duqifei/.conda/envs/pointcept/bin/python",
+    "remote_python_arguments": ["-I", "-B", "-"],
+    "script_input": "stdin",
+    "remote_results_root": "/duqifei/duqifei/fewshot/HOP3D/dual_teacher_v4/work2_proposal_20261106/runs/probe",
+    "cpu_limit_seconds": 15,
+    "blas_threads": 1,
+    "exit_code": 0
+  },
+  "artifacts": {
+    "diagnose_saved_exchange.py": {
+      "sha256": "f08a3f6be9eb638f2053bb50829511486156667200c848793e93ef8c09db85f2",
+      "description": "当次实际送入远端Python标准输入的完整脚本，未加入新计算逻辑。"
+    },
+    "saved_exchange_diagnostic.stdout.jsonl": {
+      "sha256": "8d40de4d77d92c176ba1ff3cc130d1737a5fe628cac55d48654113dba057e40d",
+      "description": "当次工具返回的8行完整JSON stdout：7个场景行及1个运行状态行。"
+    },
+    "result_snapshot/prediction_seal.json": {
+      "sha256": "7436ba8a28ee8d9b81852c4e3f5607ea7cff951ad6153be8469ae03c26b8c520",
+      "description": "原预测封存记录；诊断先核对各场景predictions.npz及selection.json的SHA再读取。"
+    }
+  },
+  "field_notes": {
+    "components": "每项为[该连通分量节点数, 是否完全图]，按原脚本遍历顺序保存。未保存分量成员ID，不声称提供完整成员列表。",
+    "single_moves": "相对保存的greedy集合，全部未选候选的单候选替换数，含非正效用候选。",
+    "pair_moves": "相对保存的greedy集合，全部未选且彼此无冲突的双候选替换数，含非正效用候选。",
+    "positive_compatible_pairs": "两个候选效用均大于1e-12且彼此无冲突的未选候选对数。",
+    "positive_shared_blocker_pairs": "上述正效用相容对中，共享至少一个当前已选阻挡候选的对数。这里的synergy表示有共同移除项，不表示净收益为正。",
+    "best_shared_pair": "每场景只保存共享阻挡的正效用相容对中收益最高的一对及其分解；不是全部23对的逐对明细。",
+    "area_selected_and_area_rejected_positive": "此两字段为抽样点计数的[min,median,max]，不是面积比例。",
+    "best_shared_pair_area_fields": "add_areas/remove_areas为抽样点数除以32768后的比例；本次7场景均恰有32768抽样点。",
+    "range_fields": "reward_range/delta_range/g_range/b_range及rho_*均保存[min,median,max]。",
+    "elapsed_seconds": "原脚本内部计时0.14234774187207222秒；不是SSH连接、Python启动和NumPy导入的总墙钟时间。"
+  },
+  "totals_from_saved_stdout": {
+    "retained_K": 507,
+    "positive_U": 338,
+    "chosen": 193,
+    "single_moves": 314,
+    "pair_moves": 7306,
+    "positive_compatible_pairs": 1580,
+    "positive_shared_blocker_pairs": 23,
+    "near_tie_pair_abs_le_eps": 0,
+    "single_gain_max": -1.4443922150727686e-05,
+    "pair_gain_max": -2.953354253422129e-05,
+    "shared_pair_gain_max": -0.00026000444318970313
+  },
+  "per_scene_shared_blocker_pairs": {
+    "scene0392_00": 0,
+    "scene0181_01": 2,
+    "scene0276_00": 2,
+    "scene0445_01": 0,
+    "scene0336_01": 3,
+    "scene0656_01": 8,
+    "scene0617_00": 8
+  },
+  "original_runtime_row": {
+    "elapsed_seconds": 0.14234774187207222,
+    "read_only": true,
+    "loaded_GT": false,
+    "recomputed_predictions": false
+  },
+  "archive_validation": {
+    "diagnostic_rerun": false,
+    "script_ast_parse": "passed",
+    "stdout_json_parse": "passed",
+    "scene_rows": 7,
+    "component_sizes_sum_to_K_each_scene": true,
+    "counts_314_7306_23_checked": true,
+    "all_single_and_pair_gain_max_negative": true,
+    "description": "归档后仅本地语法、JSON结构、已有数值加总及文件哈希校验；未再次访问远端或重读NPZ、GT。"
+  },
+  "research_state": {
+    "N2_decision": "stop",
+    "method_success": false,
+    "formal_eligible": false,
+    "unlock_locked_validation": false,
+    "new_experiment_started": false
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "baseline_sources_sha256": "41ba19a22ca874ddd2fec648794eea3166e25b2f3efb6d0ab8e6b50c6a011783",
+  "blocked_keys": [],
+  "code_diffs": {
+    "scannetpp_raw/common.py": "ROOT and REPO constants only",
+    "scannetpp_raw/feature_io.py": "SOURCE_SHA256 expanded from 4 to 9 sealed recovery-repo sources",
+    "scannetpp_raw/source_io.py": "_config_checks replaced with exact HOP3D REGISTrain/trainer/anchor assertions",
+    "unchanged": [
+      "joint_inference/build_memory.py",
+      "joint_inference/feature_io.py",
+      "scannetpp_raw/run.py",
+      "scannetpp_raw/evaluate.py",
+      "scannetpp_raw/operators.py",
+      "scannetpp_raw/support.py",
+      "scannetpp_raw/runtime.py"
+    ]
+  },
+  "code_files": [
+    "joint_inference/build_memory.py",
+    "joint_inference/feature_io.py",
+    "scannetpp_raw/common.py",
+    "scannetpp_raw/evaluate.py",
+    "scannetpp_raw/feature_io.py",
+    "scannetpp_raw/operators.py",
+    "scannetpp_raw/run.py",
+    "scannetpp_raw/runtime.py",
+    "scannetpp_raw/source_io.py",
+    "scannetpp_raw/support.py"
+  ],
+  "config_files": 20,
+  "data_root_policy": "original HOP3D configs byte-identical; deploy must provide repo/data/<dataset> links",
+  "entries": 20,
+  "equivalence_evidence_sha256": "c82ac69d40dea82649a171731b6ab109e7361e34ba97251245971a3a5dc87e1d",
+  "ledger_sha256": "1f31639747839ab90ea44f6f40fdde8256647333b6d5d2139d7b2cd4a954e9d0",
+  "manifest_sha256": "edda375477d99a765b392b28d8e8fcdd2ba3ab7f373f6c4079e82bbc862db174",
+  "out": "C:\\Ai\\a800\\新方法\\双教师\\工作二_TTA\\恢复\\20261123_hop3d_transfer_bundle_v1\\out\\work2_hop3d_readout_20261123_v1",
+  "protocol_sha256": "74ef69c14529313c08c024f8ab326a90ed104d3464c69ae06336ec4bd024918a",
+  "remote_root": "/chencen005/users/duqifei/work2_hop3d_readout_20261123_v1",
+  "source_inventory_sha256": "8a70cd0d95c40fe4c6f4575bd4b4f89f8754b6ef7bd20eb8aa4307a4a8589ae9",
+  "source_root": "/chencen005/users/duqifei/work2_recovery_20261118_v1/repo",
+  "status": "built_not_deployed",
+  "teacher_control": "no_extra_dualteacher_anchor",
+  "tool_files": [
+    "bootstrap_pointcept.py",
+    "check_bundle.py",
+    "hop3d_readout_evaluate.py",
+    "hop3d_readout_run.py",
+    "strict_load_check.py"
+  ],
+  "usage": {
+    "evaluate": "python tools/hop3d_readout_evaluate.py --key <key> --out-dir <root>/runs/<key>_evaluate_a1 --prediction-dir-a <query06_dir> --prediction-seal-a <seal06> --prediction-dir-b <query07_dir> --prediction-seal-b <seal07>",
+    "query": "python tools/hop3d_readout_run.py --key <key> --stage query --gpu 7 --seed <20261106|20261107> --out-dir <root>/runs/<key>_query_s<seed>_a1 --input-dir <select_dir> --input-seal-sha256 <select_seal>",
+    "select": "python tools/hop3d_readout_run.py --key <key> --stage select --seed 20261106 --out-dir <root>/runs/<key>_select_s20261106_a1 --input-dir <support_dir> --input-seal-sha256 <support_seal>",
+    "self_check": "python tools/check_bundle.py --root <built_tree>",
+    "smoke": "python tools/hop3d_readout_run.py --key <key> --stage smoke --gpu 7 --seed 20261106 --out-dir <root>/runs/<key>_smoke_s20261106_a1",
+    "strict_load": "python tools/strict_load_check.py --manifest <root>/plans_v1/manifest.json --out <root>/reports/strict_load_v1.json",
+    "support": "python tools/hop3d_readout_run.py --key <key> --stage support --gpu 7 --seed 20261106 --out-dir <root>/runs/<key>_support_s20261106_a1"
+  }
+}

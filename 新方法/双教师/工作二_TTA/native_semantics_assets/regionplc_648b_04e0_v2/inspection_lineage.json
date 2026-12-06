@@ -1,0 +1,41 @@
+{
+  "status": "lineage_confirmed_without_rescanning_assets",
+  "explanation_zh": "asset_review.json保留了上游静态扫描的inspector_sha256，同时用reviewer_script_sha256记录最终收尾脚本。最终7500352版本已运行--finalize-review；没有以它重做checkpoint扫描。两字段代表不同阶段，并非最终脚本未运行。",
+  "stages": [
+    {
+      "stage": "static_checkpoint_and_source_scan",
+      "script_sha256": "26e64b002f8dbe29918032d77d4ca978aed2ef224e007c03bc6c174037eb5f6d",
+      "script_snapshot": "C:/Ai/a800/新方法/双教师/工作二_TTA/native_semantics/inspect_assets.static_scan_26e64b00.py",
+      "snapshot_provenance_zh": "从当前脚本撤去随后新增的finish_review函数、--finalize-review参数及对应分支，重建后SHA与原扫描回执完全一致；此副本是事后恢复，不伪称当时即已另存。",
+      "invocation_mode": "--scan-existing-text",
+      "output": "asset_audit.json",
+      "output_sha256": "8a6837bb37fe9498bb8420630edeab24823aa58313f3301ac43e614d169d577f",
+      "receipt_field": "inspector_sha256"
+    },
+    {
+      "stage": "entry_contract_review_finalization",
+      "script": "C:/Ai/a800/新方法/双教师/工作二_TTA/native_semantics/inspect_assets.py",
+      "script_sha256": "7500352c2e073d456b2abac5cf9bb6d32feff73496e611e884e0678da2e3fa32",
+      "invocation_mode": "--finalize-review",
+      "input": "asset_audit.json",
+      "input_sha256": "8a6837bb37fe9498bb8420630edeab24823aa58313f3301ac43e614d169d577f",
+      "output": "asset_review.json",
+      "output_sha256": "be5fe6ad18b300fd6634c444bc5d22e156c24498ace02ae3fbeaf52efbe734ee",
+      "receipt_fields": {
+        "inspector_sha256": "继承静态扫描阶段26e64b版本",
+        "reviewer_script_sha256": "最终收尾脚本7500352版本",
+        "static_scan_sha256": "被收尾阶段读取的asset_audit.json身份"
+      }
+    }
+  ],
+  "unchanged": {
+    "original_asset_audit_json": true,
+    "original_asset_review_json": true,
+    "asset_bytes": true,
+    "413_tensor_key_metadata": true
+  },
+  "assets_rescanned": false,
+  "server_native_rechecked": false,
+  "checkpoint_loaded": false,
+  "construction_blocked": false
+}
