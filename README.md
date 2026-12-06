@@ -5,7 +5,7 @@
 ## 内容范围
 
 - **包含**：Python 脚本、Shell 脚本、Markdown 报告与蓝图、JSON/JSONL 小结果、CSV 小结果、YAML/TOML/INI 配置、少量 C/C++/CUDA 源码。
-- **规模**：20,470 个文件，约 397 MB（以仓库提交为准）。
+- **规模**：20,472 个文件，约 397 MB（以仓库提交为准）。
 - **重点目录**：
   - `新方法/双教师/PDCAT扩刊/HCIS目标计划/`：HCIS 扩刊全部实盘脚本、封盘审计清单、冻结结果表（`FROZEN_RESULTS_20261202.csv/.json`、`FINAL_AUDIT_MANIFEST_20261202.md`、`PAPER_TABLES_20261202.json`）。
   - `新方法/双教师/工作二_TTA/`：TTA 实验代码与小体积实验记录（不含权重与 npz）。
